@@ -124,6 +124,13 @@ export function donut(parts, label) {
   return `<svg class="donut" viewBox="0 0 220 220" role="img" aria-label="${esc(label)}">${segs}<text x="110" y="104" text-anchor="middle" font-size="15" fill="#6b6b6b">${esc(label.split(":")[0])}</text><text x="110" y="130" text-anchor="middle" font-size="26" font-weight="600" fill="#141414">${esc(label.split(":")[1] || "")}</text></svg>`;
 }
 
+// Horizontale Balken (animiert), mit Text-Werten. liste: [{ n, w, c, rest }], Balkenlänge relativ zum grössten Wert.
+export function balken(liste) {
+  if (!liste || !liste.length) return `<p class="nodata">keine Daten</p>`;
+  const max = Math.max(...liste.map((x) => x.w), 0.0001);
+  return `<ul class="hbars">${liste.map((x, i) => `<li class="hb${x.rest ? " rest" : ""}" style="--c:${x.c};--d:${i * 70}ms"><span class="hl">${esc(x.n)}</span><b class="hv">${num(x.w, 1)} %</b><span class="ht" aria-hidden="true"><i style="width:${Math.max(1.5, (x.w / max) * 100).toFixed(1)}%"></i></span></li>`).join("")}</ul>`;
+}
+
 export function toast(msg) {
   const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
   const n = document.querySelectorAll(".toast").length;
