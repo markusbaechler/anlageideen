@@ -3,7 +3,7 @@
  "id": "wasser",
  "name": "Wasser (Aufbereitung, Reinstwasser)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:06:18+01:00",
+ "erstellt": "2026-12-07T20:52:46+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 38 internationale und 6 Schweizer Kandidaten (config/themen.json), davon mit Daten: 38 + 6. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -50,12 +50,12 @@
  "medianKgvPool": 20.1,
  "einschaetzung": {
   "kennzahlen": {
-   "kgvMedian": 19.8,
+   "kgvMedian": 19.6,
    "umsatzWachstumMedian": 7.1,
    "opMargeMedian": 19.3,
-   "r1jMedian": 6.3,
-   "r1mMedian": 2.7,
-   "potenzialMedian": 8.1,
+   "r1jMedian": 6.0,
+   "r1mMedian": 3.3,
+   "potenzialMedian": 8.2,
    "anteilKaufen": 53,
    "anzahlTitel": 34
   },
@@ -82,9 +82,9 @@
    "beschreibungEn": "American Water Works Company, Inc., through its subsidiaries, provides water and wastewater services in the United States. It offers water and wastewater services on military installations; and undertakes contracts with municipal customers, primarily to operate and manage water and wastewater facilities, as well as offers other related services. The company also operates approximately 80 surface water treatment plant…",
    "ch": false,
    "boersenwertChfMrd": 26.89,
-   "boersenwert": 31538176000,
+   "boersenwert": 31532204032,
    "kurs": {
-    "preis": 158.4,
+    "preis": 158.37,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 5.4,
@@ -132,7 +132,7 @@
     "kurszielHoch": 157.0,
     "kurszielTief": 125.0,
     "potenzial": -10.7,
-    "potenzialBasisKurs": 158.4,
+    "potenzialBasisKurs": 158.37,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -188,14 +188,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 28.0,
+     "bewertung": 27.0,
      "qualitaet": 71.0,
      "wachstum": 28.0,
      "bilanz": 5.0,
-     "momentum": 72.0,
+     "momentum": 73.0,
      "analysten": 2.0
     },
-    "total": 34,
+    "total": 33,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -204,7 +204,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 34,
+    "score": 33,
     "text": "Stärken: hohe operative Marge (37.7 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.5). Analysten-Konsens laut Yahoo: «Halten» (10 Meinungen, Kursziel-Mittel -10.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -292,19 +292,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129688811148038401",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "🔔 Interested in companies involved in water and environmental services?\n👉 https://t.co/Lk4QRk2pWy\nDiscover daily stock ideas across infrastructure and sustainability.\n\n$XYL $WTS $AWK $ECL $TTEK #Investing https://t.co/TTFxMzeKVi",
-      "url": "https://x.com/SaudiMarketPro/status/2129688811148038401",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -353,6 +341,308 @@
    }
   },
   {
+   "symbol": "XYL",
+   "name": "Xylem Inc.",
+   "kurzname": "Xylem Inc.",
+   "anzeigename": "Xylem",
+   "boerse": "NYSE",
+   "land": "United States",
+   "sektor": "Industrials",
+   "branche": "Specialty Industrial Machinery",
+   "website": "https://www.xylem.com",
+   "beschreibungEn": "Xylem Inc., together with its subsidiaries, engages in the design, manufacture, and servicing of engineered products and solutions for utility, industrial, and residential and commercial building services settings worldwide. It operates through Water Infrastructure; Applied Water; Measurement and Control Solutions; and Water Solutions and Services segments. The company offers water, wastewater, and storm water pumps …",
+   "ch": false,
+   "boersenwertChfMrd": 19.42,
+   "boersenwert": 22769485824,
+   "kurs": {
+    "preis": 99.285,
+    "waehrung": "USD",
+    "datum": "2026-12-07",
+    "r1m": 1.5,
+    "r1j": -28.2,
+    "r5j": -19.1,
+    "hoch52": 146.55,
+    "tief52": 87.4,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 22.0,
+    "kgvForward": 17.1,
+    "umsatzWachstum": -3.0,
+    "umsatzCagr3j": 17.8,
+    "umsatzCagrPeriode": "GJ 2022–2025",
+    "gewinnWachstum": 34.4,
+    "bruttomarge": 39.3,
+    "opMarge": 15.5,
+    "nettomarge": 11.9,
+    "roe": 9.8,
+    "nettoschuldenEbitda": 1.18,
+    "verschuldungsgrad": 29.0,
+    "fcfRendite": 5.3,
+    "divRendite": 1.71,
+    "beta": 0.97,
+    "evEbitda": 13.0,
+    "kgvBuch": 2.2,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "USD",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "buy",
+    "mittel": 2.05,
+    "anzahl": 16,
+    "verteilung": {
+     "strongBuy": 3,
+     "buy": 9,
+     "hold": 8,
+     "sell": 0,
+     "strongSell": 1
+    },
+    "kurszielMittel": 124.38,
+    "kurszielHoch": 165.0,
+    "kurszielTief": 90.0,
+    "potenzial": 25.3,
+    "potenzialBasisKurs": 99.285,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "USD",
+    "aenderungen": [
+     {
+      "datum": "2026-11-04",
+      "haus": "Argus Research",
+      "aktion": "down",
+      "von": "Buy",
+      "zu": "Hold",
+      "kursziel": null,
+      "kurszielVorher": null
+     },
+     {
+      "datum": "2026-10-29",
+      "haus": "UBS",
+      "aktion": "main",
+      "von": "Neutral",
+      "zu": "Neutral",
+      "kursziel": 99.0,
+      "kurszielVorher": 112.0
+     },
+     {
+      "datum": "2026-10-29",
+      "haus": "Barclays",
+      "aktion": "down",
+      "von": "Overweight",
+      "zu": "Equal-Weight",
+      "kursziel": 104.0,
+      "kurszielVorher": 139.0
+     },
+     {
+      "datum": "2026-10-28",
+      "haus": "Citigroup",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 130.0,
+      "kurszielVorher": 148.0
+     },
+     {
+      "datum": "2026-10-28",
+      "haus": "BNP Paribas",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 135.0,
+      "kurszielVorher": 145.0
+     },
+     {
+      "datum": "2026-10-28",
+      "haus": "Goldman Sachs",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 138.0,
+      "kurszielVorher": 160.0
+     },
+     {
+      "datum": "2026-10-28",
+      "haus": "Stifel",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 114.0,
+      "kurszielVorher": 141.0
+     },
+     {
+      "datum": "2026-10-28",
+      "haus": "RBC Capital",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 125.0,
+      "kurszielVorher": 135.0
+     }
+    ],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 57.0,
+     "qualitaet": 36.0,
+     "wachstum": 10.0,
+     "bilanz": 48.0,
+     "momentum": 14.0,
+     "analysten": 57.0
+    },
+    "total": 41,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "kategorie": "leader",
+   "rang": 2,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 41,
+    "text": "Schwächen: Umsatz rückläufig (-3.0 % ggü. Vorjahresquartal); starker Kursrückgang (-28.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (16 Meinungen, Kursziel-Mittel +25.3 % zum Kurs vom 07.12.2026).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "Should Xylem Stock Holders Look At Otis Instead?",
+      "quelle": "Trefis",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/xylem-stock-holders-look-otis-115546878.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Is Xylem Still The Best Way To Own Aging Infrastructure?",
+      "quelle": "Trefis",
+      "datum": "2026-12-03",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/xylem-still-best-way-own-114306618.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "MEA Data Center Water Treatment & Recycling Market Analysis and Strategy Outlook 2027-2032 Featuring Veolia Environnement, Ecolab, SUEZ, Xylem, Alfa Laval, Solenis, ENGIE, Trane Technologies and More",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-02",
+      "url": "https://finance.yahoo.com/energy/articles/mea-data-center-water-treatment-153500604.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Barclays Adjusts Xylem Price Target to $102 From $104",
+      "quelle": "MT Newswires",
+      "datum": "2026-12-02",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/barclays-adjusts-xylem-price-target-122937696.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Top 3 Undervalued Stocks To Watch In December 2026",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-02",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/top-3-undervalued-stocks-watch-090905714.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "S&P 500-Wert Xylem-Aktie: So viel Verlust hätte ein Investment in Xylem von vor einem Jahr eingebracht",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTWZybC1tTXV4TnBZQ0IxVDJtWmZ2RHY3T3RTVmZxNzhnOTVtaGltVXFCVFFlZkhQSC1MbVlOSlMweUhTaThCM2VzS0ZWRVlJSmZoXzRUMHh0VnNEYTBWbE96TkZseW9oSzlFWWhDU1dmbkFCTzNnYlNhNmNZTXd1UzRCbDA3SEpRaEdSTXRyVkEycGtWV2ZPVEdiaUVpZEttWGNPQ3IybkNfSlg1Yng5Y3I5enBsS29uSlEwWVFTVWpCeUpMZHRJWUNTZk5Gam9DOTI3b19oNTRUeWFNYkF5R0p1NmtVajhMSDhiYg?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "S&P 500-Titel Xylem-Aktie: So viel Verlust hätte ein Investment in Xylem von vor einem Jahr bedeutet",
+      "quelle": "Finanzen.net",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQMmpPZjduSjItbkRob2VCcFFocDg1ZjEyU2dyTVlQc08yOGk4T1RCS2FlU0dFN1ItdUJaTFhhOUhraExvYkVPWkdUd2VpYy1qX1ZlZDI5U3A1Y2hwaUYtYy0xb1BrTFJoandaZjdNTHdFQXRSbktkZWZsYlNETFlWV3dSemdHTFBzZldDYVpDQ25wQkJlVER5NlJFNnQwUEgtVEtDS3pMbmNFWFlhWEgxbUZ2bS1zWDVNajd1UGs3VjJZTG5wVEZEX21xeE1zQ1dEZmp2bm00MmF5MWNud3ozalBTOUlWUQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Barclays belässt Xylem auf „Equal-Weight“ und senkt das Kursziel von $104 auf $102",
+      "quelle": "TradingView",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kQmNDb0tGNk9fSHd3QzdOeFpQSkdHTDY5djNfalNTVG5fdDE0MkR3Vmk3VEcyN1lJWklWTFJfUGFEYUFta25VTVZlbERZUEp2N016Nnp3NXY0YTJYQVBBLW1mVVBUNnpmSE5qTA?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-10-29",
+      "person": "Koch Dale Christian",
+      "rolle": "Director",
+      "text": "Purchase at price 89.60 per share.",
+      "art": "kauf",
+      "aktien": 11000,
+      "wert": 985600,
+      "src": "Y_IN"
+     }
+    ],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Invesco Ltd.",
+      "anteil": 4.12,
+      "veraenderung": 85.1,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Impax Asset Management Group plc",
+      "anteil": 2.06,
+      "veraenderung": 5.7,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Amundi",
+      "anteil": 2.0,
+      "veraenderung": -10.2,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "UBS AM, a distinct business unit of UBS ASSET MANAGEMENT AMERICAS LLC",
+      "anteil": 1.98,
+      "veraenderung": 6.3,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "SBS",
    "name": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP",
    "kurzname": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP",
@@ -364,22 +654,22 @@
    "website": "https://www.sabesp.com.br",
    "beschreibungEn": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP provides basic and environmental sanitation services in the São Paulo State, Brazil. It supplies treated water and sewage services on a wholesale basis. Companhia de Saneamento Básico do Estado de São Paulo - SABESP was founded in 1954 and is headquartered in São Paulo, Brazil.",
    "ch": false,
-   "boersenwertChfMrd": 15.35,
-   "boersenwert": 18002616320,
+   "boersenwertChfMrd": 15.14,
+   "boersenwert": 17755762688,
    "kurs": {
-    "preis": 5.105,
+    "preis": 5.035,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 6.1,
-    "r1j": 1.7,
-    "r5j": 267.3,
+    "r1m": 4.7,
+    "r1j": 0.3,
+    "r5j": 262.2,
     "hoch52": 7.16,
     "tief52": 4.34,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 12.5,
-    "kgvForward": 13.2,
+    "kgv": 12.3,
+    "kgvForward": 13.0,
     "umsatzWachstum": 7.6,
     "umsatzCagr3j": 20.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -390,7 +680,7 @@
     "roe": 16.3,
     "nettoschuldenEbitda": 2.31,
     "verschuldungsgrad": 99.0,
-    "fcfRendite": -9.7,
+    "fcfRendite": -9.8,
     "divRendite": 5.47,
     "beta": 0.08,
     "evEbitda": 3.4,
@@ -414,8 +704,8 @@
     "kurszielMittel": 6.11,
     "kurszielHoch": 6.4,
     "kurszielTief": 5.9,
-    "potenzial": 19.8,
-    "potenzialBasisKurs": 5.105,
+    "potenzial": 21.4,
+    "potenzialBasisKurs": 5.035,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -429,7 +719,7 @@
      "qualitaet": 72.0,
      "wachstum": 41.0,
      "bilanz": 28.0,
-     "momentum": 44.0,
+     "momentum": 43.0,
      "analysten": 62.0
     },
     "total": 59,
@@ -437,12 +727,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 2,
+   "rang": 3,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 59,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.2 vs. Median 20.1); hohe operative Marge (32.8 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (6 Meinungen, Kursziel-Mittel +19.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.0 vs. Median 20.1); hohe operative Marge (32.8 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (6 Meinungen, Kursziel-Mittel +21.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -519,7 +809,7 @@
    "website": "https://www.unitedutilities.com",
    "beschreibungEn": "United Utilities Group PLC provides water and wastewater services in the United Kingdom. It is also involved in the energy generation, corporate trustee, financing, and property management activities. The company operates approximately 122,000 kilometers of water and wastewater pipes. United Utilities Group PLC was incorporated in 2008 and is based in Warrington, the United Kingdom.",
    "ch": false,
-   "boersenwertChfMrd": 13.39,
+   "boersenwertChfMrd": 13.38,
    "boersenwert": 12078968832,
    "kurs": {
     "preis": 1626.0,
@@ -592,7 +882,7 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 3,
+   "rang": 4,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
@@ -704,14 +994,14 @@
    "beschreibungEn": "Essential Utilities, Inc., through its subsidiaries, operates regulated utilities that provide water, wastewater, and natural gas services in the United States. The company operates through Regulated Water; and Regulated Natural Gas segments. It also provides utility service line protection solutions and repair services to households; gas marketing and production activities; and natural gas distribution services. The…",
    "ch": false,
    "boersenwertChfMrd": 11.68,
-   "boersenwert": 13704524800,
+   "boersenwert": 13697366016,
    "kurs": {
-    "preis": 47.855,
+    "preis": 47.83,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.3,
+    "r1m": 5.2,
     "r1j": 27.7,
-    "r5j": -5.1,
+    "r5j": -5.2,
     "hoch52": 48.06,
     "tief52": 36.11,
     "src": "Y_CH"
@@ -754,7 +1044,7 @@
     "kurszielHoch": 43.0,
     "kurszielTief": 38.0,
     "potenzial": -16.4,
-    "potenzialBasisKurs": 47.855,
+    "potenzialBasisKurs": 47.83,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -801,18 +1091,18 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 41.0,
+     "bewertung": 40.0,
      "qualitaet": 66.0,
      "wachstum": 37.0,
      "bilanz": 3.0,
-     "momentum": 77.0
+     "momentum": 78.0
     },
     "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 4,
+   "rang": 5,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
@@ -1043,7 +1333,7 @@
      "qualitaet": 75.0,
      "wachstum": 42.0,
      "bilanz": 2.0,
-     "momentum": 70.0,
+     "momentum": 71.0,
      "analysten": 7.0
     },
     "total": 49,
@@ -1051,7 +1341,7 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 5,
+   "rang": 6,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
@@ -1162,22 +1452,22 @@
    "website": "https://www.watts.com",
    "beschreibungEn": "Watts Water Technologies, Inc., together with its subsidiaries, supplies products and solutions that manage and conserve the flow of fluids and energy into, through, and out of buildings in the commercial, industrial, and residential markets. The company offers residential and commercial flow control and protection products, including backflow preventers, water pressure regulators, temperature and pressure relief val…",
    "ch": false,
-   "boersenwertChfMrd": 10.36,
-   "boersenwert": 12153968640,
+   "boersenwertChfMrd": 10.37,
+   "boersenwert": 12165649408,
    "kurs": {
-    "preis": 364.16,
+    "preis": 364.51,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.2,
-    "r1j": 34.3,
-    "r5j": 91.4,
+    "r1m": 5.3,
+    "r1j": 34.4,
+    "r5j": 91.6,
     "hoch52": 394.54,
     "tief52": 266.5,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 27.3,
-    "kgvForward": 25.2,
+    "kgvForward": 25.3,
     "umsatzWachstum": 19.0,
     "umsatzCagr3j": 7.2,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1212,8 +1502,8 @@
     "kurszielMittel": 393.0,
     "kurszielHoch": 430.0,
     "kurszielTief": 360.0,
-    "potenzial": 7.9,
-    "potenzialBasisKurs": 364.16,
+    "potenzial": 7.8,
+    "potenzialBasisKurs": 364.51,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1262,12 +1552,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 6,
+   "rang": 7,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 56,
-    "text": "Stärken: Umsatz wächst stark (+19.0 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (7 Meinungen, Kursziel-Mittel +7.9 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+19.0 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (7 Meinungen, Kursziel-Mittel +7.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1354,19 +1644,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129688811148038401",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "🔔 Interested in companies involved in water and environmental services?\n👉 https://t.co/Lk4QRk2pWy\nDiscover daily stock ideas across infrastructure and sustainability.\n\n$XYL $WTS $AWK $ECL $TTEK #Investing https://t.co/TTFxMzeKVi",
-      "url": "https://x.com/SaudiMarketPro/status/2129688811148038401",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -1462,22 +1740,22 @@
    "website": "https://www.zurnelkay.com",
    "beschreibungEn": "Zurn Elkay Water Solutions Corporation engages in design, procurement, manufacture, and marketing of water management solutions in the United States, Canada, and internationally. It offers water dispensing and filtration products, such as filtered bottle filling stations, water fountains and water dispensers, and filtered faucets under the Elkay and Halsey Taylor brand names; filtered units including water filters; a…",
    "ch": false,
-   "boersenwertChfMrd": 6.51,
-   "boersenwert": 7636375552,
+   "boersenwertChfMrd": 6.5,
+   "boersenwert": 7625644544,
    "kurs": {
-    "preis": 46.255,
+    "preis": 46.19,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 6.4,
-    "r1j": -0.3,
-    "r5j": 23.4,
+    "r1m": 6.3,
+    "r1j": -0.4,
+    "r5j": 23.3,
     "hoch52": 55.0,
     "tief52": 42.89,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 27.0,
-    "kgvForward": 22.9,
+    "kgvForward": 22.8,
     "umsatzWachstum": 8.7,
     "umsatzCagr3j": 9.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1512,8 +1790,8 @@
     "kurszielMittel": 52.89,
     "kurszielHoch": 60.0,
     "kurszielTief": 47.0,
-    "potenzial": 14.3,
-    "potenzialBasisKurs": 46.255,
+    "potenzial": 14.5,
+    "potenzialBasisKurs": 46.19,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1573,19 +1851,19 @@
      "qualitaet": 56.0,
      "wachstum": 45.0,
      "bilanz": 60.0,
-     "momentum": 41.0
+     "momentum": 42.0
     },
-    "total": 45,
+    "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 7,
+   "rang": 8,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 45,
-    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel +14.3 % zum Kurs vom 07.12.2026).",
+    "score": 46,
+    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel +14.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1619,16 +1897,6 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/zurn-elkay-water-solutions-acquires-131500881.html",
       "src": "Y_NW",
       "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Zurn Elkay Water Solutions schließt Übernahme des Geschäfts mit druckbeaufschlagtem Trinkwasser von Oasis ab",
-      "quelle": "MarketScreener Deutschland",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOTk9YdUdrME9JaDF4VnlKbEVoblVraHJKcUtMWFIwNjhnRXBoclByN0lnSENZWTRCcThRX3N3TktWRVJESG9GSXE2cHNFV0NyUDg2UkQwaURNaEg0ZkVHS2ROUTh4S1ZFVTZ6YWw5OG1FOG1kdHZmYjJFUGtzaHBZWkE1c2lZYTNMRDFsbzNJbzloTk51UHZNRV9rS2o3MmpVNUdkVGpTYy1wSlVYcGwxTUlGaU9QcXRTTzNibkhDNVRpU3l2dF83a2tTWkVQMnVPejUyWlE0bzZwWDNvSkpybHpkNFE2MU1wYTZxZFgzYWFrM3lLNVBVN25QV0E?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
       "geruecht": false
      },
      {
@@ -1667,6 +1935,16 @@
       "quelle": "Motley Fool",
       "datum": "2026-11-16",
       "url": "https://finance.yahoo.com/markets/stocks/articles/zurn-elkay-3-key-takeaways-222003487.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "RBC Lowers Price Target on Zurn Elkay Water Solutions to $47 From $49, Keeps Sector Perform Rating",
+      "quelle": "MT Newswires",
+      "datum": "2026-11-02",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rbc-lowers-price-target-zurn-131950920.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1760,22 +2038,22 @@
    "website": "https://www.franklin-electric.com",
    "beschreibungEn": "Franklin Electric Co., Inc., together with its subsidiaries, designs, manufactures, and distributes water and fuel pumping systems in the United States, Canada, Latin America, Europe, the Middle East, Africa, and the Asia Pacific. It operates through Water Systems, Energy Systems, and Distribution segments. The Water Systems segment offers motors, pumps, water treatment systems, monitoring devices, and related parts …",
    "ch": false,
-   "boersenwertChfMrd": 3.73,
-   "boersenwert": 4377291776,
+   "boersenwertChfMrd": 3.72,
+   "boersenwert": 4366911488,
    "kurs": {
-    "preis": 99.1,
+    "preis": 98.865,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.2,
-    "r1j": 6.0,
-    "r5j": 6.1,
+    "r1m": 5.0,
+    "r1j": 5.7,
+    "r5j": 5.9,
     "hoch52": 115.82,
     "tief52": 89.54,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 22.3,
-    "kgvForward": 18.3,
+    "kgv": 22.2,
+    "kgvForward": 18.2,
     "umsatzWachstum": 8.9,
     "umsatzCagr3j": 1.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1810,8 +2088,8 @@
     "kurszielMittel": 127.5,
     "kurszielHoch": 135.0,
     "kurszielTief": 120.0,
-    "potenzial": 28.7,
-    "potenzialBasisKurs": 99.1,
+    "potenzial": 29.0,
+    "potenzialBasisKurs": 98.865,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1851,12 +2129,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 8,
+   "rang": 9,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (4 Meinungen, Kursziel-Mittel +28.7 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (4 Meinungen, Kursziel-Mittel +29.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2025,341 +2303,6 @@
    }
   },
   {
-   "symbol": "MWA",
-   "name": "Mueller Water Products, Inc.",
-   "kurzname": "Mueller Water Products, Inc.",
-   "anzeigename": "Mueller Water Products",
-   "boerse": "NYSE",
-   "land": "United States",
-   "sektor": "Industrials",
-   "branche": "Specialty Industrial Machinery",
-   "website": "https://www.muellerwaterproducts.com",
-   "beschreibungEn": "Mueller Water Products, Inc. manufactures and markets products and services for the transmission, distribution, and measurement of water in the United States, Canada, and internationally. The company offers specialty valves and service brass products; and valves for water systems, including iron gate, butterfly, tapping, check, knife, plug, and ball valves used to control distribution and transmission of potable wate…",
-   "ch": false,
-   "boersenwertChfMrd": 3.09,
-   "boersenwert": 3622247936,
-   "kurs": {
-    "preis": 23.29,
-    "waehrung": "USD",
-    "datum": "2026-12-07",
-    "r1m": -3.2,
-    "r1j": -4.8,
-    "r5j": 66.0,
-    "hoch52": 31.0,
-    "tief52": 20.9,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 16.5,
-    "kgvForward": 14.0,
-    "umsatzWachstum": -1.1,
-    "umsatzCagr3j": 5.0,
-    "umsatzCagrPeriode": "GJ 2023–2026",
-    "gewinnWachstum": -1.8,
-    "bruttomarge": 38.1,
-    "opMarge": 21.8,
-    "nettomarge": 15.0,
-    "roe": 20.8,
-    "nettoschuldenEbitda": -0.22,
-    "verschuldungsgrad": 42.0,
-    "fcfRendite": 4.1,
-    "divRendite": 1.34,
-    "beta": 0.94,
-    "evEbitda": 9.8,
-    "kgvBuch": 3.1,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "USD",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "none",
-    "mittel": null,
-    "anzahl": 6,
-    "verteilung": {
-     "strongBuy": 0,
-     "buy": 2,
-     "hold": 2,
-     "sell": 0,
-     "strongSell": 1
-    },
-    "kurszielMittel": 27.83,
-    "kurszielHoch": 35.0,
-    "kurszielTief": 21.0,
-    "potenzial": 19.5,
-    "potenzialBasisKurs": 23.29,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "USD",
-    "aenderungen": [
-     {
-      "datum": "2026-11-06",
-      "haus": "Barclays",
-      "aktion": "main",
-      "von": "Underweight",
-      "zu": "Underweight",
-      "kursziel": 24.0,
-      "kurszielVorher": 25.0
-     },
-     {
-      "datum": "2026-10-14",
-      "haus": "Oppenheimer",
-      "aktion": "main",
-      "von": "Outperform",
-      "zu": "Outperform",
-      "kursziel": 30.0,
-      "kurszielVorher": 32.0
-     },
-     {
-      "datum": "2026-10-09",
-      "haus": "Goldman Sachs",
-      "aktion": "main",
-      "von": "Neutral",
-      "zu": "Neutral",
-      "kursziel": 24.0,
-      "kurszielVorher": 29.0
-     },
-     {
-      "datum": "2026-09-17",
-      "haus": "RBC Capital",
-      "aktion": "down",
-      "von": "Sector Perform",
-      "zu": "Underperform",
-      "kursziel": 21.0,
-      "kurszielVorher": 30.0
-     }
-    ],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 74.0,
-     "qualitaet": 64.0,
-     "wachstum": 13.0,
-     "bilanz": 73.0,
-     "momentum": 36.0
-    },
-    "total": 55,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "kategorie": "leader",
-   "rang": 9,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Neutral",
-    "score": 55,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 14.0 vs. Median 20.1); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-1.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel +19.5 % zum Kurs vom 07.12.2026).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "Mueller Water Products (MWA) Stock Looks Like A Bargain On Its 83% Run",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-stock-230947253.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "How Unusual Is Itron's Latest Operating Margin?",
-      "quelle": "Trefis",
-      "datum": "2026-11-18",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/unusual-itrons-latest-operating-margin-125200065.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Mueller Water Products Inc's Dividend Analysis",
-      "quelle": "GuruFocus.com",
-      "datum": "2026-11-09",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-incs-dividend-100440156.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "5 insightful analyst questions from Mueller Water Products’s Q3 CY2026 earnings call",
-      "quelle": "StockStory",
-      "datum": "2026-11-09",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/5-insightful-analyst-questions-mueller-014936405.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "What Mueller Water Products (MWA) Said on Its Q4 Earnings Call",
-      "quelle": "MarketBeat",
-      "datum": "2026-11-08",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-said-051412411.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Mueller Water Products (MWA) Stock May Be 24% Undervalued After Metering Exit",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-11-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-stock-191104324.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Mueller Water Products (MWA) Just Moved, What Is Driving Attention Now?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-11-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-just-031601097.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Mueller Water Products to Participate in the Baird 2026 Global Industrial Conference",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-11-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-participate-baird-214800393.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [
-     {
-      "typ": "insider",
-      "datum": "2026-09-01",
-      "person": "Ortiz Christine",
-      "rolle": "Director",
-      "text": "Sale at price 23.93 per share.",
-      "art": "verkauf",
-      "aktien": 550,
-      "wert": 13162,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-09-01",
-      "person": "Helms Todd P",
-      "rolle": "Former",
-      "text": "Sale at price 23.67 per share.",
-      "art": "verkauf",
-      "aktien": 9997,
-      "wert": 236593,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-08-31",
-      "person": "Ortiz Christine",
-      "rolle": "Director",
-      "text": "Sale at price 24.23 per share.",
-      "art": "verkauf",
-      "aktien": 12048,
-      "wert": 291866,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-08-26",
-      "person": "Feyerherm Richelle R.",
-      "rolle": "Officer",
-      "text": "Sale at price 25.00 per share.",
-      "art": "verkauf",
-      "aktien": 3000,
-      "wert": 75000,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-08-10",
-      "person": "Mcandrew Paul",
-      "rolle": "Chief Executive Officer",
-      "text": "Sale at price 26.39 per share.",
-      "art": "verkauf",
-      "aktien": 40000,
-      "wert": 1055572,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-07-07",
-      "person": "Healy Brian C",
-      "rolle": "Director",
-      "text": "Purchase at price 25.33 per share.",
-      "art": "kauf",
-      "aktien": 1183,
-      "wert": 29965,
-      "src": "Y_IN"
-     }
-    ],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "First Trust Advisors LP",
-      "anteil": 4.75,
-      "veraenderung": 21.0,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Fiduciary Management, Inc.",
-      "anteil": 4.26,
-      "veraenderung": 12.4,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Franklin Templeton, Inc.",
-      "anteil": 3.45,
-      "veraenderung": 12.4,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Dimensional Fund Advisors LP",
-      "anteil": 2.76,
-      "veraenderung": 14.3,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Fuller & Thaler Asset Management Inc.",
-      "anteil": 2.12,
-      "veraenderung": -32.9,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": {
-     "periode": "6m",
-     "kaeufe": 2,
-     "verkaeufe": 5,
-     "nettoAktien": -61290,
-     "src": "Y_IN",
-     "datum": "2026-12-07"
-    },
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "AWR",
    "name": "American States Water Company",
    "kurzname": "American States Water Company",
@@ -2372,21 +2315,21 @@
    "beschreibungEn": "American States Water Company, through its subsidiaries, engages in the provision of water and electric services to residential, commercial, industrial, and other customers in the United States. It operates through three segments: Water, Electric, and Contracted Services. The company purchases, produces, distributes, and sells water, as well as distributes electricity. It provides water service to approximately 265,1…",
    "ch": false,
    "boersenwertChfMrd": 3.05,
-   "boersenwert": 3581883136,
+   "boersenwert": 3577126144,
    "kurs": {
-    "preis": 90.36,
+    "preis": 90.24,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.4,
-    "r1j": 25.8,
-    "r5j": -7.6,
+    "r1m": 0.3,
+    "r1j": 25.7,
+    "r5j": -7.7,
     "hoch52": 91.93,
     "tief52": 69.5,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 24.8,
-    "kgvForward": 23.8,
+    "kgv": 24.7,
+    "kgvForward": 23.7,
     "umsatzWachstum": 5.4,
     "umsatzCagr3j": 10.2,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2446,7 +2389,7 @@
      "qualitaet": 69.0,
      "wachstum": 32.0,
      "bilanz": 17.0,
-     "momentum": 75.0
+     "momentum": 76.0
     },
     "total": 44,
     "src": "CALC",
@@ -2681,11 +2624,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 29.0,
+     "bewertung": 28.0,
      "qualitaet": 22.0,
      "wachstum": 59.0,
      "bilanz": 77.0,
-     "momentum": 60.0
+     "momentum": 61.0
     },
     "total": 43,
     "src": "CALC",
@@ -2723,13 +2666,13 @@
    "beschreibungEn": "Middlesex Water Company owns and operates regulated water utility and wastewater systems in the United States. It operates in two segments, Regulated and Non-Regulated. The company collects, treats, and distributes water on a retail and wholesale basis to residential, commercial, industrial, and fire protection customers; and provides regulated wastewater system. It also provides non-regulated contract services for t…",
    "ch": false,
    "boersenwertChfMrd": 0.96,
-   "boersenwert": 1124633856,
+   "boersenwert": 1124059904,
    "kurs": {
-    "preis": 58.79,
+    "preis": 58.76,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -1.8,
-    "r1j": 15.2,
+    "r1m": -1.9,
+    "r1j": 15.1,
     "r5j": -41.6,
     "hoch52": 60.72,
     "tief52": 49.61,
@@ -2797,7 +2740,7 @@
      "qualitaet": 65.0,
      "wachstum": 52.0,
      "bilanz": 8.0,
-     "momentum": 61.0
+     "momentum": 62.0
     },
     "total": 47,
     "src": "CALC",
@@ -2933,6 +2876,190 @@
    }
   },
   {
+   "symbol": "ALFA.ST",
+   "name": "Alfa Laval AB (publ)",
+   "kurzname": "Alfa Laval AB",
+   "anzeigename": "Alfa Laval",
+   "boerse": "Stockholm",
+   "land": "Sweden",
+   "sektor": "Industrials",
+   "branche": "Specialty Industrial Machinery",
+   "website": "https://www.alfalaval.com",
+   "beschreibungEn": "Alfa Laval AB (publ) provides heat transfer, separation, and fluid handling products and solutions worldwide. The company operates through three divisions: Energy, Food & Pharma, and Ocean. It offers ballast water management systems; oil/gas-fired steam and composite steam boilers, exhaust gas economizers, electric steam boilers, and exhaust gas steam boilers; and exhaust gas cleaning products, as well as decanters a…",
+   "ch": false,
+   "boersenwertChfMrd": 18.85,
+   "boersenwert": 228238786560,
+   "kurs": {
+    "preis": 552.2,
+    "waehrung": "SEK",
+    "datum": "2026-12-07",
+    "r1m": 3.8,
+    "r1j": 19.2,
+    "r5j": 55.2,
+    "hoch52": 595.4,
+    "tief52": 447.6,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 28.0,
+    "kgvForward": 25.2,
+    "umsatzWachstum": 7.8,
+    "umsatzCagr3j": 10.1,
+    "umsatzCagrPeriode": "GJ 2022–2025",
+    "gewinnWachstum": -2.4,
+    "bruttomarge": 36.3,
+    "opMarge": 16.6,
+    "nettomarge": 11.3,
+    "roe": 17.7,
+    "nettoschuldenEbitda": 0.98,
+    "verschuldungsgrad": 42.0,
+    "fcfRendite": 2.6,
+    "divRendite": 1.62,
+    "beta": 0.75,
+    "evEbitda": 17.4,
+    "kgvBuch": 4.6,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "SEK",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "buy",
+    "mittel": 2.5,
+    "anzahl": 18,
+    "verteilung": {
+     "strongBuy": 3,
+     "buy": 4,
+     "hold": 9,
+     "sell": 0,
+     "strongSell": 2
+    },
+    "kurszielMittel": 594.56,
+    "kurszielHoch": 675.0,
+    "kurszielTief": 462.0,
+    "potenzial": 7.7,
+    "potenzialBasisKurs": 552.2,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "SEK",
+    "aenderungen": [],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 23.0,
+     "qualitaet": 52.0,
+     "wachstum": 42.0,
+     "bilanz": 51.0,
+     "momentum": 69.0,
+     "analysten": 22.0
+    },
+    "total": 39,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "kategorie": "rising",
+   "rang": 3,
+   "reinheit": "stark",
+   "fazit": {
+    "signal": "Vorsicht",
+    "score": 39,
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +7.7 % zum Kurs vom 07.12.2026).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "Bag-in-Box Packing Machine Trends and Strategic Growth Outlook 2026-2031 Featuring Smurfit Westrock, SIG, Alfa Laval, Liquibox, Rapak, Technibag, FBR-Elpo, SBFT",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/articles/bag-box-packing-machine-trends-142200416.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Alfa Laval-Aktie unter 200-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-12-05",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNT3NfaUFWLTF2UF9UU051aExEaDliOTVyc1JQRXJKM1V4UzlCZ3FGU3JfaVE1czJQTk1mM1V3UXNya3RlY21HN216WWJoQTlWNnFSMTBpSzNkVFJaYVMxRnI5SDBWeEVaZ0x1bmpJMEF5TERUNVdpdXVKNS0ydGcySklGUlNhcGs?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Alfa Laval (OM:ALFA) Is Getting Fresh Attention, What Is The Market Weighing?",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/alfa-laval-om-alfa-getting-191815736.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Alfa Laval (OM:ALFA) Is Emerging As A ZLD Disruptor In Industrial Water Reuse",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/technology/articles/alfa-laval-om-alfa-emerging-081651311.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Reverse Osmosis (RO) Systems Market Forecast to Grow from $7 Billion (2025) to $9.5 Billion by 2032, Profiling Alfa Laval, BWT Australia, Applied Membranes, AquaSwiss & Other Key Players",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-03",
+      "url": "https://finance.yahoo.com/healthcare/articles/reverse-osmosis-ro-systems-market-152000123.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Ultrafiltration - Global Strategic Business Report 2026: Capitalize on a $3.9 Billion Market by 2032 as DuPont, Dow, Alfa Laval, Veolia, and Toray Disrupt Water Treatment",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-03",
+      "url": "https://finance.yahoo.com/energy/articles/ultrafiltration-global-strategic-business-report-151800406.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Jefferies empfiehlt Alfa Laval zum Kauf und verweist auf KI-Kühlung",
+      "quelle": "remio",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNd240c3Bscm4yQlloUHczUE5pMlhJSVpxNkd2Nk9GM3RhMWt5ZUNlT1NYLVRyYU9ldHJ1VmY2dnpOSS1GVkVCN2pSTUFwWEV1b2J5RERmVF9VcDFVMUFMM0NPZk9qUlFaQ29PZnl4d2RyeE5faHdCVUxzYkYtNWo1OWZlVEo?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "MEA Data Center Water Treatment & Recycling Market Analysis and Strategy Outlook 2027-2032 Featuring Veolia Environnement, Ecolab, SUEZ, Xylem, Alfa Laval, Solenis, ENGIE, Trane Technologies and More",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-02",
+      "url": "https://finance.yahoo.com/energy/articles/mea-data-center-water-treatment-153500604.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [],
+    "grossanleger": [],
+    "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "VLTO",
    "name": "Veralto Corporation",
    "kurzname": "Veralto Corp",
@@ -2944,22 +3071,22 @@
    "website": "https://www.veralto.com",
    "beschreibungEn": "Veralto Corporation provides water analytics, water treatment, marking and coding, and packaging and color solutions worldwide. It operates through two segments, Water Quality (WQ) and Product Quality & Innovation (PQI). The WQ segment offers precision instrumentation and water treatment technologies to measure, analyze, and treat water in residential, commercial, municipal, industrial, research, and natural resource…",
    "ch": false,
-   "boersenwertChfMrd": 24.81,
-   "boersenwert": 29108938752,
+   "boersenwertChfMrd": 24.8,
+   "boersenwert": 29087055872,
    "kurs": {
-    "preis": 119.72,
+    "preis": 119.63,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 2.2,
-    "r1j": 20.2,
+    "r1j": 20.1,
     "r5j": null,
     "hoch52": 122.0,
     "tief52": 80.03,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 29.6,
-    "kgvForward": 24.7,
+    "kgv": 29.5,
+    "kgvForward": 24.6,
     "umsatzWachstum": 7.5,
     "umsatzCagr3j": 4.2,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2994,8 +3121,8 @@
     "kurszielMittel": 125.12,
     "kurszielHoch": 140.0,
     "kurszielTief": 100.0,
-    "potenzial": 4.5,
-    "potenzialBasisKurs": 119.72,
+    "potenzial": 4.6,
+    "potenzialBasisKurs": 119.63,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3055,7 +3182,7 @@
      "qualitaet": 78.0,
      "wachstum": 41.0,
      "bilanz": 51.0,
-     "momentum": 68.0,
+     "momentum": 69.0,
      "analysten": 27.0
     },
     "total": 45,
@@ -3063,12 +3190,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 3,
+   "rang": 4,
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
     "score": 45,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (16 Meinungen, Kursziel-Mittel +4.5 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (16 Meinungen, Kursziel-Mittel +4.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3267,190 +3394,6 @@
    }
   },
   {
-   "symbol": "ALFA.ST",
-   "name": "Alfa Laval AB (publ)",
-   "kurzname": "Alfa Laval AB",
-   "anzeigename": "Alfa Laval",
-   "boerse": "Stockholm",
-   "land": "Sweden",
-   "sektor": "Industrials",
-   "branche": "Specialty Industrial Machinery",
-   "website": "https://www.alfalaval.com",
-   "beschreibungEn": "Alfa Laval AB (publ) provides heat transfer, separation, and fluid handling products and solutions worldwide. The company operates through three divisions: Energy, Food & Pharma, and Ocean. It offers ballast water management systems; oil/gas-fired steam and composite steam boilers, exhaust gas economizers, electric steam boilers, and exhaust gas steam boilers; and exhaust gas cleaning products, as well as decanters a…",
-   "ch": false,
-   "boersenwertChfMrd": 18.86,
-   "boersenwert": 228238786560,
-   "kurs": {
-    "preis": 552.2,
-    "waehrung": "SEK",
-    "datum": "2026-12-07",
-    "r1m": 3.8,
-    "r1j": 19.2,
-    "r5j": 55.2,
-    "hoch52": 595.4,
-    "tief52": 447.6,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 28.0,
-    "kgvForward": 25.2,
-    "umsatzWachstum": 7.8,
-    "umsatzCagr3j": 10.1,
-    "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": -2.4,
-    "bruttomarge": 36.3,
-    "opMarge": 16.6,
-    "nettomarge": 11.3,
-    "roe": 17.7,
-    "nettoschuldenEbitda": 0.98,
-    "verschuldungsgrad": 42.0,
-    "fcfRendite": 2.6,
-    "divRendite": 1.62,
-    "beta": 0.75,
-    "evEbitda": 17.4,
-    "kgvBuch": 4.6,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "SEK",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "buy",
-    "mittel": 2.5,
-    "anzahl": 18,
-    "verteilung": {
-     "strongBuy": 3,
-     "buy": 4,
-     "hold": 9,
-     "sell": 0,
-     "strongSell": 2
-    },
-    "kurszielMittel": 594.56,
-    "kurszielHoch": 675.0,
-    "kurszielTief": 462.0,
-    "potenzial": 7.7,
-    "potenzialBasisKurs": 552.2,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "SEK",
-    "aenderungen": [],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 23.0,
-     "qualitaet": 52.0,
-     "wachstum": 42.0,
-     "bilanz": 51.0,
-     "momentum": 67.0,
-     "analysten": 22.0
-    },
-    "total": 39,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "kategorie": "rising",
-   "rang": 4,
-   "reinheit": "stark",
-   "fazit": {
-    "signal": "Vorsicht",
-    "score": 39,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +7.7 % zum Kurs vom 07.12.2026).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "Bag-in-Box Packing Machine Trends and Strategic Growth Outlook 2026-2031 Featuring Smurfit Westrock, SIG, Alfa Laval, Liquibox, Rapak, Technibag, FBR-Elpo, SBFT",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/articles/bag-box-packing-machine-trends-142200416.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Alfa Laval-Aktie unter 200-Tage-Linie",
-      "quelle": "boerse.de",
-      "datum": "2026-12-05",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNT3NfaUFWLTF2UF9UU051aExEaDliOTVyc1JQRXJKM1V4UzlCZ3FGU3JfaVE1czJQTk1mM1V3UXNya3RlY21HN216WWJoQTlWNnFSMTBpSzNkVFJaYVMxRnI5SDBWeEVaZ0x1bmpJMEF5TERUNVdpdXVKNS0ydGcySklGUlNhcGs?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Alfa Laval (OM:ALFA) Is Getting Fresh Attention, What Is The Market Weighing?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/alfa-laval-om-alfa-getting-191815736.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Alfa Laval (OM:ALFA) Is Emerging As A ZLD Disruptor In Industrial Water Reuse",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/technology/articles/alfa-laval-om-alfa-emerging-081651311.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Reverse Osmosis (RO) Systems Market Forecast to Grow from $7 Billion (2025) to $9.5 Billion by 2032, Profiling Alfa Laval, BWT Australia, Applied Membranes, AquaSwiss & Other Key Players",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/healthcare/articles/reverse-osmosis-ro-systems-market-152000123.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Ultrafiltration - Global Strategic Business Report 2026: Capitalize on a $3.9 Billion Market by 2032 as DuPont, Dow, Alfa Laval, Veolia, and Toray Disrupt Water Treatment",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/energy/articles/ultrafiltration-global-strategic-business-report-151800406.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Jefferies empfiehlt Alfa Laval zum Kauf und verweist auf KI-Kühlung",
-      "quelle": "remio",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNd240c3Bscm4yQlloUHczUE5pMlhJSVpxNkd2Nk9GM3RhMWt5ZUNlT1NYLVRyYU9ldHJ1VmY2dnpOSS1GVkVCN2pSTUFwWEV1b2J5RERmVF9VcDFVMUFMM0NPZk9qUlFaQ29PZnl4d2RyeE5faHdCVUxzYkYtNWo1OWZlVEo?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "MEA Data Center Water Treatment & Recycling Market Analysis and Strategy Outlook 2027-2032 Featuring Veolia Environnement, Ecolab, SUEZ, Xylem, Alfa Laval, Solenis, ENGIE, Trane Technologies and More",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-02",
-      "url": "https://finance.yahoo.com/energy/articles/mea-data-center-water-treatment-153500604.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [],
-    "grossanleger": [],
-    "insiderNetto": null,
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "CWT",
    "name": "Watermark Utilities",
    "kurzname": "Watermark Utilities",
@@ -3463,20 +3406,20 @@
    "beschreibungEn": "California Water Service Group, through its subsidiaries, provides water utility and other related services in California, Washington, New Mexico, Hawaii, and Texas. It is involved in the production, purchase, storage, treatment, testing, distribution, and sale of water for domestic, industrial, public, and irrigation uses, as well as for fire protection services. The company offers its services to approximately 500,…",
    "ch": false,
    "boersenwertChfMrd": 2.71,
-   "boersenwert": 3177266944,
+   "boersenwert": 3172771072,
    "kurs": {
-    "preis": 50.5315,
+    "preis": 50.46,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -1.0,
-    "r1j": 15.9,
-    "r5j": -25.3,
+    "r1m": -1.1,
+    "r1j": 15.7,
+    "r5j": -25.5,
     "hoch52": 53.82,
     "tief52": 41.29,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 22.4,
+    "kgv": 22.3,
     "kgvForward": 18.5,
     "umsatzWachstum": 6.7,
     "umsatzCagr3j": 5.7,
@@ -3512,8 +3455,8 @@
     "kurszielMittel": 54.75,
     "kurszielHoch": 57.0,
     "kurszielTief": 53.0,
-    "potenzial": 8.3,
-    "potenzialBasisKurs": 50.5315,
+    "potenzial": 8.5,
+    "potenzialBasisKurs": 50.46,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3542,13 +3485,13 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 50.0,
+     "bewertung": 48.0,
      "qualitaet": 45.0,
      "wachstum": 37.0,
      "bilanz": 9.0,
-     "momentum": 62.0
+     "momentum": 63.0
     },
-    "total": 43,
+    "total": 42,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3557,8 +3500,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 43,
-    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 4.2). Analysten-Konsens laut Yahoo: «kein Konsens» (4 Meinungen, Kursziel-Mittel +8.3 % zum Kurs vom 07.12.2026).",
+    "score": 42,
+    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 4.2). Analysten-Konsens laut Yahoo: «kein Konsens» (4 Meinungen, Kursziel-Mittel +8.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3763,22 +3706,22 @@
    "website": "https://www.corporate.ferguson.com",
    "beschreibungEn": "Ferguson Enterprises Inc. distributes essential water and air solutions to specialized professional in the United States and Canada. The company provides various products and services, including plumbing; pipe, valves, and fittings; heating, ventilation, and air conditioning; appliances; lighting; and water and wastewater solutions to residential and non-residential customers. It also supplies specialized water and w…",
    "ch": false,
-   "boersenwertChfMrd": 42.09,
-   "boersenwert": 49377488896,
+   "boersenwertChfMrd": 41.97,
+   "boersenwert": 49223540736,
    "kurs": {
-    "preis": 254.985,
+    "preis": 254.19,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 9.1,
-    "r1j": 3.7,
-    "r5j": 54.8,
+    "r1m": 8.8,
+    "r1j": 3.4,
+    "r5j": 54.3,
     "hoch52": 271.64,
     "tief52": 212.13,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 24.1,
-    "kgvForward": 20.1,
+    "kgv": 24.0,
+    "kgvForward": 20.0,
     "umsatzWachstum": 9.5,
     "umsatzCagr3j": 2.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -3813,8 +3756,8 @@
     "kurszielMittel": 292.0,
     "kurszielHoch": 325.0,
     "kurszielTief": 235.0,
-    "potenzial": 14.5,
-    "potenzialBasisKurs": 254.985,
+    "potenzial": 14.9,
+    "potenzialBasisKurs": 254.19,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3902,7 +3845,7 @@
      "wachstum": 47.0,
      "bilanz": 26.0,
      "momentum": 46.0,
-     "analysten": 44.0
+     "analysten": 45.0
     },
     "total": 38,
     "src": "CALC",
@@ -3914,7 +3857,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 38,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +14.5 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +14.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3982,20 +3925,20 @@
      },
      {
       "typ": "medien",
-      "titel": "Why It’s Time to Sell These 2 Industrial Stocks—and What to Do With the Cash",
-      "quelle": "Barrons.com",
-      "datum": "2026-11-20",
-      "url": "https://finance.yahoo.com/m/872745d3-9a40-3678-99bb-f2c5a64b6d26/why-it%E2%80%99s-time-to-sell-these-2.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "Ferguson Enterprises-Aktie unter 20-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-11-24",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNV1ZRS3EwR2RnXzZLSWRYVEE0cHR5MXUycVRINWEyLXFqZzVlNFJLWXA0X2tvd0JSYWZTUUc2YTAzT3pxSEN6NlBwLW15SGQ0R3BUcXJyc2s3SlpackJ6LU1yRnhZUFBUeWotOU43Y21TNjRGcEVIdzlWczY4MzZFVzhvdjJkZjE3T1o3ZHlrVnh6MGc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Ferguson Enterprises Inc's Dividend Analysis",
-      "quelle": "GuruFocus.com",
+      "titel": "Why It’s Time to Sell These 2 Industrial Stocks—and What to Do With the Cash",
+      "quelle": "Barrons.com",
       "datum": "2026-11-20",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ferguson-enterprises-incs-dividend-analysis-100405991.html",
+      "url": "https://finance.yahoo.com/m/872745d3-9a40-3678-99bb-f2c5a64b6d26/why-it%E2%80%99s-time-to-sell-these-2.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -4151,7 +4094,7 @@
    "website": "https://www.veolia.com",
    "beschreibungEn": "Veolia Environnement SA designs and provides water, waste, and energy management solutions. It operates through France and Hazardous Waste Europe; Europe; Americas, Asia Pacific, Africa Middle-East; Water Technologies; and Other segments. The company is involved in resource management; production, treatment, distribution, and delivery of drinking and industrial process water; customer relationship management; collect…",
    "ch": false,
-   "boersenwertChfMrd": 24.66,
+   "boersenwertChfMrd": 24.65,
    "boersenwert": 26600812544,
    "kurs": {
     "preis": 36.34,
@@ -4212,11 +4155,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 75.0,
+     "bewertung": 74.0,
      "qualitaet": 30.0,
      "wachstum": 18.0,
      "bilanz": 9.0,
-     "momentum": 73.0,
+     "momentum": 74.0,
      "analysten": 28.0
     },
     "total": 41,
@@ -4344,22 +4287,22 @@
    "website": "https://na.itron.com",
    "beschreibungEn": "Itron, Inc., a technology, solutions, and service company, provides end-to-end solutions that help manage energy, water, and smart city operations worldwide. It operates in four segments: Device Solutions, Networked Solutions, Outcomes, and Resiliency Solution. The Device Solutions segment offers hardware products that are used for measurement, control, or sensing, such as standard gas, electricity, water, and commun…",
    "ch": false,
-   "boersenwertChfMrd": 3.9,
-   "boersenwert": 4577713152,
+   "boersenwertChfMrd": 3.84,
+   "boersenwert": 4505342976,
    "kurs": {
-    "preis": 104.37,
+    "preis": 102.72,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": 2.7,
-    "r1j": 6.6,
-    "r5j": 66.4,
+    "datum": "2026-12-07",
+    "r1m": 4.3,
+    "r1j": 6.2,
+    "r5j": 63.7,
     "hoch52": 108.2,
     "tief52": 77.77,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 16.6,
-    "kgvForward": 15.0,
+    "kgv": 16.3,
+    "kgvForward": 14.8,
     "umsatzWachstum": 3.0,
     "umsatzCagr3j": 9.7,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4370,7 +4313,7 @@
     "roe": 16.4,
     "nettoschuldenEbitda": 2.05,
     "verschuldungsgrad": 94.0,
-    "fcfRendite": 7.2,
+    "fcfRendite": 7.4,
     "divRendite": 0.0,
     "beta": 1.27,
     "evEbitda": 14.2,
@@ -4394,8 +4337,8 @@
     "kurszielMittel": 128.56,
     "kurszielHoch": 150.0,
     "kurszielTief": 105.0,
-    "potenzial": 23.2,
-    "potenzialBasisKurs": 104.37,
+    "potenzial": 25.2,
+    "potenzialBasisKurs": 102.72,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4433,11 +4376,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 69.0,
+     "bewertung": 70.0,
      "qualitaet": 46.0,
      "wachstum": 24.0,
      "bilanz": 31.0,
-     "momentum": 49.0
+     "momentum": 50.0
     },
     "total": 48,
     "src": "CALC",
@@ -4449,12 +4392,22 @@
    "fazit": {
     "signal": "Neutral",
     "score": 48,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.0 vs. Median 20.1). Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel +23.2 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 14.8 vs. Median 20.1). Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel +25.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Itron: Senior Vice President Donald Reeves veräußert Aktien im Wert von 537.721 USD",
+      "quelle": "Investing.com Deutsch",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNUldGU0htbE9FdXRvOXBWY3BHSU9PRnJtbTVUTzZ6QjF5Tk1tSVVUeEFNaUIzUXNTYlJNd01DNTZNdW1JWXpEdGdTRzVOWkZJR0c1NFR2MGZPNUdPZlQyNjRHblh1aXViaDhjN3d3VnNKWVhhSVlZTG9BcUppSTl4UkJnRFgtTDVidFBEaXZ3enpWWUxweURXckpHdUZUcVptd3dYS2FvalI4WFExVmdnQTdURXFlcWNQMzNpQ3g3cVVqbW1IZklObExwVTBMX3ZQbzJlS21MRURyRHdKWGc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Why Is Ametek (AME) Up 2.1% Since Last Earnings Report?",
@@ -4463,6 +4416,16 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/why-ametek-ame-2-1-153007653.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "ITRON-Aktie mit neuem 12-Monats-Hoch",
+      "quelle": "boerse.de",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRmYzQTNZZGpwN2FBa0trMXVLenlCcW43ZDZyVDJNOUR0TXNNenlGeXRtWXZyWFJVbktGanF1anBRckM3TlNIb0hMUElQM216Mjd0ZzZhekFqTEpjenhTX24yUEx1NkV4Y3VkcWQ3dVJtdGJfRnBodi1CMHp0bjh5M1hNbXprZw?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -4511,26 +4474,6 @@
       "quelle": "Simply Wall St.",
       "datum": "2026-11-22",
       "url": "https://finance.yahoo.com/markets/stocks/articles/itron-itri-stock-trades-close-051429324.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "How Investors May Respond To Itron Stock Five Year Worker Safety Deal",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-11-22",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/investors-may-respond-itron-stock-031020766.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Is Itron (ITRI) Undervalued On PPL's Five Year Deal And EMEA Grid Edge Push?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-11-22",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/itron-itri-undervalued-ppls-five-020723527.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -4671,21 +4614,21 @@
    "beschreibungEn": "Energy Recovery, Inc., together with its subsidiaries, designs, manufactures, and sells energy efficiency technology solutions in the United States, North, South and Latin America, the Middle East, Northern Africa, Asia, and Europe. It operates through Water and Emerging Technologies segments. The company offers high and low pressure, and ultra high-pressure exchangers; AT and LPT hydraulic turbochargers; and high-pr…",
    "ch": false,
    "boersenwertChfMrd": 0.31,
-   "boersenwert": 361180096,
+   "boersenwert": 359149568,
    "kurs": {
-    "preis": 7.115,
+    "preis": 7.075,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -0.5,
-    "r1j": -50.9,
-    "r5j": -65.5,
+    "r1m": -1.0,
+    "r1j": -51.2,
+    "r5j": -65.7,
     "hoch52": 16.3,
     "tief52": 6.25,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 101.6,
-    "kgvForward": 22.6,
+    "kgv": 101.1,
+    "kgvForward": 22.5,
     "umsatzWachstum": -65.0,
     "umsatzCagr3j": 2.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4758,7 +4701,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 28,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-65.0 % ggü. Vorjahresquartal); starker Kursrückgang (-50.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (2 Meinungen). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-65.0 % ggü. Vorjahresquartal); starker Kursrückgang (-51.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (2 Meinungen). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5084,22 +5027,22 @@
    "website": "https://www.pentair.com",
    "beschreibungEn": "Pentair plc provides various water solutions in the United States, Western Europe, China, Latin America, the Middle East, Southeast Asia, Australia, and Canada. It operates through three segments: Flow, Water Solutions, and Pool. The Flow segment designs, manufactures, and sells fluid treatment and pump products and systems, including pressure vessels, gas recovery solutions, membrane bioreactors, wastewater reuse sy…",
    "ch": false,
-   "boersenwertChfMrd": 9.58,
-   "boersenwert": 11233303552,
+   "boersenwertChfMrd": 9.56,
+   "boersenwert": 11207758848,
    "kurs": {
-    "preis": 70.36,
+    "preis": 70.2,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.3,
-    "r1j": -32.5,
-    "r5j": -6.5,
+    "r1m": 3.1,
+    "r1j": -32.7,
+    "r5j": -6.7,
     "hoch52": 109.09,
     "tief52": 51.13,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 19.2,
-    "kgvForward": 13.3,
+    "kgv": 19.1,
+    "kgvForward": 13.2,
     "umsatzWachstum": -4.5,
     "umsatzCagr3j": 0.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -5134,8 +5077,8 @@
     "kurszielMittel": 74.07,
     "kurszielHoch": 96.0,
     "kurszielTief": 55.0,
-    "potenzial": 5.3,
-    "potenzialBasisKurs": 70.36,
+    "potenzial": 5.5,
+    "potenzialBasisKurs": 70.2,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5222,8 +5165,8 @@
      "qualitaet": 55.0,
      "wachstum": 8.0,
      "bilanz": 39.0,
-     "momentum": 11.0,
-     "analysten": 24.0
+     "momentum": 12.0,
+     "analysten": 25.0
     },
     "total": 41,
     "src": "CALC",
@@ -5236,7 +5179,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 41,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.3 vs. Median 20.1). Schwächen: Umsatz rückläufig (-4.5 % ggü. Vorjahresquartal); starker Kursrückgang (-32.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +5.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.2 vs. Median 20.1). Schwächen: Umsatz rückläufig (-4.5 % ggü. Vorjahresquartal); starker Kursrückgang (-32.7 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +5.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5399,321 +5342,6 @@
    }
   },
   {
-   "symbol": "XYL",
-   "name": "Xylem Inc.",
-   "kurzname": "Xylem Inc.",
-   "anzeigename": "Xylem",
-   "boerse": "NYSE",
-   "land": "United States",
-   "sektor": "Industrials",
-   "branche": "Specialty Industrial Machinery",
-   "website": "https://www.xylem.com",
-   "beschreibungEn": "Xylem Inc., together with its subsidiaries, engages in the design, manufacture, and servicing of engineered products and solutions for utility, industrial, and residential and commercial building services settings worldwide. It operates through Water Infrastructure; Applied Water; Measurement and Control Solutions; and Water Solutions and Services segments. The company offers water, wastewater, and storm water pumps …",
-   "ch": false,
-   "boersenwertChfMrd": 19.48,
-   "boersenwert": 22848604160,
-   "kurs": {
-    "preis": 99.63,
-    "waehrung": "USD",
-    "datum": "2026-12-07",
-    "r1m": 1.8,
-    "r1j": -28.0,
-    "r5j": -18.9,
-    "hoch52": 146.55,
-    "tief52": 87.4,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 22.1,
-    "kgvForward": 17.2,
-    "umsatzWachstum": -3.0,
-    "umsatzCagr3j": 17.8,
-    "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": 34.4,
-    "bruttomarge": 39.3,
-    "opMarge": 15.5,
-    "nettomarge": 11.9,
-    "roe": 9.8,
-    "nettoschuldenEbitda": 1.18,
-    "verschuldungsgrad": 29.0,
-    "fcfRendite": 5.3,
-    "divRendite": 1.71,
-    "beta": 0.97,
-    "evEbitda": 13.0,
-    "kgvBuch": 2.2,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "USD",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "buy",
-    "mittel": 2.05,
-    "anzahl": 16,
-    "verteilung": {
-     "strongBuy": 3,
-     "buy": 9,
-     "hold": 8,
-     "sell": 0,
-     "strongSell": 1
-    },
-    "kurszielMittel": 124.38,
-    "kurszielHoch": 165.0,
-    "kurszielTief": 90.0,
-    "potenzial": 24.8,
-    "potenzialBasisKurs": 99.63,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "USD",
-    "aenderungen": [
-     {
-      "datum": "2026-11-04",
-      "haus": "Argus Research",
-      "aktion": "down",
-      "von": "Buy",
-      "zu": "Hold",
-      "kursziel": null,
-      "kurszielVorher": null
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "UBS",
-      "aktion": "main",
-      "von": "Neutral",
-      "zu": "Neutral",
-      "kursziel": 99.0,
-      "kurszielVorher": 112.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "Barclays",
-      "aktion": "down",
-      "von": "Overweight",
-      "zu": "Equal-Weight",
-      "kursziel": 104.0,
-      "kurszielVorher": 139.0
-     },
-     {
-      "datum": "2026-10-28",
-      "haus": "Citigroup",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 130.0,
-      "kurszielVorher": 148.0
-     },
-     {
-      "datum": "2026-10-28",
-      "haus": "BNP Paribas",
-      "aktion": "main",
-      "von": "Outperform",
-      "zu": "Outperform",
-      "kursziel": 135.0,
-      "kurszielVorher": 145.0
-     },
-     {
-      "datum": "2026-10-28",
-      "haus": "Goldman Sachs",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 138.0,
-      "kurszielVorher": 160.0
-     },
-     {
-      "datum": "2026-10-28",
-      "haus": "Stifel",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 114.0,
-      "kurszielVorher": 141.0
-     },
-     {
-      "datum": "2026-10-28",
-      "haus": "RBC Capital",
-      "aktion": "main",
-      "von": "Outperform",
-      "zu": "Outperform",
-      "kursziel": 125.0,
-      "kurszielVorher": 135.0
-     }
-    ],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 57.0,
-     "qualitaet": 36.0,
-     "wachstum": 10.0,
-     "bilanz": 48.0,
-     "momentum": 14.0,
-     "analysten": 58.0
-    },
-    "total": 41,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "looserGruppe": "schwach",
-   "kategorie": "loosers",
-   "rang": 4,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Neutral",
-    "score": 41,
-    "text": "Schwächen: Umsatz rückläufig (-3.0 % ggü. Vorjahresquartal); starker Kursrückgang (-28.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (16 Meinungen, Kursziel-Mittel +24.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "Should Xylem Stock Holders Look At Otis Instead?",
-      "quelle": "Trefis",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/xylem-stock-holders-look-otis-115546878.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Is Xylem Still The Best Way To Own Aging Infrastructure?",
-      "quelle": "Trefis",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/xylem-still-best-way-own-114306618.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "MEA Data Center Water Treatment & Recycling Market Analysis and Strategy Outlook 2027-2032 Featuring Veolia Environnement, Ecolab, SUEZ, Xylem, Alfa Laval, Solenis, ENGIE, Trane Technologies and More",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-02",
-      "url": "https://finance.yahoo.com/energy/articles/mea-data-center-water-treatment-153500604.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Barclays Adjusts Xylem Price Target to $102 From $104",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-02",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/barclays-adjusts-xylem-price-target-122937696.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Top 3 Undervalued Stocks To Watch In December 2026",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-02",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/top-3-undervalued-stocks-watch-090905714.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "S&P 500-Wert Xylem-Aktie: So viel Verlust hätte ein Investment in Xylem von vor einem Jahr eingebracht",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTWZybC1tTXV4TnBZQ0IxVDJtWmZ2RHY3T3RTVmZxNzhnOTVtaGltVXFCVFFlZkhQSC1MbVlOSlMweUhTaThCM2VzS0ZWRVlJSmZoXzRUMHh0VnNEYTBWbE96TkZseW9oSzlFWWhDU1dmbkFCTzNnYlNhNmNZTXd1UzRCbDA3SEpRaEdSTXRyVkEycGtWV2ZPVEdiaUVpZEttWGNPQ3IybkNfSlg1Yng5Y3I5enBsS29uSlEwWVFTVWpCeUpMZHRJWUNTZk5Gam9DOTI3b19oNTRUeWFNYkF5R0p1NmtVajhMSDhiYg?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "S&P 500-Titel Xylem-Aktie: So viel Verlust hätte ein Investment in Xylem von vor einem Jahr bedeutet",
-      "quelle": "Finanzen.net",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQMmpPZjduSjItbkRob2VCcFFocDg1ZjEyU2dyTVlQc08yOGk4T1RCS2FlU0dFN1ItdUJaTFhhOUhraExvYkVPWkdUd2VpYy1qX1ZlZDI5U3A1Y2hwaUYtYy0xb1BrTFJoandaZjdNTHdFQXRSbktkZWZsYlNETFlWV3dSemdHTFBzZldDYVpDQ25wQkJlVER5NlJFNnQwUEgtVEtDS3pMbmNFWFlhWEgxbUZ2bS1zWDVNajd1UGs3VjJZTG5wVEZEX21xeE1zQ1dEZmp2bm00MmF5MWNud3ozalBTOUlWUQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Barclays belässt Xylem auf „Equal-Weight“ und senkt das Kursziel von $104 auf $102",
-      "quelle": "TradingView",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kQmNDb0tGNk9fSHd3QzdOeFpQSkdHTDY5djNfalNTVG5fdDE0MkR3Vmk3VEcyN1lJWklWTFJfUGFEYUFta25VTVZlbERZUEp2N016Nnp3NXY0YTJYQVBBLW1mVVBUNnpmSE5qTA?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     }
-    ],
-    "x": [
-     {
-      "id": "2129688811148038401",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "🔔 Interested in companies involved in water and environmental services?\n👉 https://t.co/Lk4QRk2pWy\nDiscover daily stock ideas across infrastructure and sustainability.\n\n$XYL $WTS $AWK $ECL $TTEK #Investing https://t.co/TTFxMzeKVi",
-      "url": "https://x.com/SaudiMarketPro/status/2129688811148038401",
-      "src": "X"
-     }
-    ],
-    "insider": [
-     {
-      "typ": "insider",
-      "datum": "2026-10-29",
-      "person": "Koch Dale Christian",
-      "rolle": "Director",
-      "text": "Purchase at price 89.60 per share.",
-      "art": "kauf",
-      "aktien": 11000,
-      "wert": 985600,
-      "src": "Y_IN"
-     }
-    ],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Invesco Ltd.",
-      "anteil": 4.12,
-      "veraenderung": 85.1,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Impax Asset Management Group plc",
-      "anteil": 2.06,
-      "veraenderung": 5.7,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Amundi",
-      "anteil": 2.0,
-      "veraenderung": -10.2,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "UBS AM, a distinct business unit of UBS ASSET MANAGEMENT AMERICAS LLC",
-      "anteil": 1.98,
-      "veraenderung": 6.3,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": null,
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "BMI",
    "name": "Badger Meter, Inc.",
    "kurzname": "Badger Meter, Inc.",
@@ -5725,14 +5353,14 @@
    "website": "https://www.badgermeter.com",
    "beschreibungEn": "Badger Meter, Inc. manufactures and markets flow measurement, quality, control, and communication solutions worldwide. The company offers Utility water smart metering solutions and software technologies and services to municipal water utility market. It also provides flow instrumentation products, including meters, valves, and other sensing instruments to measure and control fluids, including water, air, steam, and o…",
    "ch": false,
-   "boersenwertChfMrd": 3.99,
-   "boersenwert": 4686013952,
+   "boersenwertChfMrd": 4.0,
+   "boersenwert": 4686883328,
    "kurs": {
-    "preis": 161.66,
+    "preis": 161.69,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 2.2,
-    "r1j": -8.9,
+    "r1j": -8.8,
     "r5j": 49.3,
     "hoch52": 186.76,
     "tief52": 112.09,
@@ -5776,7 +5404,7 @@
     "kurszielHoch": 187.0,
     "kurszielTief": 112.0,
     "potenzial": 2.5,
-    "potenzialBasisKurs": 161.66,
+    "potenzialBasisKurs": 161.69,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5841,11 +5469,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 13.0,
+     "bewertung": 12.0,
      "qualitaet": 56.0,
      "wachstum": 16.0,
      "bilanz": 74.0,
-     "momentum": 31.0,
+     "momentum": 32.0,
      "analysten": 20.0
     },
     "total": 31,
@@ -5854,7 +5482,7 @@
    },
    "looserGruppe": "schwach",
    "kategorie": "loosers",
-   "rang": 5,
+   "rang": 4,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
@@ -5881,6 +5509,16 @@
       "quelle": "Yahoo Finanzen Deutschland",
       "datum": "2026-12-05",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1WaGxqNXJiRV9Md2RWMGhfeXV3dzN5eHRpWlBJeTFxVU4xVF9QTFc3Z0owU2YtUmc0YnYxQW5ZZmtIcERFR05MNVNscEZJQkhsc1F1ekYybmdzZHFZeXZjTnhqTQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Badger Meter Aktie: Aktienkurs, News & Analyse",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-12-05",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1CY1BqTFEtUEJCUk4wdU1wcXYxeUgxcndtWkwxSEV3T1FyNzFaeXRyVTh1M3JCNUxaNW8xQXcxUnJNaHZUaU1ucEl4bGRfbTZXTW9vZ0FxUU9mNG5i?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -5931,16 +5569,6 @@
       "quelle": "Simply Wall St.",
       "datum": "2026-11-20",
       "url": "https://finance.yahoo.com/markets/stocks/articles/does-badger-meter-bmi-stock-021036287.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "6% Undervalued Badger Meter (BMI) As Dividend Reaffirmation Meets Valuation Debate",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-11-20",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/6-undervalued-badger-meter-bmi-011648524.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -5995,6 +5623,342 @@
      }
     ],
     "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
+   "symbol": "MWA",
+   "name": "Mueller Water Products, Inc.",
+   "kurzname": "Mueller Water Products, Inc.",
+   "anzeigename": "Mueller Water Products",
+   "boerse": "NYSE",
+   "land": "United States",
+   "sektor": "Industrials",
+   "branche": "Specialty Industrial Machinery",
+   "website": "https://www.muellerwaterproducts.com",
+   "beschreibungEn": "Mueller Water Products, Inc. manufactures and markets products and services for the transmission, distribution, and measurement of water in the United States, Canada, and internationally. The company offers specialty valves and service brass products; and valves for water systems, including iron gate, butterfly, tapping, check, knife, plug, and ball valves used to control distribution and transmission of potable wate…",
+   "ch": false,
+   "boersenwertChfMrd": 3.08,
+   "boersenwert": 3612916224,
+   "kurs": {
+    "preis": 23.23,
+    "waehrung": "USD",
+    "datum": "2026-12-07",
+    "r1m": -3.4,
+    "r1j": -5.1,
+    "r5j": 65.6,
+    "hoch52": 31.0,
+    "tief52": 20.9,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 16.5,
+    "kgvForward": 13.9,
+    "umsatzWachstum": -1.1,
+    "umsatzCagr3j": 5.0,
+    "umsatzCagrPeriode": "GJ 2023–2026",
+    "gewinnWachstum": -1.8,
+    "bruttomarge": 38.1,
+    "opMarge": 21.8,
+    "nettomarge": 15.0,
+    "roe": 20.8,
+    "nettoschuldenEbitda": -0.22,
+    "verschuldungsgrad": 42.0,
+    "fcfRendite": 4.1,
+    "divRendite": 1.34,
+    "beta": 0.94,
+    "evEbitda": 9.8,
+    "kgvBuch": 3.1,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "USD",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "none",
+    "mittel": null,
+    "anzahl": 6,
+    "verteilung": {
+     "strongBuy": 0,
+     "buy": 2,
+     "hold": 2,
+     "sell": 0,
+     "strongSell": 1
+    },
+    "kurszielMittel": 27.83,
+    "kurszielHoch": 35.0,
+    "kurszielTief": 21.0,
+    "potenzial": 19.8,
+    "potenzialBasisKurs": 23.23,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "USD",
+    "aenderungen": [
+     {
+      "datum": "2026-11-06",
+      "haus": "Barclays",
+      "aktion": "main",
+      "von": "Underweight",
+      "zu": "Underweight",
+      "kursziel": 24.0,
+      "kurszielVorher": 25.0
+     },
+     {
+      "datum": "2026-10-14",
+      "haus": "Oppenheimer",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 30.0,
+      "kurszielVorher": 32.0
+     },
+     {
+      "datum": "2026-10-09",
+      "haus": "Goldman Sachs",
+      "aktion": "main",
+      "von": "Neutral",
+      "zu": "Neutral",
+      "kursziel": 24.0,
+      "kurszielVorher": 29.0
+     },
+     {
+      "datum": "2026-09-17",
+      "haus": "RBC Capital",
+      "aktion": "down",
+      "von": "Sector Perform",
+      "zu": "Underperform",
+      "kursziel": 21.0,
+      "kurszielVorher": 30.0
+     }
+    ],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 74.0,
+     "qualitaet": 64.0,
+     "wachstum": 13.0,
+     "bilanz": 73.0,
+     "momentum": 36.0
+    },
+    "total": 55,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "looserGruppe": "schwach",
+   "kategorie": "loosers",
+   "rang": 5,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 55,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.9 vs. Median 20.1); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-1.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel +19.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "Mueller Water Products (MWA) Stock Looks Like A Bargain On Its 83% Run",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-05",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-stock-230947253.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "How Unusual Is Itron's Latest Operating Margin?",
+      "quelle": "Trefis",
+      "datum": "2026-11-18",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/unusual-itrons-latest-operating-margin-125200065.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Mueller Water Products Inc's Dividend Analysis",
+      "quelle": "GuruFocus.com",
+      "datum": "2026-11-09",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-incs-dividend-100440156.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "5 insightful analyst questions from Mueller Water Products’s Q3 CY2026 earnings call",
+      "quelle": "StockStory",
+      "datum": "2026-11-09",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/5-insightful-analyst-questions-mueller-014936405.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "What Mueller Water Products (MWA) Said on Its Q4 Earnings Call",
+      "quelle": "MarketBeat",
+      "datum": "2026-11-08",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-said-051412411.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Mueller Water Products (MWA) Stock May Be 24% Undervalued After Metering Exit",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-stock-191104324.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Mueller Water Products (MWA) Just Moved, What Is Driving Attention Now?",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-mwa-just-031601097.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Mueller Water Products to Participate in the Baird 2026 Global Industrial Conference",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-11-06",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mueller-water-products-participate-baird-214800393.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-09-01",
+      "person": "Ortiz Christine",
+      "rolle": "Director",
+      "text": "Sale at price 23.93 per share.",
+      "art": "verkauf",
+      "aktien": 550,
+      "wert": 13162,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-09-01",
+      "person": "Helms Todd P",
+      "rolle": "Former",
+      "text": "Sale at price 23.67 per share.",
+      "art": "verkauf",
+      "aktien": 9997,
+      "wert": 236593,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-08-31",
+      "person": "Ortiz Christine",
+      "rolle": "Director",
+      "text": "Sale at price 24.23 per share.",
+      "art": "verkauf",
+      "aktien": 12048,
+      "wert": 291866,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-08-26",
+      "person": "Feyerherm Richelle R.",
+      "rolle": "Officer",
+      "text": "Sale at price 25.00 per share.",
+      "art": "verkauf",
+      "aktien": 3000,
+      "wert": 75000,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-08-10",
+      "person": "Mcandrew Paul",
+      "rolle": "Chief Executive Officer",
+      "text": "Sale at price 26.39 per share.",
+      "art": "verkauf",
+      "aktien": 40000,
+      "wert": 1055572,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-07-07",
+      "person": "Healy Brian C",
+      "rolle": "Director",
+      "text": "Purchase at price 25.33 per share.",
+      "art": "kauf",
+      "aktien": 1183,
+      "wert": 29965,
+      "src": "Y_IN"
+     }
+    ],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "First Trust Advisors LP",
+      "anteil": 4.75,
+      "veraenderung": 21.0,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Fiduciary Management, Inc.",
+      "anteil": 4.26,
+      "veraenderung": 12.4,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Franklin Templeton, Inc.",
+      "anteil": 3.45,
+      "veraenderung": 12.4,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Dimensional Fund Advisors LP",
+      "anteil": 2.76,
+      "veraenderung": 14.3,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Fuller & Thaler Asset Management Inc.",
+      "anteil": 2.12,
+      "veraenderung": -32.9,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": {
+     "periode": "6m",
+     "kaeufe": 2,
+     "verkaeufe": 5,
+     "nettoAktien": -61290,
+     "src": "Y_IN",
+     "datum": "2026-12-07"
+    },
     "stand": "2026-12-07"
    }
   },
@@ -6071,11 +6035,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 71.0,
+     "bewertung": 70.0,
      "qualitaet": 47.0,
      "wachstum": 44.0,
      "bilanz": 1.0,
-     "momentum": 11.0,
+     "momentum": 12.0,
      "analysten": 45.0
     },
     "total": 44,
@@ -6176,30 +6140,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127674582161125591",
-      "datum": "2026-12-01",
-      "autor": "proactive_x",
-      "verifiziert": false,
-      "follower": 32640,
-      "likes": 0,
-      "text": "$PNN Pennon Group underlying profit jumps 68% but statutory earnings fall on £51 million charges https://t.co/KiPwmSWUQx @pennongroup #PNN #PEGRY",
-      "url": "https://x.com/proactive_x/status/2127674582161125591",
-      "src": "X"
-     },
-     {
-      "id": "2127713380395823299",
-      "datum": "2026-12-01",
-      "autor": "DavidNStocks1",
-      "verifiziert": false,
-      "follower": 1219,
-      "likes": 2,
-      "text": "On the Beach shares jump 12% as holiday group launches £15 million buyback\nUBS keeps 'sell' rating on National Grid, warning valuation prices in peak returns\nPennon Group shares surge 8% to intraday high as underlying profit jumps\nhttps://t.co/QjnSV6TMvw",
-      "url": "https://x.com/DavidNStocks1/status/2127713380395823299",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -6218,21 +6159,21 @@
    "website": "https://www.coreandmain.com",
    "beschreibungEn": "Core & Main, Inc. engages in the distribution of water, wastewater, storm drainage, and fire protection products and related services in the United States. The company's products portfolio include pipes, valves, hydrants, fittings, and other products and services used for service, repair and replacement of underground water infrastructure; storm drainage products, such as corrugated HDPE and metal piping systems, ret…",
    "ch": false,
-   "boersenwertChfMrd": 6.22,
-   "boersenwert": 7298211328,
+   "boersenwertChfMrd": 6.21,
+   "boersenwert": 7283259904,
    "kurs": {
-    "preis": 39.05,
+    "preis": 38.97,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -15.1,
-    "r1j": -22.7,
-    "r5j": 48.0,
+    "r1m": -15.2,
+    "r1j": -22.9,
+    "r5j": 47.7,
     "hoch52": 59.66,
     "tief52": 38.83,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 16.1,
+    "kgv": 16.0,
     "kgvForward": 11.5,
     "umsatzWachstum": 2.5,
     "umsatzCagr3j": 4.8,
@@ -6268,8 +6209,8 @@
     "kurszielMittel": 53.38,
     "kurszielHoch": 75.0,
     "kurszielTief": 40.0,
-    "potenzial": 36.7,
-    "potenzialBasisKurs": 39.05,
+    "potenzial": 37.0,
+    "potenzialBasisKurs": 38.97,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6357,7 +6298,7 @@
      "wachstum": 23.0,
      "bilanz": 23.0,
      "momentum": 18.0,
-     "analysten": 67.0
+     "analysten": 66.0
     },
     "total": 52,
     "src": "CALC",
@@ -6370,7 +6311,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 52,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.5 vs. Median 20.1). Analysten-Konsens laut Yahoo: «Kaufen» (13 Meinungen, Kursziel-Mittel +36.7 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.5 vs. Median 20.1). Analysten-Konsens laut Yahoo: «Kaufen» (13 Meinungen, Kursziel-Mittel +37.0 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6457,19 +6398,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128195462754947578",
-      "datum": "2026-12-02",
-      "autor": "FantasyInvRealm",
-      "verifiziert": false,
-      "follower": 1544,
-      "likes": 3,
-      "text": "📉💎 Wednesday 52 Week Low Report: Good Companies at a Low Price.\nWatchlist candidates this week:\n• $LII — Earnings miss and lowered guidance from competitive pricing pressure and inflation. Still attractive because of strong free cash flow and long-term residential HVAC replacement demand.\n• $WMS — Guidance cut as lower resin prices reversed the pricing tailwind amid softer residential demand. Stil…",
-      "url": "https://x.com/FantasyInvRealm/status/2128195462754947578",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -6541,21 +6470,21 @@
    "website": "https://www.adspipe.com",
    "beschreibungEn": "Advanced Drainage Systems, Inc. designs, manufactures, and markets thermoplastic corrugated pipes and related water management products in the United States, Canada, and internationally. The company operates through Stormwater and Wastewater segments. The company offers single, double, and triple wall corrugated polypropylene and polyethylene pipes; plastic leachfield chambers and systems; EZflow synthetic aggregate …",
    "ch": false,
-   "boersenwertChfMrd": 7.49,
-   "boersenwert": 8784984064,
+   "boersenwertChfMrd": 7.47,
+   "boersenwert": 8756375552,
    "kurs": {
-    "preis": 118.99,
+    "preis": 118.6025,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -4.3,
-    "r1j": -19.8,
-    "r5j": -11.0,
+    "r1m": -4.6,
+    "r1j": -20.1,
+    "r5j": -11.3,
     "hoch52": 179.31,
     "tief52": 110.76,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 21.1,
+    "kgv": 21.0,
     "kgvForward": 16.7,
     "umsatzWachstum": 4.6,
     "umsatzCagr3j": -0.2,
@@ -6591,8 +6520,8 @@
     "kurszielMittel": 171.42,
     "kurszielHoch": 190.0,
     "kurszielTief": 145.0,
-    "potenzial": 44.1,
-    "potenzialBasisKurs": 118.99,
+    "potenzial": 44.5,
+    "potenzialBasisKurs": 118.6025,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6675,14 +6604,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 60.0,
+     "bewertung": 59.0,
      "qualitaet": 70.0,
      "wachstum": 29.0,
      "bilanz": 37.0,
-     "momentum": 20.0,
-     "analysten": 79.0
+     "momentum": 21.0,
+     "analysten": 78.0
     },
-    "total": 55,
+    "total": 54,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -6692,8 +6621,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 55,
-    "text": "Analysten-Konsens laut Yahoo: «Stark kaufen» (12 Meinungen, Kursziel-Mittel +44.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "score": 54,
+    "text": "Analysten-Konsens laut Yahoo: «Stark kaufen» (12 Meinungen, Kursziel-Mittel +44.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6780,19 +6709,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128195462754947578",
-      "datum": "2026-12-02",
-      "autor": "FantasyInvRealm",
-      "verifiziert": false,
-      "follower": 1544,
-      "likes": 3,
-      "text": "📉💎 Wednesday 52 Week Low Report: Good Companies at a Low Price.\nWatchlist candidates this week:\n• $LII — Earnings miss and lowered guidance from competitive pricing pressure and inflation. Still attractive because of strong free cash flow and long-term residential HVAC replacement demand.\n• $WMS — Guidance cut as lower resin prices reversed the pricing tailwind amid softer residential demand. Stil…",
-      "url": "https://x.com/FantasyInvRealm/status/2128195462754947578",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -6956,9 +6873,9 @@
      "wachstum": 17.0,
      "bilanz": 55.0,
      "momentum": 22.0,
-     "analysten": 80.0
+     "analysten": 78.0
     },
-    "total": 47,
+    "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -6968,7 +6885,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 47,
+    "score": 46,
     "text": "Analysten-Konsens laut Yahoo: «Kaufen» (6 Meinungen, Kursziel-Mittel +55.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -7045,7 +6962,7 @@
    "website": "https://www.ebara.co.jp",
    "beschreibungEn": "Ebara Corporation manufactures and sells pumps, compressors, turbines, and chillers in Europe, the Middle East, Africa, Asia, Japan, Oceania, North America, and Central and South America. It operates through the Building Service & Industrial, Energy, Infrastructure, Environmental Solutions, and Precision Machinery segments. The company offers standard pumps such as, surface, submersible, and booster pumps; custom pum…",
    "ch": false,
-   "boersenwertChfMrd": 8.6,
+   "boersenwertChfMrd": 8.61,
    "boersenwert": 1618482561024,
    "kurs": {
     "preis": 3554.0,
@@ -7305,7 +7222,7 @@
      "wachstum": 31.0,
      "bilanz": 42.0,
      "momentum": 35.0,
-     "analysten": 7.0
+     "analysten": 8.0
     },
     "total": 33,
     "src": "CALC",
@@ -7325,20 +7242,20 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Geberit AG: Konsensus der Analysten und Kursziel | A0MQWG | CH0030170408",
-      "quelle": "MarketScreener Schweiz",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTTNOc1F1U1NtNHFpdm9mV29HZVRVWEstcFByNzZscVQyMDJaOWhpZ2pxUXUtRGVnbW5QNl9SNkVUYnIyRHRUQ1VxMjVrN0pjNzZQRzVVWGdKQkNUYXBJRWd2clFTVFktVjBJYjIxc1VzRXJhNGMxUjZQLWk4cUJEQW1rZDFPMTZH?oc=5",
+      "titel": "Geberit Aktie News: Anleger schicken Geberit am Mittwochnachmittag ins Plus",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTTBIbkplSjJiN0k5SE9sNVA1cGNwWGZ0eU9BbHpYYkNwT0U4emhweGwwNnFCaDhFSTdBNmhwQVUzUkE4azFrcUVISjNMeUZaQzZzaXhieng5QXVfbWUtOEplejM2MEJPb3BtdHRhQzRmYkxUYXViT0NHV0k4TlBLTGFtcE10bk1FMkswb3JPczBkMmJ1YWc?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Geberit Aktie News: Anleger schicken Geberit am Mittwochnachmittag ins Plus",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTTBIbkplSjJiN0k5SE9sNVA1cGNwWGZ0eU9BbHpYYkNwT0U4emhweGwwNnFCaDhFSTdBNmhwQVUzUkE4azFrcUVISjNMeUZaQzZzaXhieng5QXVfbWUtOEplejM2MEJPb3BtdHRhQzRmYkxUYXViT0NHV0k4TlBLTGFtcE10bk1FMkswb3JPczBkMmJ1YWc?oc=5",
+      "titel": "SMI-Papier Geberit-Aktie: So viel hätte eine Investition in Geberit von vor 3 Jahren abgeworfen",
+      "quelle": "Finanzen.net",
+      "datum": "2026-12-01",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVTBVMExoTzkxb2RVS1pZUV83SG1paW40U1hKQUY4SWxYRU1FbXdNa19kWkY0VDNFOTNVSWJtNFAtaUR1eWZvSUVXeUZDbFR0QXlZVk94cFR5T3RIbTVFaEtjeGVFeDBFZ0JPc1J4LXJwd2ZQZm8zY3ZOVzcwQjl2TmM1ME1UYzYtNE90dklDRTVfallNV052NDladXRXbnlLRnNNNU1VNmFldDRXR05MTmJrLVl5NWNtWWhKaklWdEl1UjJibThuSnRCTjY5SjA0UlNHXzZoMG9xNUkwaUR3?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -7432,22 +7349,22 @@
    "website": "https://www.sulzer.com",
    "beschreibungEn": "Sulzer AG develops and sells products and services for fluid engineering and chemical processing applications worldwide. It operates through Flow, Services, and Chemtech divisions. The Flow division provides pumps, agitators, compressors, grinders, screens, and filters for water, oil and gas, power, chemicals, and industrial. Its Services division offers parts, as well as maintenance and repair solutions for pumps, t…",
    "ch": true,
-   "boersenwertChfMrd": 6.28,
-   "boersenwert": 6277234176,
+   "boersenwertChfMrd": 6.26,
+   "boersenwert": 6256920064,
    "kurs": {
-    "preis": 185.4,
+    "preis": 184.8,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -0.6,
-    "r1j": 30.2,
-    "r5j": 105.1,
+    "datum": "2026-12-07",
+    "r1m": 3.5,
+    "r1j": 29.4,
+    "r5j": 104.4,
     "hoch52": 188.0,
     "tief52": 131.1,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 21.1,
-    "kgvForward": 17.0,
+    "kgv": 21.0,
+    "kgvForward": 16.9,
     "umsatzWachstum": -4.1,
     "umsatzCagr3j": 3.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -7482,8 +7399,8 @@
     "kurszielMittel": 198.2,
     "kurszielHoch": 235.0,
     "kurszielTief": 130.0,
-    "potenzial": 6.9,
-    "potenzialBasisKurs": 185.4,
+    "potenzial": 7.3,
+    "potenzialBasisKurs": 184.8,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -7497,7 +7414,7 @@
      "qualitaet": 56.0,
      "wachstum": 8.0,
      "bilanz": 58.0,
-     "momentum": 80.0
+     "momentum": 79.0
     },
     "total": 51,
     "src": "CALC",
@@ -7509,7 +7426,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 51,
-    "text": "Schwächen: Umsatz rückläufig (-4.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +6.9 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Umsatz rückläufig (-4.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +7.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7595,22 +7512,22 @@
    "website": "https://www.georgfischer.com",
    "beschreibungEn": "Georg Fischer AG engages in the provision of piping systems, and casting and machining solutions in the Americas, Asia-Pacific, Europe, Middle East, Africa, and internationally. The company operates through GF Industry and Infrastructure Flow Solutions and GF Building Flow Solutions. The GF Industry and Infrastructure Flow Solutions segment focuses on leak-free piping systems, fittings, valves, pipes, automation, fab…",
    "ch": true,
-   "boersenwertChfMrd": 4.95,
-   "boersenwert": 4950021632,
+   "boersenwertChfMrd": 4.92,
+   "boersenwert": 4917239808,
    "kurs": {
-    "preis": 60.4,
+    "preis": 60.0,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 4.4,
-    "r1j": 14.6,
-    "r5j": -14.6,
+    "datum": "2026-12-07",
+    "r1m": 6.8,
+    "r1j": 14.1,
+    "r5j": -15.2,
     "hoch52": 61.6,
     "tief52": 38.7,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 19.4,
+    "kgvForward": 19.3,
     "umsatzWachstum": 5.0,
     "umsatzCagr3j": -9.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -7645,8 +7562,8 @@
     "kurszielMittel": 66.14,
     "kurszielHoch": 72.0,
     "kurszielTief": 63.0,
-    "potenzial": 9.5,
-    "potenzialBasisKurs": 60.4,
+    "potenzial": 10.2,
+    "potenzialBasisKurs": 60.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -7660,10 +7577,10 @@
      "qualitaet": 5.0,
      "wachstum": 30.0,
      "bilanz": 2.0,
-     "momentum": 60.0,
-     "analysten": 48.0
+     "momentum": 61.0,
+     "analysten": 49.0
     },
-    "total": 32,
+    "total": 33,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7672,8 +7589,8 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 32,
-    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 8.0). Analysten-Konsens laut Yahoo: «Stark kaufen» (7 Meinungen, Kursziel-Mittel +9.5 % zum Kurs vom 07.12.2026).",
+    "score": 33,
+    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 8.0). Analysten-Konsens laut Yahoo: «Stark kaufen» (7 Meinungen, Kursziel-Mittel +10.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7701,20 +7618,20 @@
      },
      {
       "typ": "medien",
-      "titel": "Georg Fischer Aktie News: Georg Fischer am Vormittag mit Verlusten",
-      "quelle": "finanzen.ch",
+      "titel": "Georg Fischer Aktie News: Georg Fischer am Freitagnachmittag mit Verlusten",
+      "quelle": "Finanzen.ch",
       "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRTFPU2RoSTJ4bkgwam5ETkFkaUNxX2pTNHk2MTBhbkN1YnRfVVM4VnBPVlFRcWxXS3ByVWZnb19WSEZTanJLdV9Xb1VWSzVuMnVpT3RYNG1tYjZiTHJMVkd5ajZyWXRHSmg3QXM1OWhUVVBjaW1RejN2OHd6MGFFMVB5WFNkYmhDRTQxOWh3NWN4TnZoaUJwMXpiTnJSUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSWpKMmVwaTFNbVBjaWFQWVI0UzUzTW5XNXJVelpXVWVzRWxaWW95cGVSNE9UMXl5U0tQT2JEQ3Nfa1JQRm1MVlpxZVhMZ3BubXNsSTBrcXY3T2tkMWRJbmpzajM5S3lSWTUzMTlKT0ZUWnVSeXpPX2VTRHFpSElMTGhRcndPVzRlUDA4cTM5aGJEWWlUS2hGX3hkRzN6QQ?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Georg Fischer Aktie News: Georg Fischer am Freitagnachmittag mit Verlusten",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSWpKMmVwaTFNbVBjaWFQWVI0UzUzTW5XNXJVelpXVWVzRWxaWW95cGVSNE9UMXl5U0tQT2JEQ3Nfa1JQRm1MVlpxZVhMZ3BubXNsSTBrcXY3T2tkMWRJbmpzajM5S3lSWTUzMTlKT0ZUWnVSeXpPX2VTRHFpSElMTGhRcndPVzRlUDA4cTM5aGJEWWlUS2hGX3hkRzN6QQ?oc=5",
+      "titel": "Georg Fischer Aktie News: Georg Fischer legt am Mittag zu",
+      "quelle": "Finanzen.ch",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQzJ2RWVsQ254TnFxbDI3dWlCLXE2V19vR0RhN2ctZFlrZ3VTdktaMnk4Mnh6ZFhjTGk5ckxiSTd2T25HcTZ6b2JZQzJwUHlZaVZmRDBVT2tiNGo0T0FKc0FVSzNsTWVXeVRpSFBZeWZQcDEwaENwQXJoMjdPWkdhcGRZUkdxbUgtUkY1M0pBMU84MmdCVGFmSmxNQXZpQQ?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -7844,7 +7761,7 @@
      "qualitaet": 40.0,
      "wachstum": 41.0,
      "bilanz": 22.0,
-     "momentum": 71.0,
+     "momentum": 73.0,
      "analysten": 28.0
     },
     "total": 37,
@@ -7944,63 +7861,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129851991472128402",
-      "datum": "2026-12-07",
-      "autor": "stockkscreener",
-      "verifiziert": false,
-      "follower": 11326,
-      "likes": 6,
-      "text": "🚀 15 AEROSPACE & AVIATION STOCKS TO TRACK IN INDIA!\n\n1. Azad Engineering\n2. Hindustan Aeronautics (HAL)\n3. Unimech Aerospace\n4. Bharat Forge\n5. Aequs\n6. Data Patterns\n7. Dynamatic Technologies\n8. Bharat Electronics (BEL)\n9. MTAR Technologies\n10. Sansera Engineering\n11. Paras Defence\n12. Bharat Dynamics (BDL)\n13. Sika Interplant Systems\n14. Astra Microwave Products\n15. Samvardhana Motherson\n\n📌 A pr…",
-      "url": "https://x.com/stockkscreener/status/2129851991472128402",
-      "src": "X"
-     },
-     {
-      "id": "2129482859132178762",
-      "datum": "2026-12-06",
-      "autor": "11th_April__",
-      "verifiziert": false,
-      "follower": 6605,
-      "likes": 70,
-      "text": "Sika mp3 dede ooo\nYou di3 go and put your 20-30k on same stock next year\nYou go cry pass new born baby 😂😂 https://t.co/IV06z4P7Yj",
-      "url": "https://x.com/11th_April__/status/2129482859132178762",
-      "src": "X"
-     },
-     {
-      "id": "2129565821412467155",
-      "datum": "2026-12-06",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 22,
-      "text": "15 AEROSPACE & AVIATION R ELATED STOCKS ✈️\n\n1. HAL\n2. Bharat Forge\n3. MTAR Technologies\n4. Azad Engineering\n5. Data Patterns\n6. Paras Defence\n7. Astra Microwave\n8. Dynamatic Technologies\n9. Unimech Aerospace\n10. Aequs\n11. BEL\n12. BDL\n13. Sika Interplant Systems\n14. Sansera Engineering\n15. Samvardhana Motherson\n\nWhich aerospace stock has the strongest growth potential?\n\n#Aerospace #DefenceStocks #S…",
-      "url": "https://x.com/BREAKOUTSWING/status/2129565821412467155",
-      "src": "X"
-     },
-     {
-      "id": "2129095287197384727",
-      "datum": "2026-12-05",
-      "autor": "utvghana",
-      "verifiziert": false,
-      "follower": 1496337,
-      "likes": 1281,
-      "text": "The moment King Paluta shares the stage with KiDi at the Crazy World Concert for a thrilling performance of their hit song “Sika,” sending fans into excitement.\n\n#UTVGhana https://t.co/2Mh3jIVlnW",
-      "url": "https://x.com/utvghana/status/2129095287197384727",
-      "src": "X"
-     },
-     {
-      "id": "2128695438564061442",
-      "datum": "2026-12-04",
-      "autor": "NiftyBhaskar",
-      "verifiziert": false,
-      "follower": 6174,
-      "likes": 30,
-      "text": "🇮🇳 TOP 15 SMALL & MICRO-CAP DEFENCE STOCKS\n\nIndia's defence manufacturing sector is expanding rapidly. Keep these companies on your radar! 🚀\n\n✅ Paras Defence – ₹11,528 Cr\n✅ Unimech Aerospace – ₹9,722 Cr\n✅ Tonbo Imaging – ₹8,641 Cr\n✅ MIDHANI – ₹7,368 Cr\n✅ Cyient DLM – ₹6,955 Cr\n✅ Centum Electronics – ₹6,333 Cr\n✅ Rossell Techsys – ₹6,295 Cr\n✅ ideaForge – ₹4,399 Cr\n✅ Avantel – ₹4,264 Cr\n✅ Jaykay Ente…",
-      "url": "https://x.com/NiftyBhaskar/status/2128695438564061442",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -8080,11 +7941,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 33.0,
+     "bewertung": 32.0,
      "qualitaet": 94.0,
      "wachstum": 41.0,
      "bilanz": 19.0,
-     "momentum": 63.0,
+     "momentum": 64.0,
      "analysten": 12.0
     },
     "total": 44,
@@ -8203,22 +8064,22 @@
    "website": "https://www.belimo.com",
    "beschreibungEn": "BELIMO Holding AG, together with its subsidiaries, engages in the development, production, and sale of damper actuators, control valves, sensors, and meters for heating, ventilation, and air conditioning systems (HVAC) in Europe, the Middle East, Africa, the Americas, and the Asia Pacific. It offers HVAC damper actuators, including non-fail-safe and fail-safe actuators, fast running and linear actuators, actuators fo…",
    "ch": true,
-   "boersenwertChfMrd": 9.72,
-   "boersenwert": 9723125760,
+   "boersenwertChfMrd": 9.59,
+   "boersenwert": 9593975808,
    "kurs": {
-    "preis": 790.5,
+    "preis": 780.0,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 4.9,
-    "r1j": 1.8,
-    "r5j": 41.9,
+    "datum": "2026-12-07",
+    "r1m": 7.3,
+    "r1j": -0.3,
+    "r5j": 40.0,
     "hoch52": 969.5,
     "tief52": 608.5,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 47.4,
-    "kgvForward": 32.9,
+    "kgv": 46.8,
+    "kgvForward": 32.4,
     "umsatzWachstum": 20.5,
     "umsatzCagr3j": 9.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -8233,7 +8094,7 @@
     "divRendite": 1.27,
     "beta": 1.16,
     "evEbitda": 33.8,
-    "kgvBuch": 15.6,
+    "kgvBuch": 15.4,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "CHF",
@@ -8253,8 +8114,8 @@
     "kurszielMittel": 1021.7,
     "kurszielHoch": 1160.0,
     "kurszielTief": 790.0,
-    "potenzial": 29.2,
-    "potenzialBasisKurs": 790.5,
+    "potenzial": 31.0,
+    "potenzialBasisKurs": 780.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -8264,14 +8125,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 11.0,
+     "bewertung": 12.0,
      "qualitaet": 79.0,
      "wachstum": 70.0,
      "bilanz": 68.0,
-     "momentum": 44.0,
-     "analysten": 65.0
+     "momentum": 42.0,
+     "analysten": 66.0
     },
-    "total": 53,
+    "total": 54,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -8280,8 +8141,8 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Neutral",
-    "score": 53,
-    "text": "Stärken: Umsatz wächst stark (+20.5 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 32.9 vs. Median 20.1). Analysten-Konsens laut Yahoo: «Kaufen» (10 Meinungen, Kursziel-Mittel +29.2 % zum Kurs vom 07.12.2026).",
+    "score": 54,
+    "text": "Stärken: Umsatz wächst stark (+20.5 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 32.4 vs. Median 20.1). Analysten-Konsens laut Yahoo: «Kaufen» (10 Meinungen, Kursziel-Mittel +31.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8289,10 +8150,20 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Belimo Holding AG ADR Chart | Aktien-Chart | Intraday Chart",
+      "titel": "Ems Chemie, Swatch und Belimo: die teuersten Aktien der Schweiz",
+      "quelle": "Cash",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTzdlNVRncHF4czd5TXVLWl9PN1NKdEFGNTZCQlhPTXRWZTlTb09iVmlJemJEZThzNTZ1eHJFT1ZSMlRNRldmaEJkTzVHUGZWUUhobmZ4RVNLdlFXSkFuS3hDZ29lbEtoN21YQjBhamlnZ1RhNk5ySHREZGR6TzljSUk1SGQ5cEdUT0pTdlIzQ1FSaDZpMlBuYkxSYXJGRlVfWmxfVldMN09aUjZrY2RjVHh5MXM?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Belimo Holding AG ADR Chart-Vergleich | Chart-Signal",
       "quelle": "boerse.de",
       "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA4a29BNjBjWUlIanhsU0VudGhqd3pjRGg4YTFqZklKQmctNm43WnhBVUJocUFCRVNLZEoxVHYwRnlCYUF0eGNEQk9pTHRwRHRJYnRrSk1zRjktbGVFb2lxcUhuSUdiNjRjRnUzY3BFeTlWNzJNNWlF?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaWpoRFYyT0Etb0tsOVVJNXhCci1ucllHZEJCN3ZFa3Z4aV9fZFZvN3I2dUNkMnJRcmN1THJKUmJYanR4UHFXZEp2djdWNS1xQ2g4YjhScUZ1bFdPYjVDeHZkRzVmUy1GUndWV3IzLV9wOWtaNHNPNHdQUWN1Z3BkWQ?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false

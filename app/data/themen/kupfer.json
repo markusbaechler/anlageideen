@@ -3,7 +3,7 @@
  "id": "kupfer",
  "name": "Kritische Metalle (Kupfer)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:07:29+01:00",
+ "erstellt": "2026-12-07T20:54:00+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 36 internationale und 6 Schweizer Kandidaten (config/themen.json), davon mit Daten: 36 + 6. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -53,7 +53,7 @@
    "kgvMedian": 12.1,
    "umsatzWachstumMedian": 39.1,
    "opMargeMedian": 20.5,
-   "r1jMedian": -5.4,
+   "r1jMedian": -5.7,
    "r1mMedian": -10.4,
    "potenzialMedian": 51.7,
    "anteilKaufen": 62,
@@ -81,15 +81,15 @@
    "website": "https://www.southerncoppercorp.com",
    "beschreibungEn": "Southern Copper Corporation engages in mining, exploring, smelting, and refining copper and other minerals in Mexico, the United States, Peru, Brazil, Chile, and Other American countries. The company is involved in the mining, milling, and flotation of copper ore to produce copper and molybdenum concentrates; smelting of copper concentrates to produce blister and anode copper; refining of anode copper to produce copp…",
    "ch": false,
-   "boersenwertChfMrd": 108.68,
-   "boersenwert": 127482011648,
+   "boersenwertChfMrd": 108.6,
+   "boersenwert": 127362555904,
    "kurs": {
-    "preis": 149.4,
+    "preis": 149.26,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -10.7,
-    "r1j": 10.2,
-    "r5j": 167.1,
+    "r1m": -10.8,
+    "r1j": 10.1,
+    "r5j": 166.8,
     "hoch52": 218.59,
     "tief52": 130.3,
     "src": "Y_CH"
@@ -131,8 +131,8 @@
     "kurszielMittel": 175.77,
     "kurszielHoch": 272.12,
     "kurszielTief": 143.48,
-    "potenzial": 17.7,
-    "potenzialBasisKurs": 149.4,
+    "potenzial": 17.8,
+    "potenzialBasisKurs": 149.26,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -202,7 +202,7 @@
      "wachstum": 85.0,
      "bilanz": 69.0,
      "momentum": 54.0,
-     "analysten": 20.0
+     "analysten": 19.0
     },
     "total": 59,
     "src": "CALC",
@@ -214,7 +214,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 59,
-    "text": "Stärken: Umsatz wächst stark (+39.1 % ggü. Vorjahresquartal); hohe operative Marge (58.6 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 19.8 vs. Median 12.4). Analysten-Konsens laut Yahoo: «Untergewichten» (17 Meinungen, Kursziel-Mittel +17.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+39.1 % ggü. Vorjahresquartal); hohe operative Marge (58.6 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 19.8 vs. Median 12.4). Analysten-Konsens laut Yahoo: «Untergewichten» (17 Meinungen, Kursziel-Mittel +17.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -419,22 +419,22 @@
    "website": "https://fcx.com",
    "beschreibungEn": "Freeport-McMoRan Inc. engages in the mining of mineral properties in North America, South America, and Indonesia. The company primarily explores for copper, gold, molybdenum, silver, and other metals. Its assets include the Grasberg minerals district in Indonesia; Morenci, Bagdad, Safford, Sierrita, and Miami in Arizona; Chino and Tyrone in New Mexico; and Henderson and Climax in Colorado, North America, as well as C…",
    "ch": false,
-   "boersenwertChfMrd": 64.32,
-   "boersenwert": 75451375616,
+   "boersenwertChfMrd": 64.18,
+   "boersenwert": 75269570560,
    "kurs": {
-    "preis": 52.5817,
+    "preis": 52.455,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -11.5,
-    "r1j": 16.8,
-    "r5j": 37.0,
+    "r1m": -11.7,
+    "r1j": 16.6,
+    "r5j": 36.7,
     "hoch52": 80.24,
     "tief52": 43.93,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 22.1,
-    "kgvForward": 12.6,
+    "kgv": 22.0,
+    "kgvForward": 12.5,
     "umsatzWachstum": 8.2,
     "umsatzCagr3j": 4.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -469,8 +469,8 @@
     "kurszielMittel": 78.22,
     "kurszielHoch": 90.0,
     "kurszielTief": 33.0,
-    "potenzial": 48.8,
-    "potenzialBasisKurs": 52.5817,
+    "potenzial": 49.1,
+    "potenzialBasisKurs": 52.455,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -557,8 +557,8 @@
      "qualitaet": 66.0,
      "wachstum": 43.0,
      "bilanz": 59.0,
-     "momentum": 63.0,
-     "analysten": 78.0
+     "momentum": 64.0,
+     "analysten": 77.0
     },
     "total": 67,
     "src": "CALC",
@@ -570,7 +570,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 67,
-    "text": "Stärken: hohe operative Marge (28.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +48.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (28.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +49.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -811,9 +811,9 @@
      "sell": 2,
      "strongSell": 2
     },
-    "kurszielMittel": 3716.41,
-    "kurszielHoch": 5096.58,
-    "kurszielTief": 2666.97,
+    "kurszielMittel": 3718.15,
+    "kurszielHoch": 5098.96,
+    "kurszielTief": 2668.22,
     "potenzial": 27.2,
     "potenzialBasisKurs": 2922.0,
     "potenzialExtrem": false,
@@ -825,11 +825,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 41.0,
+     "bewertung": 40.0,
      "qualitaet": 82.0,
      "wachstum": 66.0,
      "bilanz": 57.0,
-     "momentum": 40.0,
+     "momentum": 41.0,
      "analysten": 53.0
     },
     "total": 57,
@@ -929,52 +929,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128642541981458615",
-      "datum": "2026-12-04",
-      "autor": "RadioDamiana",
-      "verifiziert": false,
-      "follower": 466,
-      "likes": 1,
-      "text": "https://t.co/4uiwqhvBQF\n\nFUNDACIÓN NUESTROS HIJOS LANZA CAMPAÑA SOLIDARIA DE NAVIDAD CON ESPACIO URBANO PARA RECAUDAR FONDOS\n\nLo recaudado permitirá realizar 120 terapias de rehabilitación para niños y niñas con cáncer.\nFundación Nuestros Hijos y Espacio Urbano se unen esta Navidad en la campaña solidaria «La Colección que nos une» de los Bombones Mágicos, con el objetivo de recaudar fondos para l…",
-      "url": "https://x.com/RadioDamiana/status/2128642541981458615",
-      "src": "X"
-     },
-     {
-      "id": "2127420283682189734",
-      "datum": "2026-11-30",
-      "autor": "mining",
-      "verifiziert": false,
-      "follower": 95389,
-      "likes": 14,
-      "text": "UBS upgraded Antofagasta to buy from neutral today while cutting its price target 9.5% to 3,800 pence, after lowering its 2027 copper price forecast by 6%.\n\nThe bank puts the shares at 7 times 2028 EBITDA at spot prices, against a five-year average of 9.5 times.\n\nUBS also moved Rio Tinto and Boliden to buy from neutral.\n\nSource: Investing",
-      "url": "https://x.com/mining/status/2127420283682189734",
-      "src": "X"
-     },
-     {
-      "id": "2127381403968929936",
-      "datum": "2026-11-30",
-      "autor": "Share_Talk",
-      "verifiziert": true,
-      "follower": 34184,
-      "likes": 6,
-      "text": "London stocks were mixed at lunchtime on Monday, with gains across major mining companies supporting the FTSE 100, while housebuilders came under heavy selling pressure after Vistry Group warned of a larger annual loss and announced plans for a £500 million equity fundraising.\n\nThe FTSE 100 rose 14.37 points, or 0.1%, to 10,713.77 at midday, while the FTSE 250 declined 120.12 points, or 0.5%, to 2…",
-      "url": "https://x.com/Share_Talk/status/2127381403968929936",
-      "src": "X"
-     },
-     {
-      "id": "2127530228021072319",
-      "datum": "2026-11-30",
-      "autor": "Kamoa_Capital",
-      "verifiziert": false,
-      "follower": 8550,
-      "likes": 3,
-      "text": "North America close: \n\nzinc +1.71%, platinum -1.53%, silver -1.19%, copper -1.02%. Copper heads for worst month in 15 years. $ROS +59.1% to C$0.175 on Mali permit approval. $LPK +46.3% on C$33.7m arbitration earnings. \n\nUBS upgrades Antofagasta, Rio Tinto, Boliden to Buy. https://t.co/W0ULSzeUwn",
-      "url": "https://x.com/Kamoa_Capital/status/2127530228021072319",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -1002,22 +957,22 @@
    "website": "https://www.first-quantum.com",
    "beschreibungEn": "First Quantum Minerals Ltd., together with its subsidiaries, engages in the exploration, development, and production of mineral properties. It primarily explores for copper, gold, nickel, silver, and zinc products. Its flagship project is the 100% owned Kansanshi project located in the northwestern Province of Zambia. The company was formerly known as First Quantum Ventures Ltd. and changed its name to First Quantum …",
    "ch": false,
-   "boersenwertChfMrd": 13.65,
-   "boersenwert": 22823903232,
+   "boersenwertChfMrd": 13.61,
+   "boersenwert": 22757167104,
    "kurs": {
-    "preis": 27.36,
+    "preis": 27.28,
     "waehrung": "CAD",
     "datum": "2026-12-07",
-    "r1m": -16.5,
-    "r1j": -16.3,
-    "r5j": -3.9,
+    "r1m": -16.8,
+    "r1j": -16.6,
+    "r5j": -4.2,
     "hoch52": 49.27,
     "tief52": 22.52,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 94.3,
-    "kgvForward": 10.6,
+    "kgv": 94.1,
+    "kgvForward": 10.5,
     "umsatzWachstum": 55.0,
     "umsatzCagr3j": -11.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1049,11 +1004,11 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 50.5,
-    "kurszielHoch": 72.54,
-    "kurszielTief": 30.37,
-    "potenzial": 84.6,
-    "potenzialBasisKurs": 27.36,
+    "kurszielMittel": 50.51,
+    "kurszielHoch": 72.56,
+    "kurszielTief": 30.38,
+    "potenzial": 85.2,
+    "potenzialBasisKurs": 27.28,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "CAD",
@@ -1063,11 +1018,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 86.0,
+     "bewertung": 87.0,
      "qualitaet": 27.0,
      "wachstum": 91.0,
      "bilanz": 15.0,
-     "momentum": 24.0,
+     "momentum": 23.0,
      "analysten": 92.0
     },
     "total": 63,
@@ -1080,7 +1035,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 63,
-    "text": "Stärken: Umsatz wächst stark (+55.0 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.4). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +84.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Umsatz wächst stark (+55.0 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.4). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +85.2 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1203,22 +1158,22 @@
    "website": "https://www.lundinmining.com",
    "beschreibungEn": "Lundin Mining Corporation, a diversified base metals mining company, engages in the exploration, development, and mining of mineral properties in Chile, Brazil, and Argentina. It explores for copper, gold, silver, molybdenum, and other metal deposits. The company was formerly known as South Atlantic Ventures Ltd. and changed its name to Lundin Mining Corporation in August 2004. Lundin Mining Corporation was incorpora…",
    "ch": false,
-   "boersenwertChfMrd": 13.23,
-   "boersenwert": 22111444992,
+   "boersenwertChfMrd": 13.17,
+   "boersenwert": 22009821184,
    "kurs": {
-    "preis": 26.11,
+    "preis": 25.99,
     "waehrung": "CAD",
     "datum": "2026-12-07",
-    "r1m": -11.8,
-    "r1j": 3.0,
-    "r5j": 140.6,
+    "r1m": -12.2,
+    "r1j": 2.6,
+    "r5j": 139.5,
     "hoch52": 45.74,
     "tief52": 21.93,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 11.4,
-    "kgvForward": 12.6,
+    "kgv": 11.3,
+    "kgvForward": 12.5,
     "umsatzWachstum": 16.3,
     "umsatzCagr3j": 10.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1229,7 +1184,7 @@
     "roe": 25.1,
     "nettoschuldenEbitda": -0.02,
     "verschuldungsgrad": 4.0,
-    "fcfRendite": 6.5,
+    "fcfRendite": 6.6,
     "divRendite": 0.42,
     "beta": 2.09,
     "evEbitda": 9.9,
@@ -1250,11 +1205,11 @@
      "sell": 0,
      "strongSell": 1
     },
-    "kurszielMittel": 41.04,
-    "kurszielHoch": 51.78,
-    "kurszielTief": 27.04,
-    "potenzial": 57.2,
-    "potenzialBasisKurs": 26.11,
+    "kurszielMittel": 41.05,
+    "kurszielHoch": 51.79,
+    "kurszielTief": 27.05,
+    "potenzial": 57.9,
+    "potenzialBasisKurs": 25.99,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "CAD",
@@ -1268,7 +1223,7 @@
      "qualitaet": 85.0,
      "wachstum": 63.0,
      "bilanz": 70.0,
-     "momentum": 45.0,
+     "momentum": 46.0,
      "analysten": 81.0
     },
     "total": 74,
@@ -1281,7 +1236,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 74,
-    "text": "Stärken: Umsatz wächst stark (+16.3 % ggü. Vorjahresquartal); hohe operative Marge (42.1 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +57.2 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Umsatz wächst stark (+16.3 % ggü. Vorjahresquartal); hohe operative Marge (42.1 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +57.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1404,22 +1359,22 @@
    "website": "https://www.sqm.com",
    "beschreibungEn": "Sociedad Química y Minera de Chile S.A. produces and sells specialty plant nutrients, and iodine and its derivatives in Chile, Latin America, the Caribbean, Europe, North America, Asia, and internationally. It offers potassium nitrate, sodium nitrate, specialty blends, and other specialty fertilizers under the Ultrasol, Qrop, Speedfol, Allganic, Ultrasoline, Prop, and Prohydric brands. The company also provides iodin…",
    "ch": false,
-   "boersenwertChfMrd": 11.71,
-   "boersenwert": 13740607488,
+   "boersenwertChfMrd": 11.7,
+   "boersenwert": 13722041344,
    "kurs": {
-    "preis": 48.105,
+    "preis": 48.04,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -16.4,
-    "r1j": -20.4,
-    "r5j": -16.4,
+    "r1m": -16.5,
+    "r1j": -20.5,
+    "r5j": -16.5,
     "hoch52": 98.0,
     "tief52": 44.37,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 7.8,
-    "kgvForward": 8.4,
+    "kgvForward": 8.3,
     "umsatzWachstum": 80.0,
     "umsatzCagr3j": -24.7,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1434,7 +1389,7 @@
     "divRendite": 4.97,
     "beta": 1.18,
     "evEbitda": 4.7,
-    "kgvBuch": 2.1,
+    "kgvBuch": 2.0,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -1454,8 +1409,8 @@
     "kurszielMittel": 75.21,
     "kurszielHoch": 110.0,
     "kurszielTief": 47.0,
-    "potenzial": 56.4,
-    "potenzialBasisKurs": 48.105,
+    "potenzial": 56.6,
+    "potenzialBasisKurs": 48.04,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1515,8 +1470,8 @@
      "qualitaet": 87.0,
      "wachstum": 95.0,
      "bilanz": 67.0,
-     "momentum": 19.0,
-     "analysten": 81.0
+     "momentum": 20.0,
+     "analysten": 80.0
     },
     "total": 80,
     "src": "CALC",
@@ -1528,7 +1483,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 80,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.4 vs. Median 12.4); Umsatz wächst stark (+80.0 % ggü. Vorjahresquartal); hohe operative Marge (41.8 %). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +56.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.3 vs. Median 12.4); Umsatz wächst stark (+80.0 % ggü. Vorjahresquartal); hohe operative Marge (41.8 %). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +56.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1629,7 +1584,7 @@
    "website": "https://kghm.com",
    "beschreibungEn": "KGHM Polska Miedz S.A. engages in the exploration and mining of copper, nickel, precious metals, and non-ferrous metals in Poland and internationally. The company offers copper cathodes, wire rod, Cu - Ofe wire, Cu - Ag wire, and granules; silver and gold; molybdenum; rhenium; nickel; and lead, sulphuric acid, copper and nickel sulphate, and selenium products, as well as platinum, palladium, and rock salt products. I…",
    "ch": false,
-   "boersenwertChfMrd": 10.42,
+   "boersenwertChfMrd": 10.41,
    "boersenwert": 49770000384,
    "kurs": {
     "preis": 248.85,
@@ -1694,10 +1649,10 @@
      "qualitaet": 71.0,
      "wachstum": 88.0,
      "bilanz": 64.0,
-     "momentum": 49.0,
+     "momentum": 50.0,
      "analysten": 25.0
     },
-    "total": 64,
+    "total": 65,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -1706,7 +1661,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 64,
+    "score": 65,
     "text": "Stärken: Umsatz wächst stark (+44.7 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Untergewichten» (12 Meinungen, Kursziel-Mittel +21.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -1794,19 +1749,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129722872151355596",
-      "datum": "2026-12-06",
-      "autor": "StockTickerZone",
-      "verifiziert": false,
-      "follower": 5503,
-      "likes": 0,
-      "text": "$WSE KGHM Polska Miedz (WSE:KGH) Stock Sees Modest Fair Value Cut After Analyst Caution - Yahoo Finance #stocks #news https://t.co/hKQKq3LL9L",
-      "url": "https://x.com/StockTickerZone/status/2129722872151355596",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -1825,7 +1768,7 @@
    "website": "https://www.lynasrareearths.com",
    "beschreibungEn": "Lynas Rare Earths Limited, together with its subsidiaries, engages in the exploration, development, mining, extraction, and processing of rare earth minerals in Australia and Malaysia. The company holds interests in the Mt Weld rare earths mine located in Laverton Western Australia; a rare earths processing facility in Kalgoorlie, Western Australia; and an advanced materials plant in Gebeng Industrial Estate, Malaysi…",
    "ch": false,
-   "boersenwertChfMrd": 8.09,
+   "boersenwertChfMrd": 8.08,
    "boersenwert": 14396359680,
    "kurs": {
     "preis": 14.29,
@@ -1886,11 +1829,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 49.0,
+     "bewertung": 48.0,
      "qualitaet": 48.0,
      "wachstum": 95.0,
      "bilanz": 95.0,
-     "momentum": 47.0,
+     "momentum": 48.0,
      "analysten": 47.0
     },
     "total": 60,
@@ -1990,19 +1933,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129158576438665248",
-      "datum": "2026-12-05",
-      "autor": "InvestorSMS",
-      "verifiziert": false,
-      "follower": 5182,
-      "likes": 0,
-      "text": "Lynas Rare Earths Aktie: Am Freitag im Branchensog dlvr.​it/TWbmpn https://t.co/bJWkEVbA2R",
-      "url": "https://x.com/InvestorSMS/status/2129158576438665248",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -2021,22 +1952,22 @@
    "website": "https://www.hudbayminerals.com",
    "beschreibungEn": "Hudbay Minerals Inc., a diversified mining company, focuses on the exploration, development, operation, and optimization of properties in North and South America. It primarily explores for copper concentrates containing copper, gold, zinc, molybdenum concentrates, and silver. It owns 100% interest in Copper Mountain mine located approximately 20 kilometers south of Princeton, British Columbia, in the Similkameen vall…",
    "ch": false,
-   "boersenwertChfMrd": 7.26,
-   "boersenwert": 8521033216,
+   "boersenwertChfMrd": 7.25,
+   "boersenwert": 8503267328,
    "kurs": {
-    "preis": 19.185,
+    "preis": 19.145,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -8.2,
-    "r1j": 10.5,
-    "r5j": 174.9,
+    "r1m": -8.4,
+    "r1j": 10.3,
+    "r5j": 174.3,
     "hoch52": 32.15,
     "tief52": 15.73,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 12.5,
-    "kgvForward": 10.0,
+    "kgvForward": 9.9,
     "umsatzWachstum": 120.8,
     "umsatzCagr3j": 14.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2071,8 +2002,8 @@
     "kurszielMittel": 32.25,
     "kurszielHoch": 43.0,
     "kurszielTief": 21.0,
-    "potenzial": 68.1,
-    "potenzialBasisKurs": 19.185,
+    "potenzial": 68.5,
+    "potenzialBasisKurs": 19.145,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2086,8 +2017,8 @@
      "qualitaet": 73.0,
      "wachstum": 97.0,
      "bilanz": 66.0,
-     "momentum": 54.0,
-     "analysten": 89.0
+     "momentum": 55.0,
+     "analysten": 87.0
     },
     "total": 81,
     "src": "CALC",
@@ -2099,7 +2030,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 81,
-    "text": "Stärken: Umsatz wächst stark (+120.8 % ggü. Vorjahresquartal); hohe operative Marge (35.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (6 Meinungen, Kursziel-Mittel +68.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.9 vs. Median 12.4); Umsatz wächst stark (+120.8 % ggü. Vorjahresquartal); hohe operative Marge (35.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (6 Meinungen, Kursziel-Mittel +68.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2270,7 +2201,7 @@
    "website": "https://www.sandfire.com.au",
    "beschreibungEn": "Sandfire Resources Limited engages in the exploration, evaluation, and development of mineral tenements and projects. The company primarily explores for copper, gold, silver, lead, and zinc deposits. It also produces and sells copper, zinc, and lead concentrates. The company was incorporated in 2003 and is based in West Perth, Australia.",
    "ch": false,
-   "boersenwertChfMrd": 4.98,
+   "boersenwertChfMrd": 4.97,
    "boersenwert": 8859451392,
    "kurs": {
     "preis": 18.93,
@@ -2335,7 +2266,7 @@
      "qualitaet": 73.0,
      "wachstum": 92.0,
      "bilanz": 76.0,
-     "momentum": 56.0,
+     "momentum": 57.0,
      "analysten": 46.0
     },
     "total": 71,
@@ -2531,7 +2462,7 @@
      "qualitaet": 45.0,
      "wachstum": 93.0,
      "bilanz": 30.0,
-     "momentum": 67.0
+     "momentum": 69.0
     },
     "total": 67,
     "src": "CALC",
@@ -2589,15 +2520,15 @@
    "website": "https://www.teck.com",
    "beschreibungEn": "Teck Resources Limited engages in research, exploration, development, processing, smelting, refining, and reclamation of mineral properties in Asia, the Americas, and Europe. It operates through Copper and Zinc segments. The company offers copper, zinc, and lead concentrates, as well as refined zinc, lead, and silver. It also produces lead, precious metals, molybdenum, fertilizers, and other metals; and sells refined…",
    "ch": false,
-   "boersenwertChfMrd": 23.35,
-   "boersenwert": 27385499648,
+   "boersenwertChfMrd": 23.29,
+   "boersenwert": 27314302976,
    "kurs": {
-    "preis": 55.775,
+    "preis": 55.63,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -7.7,
-    "r1j": 25.8,
-    "r5j": 104.9,
+    "r1m": -8.0,
+    "r1j": 25.5,
+    "r5j": 104.4,
     "hoch52": 72.56,
     "tief52": 42.57,
     "src": "Y_CH"
@@ -2615,7 +2546,7 @@
     "roe": 13.6,
     "nettoschuldenEbitda": 0.4,
     "verschuldungsgrad": 32.0,
-    "fcfRendite": 5.9,
+    "fcfRendite": 6.0,
     "divRendite": 0.62,
     "beta": 1.67,
     "evEbitda": 4.2,
@@ -2636,11 +2567,11 @@
      "sell": 2,
      "strongSell": 2
     },
-    "kurszielMittel": 55.1,
-    "kurszielHoch": 67.56,
-    "kurszielTief": 40.5,
-    "potenzial": -1.2,
-    "potenzialBasisKurs": 55.775,
+    "kurszielMittel": 55.08,
+    "kurszielHoch": 67.53,
+    "kurszielTief": 40.48,
+    "potenzial": -1.0,
+    "potenzialBasisKurs": 55.63,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2669,11 +2600,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 74.0,
+     "bewertung": 73.0,
      "qualitaet": 74.0,
      "wachstum": 82.0,
      "bilanz": 62.0,
-     "momentum": 75.0,
+     "momentum": 76.0,
      "analysten": 10.0
     },
     "total": 61,
@@ -2686,7 +2617,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 61,
-    "text": "Stärken: Umsatz wächst stark (+33.4 % ggü. Vorjahresquartal); hohe operative Marge (37.1 %). Analysten-Konsens laut Yahoo: «Halten» (4 Meinungen, Kursziel-Mittel -1.2 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+33.4 % ggü. Vorjahresquartal); hohe operative Marge (37.1 %). Analysten-Konsens laut Yahoo: «Halten» (4 Meinungen, Kursziel-Mittel -1.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2764,10 +2695,10 @@
      },
      {
       "typ": "medien",
-      "titel": "Teck Resources Ltd (TEKB.SG) Saisonalitätsdiagramm",
-      "quelle": "Yahoo Finanzen Deutschland",
+      "titel": "Teck Aktie: Dritter Gewinntag in Folge – Teck Resources hält sich unter den S&P/TSX 60 Gewinnern",
+      "quelle": "AktienCheck.de",
       "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5hN0RCMmdBOW9MSzkxZkNLXzJfTVhXZW5KWDdhQVFtTlpfVFJMMHVYTGNEcnpKazRzaWwyU0tXRnQ2RkRWMUM1TF9ycVRqTlFmRXFZZG9PMm8zZVZEUjFvQ3lzVjE5UQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVEJmcEtrOFlmc2o0VXg1Mnl5dVJNMUY1MXNfTVBJZzY5ZGFJR0tveHhoMjA3bTNrRkN0VGdjUG5zTWtJVTJVYi1YNWZoS1pGT21OTUZqR3FaY003NEVFdkdmbXlNM0UzM2ZVSGtTNWZJUDhfVmp0NEFKR2FrZHVZTmpDdWQweUVXbkRuV2tfMU9DVFhNSV9NTUR1djIzdFJCdWhzTWdGMEtoNGllQko4?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -2841,7 +2772,7 @@
    "website": "https://www.smm.co.jp",
    "beschreibungEn": "Sumitomo Metal Mining Co., Ltd., together with its subsidiaries, engages in the resource development, manufacture, and sale of non-ferrous metal products in Japan and internationally. It operates through Mineral Resources, Smelting and Refining, and Material segments. The company is involved in the development and operation of the Hishikari Mine and other mines; smelting and refining business, which provides metal pr…",
    "ch": false,
-   "boersenwertChfMrd": 9.02,
+   "boersenwertChfMrd": 9.03,
    "boersenwert": 1697644806144,
    "kurs": {
     "preis": 6323.0,
@@ -2902,11 +2833,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 66.0,
+     "bewertung": 65.0,
      "qualitaet": 31.0,
      "wachstum": 78.0,
      "bilanz": 35.0,
-     "momentum": 62.0
+     "momentum": 63.0
     },
     "total": 55,
     "src": "CALC",
@@ -3005,19 +2936,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129537020120944788",
-      "datum": "2026-12-06",
-      "autor": "Schulz_Research",
-      "verifiziert": false,
-      "follower": 3739,
-      "likes": 5,
-      "text": "$AXTI $COHR $GLW 5802 JP 5713 JP\n\nOwning an irreplaceable optical monopoly produces zero stock alpha when legacy commodity divisions dilute 90% of revenue.\n\nThe biggest trap in upstream AI hardware is confusing physical scarcity with equity torque. Sumitomo Electric controls roughly 40% of global InP substrates. Sumitomo Metal Mining and Mitsubishi Gas Chemical run GRANOPT, half of the global Fara…",
-      "url": "https://x.com/Schulz_Research/status/2129537020120944788",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3101,8 +3020,8 @@
      "qualitaet": 38.0,
      "wachstum": 93.0,
      "bilanz": 68.0,
-     "momentum": 43.0,
-     "analysten": 18.0
+     "momentum": 44.0,
+     "analysten": 17.0
     },
     "total": 57,
     "src": "CALC",
@@ -3201,41 +3120,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128015005706575884",
-      "datum": "2026-12-02",
-      "autor": "newsinvesting",
-      "verifiziert": false,
-      "follower": 246729,
-      "likes": 2,
-      "text": "Aurubis $NAFG reported fiscal 2025-26 operating earnings before tax up 46% to €516 million, then forecast €430 million to €530 million for 2026-27, below analyst expectations, as its Richmond plant ramp-up moves to the second half of 2028. https://t.co/SEazJixUTm",
-      "url": "https://x.com/newsinvesting/status/2128015005706575884",
-      "src": "X"
-     },
-     {
-      "id": "2128006572186157494",
-      "datum": "2026-12-02",
-      "autor": "Aurubis_AG",
-      "verifiziert": false,
-      "follower": 1971,
-      "likes": 7,
-      "text": "#Aurubis closes fiscal year with significant earnings growth and positive free cash flow — highest dividend proposal since IPO. Read our press release here: https://t.co/61vFaodtz6 https://t.co/9ep31lTfFk",
-      "url": "https://x.com/Aurubis_AG/status/2128006572186157494",
-      "src": "X"
-     },
-     {
-      "id": "2128096832198934833",
-      "datum": "2026-12-02",
-      "autor": "InvestorSMS",
-      "verifiziert": false,
-      "follower": 5182,
-      "likes": 0,
-      "text": "Aurubis-Aktie: Dreht sie endlich wieder nach oben? dlvr.​it/TWYSCT https://t.co/uOBNXPfvq6",
-      "url": "https://x.com/InvestorSMS/status/2128096832198934833",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3319,10 +3204,10 @@
      "qualitaet": 53.0,
      "wachstum": 84.0,
      "bilanz": 58.0,
-     "momentum": 50.0,
-     "analysten": 35.0
+     "momentum": 51.0,
+     "analysten": 33.0
     },
-    "total": 64,
+    "total": 63,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3331,7 +3216,7 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Positiv",
-    "score": 64,
+    "score": 63,
     "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.3 vs. Median 12.4); Umsatz wächst stark (+38.6 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +15.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -3419,30 +3304,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127420283682189734",
-      "datum": "2026-11-30",
-      "autor": "mining",
-      "verifiziert": false,
-      "follower": 95389,
-      "likes": 14,
-      "text": "UBS upgraded Antofagasta to buy from neutral today while cutting its price target 9.5% to 3,800 pence, after lowering its 2027 copper price forecast by 6%.\n\nThe bank puts the shares at 7 times 2028 EBITDA at spot prices, against a five-year average of 9.5 times.\n\nUBS also moved Rio Tinto and Boliden to buy from neutral.\n\nSource: Investing",
-      "url": "https://x.com/mining/status/2127420283682189734",
-      "src": "X"
-     },
-     {
-      "id": "2127530228021072319",
-      "datum": "2026-11-30",
-      "autor": "Kamoa_Capital",
-      "verifiziert": false,
-      "follower": 8550,
-      "likes": 3,
-      "text": "North America close: \n\nzinc +1.71%, platinum -1.53%, silver -1.19%, copper -1.02%. Copper heads for worst month in 15 years. $ROS +59.1% to C$0.175 on Mali permit approval. $LPK +46.3% on C$33.7m arbitration earnings. \n\nUBS upgrades Antofagasta, Rio Tinto, Boliden to Buy. https://t.co/W0ULSzeUwn",
-      "url": "https://x.com/Kamoa_Capital/status/2127530228021072319",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3461,22 +3323,22 @@
    "website": "https://www.ero.com",
    "beschreibungEn": "Ero Copper Corp. engages in the exploration, development, and production of mining projects in Brazil. Its flagship asset includes Caraíba operations that comprise the production and sale of copper concentrates located in Bahia State, Brazil, as well as gold and silver produced and sold as by-products. The company was incorporated in 2016 and is headquartered in Vancouver, Canada.",
    "ch": false,
-   "boersenwertChfMrd": 1.96,
-   "boersenwert": 2295656448,
+   "boersenwertChfMrd": 1.95,
+   "boersenwert": 2282604032,
    "kurs": {
-    "preis": 21.985,
+    "preis": 21.86,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -23.8,
-    "r1j": -9.7,
-    "r5j": 50.9,
+    "r1m": -24.3,
+    "r1j": -10.2,
+    "r5j": 50.0,
     "hoch52": 40.83,
     "tief52": 20.34,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 5.9,
-    "kgvForward": 4.7,
+    "kgvForward": 4.6,
     "umsatzWachstum": 96.5,
     "umsatzCagr3j": 22.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -3487,7 +3349,7 @@
     "roe": 35.6,
     "nettoschuldenEbitda": 0.6,
     "verschuldungsgrad": 36.0,
-    "fcfRendite": 5.7,
+    "fcfRendite": 5.8,
     "divRendite": 0.0,
     "beta": 1.7,
     "evEbitda": 4.4,
@@ -3511,8 +3373,8 @@
     "kurszielMittel": 40.4,
     "kurszielHoch": 43.2,
     "kurszielTief": 35.0,
-    "potenzial": 83.8,
-    "potenzialBasisKurs": 21.985,
+    "potenzial": 84.8,
+    "potenzialBasisKurs": 21.86,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3527,7 +3389,7 @@
      "wachstum": 96.0,
      "bilanz": 59.0,
      "momentum": 30.0,
-     "analysten": 91.0
+     "analysten": 90.0
     },
     "total": 84,
     "src": "CALC",
@@ -3539,7 +3401,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 84,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.7 vs. Median 12.4); Umsatz wächst stark (+96.5 % ggü. Vorjahresquartal); hohe operative Marge (39.8 %). Analysten-Konsens laut Yahoo: «Kaufen» (3 Meinungen, Kursziel-Mittel +83.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.6 vs. Median 12.4); Umsatz wächst stark (+96.5 % ggü. Vorjahresquartal); hohe operative Marge (39.8 %). Analysten-Konsens laut Yahoo: «Kaufen» (3 Meinungen, Kursziel-Mittel +84.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3741,10 +3603,10 @@
      "sell": 1,
      "strongSell": 1
     },
-    "kurszielMittel": 4281.73,
-    "kurszielHoch": 5440.87,
-    "kurszielTief": 2683.47,
-    "potenzial": 21.9,
+    "kurszielMittel": 4283.73,
+    "kurszielHoch": 5443.41,
+    "kurszielTief": 2684.73,
+    "potenzial": 22.0,
     "potenzialBasisKurs": 3512.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
@@ -3755,12 +3617,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 41.0,
+     "bewertung": 40.0,
      "qualitaet": 29.0,
      "wachstum": 51.0,
      "bilanz": 46.0,
-     "momentum": 67.0,
-     "analysten": 50.0
+     "momentum": 69.0,
+     "analysten": 49.0
     },
     "total": 45,
     "src": "CALC",
@@ -3772,7 +3634,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 45,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 20.1 vs. Median 12.4). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +21.9 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 20.1 vs. Median 12.4). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +22.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3859,63 +3721,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128790204613882367",
-      "datum": "2026-12-04",
-      "autor": "AntJay1978",
-      "verifiziert": false,
-      "follower": 21,
-      "likes": 2,
-      "text": "#ARCM – Arc Minerals\n\nBull case 🟢\n\n🟢 6,000m+ Botswana copper drilling programme underway. 🟢 Prospective acreage across two major African copper belts. 🟢 Zambian legal disputes settled. 🟢 Discussions with a potential new strategic partner. 🟢 Significant rerating potential on successful drilling results.\n\nBear case 🔴\n\n🔴 Anglo American walked away from the JV. 🔴 £3m placing at 0.4p. 🔴 Over one billio…",
-      "url": "https://x.com/AntJay1978/status/2128790204613882367",
-      "src": "X"
-     },
-     {
-      "id": "2127786773619118407",
-      "datum": "2026-12-01",
-      "autor": "jmtr4",
-      "verifiziert": false,
-      "follower": 644,
-      "likes": 7,
-      "text": "$JSE #Top40\n\nThe Top40 opened December on a firmer footing, closing 0.38% higher. Banks, diversified miners and telecoms supported the advance, and gold and platinum producers were mixed. Glencore (+3.48%) and Anglo American (+2.05%) led the gainers, with Bidcorp (−2.65%) and Pepkor (−2.01%) the biggest decliners. Gold Fields overtook Naspers as the largest Top40 constituent by index weight.\n\nSout…",
-      "url": "https://x.com/jmtr4/status/2127786773619118407",
-      "src": "X"
-     },
-     {
-      "id": "2127791053478531207",
-      "datum": "2026-12-01",
-      "autor": "AntJay1978",
-      "verifiziert": false,
-      "follower": 21,
-      "likes": 7,
-      "text": "#ARCM – Arc Minerals\n\nShare price: 0.425p Market cap: £10.45m Shares in issue: Approximately 2.46 billion. London Stock Exchange +1\n\n🟢 Bull case\n\n🟢 Exposure to two highly prospective African copper belts in Zambia and Botswana.\n\n🟢 Over 6,000m of drilling planned at the Virgo project in Botswana.\n\n🟢 Historical drilling has confirmed copper mineralisation.\n\n🟢 Advanced discussions with potential new …",
-      "url": "https://x.com/AntJay1978/status/2127791053478531207",
-      "src": "X"
-     },
-     {
-      "id": "2127381403968929936",
-      "datum": "2026-11-30",
-      "autor": "Share_Talk",
-      "verifiziert": true,
-      "follower": 34184,
-      "likes": 6,
-      "text": "London stocks were mixed at lunchtime on Monday, with gains across major mining companies supporting the FTSE 100, while housebuilders came under heavy selling pressure after Vistry Group warned of a larger annual loss and announced plans for a £500 million equity fundraising.\n\nThe FTSE 100 rose 14.37 points, or 0.1%, to 10,713.77 at midday, while the FTSE 250 declined 120.12 points, or 0.5%, to 2…",
-      "url": "https://x.com/Share_Talk/status/2127381403968929936",
-      "src": "X"
-     },
-     {
-      "id": "2127427572367601974",
-      "datum": "2026-11-30",
-      "autor": "jmtr4",
-      "verifiziert": false,
-      "follower": 644,
-      "likes": 9,
-      "text": "$JSE #Top40\n\nThe Top40 closed 0.12% higher in a mixed session, with MSCI rebalancing driving heavy turnover in the closing auction, where more than 310m Pepkor shares changed hands. Selected gold and platinum producers gave back some of Friday’s gains, while Anglo American and BHP advanced. Naspers and Prosus edged lower despite Tencent gaining more than 2% in Hong Kong. Financials and retailers w…",
-      "url": "https://x.com/jmtr4/status/2127427572367601974",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -4004,12 +3810,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 69.0,
+     "bewertung": 68.0,
      "qualitaet": 74.0,
      "wachstum": 91.0,
      "bilanz": 37.0,
      "momentum": 21.0,
-     "analysten": 64.0
+     "analysten": 63.0
     },
     "total": 64,
     "src": "CALC",
@@ -4029,12 +3835,42 @@
     "medien": [
      {
       "typ": "medien",
+      "titel": "Mineral Resources Limited : Macquarie bekräftigt seine Kaufempfehlung",
+      "quelle": "MarketScreener Deutschland",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVlZfQUlpTWluSVhocXZVQm52Nkt0M3BCSUNuazB5dzFTcXJraFpPcmdHblFRN3pZTWZwRG02VVExVHdsVXlXRGMxQ1dXYm9sQlZzVDRlZG84SUI4M19iV3lJOFhndTh1VTQzOVk1LTlRaVVueGpKb0ZXMWEzcGRlZFlDSkFJT1BZZFpVLWdqWkJxU0ZPc1JfYnY0MVgzWTdRWXBDZmNaek5kblVVYkpwbHhFd21JQzlDTlVIbXNybGhKcjlKOGI3bWlNMjhTbHc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Mineral Resources (ASX:MIN) Shares Look Around Fair Value Despite A 28% Slide",
       "quelle": "Simply Wall St.",
       "datum": "2026-12-03",
       "url": "https://finance.yahoo.com/markets/stocks/articles/mineral-resources-asx-min-shares-171056733.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Native Mineral Resources meldet im November raffiniertes Gold aus Queensland-Projekt",
+      "quelle": "MarketScreener Deutschland",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNU3I2aWtiWjZ0TXJjT3pseU1HTDdheVJDOHhKNDBXMW5PR010U3pNNzJMV1ItZC1mSGNaZENxdzIzMzFoSWpuQW5pdWxkcmdwQkoyY3ZYWWd2SWkzOW1TXzZMRXoyM3l1YlpwZTY1THN1aUZ5TEpPQ2ZSc191NkVSaDB1UU51LTVCeXlQSUZJSUo4Uy1HRGJ6alIxTGVPRmt4N2g3cHVCdW4tSW5vZWZ0LXdzWFdIYklMWnM1SWlXLVpFUkhxTk9jaDlwQXJLMjhqUmVTbWEwWktPTUNtYWVpUW5YWms?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Mineral Resources Aktie: Lithium-Rekord, 46 Prozent Kursverlust – rettet der POSCO-Deal die Bilanz?",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-11-29",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdW5VVU93Sk8wYm5UMFFDSU1wb3BzcGk0SnVMSmtwN2xPR0M4aENFdjhyWFN5Zi12X0cteVgzZzN1S1NYMUlIU1pBSnZVa2NlVzJYQ3hTYVNHbEQ5WTJLWW9vODNvSGZOcUlBYUNGVmQ1NWxycXN1UzJscHE5YXZsVVVWMjVvNlpKVkNyR05kTTNWTXlfTXVGMk9CZnIzNENzUXkwSUwtenYxVGlxSEE?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -4073,36 +3909,6 @@
       "quelle": "Simply Wall St.",
       "datum": "2026-11-22",
       "url": "https://finance.yahoo.com/markets/stocks/articles/why-mineral-resources-bears-were-190719228.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Battery Mineral Resources Names Frikkie Kruger as CFO",
-      "quelle": "MT Newswires",
-      "datum": "2026-11-19",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/battery-mineral-resources-names-frikkie-125017250.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Battery Mineral Resources Announces Appointment of Chief Financial Officer",
-      "quelle": "TMX Newsfile",
-      "datum": "2026-11-18",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/battery-mineral-resources-announces-appointment-234200248.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Battery Mineral Resources Announces Appointment of Interim Chief Financial Officer",
-      "quelle": "TMX Newsfile",
-      "datum": "2026-11-13",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/battery-mineral-resources-announces-appointment-220500836.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -4474,7 +4280,7 @@
    "website": "https://www.jxcc.com",
    "beschreibungEn": "Jiangxi Copper Company Limited, together with its subsidiaries, engages in mining, beneficiation, smelting, and processing of copper and gold in Chinese Mainland, China, Hong Kong, and internationally. It operates through two segments, Copper-related Industries and Gold-related Industries. The company is involved in the businesses of copper, gold, lead and zinc, trade, finance, new materials, engineering construction…",
    "ch": false,
-   "boersenwertChfMrd": 7.32,
+   "boersenwertChfMrd": 7.33,
    "boersenwert": 67315462144,
    "kurs": {
     "preis": 19.44,
@@ -4521,10 +4327,10 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 43.75,
-    "kurszielHoch": 53.16,
-    "kurszielTief": 23.93,
-    "potenzial": 125.1,
+    "kurszielMittel": 43.78,
+    "kurszielHoch": 53.2,
+    "kurszielTief": 23.95,
+    "potenzial": 125.2,
     "potenzialBasisKurs": 19.44,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
@@ -4552,7 +4358,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.6 vs. Median 12.4). Schwächen: Umsatz rückläufig (-2.7 % ggü. Vorjahresquartal); starker Kursrückgang (-45.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (8 Meinungen, Kursziel-Mittel +125.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.6 vs. Median 12.4). Schwächen: Umsatz rückläufig (-2.7 % ggü. Vorjahresquartal); starker Kursrückgang (-45.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (8 Meinungen, Kursziel-Mittel +125.2 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4619,19 +4425,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129767680270090566",
-      "datum": "2026-12-07",
-      "autor": "panamarhradio",
-      "verifiziert": false,
-      "follower": 22848,
-      "likes": 0,
-      "text": "WE ARE THE DUMBEST IN THE WORLD!\n\n0% SHARES IN THE MINE...EVERYTHING GOES ABROAD!\n\n#Panama has no equity stake (ownership percentage) in Minera Panamá S.A.\n\nThe largest shareholder of First Quantum Minerals is Jiangxi Copper Company Limited (a Chinese company linked to the https://t.co/Xc2tZrJ79A",
-      "url": "https://x.com/panamarhradio/status/2129767680270090566",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -4650,22 +4444,22 @@
    "website": "https://mpmaterials.com",
    "beschreibungEn": "MP Materials Corp., together with its subsidiaries, produces rare earth materials in the Western Hemisphere. It operates in two segments, Materials and Magnetics. The Materials segment owns and operates the Mountain Pass Rare Earth Mine and Processing facility located near Mountain Pass, San Bernardino County, California. The Magnetics segment produces magnetic precursor products, including NdPr metal; and manufactur…",
    "ch": false,
-   "boersenwertChfMrd": 5.7,
-   "boersenwert": 6692179456,
+   "boersenwertChfMrd": 5.69,
+   "boersenwert": 6674352640,
    "kurs": {
-    "preis": 37.54,
+    "preis": 37.44,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 6.0,
-    "r1j": -38.7,
-    "r5j": -20.6,
+    "r1m": 5.7,
+    "r1j": -38.8,
+    "r5j": -20.8,
     "hoch52": 76.8,
     "tief52": 31.9,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 118.6,
+    "kgvForward": 118.3,
     "umsatzWachstum": 190.9,
     "umsatzCagr3j": -24.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4700,8 +4494,8 @@
     "kurszielMittel": 64.5,
     "kurszielHoch": 100.0,
     "kurszielTief": 40.0,
-    "potenzial": 71.8,
-    "potenzialBasisKurs": 37.54,
+    "potenzial": 72.3,
+    "potenzialBasisKurs": 37.44,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4771,9 +4565,9 @@
      "wachstum": 98.0,
      "bilanz": 97.0,
      "momentum": 9.0,
-     "analysten": 90.0
+     "analysten": 88.0
     },
-    "total": 46,
+    "total": 45,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -4783,8 +4577,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 46,
-    "text": "Stärken: Umsatz ggü. Vorjahresquartal ausserordentlich gestiegen (+191 %, vermutlich Basis- oder Sondereffekt – Quartalsbericht prüfen); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 118.6 vs. Median 12.4); operativ defizitär (Marge -12.7 %); starker Kursrückgang (-38.7 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +71.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "score": 45,
+    "text": "Stärken: Umsatz ggü. Vorjahresquartal ausserordentlich gestiegen (+191 %, vermutlich Basis- oder Sondereffekt – Quartalsbericht prüfen); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 118.3 vs. Median 12.4); operativ defizitär (Marge -12.7 %); starker Kursrückgang (-38.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +72.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4931,7 +4725,7 @@
    "website": "https://www.mitsui-kinzoku.com",
    "beschreibungEn": "Mitsui Kinzoku Company, Limited, together with its subsidiaries, manufactures and sells functional engineered and electronic materials in Japan, China, India, Asia, North America, and internationally. It operates through four segments: Functional Materials Business, Metals Business, Automotive Parts Business, and Other Businesses. The company offers copper foil with carrier film, resin-coated copper foil, electro-dep…",
    "ch": false,
-   "boersenwertChfMrd": 3.72,
+   "boersenwertChfMrd": 3.73,
    "boersenwert": 700583641088,
    "kurs": {
     "preis": 1224.5,
@@ -5096,19 +4890,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129682105638777104",
-      "datum": "2026-12-06",
-      "autor": "DTradingAcademy",
-      "verifiziert": false,
-      "follower": 11114,
-      "likes": 0,
-      "text": "Japan’s Nikkei 225 stock market +2.70% Friday, 12/04 at 59,944.73, up +19.08% in 2026, w/theTopix -1.73% at 3,916.37, +14.88% in 2026. SHIFT +7.61%, Fujitsu +5.36%, Kokusai Electric -11.22%, Sumco -10.02%, Resonac Holdings -9.99%, Mitsui Kinzoku -9.97%, JX Advanced Metals -8.55%.",
-      "url": "https://x.com/DTradingAcademy/status/2129682105638777104",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -5127,21 +4909,21 @@
    "website": "https://www.ivanhoemines.com",
    "beschreibungEn": "Ivanhoe Mines Ltd., together with its subsidiaries, engages in the mining, development, and exploration of minerals and precious metals in Africa. The company explores gold, platinum, palladium, rhodium, nickel, copper, zinc, germanium, silver, and lead deposits. Its projects include the Kamoa-Kakula Copper Complex mine located in the Central African Copperbelt; the Kipushi Zinc mine in Southern Haut-Katanga Province…",
    "ch": false,
-   "boersenwertChfMrd": 5.49,
-   "boersenwert": 9179276288,
+   "boersenwertChfMrd": 5.48,
+   "boersenwert": 9165011968,
    "kurs": {
-    "preis": 6.435,
+    "preis": 6.425,
     "waehrung": "CAD",
     "datum": "2026-12-07",
-    "r1m": -22.3,
+    "r1m": -22.4,
     "r1j": -54.3,
-    "r5j": -35.2,
+    "r5j": -35.3,
     "hoch52": 20.34,
     "tief52": 5.77,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 42.9,
+    "kgv": 42.8,
     "kgvForward": 14.9,
     "umsatzWachstum": 103.9,
     "umsatzCagr3j": null,
@@ -5174,11 +4956,11 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 12.16,
+    "kurszielMittel": 12.17,
     "kurszielHoch": 16.3,
     "kurszielTief": 7.47,
-    "potenzial": 89.0,
-    "potenzialBasisKurs": 6.435,
+    "potenzial": 89.4,
+    "potenzialBasisKurs": 6.425,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "CAD",
@@ -5206,7 +4988,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 54,
-    "text": "Stärken: Umsatz wächst stark (+103.9 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 7.6); starker Kursrückgang (-54.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +89.0 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Umsatz wächst stark (+103.9 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 7.6); starker Kursrückgang (-54.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +89.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5293,41 +5075,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128787991233429962",
-      "datum": "2026-12-04",
-      "autor": "TBstockinvestor",
-      "verifiziert": false,
-      "follower": 1209,
-      "likes": 43,
-      "text": "Ivanhoe mines $IVN.NE $IVN.TO kamoa kakula mine could be fully recovered by H2 2027.\n\nThat is about 6-7 months.\n\na sub 10 cad price is ridicules.\n\nI am pretty much sitting on a mountain of shares atm.",
-      "url": "https://x.com/TBstockinvestor/status/2128787991233429962",
-      "src": "X"
-     },
-     {
-      "id": "2128210073449095310",
-      "datum": "2026-12-02",
-      "autor": "NextStockX",
-      "verifiziert": false,
-      "follower": 274,
-      "likes": 8,
-      "text": "Episode 16 of Next Stock® is live! We cover Anthropic’s IPO, fresh earnings from Nvidia, CoreWeave, and more, plus updated US and Canadian stock rankings. Discover our latest picks, Nvidia for the long term and Ivanhoe Mines for the short term, and our $10,000 portfolio featuring https://t.co/pqbinS0QNq",
-      "url": "https://x.com/NextStockX/status/2128210073449095310",
-      "src": "X"
-     },
-     {
-      "id": "2127785489642164242",
-      "datum": "2026-12-01",
-      "autor": "TBstockinvestor",
-      "verifiziert": false,
-      "follower": 1209,
-      "likes": 2,
-      "text": "Both another big chunk of Ivanhoe mines $IVN.NE $IVN.TO shares.\n\nAt the current price they're too go to pass on.",
-      "url": "https://x.com/TBstockinvestor/status/2127785489642164242",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -5355,7 +5103,7 @@
    "website": "https://www.cmoc.com",
    "beschreibungEn": "CMOC Group Limited, together with its subsidiaries, engages in the mining, beneficiation, and smelting of base and rare metals in Asia, Africa, South America, and Europe. It operates through Molybdenum and Tungsten Related Products; Niobium and Phosphorus Related Products; Copper-Cobalt Related Products; Mineral and Metal Trade; Refined Metals Trade; and Others segments. The company offers copper, gold, cobalt, molyb…",
    "ch": false,
-   "boersenwertChfMrd": 25.07,
+   "boersenwertChfMrd": 25.08,
    "boersenwert": 230416744448,
    "kurs": {
     "preis": 10.77,
@@ -5381,7 +5129,7 @@
     "roe": 33.6,
     "nettoschuldenEbitda": -0.27,
     "verschuldungsgrad": 44.0,
-    "fcfRendite": 13.7,
+    "fcfRendite": 13.8,
     "divRendite": 4.13,
     "beta": 1.18,
     "evEbitda": 3.8,
@@ -5402,10 +5150,10 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 21.8,
-    "kurszielHoch": 31.95,
-    "kurszielTief": 14.0,
-    "potenzial": 102.4,
+    "kurszielMittel": 21.81,
+    "kurszielHoch": 31.97,
+    "kurszielTief": 14.01,
+    "potenzial": 102.6,
     "potenzialBasisKurs": 10.77,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
@@ -5416,11 +5164,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 98.0,
+     "bewertung": 97.0,
      "qualitaet": 77.0,
      "wachstum": 86.0,
      "bilanz": 75.0,
-     "momentum": 7.0,
+     "momentum": 8.0,
      "analysten": 95.0
     },
     "total": 80,
@@ -5434,7 +5182,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 80,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 5.7 vs. Median 12.4); Umsatz wächst stark (+41.9 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-43.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (13 Meinungen, Kursziel-Mittel +102.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 5.7 vs. Median 12.4); Umsatz wächst stark (+41.9 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-43.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (13 Meinungen, Kursziel-Mittel +102.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5490,21 +5238,21 @@
    "website": "https://www.albemarle.com",
    "beschreibungEn": "Albemarle Corporation provides energy storage solutions worldwide. It operates through three segments: Energy Storage, Specialties, and Ketjen. The Energy Storage segment offers lithium compounds, including lithium carbonate, lithium hydroxide, and lithium chloride for use in lithium batteries used in consumer electronics and electric vehicles; power grids and solar panels; high-performance greases; and specialty gla…",
    "ch": false,
-   "boersenwertChfMrd": 8.42,
-   "boersenwert": 9877424128,
+   "boersenwertChfMrd": 8.41,
+   "boersenwert": 9859723264,
    "kurs": {
-    "preis": 83.7,
+    "preis": 83.55,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -15.7,
-    "r1j": -34.2,
+    "r1m": -15.8,
+    "r1j": -34.3,
     "r5j": -68.2,
     "hoch52": 221.0,
     "tief52": 76.34,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 20.2,
+    "kgv": 20.1,
     "kgvForward": 11.1,
     "umsatzWachstum": 18.8,
     "umsatzCagr3j": -11.1,
@@ -5540,8 +5288,8 @@
     "kurszielMittel": 139.79,
     "kurszielHoch": 211.0,
     "kurszielTief": 86.0,
-    "potenzial": 67.0,
-    "potenzialBasisKurs": 83.7,
+    "potenzial": 67.3,
+    "potenzialBasisKurs": 83.55,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5628,8 +5376,8 @@
      "qualitaet": 34.0,
      "wachstum": 67.0,
      "bilanz": 69.0,
-     "momentum": 10.0,
-     "analysten": 87.0
+     "momentum": 11.0,
+     "analysten": 86.0
     },
     "total": 63,
     "src": "CALC",
@@ -5642,7 +5390,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 63,
-    "text": "Stärken: Umsatz wächst stark (+18.8 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-34.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +67.0 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Umsatz wächst stark (+18.8 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-34.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +67.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5854,10 +5602,10 @@
      "qualitaet": 80.0,
      "wachstum": 99.0,
      "bilanz": 85.0,
-     "momentum": 10.0,
-     "analysten": 77.0
+     "momentum": 11.0,
+     "analysten": 76.0
     },
-    "total": 74,
+    "total": 73,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5867,13 +5615,23 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 74,
+    "score": 73,
     "text": "Stärken: Umsatz ggü. Vorjahresquartal ausserordentlich gestiegen (+282 %, vermutlich Basis- oder Sondereffekt – Quartalsbericht prüfen); hohe operative Marge (43.3 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-34.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +51.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "3 Critical Materials Stocks As US China Supply Chain Risks Reset Battery Investing",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-01",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-critical-materials-stocks-us-031225902.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "PLS Group Aktie: PLS könnte bei den Wetten vorne liegen",
@@ -5896,20 +5654,30 @@
      },
      {
       "typ": "medien",
-      "titel": "PLS Group Aktie: MSCI wirft Lithiumwert aus Index",
-      "quelle": "Börse Express",
-      "datum": "2026-11-12",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOakI2Z2VjOXh6ckdpSEZOWm9uaHhtN3FRYU41TmZpbXh5UHNJUVhTX3lOQmtVOWswMUhrWHdfdXdTdXF3MWQzZTB2cy12REVwSVhVbERZeklIVGtuTjNHZ0NPQVhaeHlfR09NUDQ5Q0ZwMnQxdXg1RVFSZ1FKMXZVMnJ2Rl9JcE5oZ1JXcG1GaW9CWTBoT2NRQVNsa1owdFd3VUE?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
+      "titel": "3 ETFs That Hold PLS Very Differently After Its Record Year",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-24",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-etfs-hold-pls-very-140851203.html",
+      "src": "Y_NW",
+      "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "PLS Plantations Berhad meldet Produktionsergebnisse für Oktober 2026",
-      "quelle": "MarketScreener Deutschland",
-      "datum": "2026-11-11",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOM3NUY2FBblRGendLYkE3ZFd0Q2p2eER2SjJsTjV1RkFHLVJVeXRONkZsSWdfZEZ6VXZ0NVVSTXc2TlhRaGhwekoyTmY3bW9YV0hFMnNhbUxyUmx4b19qdWQ4UTkzb2d4SGh6ZWI5RWFsNVpSbmt0WnNHelpvbmdrUDdHTnBxVVJMVTNSZnoyRWdyVmRhdzdtT2hiV2dHWFVZejY3N3ZBNlUxcEkxZ253TE5OMlctUlhOZl92OHFSZTlPOWhCcFF6VDJ5UG5wbHVH?oc=5",
+      "titel": "Liontown Plus 2 Australian Lithium Stocks To Watch",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-12",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/liontown-plus-2-australian-lithium-201507781.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "PLS Group Aktie: MSCI wirft Lithiumwert aus Index",
+      "quelle": "Börse Express",
+      "datum": "2026-11-12",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOakI2Z2VjOXh6ckdpSEZOWm9uaHhtN3FRYU41TmZpbXh5UHNJUVhTX3lOQmtVOWswMUhrWHdfdXdTdXF3MWQzZTB2cy12REVwSVhVbERZeklIVGtuTjNHZ0NPQVhaeHlfR09NUDQ5Q0ZwMnQxdXg1RVFSZ1FKMXZVMnJ2Rl9JcE5oZ1JXcG1GaW9CWTBoT2NRQVNsa1owdFd3VUE?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -5978,14 +5746,14 @@
    "beschreibungEn": "Capstone Copper Corp., a copper mining company, mines, explores for, and develops mineral properties in the United States, Chile, and Mexico. The company primarily explores copper, silver, gold, molybdenum, zinc, iron, cobalt, and other base metals. Capstone Copper Corp. is headquartered in Vancouver, Canada.",
    "ch": false,
    "boersenwertChfMrd": 4.13,
-   "boersenwert": 6903917568,
+   "boersenwert": 6896254976,
    "kurs": {
-    "preis": 9.01,
+    "preis": 9.0,
     "waehrung": "CAD",
     "datum": "2026-12-07",
-    "r1m": -18.0,
-    "r1j": -30.8,
-    "r5j": 59.2,
+    "r1m": -18.1,
+    "r1j": -30.9,
+    "r5j": 59.0,
     "hoch52": 18.04,
     "tief52": 7.55,
     "src": "Y_CH"
@@ -6027,8 +5795,8 @@
     "kurszielMittel": 17.15,
     "kurszielHoch": 22.0,
     "kurszielTief": 13.3,
-    "potenzial": 90.3,
-    "potenzialBasisKurs": 9.01,
+    "potenzial": 90.5,
+    "potenzialBasisKurs": 9.0,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "CAD",
@@ -6043,7 +5811,7 @@
      "wachstum": 68.0,
      "bilanz": 49.0,
      "momentum": 12.0,
-     "analysten": 94.0
+     "analysten": 93.0
     },
     "total": 72,
     "src": "CALC",
@@ -6056,7 +5824,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 72,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 7.8 vs. Median 12.4); Umsatz wächst stark (+19.0 % ggü. Vorjahresquartal); hohe operative Marge (32.5 %). Schwächen: starker Kursrückgang (-30.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +90.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 7.8 vs. Median 12.4); Umsatz wächst stark (+19.0 % ggü. Vorjahresquartal); hohe operative Marge (32.5 %). Schwächen: starker Kursrückgang (-30.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +90.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6143,19 +5911,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129634154249883699",
-      "datum": "2026-12-06",
-      "autor": "VanIsleInvestor",
-      "verifiziert": false,
-      "follower": 11890,
-      "likes": 15,
-      "text": "$CS Capstone Copper - Buy 31,163 shares for approx. $282,025 https://t.co/MT1lfaZtNA",
-      "url": "https://x.com/VanIsleInvestor/status/2129634154249883699",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -6239,7 +5995,7 @@
      "qualitaet": 84.0,
      "wachstum": 92.0,
      "bilanz": 67.0,
-     "momentum": 13.0,
+     "momentum": 14.0,
      "analysten": 94.0
     },
     "total": 82,
@@ -6338,22 +6094,22 @@
    "website": "https://www.datwyler.com",
    "beschreibungEn": "Dätwyler Holding AG engages in the production and sale of elastomer components for healthcare, automotive, industries, and food and beverage industries in Switzerland, rest of Europe, North and South America, Asia, and internationally. It operates in two divisions, Healthcare and Industrial. The Healthcare division offers rubber components for prefilled syringes, pens, and injection systems; components and closures f…",
    "ch": true,
-   "boersenwertChfMrd": 2.26,
-   "boersenwert": 2260999936,
+   "boersenwertChfMrd": 2.24,
+   "boersenwert": 2244000000,
    "kurs": {
-    "preis": 133.0,
+    "preis": 132.0,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -1.6,
-    "r1j": -14.4,
-    "r5j": -65.6,
+    "datum": "2026-12-07",
+    "r1m": 0.9,
+    "r1j": -16.1,
+    "r5j": -65.9,
     "hoch52": 171.6,
     "tief52": 120.4,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 27.5,
-    "kgvForward": 19.4,
+    "kgv": 27.3,
+    "kgvForward": 19.2,
     "umsatzWachstum": 3.5,
     "umsatzCagr3j": -1.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6388,8 +6144,8 @@
     "kurszielMittel": 167.08,
     "kurszielHoch": 181.0,
     "kurszielTief": 155.4,
-    "potenzial": 25.6,
-    "potenzialBasisKurs": 133.0,
+    "potenzial": 26.6,
+    "potenzialBasisKurs": 132.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -6399,11 +6155,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 44.0,
+     "bewertung": 45.0,
      "qualitaet": 55.0,
      "wachstum": 26.0,
      "bilanz": 31.0,
-     "momentum": 26.0,
+     "momentum": 24.0,
      "analysten": 60.0
     },
     "total": 44,
@@ -6416,7 +6172,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 44,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 19.4 vs. Median 12.4). Analysten-Konsens laut Yahoo: «Kaufen» (5 Meinungen, Kursziel-Mittel +25.6 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 19.2 vs. Median 12.4). Analysten-Konsens laut Yahoo: «Kaufen» (5 Meinungen, Kursziel-Mittel +26.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6527,16 +6283,6 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Montana Aerospace AG (MTASF) (Q3 2026) Earnings Call Highlights: Double-Digit Aerostructures ...",
-      "quelle": "GuruFocus.com",
-      "datum": "2026-11-16",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/montana-aerospace-ag-mtasf-q3-170143208.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Aktie springt an: Montana Aerospace wächst nach neun Monaten bei Umsatz und Gewinn",
       "quelle": "finanzen.ch",
       "datum": "2026-11-12",
@@ -6605,13 +6351,13 @@
    "beschreibungEn": "LEM Holding SA, together with its subsidiaries, provides measuring electrical parameters solutions in China, Japan, South Korea, India, Southeast Asia, Europe, the Middle East, Africa, NAFTA, and Latin America. The company offers current, voltage, integrated current, and Rogowski coil sensors, as well as energy meters; and provides after-sales and return merchandise authorization services. Its products are used in au…",
    "ch": true,
    "boersenwertChfMrd": 0.6,
-   "boersenwert": 602693376,
+   "boersenwert": 603832704,
    "kurs": {
-    "preis": 529.0,
+    "preis": 530.0,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -9.4,
-    "r1j": 63.5,
+    "datum": "2026-12-07",
+    "r1m": -3.6,
+    "r1j": 74.3,
     "r5j": -77.8,
     "hoch52": 715.0,
     "tief52": 254.5,
@@ -6634,7 +6380,7 @@
     "divRendite": 0.0,
     "beta": 0.96,
     "evEbitda": 11.7,
-    "kgvBuch": 3.7,
+    "kgvBuch": 3.8,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "CHF",
@@ -6654,8 +6400,8 @@
     "kurszielMittel": 587.0,
     "kurszielHoch": 680.0,
     "kurszielTief": 475.0,
-    "potenzial": 11.0,
-    "potenzialBasisKurs": 529.0,
+    "potenzial": 10.8,
+    "potenzialBasisKurs": 530.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -6665,11 +6411,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 56.0,
+     "bewertung": 55.0,
      "qualitaet": 41.0,
      "wachstum": 74.0,
      "bilanz": 45.0,
-     "momentum": 95.0
+     "momentum": 96.0
     },
     "total": 59,
     "src": "CALC",
@@ -6681,7 +6427,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 59,
-    "text": "Stärken: Umsatz wächst stark (+23.3 % ggü. Vorjahresquartal); starkes Momentum (+63.5 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 17.5 vs. Median 12.4). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +11.0 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+23.3 % ggü. Vorjahresquartal); starkes Momentum (+74.3 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 17.5 vs. Median 12.4). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +10.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6689,10 +6435,10 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "SPI-Wert LEM-Aktie: So viel hätten Anleger an einem LEM-Investment von vor 5 Jahren verloren",
+      "titel": "SPI-Papier LEM-Aktie: So viel Verlust hätte eine Investition in LEM von vor 10 Jahren bedeutet",
       "quelle": "finanzen.ch",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNUEItRkxqelktMmV2ZHJnUF80ZHQyWlA2Q0x0ckZFbm5fRWpvZExYV0s2Y2NHRzlHYVVEaldxN3hQM1lwaXA2cFFQbF9ET2QxWi1YZHZta19mSFgtTmF1bGVKNWJJM3dGZU5JcmdwQ1g1YkJaN0dSTFhILW8wOVduY3BtNEt4VEJHZnN3UUNFNVJOUHJuZGZ1NDVZWUVFSWhsTm1NNkUwb3JId2F5ZGg0eG5Za3J0Z294NWFucWl6MGUwYlZoMFZRWE1KNmpZc0VrVnVMdUhURkVSRlRMSnhF?oc=5",
+      "datum": "2026-11-11",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOelpzWUxTTFZIMjBvZG1TWTBSUHljTi1TQVdsZFFLS2lndFRWQ29OMFJqLUhGa3pJNjJGWmU0RDJ4WVVuZE83TFF5MUEyNkJfMl9fX3NIZmtSZWtOSnljQXR5bkU5Z2ZYbjhDSDFhMnFrdEVnY21YRjZMcmVlSEg3RXFvejdSVk9QZGxrMmVLZGt4S0I1YnU0TXM1c0UyaHJIbFFBUHN4YWJmN1B6WXJIdWFjWDJRMUozV1B3U20wc3czbVpUVngtZVhNcXB4VFotTlN3cHljV2NLZVotcHdEQVBn?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -6748,21 +6494,21 @@
    "beschreibungEn": "Komax Holding AG, together with its subsidiaries, provides automated wire processing solutions in the North and South America, Europe, the Asia/Pacific, and Africa. The company offers higher automation platform products, such as harness manufacturing, automatic crimping, wire twisting, process modules, high voltage platforms, and data wire platforms; and semi-automation machines for stripping, crimping, cutting, and …",
    "ch": true,
    "boersenwertChfMrd": 0.36,
-   "boersenwert": 360286592,
+   "boersenwert": 363874080,
    "kurs": {
-    "preis": 70.3,
+    "preis": 71.0,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -2.8,
-    "r1j": 12.7,
-    "r5j": -72.2,
+    "datum": "2026-12-07",
+    "r1m": -3.5,
+    "r1j": 11.5,
+    "r5j": -71.9,
     "hoch52": 86.8,
     "tief52": 40.3,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 9.5,
+    "kgvForward": 9.6,
     "umsatzWachstum": -3.1,
     "umsatzCagr3j": -1.3,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6797,8 +6543,8 @@
     "kurszielMittel": 83.22,
     "kurszielHoch": 125.0,
     "kurszielTief": 53.4,
-    "potenzial": 18.4,
-    "potenzialBasisKurs": 70.3,
+    "potenzial": 17.2,
+    "potenzialBasisKurs": 71.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -6808,11 +6554,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 91.0,
+     "bewertung": 90.0,
      "qualitaet": 11.0,
      "wachstum": 9.0,
      "bilanz": 3.0,
-     "momentum": 58.0
+     "momentum": 57.0
     },
     "total": 40,
     "src": "CALC",
@@ -6824,7 +6570,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 40,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.5 vs. Median 12.4). Schwächen: Umsatz rückläufig (-3.1 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 6.5). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +18.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.6 vs. Median 12.4). Schwächen: Umsatz rückläufig (-3.1 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 6.5). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +17.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },

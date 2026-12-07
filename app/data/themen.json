@@ -25,12 +25,12 @@
    "etf": "tech-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 18.5,
-     "umsatzWachstumMedian": 43.5,
-     "opMargeMedian": 22.2,
-     "r1jMedian": 20.6,
-     "r1mMedian": -3.2,
-     "potenzialMedian": 55.0,
+     "kgvMedian": 18.4,
+     "umsatzWachstumMedian": 37.7,
+     "opMargeMedian": 21.0,
+     "r1jMedian": 12.9,
+     "r1mMedian": -2.5,
+     "potenzialMedian": 56.9,
      "anteilKaufen": 82,
      "anzahlTitel": 40
     },
@@ -38,7 +38,7 @@
     "momentum": "positiv",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.5,
+    "attraktivitaet": 4.4,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
@@ -47,13 +47,13 @@
    "anzahl": 40,
    "top": [
     {
-     "symbol": "TSM",
-     "name": "Taiwan Semiconductor Manufacturing Company Limited",
+     "symbol": "NVDA",
+     "name": "NVIDIA Corporation",
      "kategorie": "leader"
     },
     {
-     "symbol": "005930.KS",
-     "name": "SamsungElec",
+     "symbol": "TSM",
+     "name": "Taiwan Semiconductor Manufacturing Company Limited",
      "kategorie": "leader"
     },
     {
@@ -110,44 +110,44 @@
    "einschaetzung": {
     "kennzahlen": {
      "kgvMedian": 19.4,
-     "umsatzWachstumMedian": 13.4,
-     "opMargeMedian": 16.4,
-     "r1jMedian": 13.4,
-     "r1mMedian": 1.8,
-     "potenzialMedian": 35.8,
-     "anteilKaufen": 69,
-     "anzahlTitel": 37
+     "umsatzWachstumMedian": 15.6,
+     "opMargeMedian": 17.4,
+     "r1jMedian": 10.9,
+     "r1mMedian": 1.9,
+     "potenzialMedian": 38.7,
+     "anteilKaufen": 67,
+     "anzahlTitel": 35
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.2,
+    "attraktivitaet": 4.3,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 37,
+   "anzahl": 35,
    "top": [
     {
-     "symbol": "MSFT",
-     "name": "Microsoft Corporation",
+     "symbol": "IONQ",
+     "name": "IonQ, Inc.",
      "kategorie": "leader"
     },
     {
-     "symbol": "HON",
-     "name": "Honeywell International Inc.",
+     "symbol": "GOOGL",
+     "name": "Alphabet Inc.",
      "kategorie": "leader"
-    },
-    {
-     "symbol": "COHR",
-     "name": "Coherent Corp.",
-     "kategorie": "rising"
     },
     {
      "symbol": "KEYS",
      "name": "Keysight Technologies Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "COHR",
+     "name": "Coherent Corp.",
      "kategorie": "rising"
     },
     {
@@ -193,12 +193,12 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 20.4,
+     "kgvMedian": 19.9,
      "umsatzWachstumMedian": 13.8,
-     "opMargeMedian": 11.4,
-     "r1jMedian": -1.1,
-     "r1mMedian": -0.5,
-     "potenzialMedian": 35.1,
+     "opMargeMedian": 10.2,
+     "r1jMedian": -6.7,
+     "r1mMedian": -2.2,
+     "potenzialMedian": 38.8,
      "anteilKaufen": 68,
      "anzahlTitel": 37
     },
@@ -215,13 +215,13 @@
    "anzahl": 37,
    "top": [
     {
-     "symbol": "6861.T",
-     "name": "Keyence Corporation",
+     "symbol": "ISRG",
+     "name": "Intuitive Surgical, Inc.",
      "kategorie": "leader"
     },
     {
-     "symbol": "ROK",
-     "name": "Rockwell Automation, Inc.",
+     "symbol": "6861.T",
+     "name": "Keyence Corporation",
      "kategorie": "leader"
     },
     {
@@ -230,8 +230,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "TER",
-     "name": "Teradyne, Inc.",
+     "symbol": "ALNT",
+     "name": "Allient Inc.",
      "kategorie": "rising"
     },
     {
@@ -279,16 +279,16 @@
    "etf": "tech-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 22.1,
+     "kgvMedian": 21.8,
      "umsatzWachstumMedian": 13.1,
      "opMargeMedian": 10.4,
-     "r1jMedian": 27.0,
-     "r1mMedian": 19.4,
+     "r1jMedian": 26.3,
+     "r1mMedian": 19.1,
      "potenzialMedian": -1.9,
      "anteilKaufen": 58,
      "anzahlTitel": 34
     },
-    "bewertungsniveau": "erhöht",
+    "bewertungsniveau": "fair",
     "momentum": "stark",
     "analystenpotenzial": "gering",
     "wachstum": "hoch",
@@ -364,14 +364,14 @@
    "warumNeu": "Neuer Markt mit wenigen kotierten Reinformen; hohe Schwankung, aber eigenständiger Treiber.",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 24.2,
-     "umsatzWachstumMedian": 8.9,
-     "opMargeMedian": 7.0,
-     "r1jMedian": -3.6,
-     "r1mMedian": 1.4,
+     "kgvMedian": 23.1,
+     "umsatzWachstumMedian": 7.6,
+     "opMargeMedian": 5.2,
+     "r1jMedian": -3.4,
+     "r1mMedian": 1.0,
      "potenzialMedian": 44.8,
-     "anteilKaufen": 64,
-     "anzahlTitel": 33
+     "anteilKaufen": 65,
+     "anzahlTitel": 31
     },
     "bewertungsniveau": "erhöht",
     "momentum": "verhalten",
@@ -383,7 +383,7 @@
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 33,
+   "anzahl": 31,
    "top": [
     {
      "symbol": "RKLB",
@@ -396,23 +396,23 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "GRMN",
-     "name": "Garmin Ltd.",
+     "symbol": "AVIO.MI",
+     "name": "Avio S.p.A.",
      "kategorie": "rising"
     },
     {
-     "symbol": "HEI",
-     "name": "Heico Corporation",
+     "symbol": "LUNR",
+     "name": "Intuitive Machines, Inc.",
      "kategorie": "rising"
-    },
-    {
-     "symbol": "ASTS",
-     "name": "AST SpaceMobile, Inc.",
-     "kategorie": "loosers"
     },
     {
      "symbol": "GILT",
      "name": "Gilat Satellite Networks Ltd.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "7011.T",
+     "name": "Mitsubishi Heavy Industries, Ltd.",
      "kategorie": "loosers"
     },
     {
@@ -449,13 +449,13 @@
    "etf": "hc-xtrackers",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 18.6,
-     "umsatzWachstumMedian": 9.9,
-     "opMargeMedian": 21.8,
-     "r1jMedian": 22.8,
-     "r1mMedian": 0.2,
-     "potenzialMedian": 10.1,
-     "anteilKaufen": 80,
+     "kgvMedian": 18.8,
+     "umsatzWachstumMedian": 10.1,
+     "opMargeMedian": 21.2,
+     "r1jMedian": 23.3,
+     "r1mMedian": 3.0,
+     "potenzialMedian": 10.8,
+     "anteilKaufen": 82,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
@@ -536,9 +536,9 @@
      "kgvMedian": 18.0,
      "umsatzWachstumMedian": 6.8,
      "opMargeMedian": 18.9,
-     "r1jMedian": 3.5,
-     "r1mMedian": 0.2,
-     "potenzialMedian": 9.2,
+     "r1jMedian": 2.3,
+     "r1mMedian": 0.8,
+     "potenzialMedian": 10.2,
      "anteilKaufen": 66,
      "anzahlTitel": 38
     },
@@ -570,8 +570,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "4543.T",
-     "name": "Terumo Corporation",
+     "symbol": "DXCM",
+     "name": "DexCom, Inc.",
      "kategorie": "rising"
     },
     {
@@ -617,35 +617,35 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.0,
+     "kgvMedian": 18.5,
      "umsatzWachstumMedian": 4.7,
-     "opMargeMedian": 19.1,
-     "r1jMedian": 23.2,
-     "r1mMedian": 1.7,
-     "potenzialMedian": 6.5,
-     "anteilKaufen": 62,
-     "anzahlTitel": 39
+     "opMargeMedian": 18.8,
+     "r1jMedian": 19.6,
+     "r1mMedian": 2.0,
+     "potenzialMedian": 5.4,
+     "anteilKaufen": 61,
+     "anzahlTitel": 38
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "moderat",
     "wachstum": "moderat",
-    "attraktivitaet": 3.1,
+    "attraktivitaet": 3.0,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 39,
+   "anzahl": 38,
    "top": [
     {
-     "symbol": "4507.T",
-     "name": "Shionogi & Co., Ltd.",
+     "symbol": "STE",
+     "name": "STERIS plc (Ireland)",
      "kategorie": "leader"
     },
     {
-     "symbol": "MRK",
-     "name": "Merck & Company, Inc.",
+     "symbol": "4507.T",
+     "name": "Shionogi & Co., Ltd.",
      "kategorie": "leader"
     },
     {
@@ -654,8 +654,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "CLX",
-     "name": "Clorox Company (The)",
+     "symbol": "LH",
+     "name": "Labcorp Holdings Inc.",
      "kategorie": "rising"
     },
     {
@@ -704,9 +704,9 @@
      "kgvMedian": 13.8,
      "umsatzWachstumMedian": 0.4,
      "opMargeMedian": 7.7,
-     "r1jMedian": -1.2,
-     "r1mMedian": -2.9,
-     "potenzialMedian": 17.8,
+     "r1jMedian": -1.0,
+     "r1mMedian": -2.6,
+     "potenzialMedian": 18.2,
      "anteilKaufen": 46,
      "anzahlTitel": 37
     },
@@ -785,12 +785,12 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.8,
+     "kgvMedian": 19.6,
      "umsatzWachstumMedian": 7.1,
      "opMargeMedian": 19.3,
-     "r1jMedian": 6.3,
-     "r1mMedian": 2.7,
-     "potenzialMedian": 8.1,
+     "r1jMedian": 6.0,
+     "r1mMedian": 3.3,
+     "potenzialMedian": 8.2,
      "anteilKaufen": 53,
      "anzahlTitel": 34
     },
@@ -812,8 +812,8 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "SBS",
-     "name": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP",
+     "symbol": "XYL",
+     "name": "Xylem Inc.",
      "kategorie": "leader"
     },
     {
@@ -870,17 +870,17 @@
    "etf": "infra-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 17.9,
-     "umsatzWachstumMedian": 17.5,
+     "kgvMedian": 17.5,
+     "umsatzWachstumMedian": 17.6,
      "opMargeMedian": 10.3,
-     "r1jMedian": 6.7,
-     "r1mMedian": 2.2,
-     "potenzialMedian": 30.1,
-     "anteilKaufen": 62,
+     "r1jMedian": 4.4,
+     "r1mMedian": 1.1,
+     "potenzialMedian": 36.9,
+     "anteilKaufen": 65,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
-    "momentum": "positiv",
+    "momentum": "verhalten",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
     "attraktivitaet": 4.4,
@@ -902,13 +902,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "5801.T",
-     "name": "Furukawa Electric Co., Ltd.",
+     "symbol": "BE",
+     "name": "Bloom Energy Corporation",
      "kategorie": "rising"
     },
     {
-     "symbol": "MYRG",
-     "name": "MYR Group, Inc.",
+     "symbol": "5801.T",
+     "name": "Furukawa Electric Co., Ltd.",
      "kategorie": "rising"
     },
     {
@@ -957,9 +957,9 @@
      "kgvMedian": 16.7,
      "umsatzWachstumMedian": 12.3,
      "opMargeMedian": 13.7,
-     "r1jMedian": -16.5,
-     "r1mMedian": 0.2,
-     "potenzialMedian": 32.9,
+     "r1jMedian": -16.6,
+     "r1mMedian": 0.6,
+     "potenzialMedian": 33.1,
      "anteilKaufen": 69,
      "anzahlTitel": 32
     },
@@ -1042,7 +1042,7 @@
      "kgvMedian": 12.1,
      "umsatzWachstumMedian": 39.1,
      "opMargeMedian": 20.5,
-     "r1jMedian": -5.4,
+     "r1jMedian": -5.7,
      "r1mMedian": -10.4,
      "potenzialMedian": 51.7,
      "anteilKaufen": 62,
@@ -1125,12 +1125,12 @@
    "etf": "infra-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 17.1,
+     "kgvMedian": 16.9,
      "umsatzWachstumMedian": 9.6,
-     "opMargeMedian": 11.1,
-     "r1jMedian": -1.3,
-     "r1mMedian": 3.9,
-     "potenzialMedian": 17.0,
+     "opMargeMedian": 10.3,
+     "r1jMedian": -3.2,
+     "r1mMedian": 4.8,
+     "potenzialMedian": 16.8,
      "anteilKaufen": 56,
      "anzahlTitel": 40
     },
@@ -1215,7 +1215,7 @@
      "opMargeMedian": 36.5,
      "r1jMedian": 4.0,
      "r1mMedian": -1.3,
-     "potenzialMedian": 15.0,
+     "potenzialMedian": 15.1,
      "anteilKaufen": 72,
      "anzahlTitel": 40
     },
@@ -1384,9 +1384,9 @@
      "kgvMedian": 19.4,
      "umsatzWachstumMedian": 11.1,
      "opMargeMedian": 10.6,
-     "r1jMedian": 1.7,
-     "r1mMedian": 5.2,
-     "potenzialMedian": 17.9,
+     "r1jMedian": 1.6,
+     "r1mMedian": 5.6,
+     "potenzialMedian": 18.1,
      "anteilKaufen": 83,
      "anzahlTitel": 31
     },
@@ -1470,8 +1470,8 @@
      "umsatzWachstumMedian": 8.7,
      "opMargeMedian": 25.9,
      "r1jMedian": 3.7,
-     "r1mMedian": 1.0,
-     "potenzialMedian": 8.2,
+     "r1mMedian": 1.2,
+     "potenzialMedian": 8.9,
      "anteilKaufen": 72,
      "anzahlTitel": 40
     },
@@ -1503,8 +1503,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "MSCI",
-     "name": "MSCI Inc.",
+     "symbol": "WST",
+     "name": "West Pharmaceutical Services, Inc.",
      "kategorie": "rising"
     },
     {
@@ -1513,8 +1513,8 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "MC.PA",
-     "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+     "symbol": "ADBE",
+     "name": "Adobe Inc.",
      "kategorie": "loosers"
     },
     {

@@ -3,7 +3,7 @@
  "id": "schwellenlaender",
  "name": "Indien & Konsum in Schwellenländern",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:09:22+01:00",
+ "erstellt": "2026-12-07T20:55:25+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 31 internationale und 12 Schweizer Kandidaten (config/themen.json), davon mit Daten: 31 + 12. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -81,7 +81,7 @@
    "website": "https://www.dbs.com",
    "beschreibungEn": "DBS Group Holdings Ltd provides commercial banking and financial services in Singapore, Hong Kong, rest of Greater China, South and Southeast Asia, and internationally. It operates through three segments: Institutional Banking; Consumer Banking / Wealth Management, and Global Financial Markets. The Institutional banking segments provide financial services and products to institutional clients, including bank and non-…",
    "ch": false,
-   "boersenwertChfMrd": 123.38,
+   "boersenwertChfMrd": 123.4,
    "boersenwert": 187135246336,
    "kurs": {
     "preis": 65.8,
@@ -145,8 +145,8 @@
      "bewertung": 69.0,
      "qualitaet": 97.0,
      "wachstum": 11.0,
-     "momentum": 70.0,
-     "analysten": 53.0
+     "momentum": 71.0,
+     "analysten": 52.0
     },
     "total": 62,
     "src": "CALC",
@@ -281,7 +281,7 @@
    "website": "https://www.hdfc.bank.in",
    "beschreibungEn": "HDFC Bank Limited provides banking and financial products and services to individuals and businesses in India, Bahrain, Hong Kong, Singapore, and Dubai. The company operates through Treasury, Retail Banking, Wholesale Banking, Other Banking Business, Insurance Business, and Other segments. It offers savings, salary, current, rural, public provident fund, pension, and demat accounts; fixed and recurring deposits; and …",
    "ch": false,
-   "boersenwertChfMrd": 122.59,
+   "boersenwertChfMrd": 122.73,
    "boersenwert": 13412928061440,
    "kurs": {
     "preis": 869.0,
@@ -345,7 +345,7 @@
      "bewertung": 72.0,
      "qualitaet": 71.0,
      "wachstum": 95.0,
-     "momentum": 26.0
+     "momentum": 27.0
     },
     "total": 70,
     "src": "CALC",
@@ -444,63 +444,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129851786353955157",
-      "datum": "2026-12-07",
-      "autor": "moneycontrolcom",
-      "verifiziert": true,
-      "follower": 1521442,
-      "likes": 1,
-      "text": "#MarketsWithMC | Smallcap stock under Rs 50 jumps 17% after securing Rs 159 crore order from HDFC Bank\n\n- Vascon Engineers shares rallied over 17 percent.\n- Company secured a Rs 159 crore order from HDFC Bank.\n- Project involves construction in Lonavala within 36 months.\n\nRead More:\nhttps://t.co/G8vbWp3TV7",
-      "url": "https://x.com/moneycontrolcom/status/2129851786353955157",
-      "src": "X"
-     },
-     {
-      "id": "2129177558587711596",
-      "datum": "2026-12-05",
-      "autor": "ETMarkets",
-      "verifiziert": false,
-      "follower": 653494,
-      "likes": 6,
-      "text": "Analyst Sudeep Shah, Vice President and Head of Technical &amp; Derivatives Research at SBI Securities, interacted with ETMarkets regarding the outlook for the Nifty Bank, HDFC Bank, Reliance Industries and ICICI Bank.\n\nhttps://t.co/q6H1fFtDFu",
-      "url": "https://x.com/ETMarkets/status/2129177558587711596",
-      "src": "X"
-     },
-     {
-      "id": "2128324969377730683",
-      "datum": "2026-12-03",
-      "autor": "ZeeBusiness",
-      "verifiziert": false,
-      "follower": 796488,
-      "likes": 21,
-      "text": "STOCK INSIGHTS\n\nIT Stocks में गिरावट थमेगी या बढ़ेगी?\n\nReliance में गिरावट सिर्फ Profit Booking या बड़ी कमजोरी का संकेत?\n\nHDFC Bank में कब लौटेगी तेजी?\n\n#StockInsights #ITStocks #Reliance #HDFCBank #StockMarket https://t.co/5U94n6RuPJ",
-      "url": "https://x.com/ZeeBusiness/status/2128324969377730683",
-      "src": "X"
-     },
-     {
-      "id": "2127656464382619781",
-      "datum": "2026-12-01",
-      "autor": "business_today",
-      "verifiziert": false,
-      "follower": 1157215,
-      "likes": 0,
-      "text": "#MarketToday |  HDFC Bank, Kotak Bank, BEL, HAL shares: What PL's Vaishali Parekh says https://t.co/nfYoFThovu",
-      "url": "https://x.com/business_today/status/2127656464382619781",
-      "src": "X"
-     },
-     {
-      "id": "2127381455877833009",
-      "datum": "2026-11-30",
-      "autor": "anujprajapati11",
-      "verifiziert": false,
-      "follower": 222052,
-      "likes": 95,
-      "text": "Imagine buying HDFC Bank at ₹669 in October.\n\nToday, the stock is around ₹873!\n\nThat’s a massive recovery in just over a month. 🔥\n\nBut here’s the real question:\n\nWould you:\n\nA) Buy more at current levels\nB) Hold existing shares\nC) Book profits\nD) Stay away and wait for a correction\n\nWhat’s your strategy?",
-      "url": "https://x.com/anujprajapati11/status/2127381455877833009",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -519,7 +463,7 @@
    "website": "https://www.airtel.in",
    "beschreibungEn": "Bharti Airtel Limited operates as a telecommunications company in India and internationally. It operates through the Mobile Services India, Mobile Services Africa, Mobile Services South Asia, Airtel Business, Passive Tower Infrastructure Services, Homes Services, Digital TV Services, and Others segments. The company provides voice and data telecom services through wireless technology including 2G/3G/4G/5G services; p…",
    "ch": false,
-   "boersenwertChfMrd": 117.19,
+   "boersenwertChfMrd": 117.32,
    "boersenwert": 12822065971200,
    "kurs": {
     "preis": 2055.0,
@@ -584,10 +528,10 @@
      "qualitaet": 77.0,
      "wachstum": 63.0,
      "bilanz": 45.0,
-     "momentum": 40.0,
-     "analysten": 55.0
+     "momentum": 41.0,
+     "analysten": 54.0
     },
-    "total": 51,
+    "total": 50,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -596,7 +540,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 51,
+    "score": 50,
     "text": "Stärken: Umsatz wächst stark (+16.7 % ggü. Vorjahresquartal); hohe operative Marge (32.7 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (34 Meinungen, Kursziel-Mittel +15.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -624,63 +568,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129493548596916412",
-      "datum": "2026-12-06",
-      "autor": "sunilgurjar01",
-      "verifiziert": false,
-      "follower": 301232,
-      "likes": 135,
-      "text": "India’s Duopoly Market Explained!📊\n\n1- Telecom\nReliance – 39% | Bharti Airtel – 38.01%\n\n2- UPI Apps\nPhonePe – 45% | Google Pay – 35%\n\n3- Passenger Vehicles\nMaruti Suzuki – 41% | Tata Motors PV – 14.3%\n\n4- Food Delivery\nEternal – 58% | Swiggy – 40%\n\n5- Stock Exchange\nNSE – 90% |",
-      "url": "https://x.com/sunilgurjar01/status/2129493548596916412",
-      "src": "X"
-     },
-     {
-      "id": "2129441483069792439",
-      "datum": "2026-12-06",
-      "autor": "Technicalchart1",
-      "verifiziert": false,
-      "follower": 70504,
-      "likes": 6,
-      "text": "Top 10 stocks to watch for the next 5 years! 🚀\n\nIf you're investing with a 5-year horizon, these are 10 Indian companies worth keeping on your radar:\n\n1. Reliance Industries\n2. ICICI Bank\n3. Larsen &amp; Toubro\n4. Bharti Airtel\n5. Trent\n6. HAL\n7. BEL\n8. Persistent Systems\n9. Sun",
-      "url": "https://x.com/Technicalchart1/status/2129441483069792439",
-      "src": "X"
-     },
-     {
-      "id": "2128849301950603438",
-      "datum": "2026-12-04",
-      "autor": "sunilgurjar01",
-      "verifiziert": false,
-      "follower": 301232,
-      "likes": 57,
-      "text": "India’s Largest Institutional Investor LIC’s Latest Stock Buying &amp; Selling!📊\n\nStake Increased:\n\n1. NTPC – 0.89%\n2. Larsen &amp; Toubro – 0.77%\n3. Maruti Suzuki – 0.70%\n4. Mahindra &amp; Mahindra – 0.60%\n5. ONGC – 0.38%\n6. Kotak Mahindra Bank – 0.36%\n7. Bharti Airtel – 0.32%\n8. Reliance",
-      "url": "https://x.com/sunilgurjar01/status/2128849301950603438",
-      "src": "X"
-     },
-     {
-      "id": "2128464427816976799",
-      "datum": "2026-12-03",
-      "autor": "ArkkDaily",
-      "verifiziert": false,
-      "follower": 136895,
-      "likes": 8,
-      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF  $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Ind…",
-      "url": "https://x.com/ArkkDaily/status/2128464427816976799",
-      "src": "X"
-     },
-     {
-      "id": "2128275700507705415",
-      "datum": "2026-12-02",
-      "autor": "TheETFTracker",
-      "verifiziert": false,
-      "follower": 69604,
-      "likes": 29,
-      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Indu…",
-      "url": "https://x.com/TheETFTracker/status/2128275700507705415",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -699,7 +587,7 @@
    "website": "https://www.icici.bank.in",
    "beschreibungEn": "ICICI Bank Limited, together with its subsidiaries, engages in the provision of various banking and financial services to corporate and retail customers in India and internationally. The company operates through Retail Banking, Wholesale Banking, Treasury, Other Banking, Life Insurance, General Insurance, and Others segments. The company offers asset management, securities brokerage, private equity, foreign exchange,…",
    "ch": false,
-   "boersenwertChfMrd": 108.52,
+   "boersenwertChfMrd": 108.64,
    "boersenwert": 11872942161920,
    "kurs": {
     "preis": 1652.2,
@@ -763,7 +651,7 @@
      "bewertung": 59.0,
      "qualitaet": 69.0,
      "wachstum": 62.0,
-     "momentum": 66.0,
+     "momentum": 68.0,
      "analysten": 46.0
     },
     "total": 60,
@@ -798,16 +686,6 @@
       "quelle": "AktienCheck.de",
       "datum": "2026-12-05",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5zbjhhQkgtN00wVG1aMFpFTFZnMTBPMTRZS2oybGMzc0c5Y0lWVmFsMXJ5OF9jdXdZZkpfVTVYa3BpM1R2MXVlVjQ5SzdNQXhFaDc0dzVCdEg3Vjd5dFlQZVZ2VXNGNmpWUm8tYl9tTWgtMHAyVE5yZg?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Icici Bank neuer Kursschub?",
-      "quelle": "AktienCheck.de",
-      "datum": "2026-12-05",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBIZVFha3Q2ajU2cDFvZ1c3MkVuTFBKQldIT2pSVDRvM3BtWHFxNDlMbTlQbUItM2pwYUhMUXhZVk5CeWtNWVJDVFJ2N2lPRnVKMFpEbXBVT3RZUEFfWHlkcDFuOHdOOUQxdFRPWHRLM2ctZUduN1lHdXpWQm1tQQ?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -861,65 +739,19 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "ICICI Life BSE 500 Momentum Quality 50 Index Fund launched to offer customers quality companies with steady share-price growth",
+      "quelle": "PR Newswire",
+      "datum": "2026-11-11",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/icici-life-bse-500-momentum-082400613.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129441483069792439",
-      "datum": "2026-12-06",
-      "autor": "Technicalchart1",
-      "verifiziert": false,
-      "follower": 70504,
-      "likes": 6,
-      "text": "Top 10 stocks to watch for the next 5 years! 🚀\n\nIf you're investing with a 5-year horizon, these are 10 Indian companies worth keeping on your radar:\n\n1. Reliance Industries\n2. ICICI Bank\n3. Larsen &amp; Toubro\n4. Bharti Airtel\n5. Trent\n6. HAL\n7. BEL\n8. Persistent Systems\n9. Sun",
-      "url": "https://x.com/Technicalchart1/status/2129441483069792439",
-      "src": "X"
-     },
-     {
-      "id": "2129177558587711596",
-      "datum": "2026-12-05",
-      "autor": "ETMarkets",
-      "verifiziert": false,
-      "follower": 653494,
-      "likes": 6,
-      "text": "Analyst Sudeep Shah, Vice President and Head of Technical &amp; Derivatives Research at SBI Securities, interacted with ETMarkets regarding the outlook for the Nifty Bank, HDFC Bank, Reliance Industries and ICICI Bank.\n\nhttps://t.co/q6H1fFtDFu",
-      "url": "https://x.com/ETMarkets/status/2129177558587711596",
-      "src": "X"
-     },
-     {
-      "id": "2128464427816976799",
-      "datum": "2026-12-03",
-      "autor": "ArkkDaily",
-      "verifiziert": false,
-      "follower": 136895,
-      "likes": 8,
-      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF  $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Ind…",
-      "url": "https://x.com/ArkkDaily/status/2128464427816976799",
-      "src": "X"
-     },
-     {
-      "id": "2128275700507705415",
-      "datum": "2026-12-02",
-      "autor": "TheETFTracker",
-      "verifiziert": false,
-      "follower": 69604,
-      "likes": 29,
-      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Indu…",
-      "url": "https://x.com/TheETFTracker/status/2128275700507705415",
-      "src": "X"
-     },
-     {
-      "id": "2128224937320284490",
-      "datum": "2026-12-02",
-      "autor": "ETFDb",
-      "verifiziert": false,
-      "follower": 20389,
-      "likes": 6,
-      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Indu…",
-      "url": "https://x.com/ETFDb/status/2128224937320284490",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -938,7 +770,7 @@
    "website": "https://sbi.bank.in",
    "beschreibungEn": "State Bank of India provides banking products and services in India and internationally. The company operates through the Treasury, Corporate/Wholesale Banking, Retail Banking, and Other Banking Business segments. It offers personal banking products and services, including current, savings, salary, and deposit accounts; home, personal, pension, auto, education, and gold loans, as well as loans against insurance prope…",
    "ch": false,
-   "boersenwertChfMrd": 95.32,
+   "boersenwertChfMrd": 95.42,
    "boersenwert": 10428752068608,
    "kurs": {
     "preis": 1129.8,
@@ -1002,8 +834,8 @@
      "bewertung": 86.0,
      "qualitaet": 67.0,
      "wachstum": 42.0,
-     "momentum": 65.0,
-     "analysten": 41.0
+     "momentum": 67.0,
+     "analysten": 40.0
     },
     "total": 62,
     "src": "CALC",
@@ -1033,16 +865,6 @@
      },
      {
       "typ": "medien",
-      "titel": "India’s Central Bank Rolls Back Special Dollar Support for Oil Refiners",
-      "quelle": "Oilprice.com",
-      "datum": "2026-12-01",
-      "url": "https://finance.yahoo.com/energy/articles/india-central-bank-rolls-back-111500270.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "State Bank of India Aktie: Bank will Kredite bis 50 crore hochziehen",
       "quelle": "Börse Global",
       "datum": "2026-11-30",
@@ -1053,68 +875,16 @@
      },
      {
       "typ": "medien",
-      "titel": "CORPWATCH: India clears SBI Mutual Fund for near-10% South Indian Bank stake",
-      "quelle": "IntelliNews",
-      "datum": "2026-11-27",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/corpwatch-india-clears-sbi-mutual-002113948.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Korea pulls the plug on crypto barons' grip over exchanges",
-      "quelle": "IntelliNews",
-      "datum": "2026-11-27",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/korea-pulls-plug-crypto-barons-000626595.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Anlon Technology Solutions Ltd (NSE:ANLON) Q2 2027 Earnings Call Highlights: Profit Jumps 70%, ...",
-      "quelle": "GuruFocus.com",
-      "datum": "2026-11-25",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/anlon-technology-solutions-ltd-nse-122041138.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "SBI, HDFC, and ICICI retain systemically important bank status",
-      "quelle": "Retail Banker International",
-      "datum": "2026-11-24",
-      "url": "https://finance.yahoo.com/news/sbi-hdfc-icici-retain-systemically-115304861.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Western Asset Intermediate Muni Fund Inc. (SBI)’s Stockholders Vote in Favor of the Proposed Merger into Western Asset Managed Municipals Fund Inc. (MMU)",
-      "quelle": "Business Wire",
-      "datum": "2026-11-19",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/western-asset-intermediate-muni-fund-130000068.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "State Bank of India Aktie: Investorentreffen in New York",
+      "quelle": "ad-hoc-news.de",
+      "datum": "2026-11-11",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQb1k1T1Vidk8wOUQzWVZoT0E2U3JNVm13aDRqaWttYnBiNTFhU0Eta1hzQzlkOHVvZXN1NVBGendwRmU2ODV5dTk1bXNWM3h0b3ZvREwwcmE1QXNXWVh3aHNKRTh1ei1Yb0IxOVJNVTdiMGFvMHppNHViV0U1Zld4VjhEYkNyYnFwcHJzZmRjNEN4c0FGaUZsR0xjNVNSMFd4Zmhia3VtWjdCcDFzdXE3LXhqYlp0bDdURHRlQnhJSjZRNUVId2c?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129063414492483937",
-      "datum": "2026-12-05",
-      "autor": "NyeshAnuar",
-      "verifiziert": false,
-      "follower": 1187,
-      "likes": 1,
-      "text": "🔥 5 INDIAN STOCKS THAT COULD BE IN FOCUS NEXT WEEK!\n\nFriday's recovery brought fresh buying interest into several stocks.\n\nHere are 5 stocks on my watchlist for Monday:\n\n1️⃣ HCL TECHNOLOGIES\n2️⃣ AXIS BANK\n3️⃣ KOTAK MAHINDRA BANK\n4️⃣ STATE BANK OF INDIA\n5️⃣ TATA STEEL\n\n📊 WHY WATCH https://t.co/pQ0RCDEotb",
-      "url": "https://x.com/NyeshAnuar/status/2129063414492483937",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -1133,7 +903,7 @@
    "website": "https://www.aboutbajajfinserv.com/finance-about-us",
    "beschreibungEn": "Bajaj Finance Limited operates as a deposit-taking non-banking financial company in India. The company offers financing for various products, such as consumer electronics, furniture, digital products, lifestyle products, lifecare services, e-commerce purchases, retail spends, and two and three-wheelers; and personal, unsecured, home, secured, gold, and car loans. It also provides secured and unsecured loans to micro,…",
    "ch": false,
-   "boersenwertChfMrd": 63.02,
+   "boersenwertChfMrd": 63.09,
    "boersenwert": 6895164719104,
    "kurs": {
     "preis": 1087.9,
@@ -1197,8 +967,8 @@
      "bewertung": 36.0,
      "qualitaet": 91.0,
      "wachstum": 77.0,
-     "momentum": 48.0,
-     "analysten": 33.0
+     "momentum": 49.0,
+     "analysten": 32.0
     },
     "total": 56,
     "src": "CALC",
@@ -1218,10 +988,10 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Indiens Bajaj Finance hebt Prognose für verwaltete Vermögenswerte 2027 an",
-      "quelle": "MarketScreener Deutschland",
+      "titel": "Bajaj Finance-Aktie: Prognose für AUM und Gewinn angehoben",
+      "quelle": "AD HOC NEWS",
       "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUnB6dmxRR0RabUtfVEJ2b3EycXZnLWNGLUM4bmlMWmppT0h1a1A3Y0NZdndjbWMwaDFVTWl2cGpNSTFlLWk0TTVwelYxdDRHSUpPTTZvR0twOFcxN0NWdjBMSHY1Yy13eVk4RkhQeU9kUUNwb0JoSW42SEJUenljS0FsRE9vc3FpUmExa2l6aHdOM1RrTU40U1dRbnpXV0d6Vm5rSk5vYThVUVB1SW1Qenh0bHpYMFhRb25qYzhfTHUxU2hXWGhEOUFUdGVzSzdyZE1WMWRDSzE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMWtKWUZ1elhLQWxyb3RBcGJ4TTVDRWRLeGZ2YzM1c19XZXlvaHR1Vmxob3IzSlNtNTFQTTJ6ajBId1NCcW9MSzJwSnVGQl9FSUdiVFBpeEpXdmt6Vjl3NnN3OUZjZW5DcFN1SGxrLWNlMlJIQTVteXp0a0k3bFVUTFhoYm41Qk1zalhRU1RiZWJSQWxtVTlGOWRVQ2JURkZmX3BuNUxPdkdnRkx2V0JwVFdfRzVFS0FJbGJLUzFR?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -1277,41 +1047,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129602563809120446",
-      "datum": "2026-12-06",
-      "autor": "Value_Tracking",
-      "verifiziert": false,
-      "follower": 2541,
-      "likes": 19,
-      "text": "📊 AXIS SECURITIES' LARGE-CAP PICKS | 8 STOCKS TO TRACK\n\nAxis Securities sees potential upside of up to 23% across eight large-cap stocks.\n\n🔍 STOCKS IN FOCUS\n• Bharti Airtel – Telecom growth\n• Eternal – Digital commerce\n• Bajaj Finance – Consumer lending\n• Varun Beverages – https://t.co/9sMmjRIRqe",
-      "url": "https://x.com/Value_Tracking/status/2129602563809120446",
-      "src": "X"
-     },
-     {
-      "id": "2129431352370208875",
-      "datum": "2026-12-06",
-      "autor": "hedgetraderr",
-      "verifiziert": false,
-      "follower": 1602,
-      "likes": 6,
-      "text": "Banks rally, Bajaj Finance slips 📉📈\n\nDec 4 split the financials:\n🟢 Axis Bank +2.52%\n🟢 Kotak +2.44%\n🔴 Bajaj Finance −2.8%\n\nBajaj Finance's problems go beyond the rate hike:\n🔹 Q2 profit rose 29%, but gold-loan stress and margin worries are weighing on the stock\n🔹 It has",
-      "url": "https://x.com/hedgetraderr/status/2129431352370208875",
-      "src": "X"
-     },
-     {
-      "id": "2129425742593397116",
-      "datum": "2026-12-06",
-      "autor": "BigInvestorLens",
-      "verifiziert": false,
-      "follower": 98,
-      "likes": 6,
-      "text": "Super High Future Growth Stock based on Current Earnings,  Annual Earnings, New Highs, Shares Outstanding,  Leading Stocks, Institutional Ownership, Market Conditions having all  MultiBagger Qualities worth Studying. \n\nPoonawalla Fin\nPG Electroplast\nDhampur Sugar\nAvadh Sugar\nGHCL Textiles\nU P Hotels\nAditya Infotech\nFSN E-Commerce\nUttam Sug.Mills\nU. Y. Fincorp\nKopran\nKross Ltd\nEngineers India\nKrish…",
-      "url": "https://x.com/BigInvestorLens/status/2129425742593397116",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -1342,7 +1078,7 @@
    "website": "https://www.larsentoubro.com",
    "beschreibungEn": "Larsen & Toubro Limited engages in engineering, procurement, and construction projects (EPC) in India and internationally. The company operates through four segments: Infrastructure Projects, Energy Projects, Hi-Tech Manufacturing, and Others. The Infrastructure Projects segment is involved in the engineering and construction of building and factories, transportation infrastructure, heavy civil infrastructure, power …",
    "ch": false,
-   "boersenwertChfMrd": 52.19,
+   "boersenwertChfMrd": 52.25,
    "boersenwert": 5709932003328,
    "kurs": {
     "preis": 4150.0,
@@ -1407,8 +1143,8 @@
      "qualitaet": 42.0,
      "wachstum": 64.0,
      "bilanz": 48.0,
-     "momentum": 46.0,
-     "analysten": 42.0
+     "momentum": 47.0,
+     "analysten": 41.0
     },
     "total": 44,
     "src": "CALC",
@@ -1526,7 +1262,7 @@
    "website": "https://www.hul.co.in",
    "beschreibungEn": "Hindustan Unilever Limited, a fast-moving consumer goods company, manufactures and sells food, home care, and personal care products in India and internationally. It operates through Home Care, Beauty & Wellbeing, Personal Care, Foods, and Others segments. The company offers detergent bars, detergent powders, detergent liquids, and scourers; skin care and hair care products; skin cleansing, oral care, bodywash, and d…",
    "ch": false,
-   "boersenwertChfMrd": 47.84,
+   "boersenwertChfMrd": 47.9,
    "boersenwert": 5234654445568,
    "kurs": {
     "preis": 2227.9,
@@ -1591,7 +1327,7 @@
      "qualitaet": 64.0,
      "wachstum": 55.0,
      "bilanz": 79.0,
-     "momentum": 37.0,
+     "momentum": 38.0,
      "analysten": 22.0
     },
     "total": 39,
@@ -1674,7 +1410,7 @@
    "website": "https://www.kotak.bank.in",
    "beschreibungEn": "Kotak Mahindra Bank Limited provides a range of banking and financial services to corporate and individual customers in India. It operates through Corporate/Wholesale Banking; Retail Banking; Treasury, BMU and Corporate Centre; Vehicle Financing; Other Lending Activities; Broking; Advisory and Transactional Services; Asset Management; and Insurance segments. The company offers savings, current, retail institution, co…",
    "ch": false,
-   "boersenwertChfMrd": 47.5,
+   "boersenwertChfMrd": 47.56,
    "boersenwert": 5197308362752,
    "kurs": {
     "preis": 522.4,
@@ -1735,10 +1471,10 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 37.0,
+     "bewertung": 36.0,
      "qualitaet": 62.0,
      "wachstum": 70.0,
-     "momentum": 71.0,
+     "momentum": 72.0,
      "analysten": 20.0
     },
     "total": 48,
@@ -1756,75 +1492,8 @@
     "datum": "2026-12-07"
    },
    "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "Kotak Bank-Aktie: Aktionäre stimmen über neuen CEO ab",
-      "quelle": "ad-hoc-news.de",
-      "datum": "2026-11-25",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPemRkN1lBakVEelVLalNaZWJCWUpEMGNWYVVJd05qRHNFcnJ6MFpMQkZoUTdnZi1ZZ2l3T1JtSEZPMVl2YnRsQ1R2V25PUFBzVTBSRDNFekNsQ1lJdFBSM0ZsS0NGZE5zZ0tfTFpMNm9BWE0wUmRadlZueDZwTWc0aG91UnB1MjRmeUJENHRFbnZMSG5IZG1WRTRPR1ZJQ0lZR0wwS2VZem9VdGdxQlhKeHFCZw?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     }
-    ],
-    "x": [
-     {
-      "id": "2129112704438997331",
-      "datum": "2026-12-05",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 17,
-      "text": "15 BANKING STOCKS TO TRACK 🏦📊\n\n1. HDFC Bank\n2. ICICI Bank\n3. SBI\n4. Axis Bank\n5. Kotak Mahindra Bank\n6. Bank of Baroda\n7. Canara Bank\n8. Union Bank\n9. Indian Bank\n10. PNB\n11. IDFC First Bank\n12. Federal Bank\n13. AU Small Finance Bank\n14. Ujjivan Small Finance Bank\n15. City",
-      "url": "https://x.com/BREAKOUTSWING/status/2129112704438997331",
-      "src": "X"
-     },
-     {
-      "id": "2129110088065360163",
-      "datum": "2026-12-05",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 7,
-      "text": "LIC'S STOCK BUYING &amp; SELLING 📊\n\nStake Increased:\n\n1. NTPC – 0.89%\n2. Larsen &amp; Toubro – 0.77%\n3. Maruti Suzuki – 0.70%\n4. M&amp;M – 0.60%\n5. ONGC – 0.38%\n6. Kotak Mahindra Bank – 0.36%\n7. Bharti Airtel – 0.32%\n8. Reliance Industries – 0.23%\n9. ITC – 0.16%\n10. TCS – 0.13%\n\nStake",
-      "url": "https://x.com/BREAKOUTSWING/status/2129110088065360163",
-      "src": "X"
-     },
-     {
-      "id": "2128849301950603438",
-      "datum": "2026-12-04",
-      "autor": "sunilgurjar01",
-      "verifiziert": false,
-      "follower": 301232,
-      "likes": 57,
-      "text": "India’s Largest Institutional Investor LIC’s Latest Stock Buying &amp; Selling!📊\n\nStake Increased:\n\n1. NTPC – 0.89%\n2. Larsen &amp; Toubro – 0.77%\n3. Maruti Suzuki – 0.70%\n4. Mahindra &amp; Mahindra – 0.60%\n5. ONGC – 0.38%\n6. Kotak Mahindra Bank – 0.36%\n7. Bharti Airtel – 0.32%\n8. Reliance",
-      "url": "https://x.com/sunilgurjar01/status/2128849301950603438",
-      "src": "X"
-     },
-     {
-      "id": "2128853979362988264",
-      "datum": "2026-12-04",
-      "autor": "callputanalystt",
-      "verifiziert": false,
-      "follower": 3733,
-      "likes": 0,
-      "text": "🌀 India’s Largest Institutional Investor, LIC’s Latest Stock Buying &amp; Selling :-\n\n🟢 Stake Increased:\n\n1. NTPC – 0.89%\n2. Larsen &amp; Toubro – 0.77%\n3. Maruti Suzuki – 0.70%\n4. Mahindra &amp; Mahindra – 0.60%\n5. ONGC – 0.38%\n6. Kotak Mahindra Bank – 0.36%\n7. Bharti Airtel – 0.32%\n8.",
-      "url": "https://x.com/callputanalystt/status/2128853979362988264",
-      "src": "X"
-     },
-     {
-      "id": "2128879100341469464",
-      "datum": "2026-12-04",
-      "autor": "biswalsk22",
-      "verifiziert": false,
-      "follower": 2753,
-      "likes": 0,
-      "text": "India’s #BIGInstitutionalInvestor #LICI  Latest Stock Buying &amp; Selling!\nStake Raised:\n1. NTPC – 0.89%\n2. Larsen &amp; Toubro – 0.77%\n3. Maruti Suzuki – 0.70%\n4. Mahindra &amp; Mahindra – 0.60%\n5. ONGC – 0.38%\n6. Kotak Mahindra Bank – 0.36%\n7. Bharti Airtel – 0.32%\n8. Reliance Industries",
-      "url": "https://x.com/biswalsk22/status/2128879100341469464",
-      "src": "X"
-     }
-    ],
+    "medien": [],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -1843,7 +1512,7 @@
    "website": "https://sunpharma.com",
    "beschreibungEn": "Sun Pharmaceutical Industries Limited, a generic pharmaceutical company, develops, manufactures, and markets branded and generic formulations, and active pharmaceutical ingredients (APIs) in India, the United States, and internationally. The company offers formulations in various therapeutic areas, including neuropsychiatry, cardiology, diabetes, gastroenterology, pain/analgesics, gynecology, ophthalmology, urology, …",
    "ch": false,
-   "boersenwertChfMrd": 42.0,
+   "boersenwertChfMrd": 42.04,
    "boersenwert": 4594726338560,
    "kurs": {
     "preis": 1915.0,
@@ -1908,8 +1577,8 @@
      "qualitaet": 54.0,
      "wachstum": 54.0,
      "bilanz": 91.0,
-     "momentum": 49.0,
-     "analysten": 39.0
+     "momentum": 51.0,
+     "analysten": 38.0
     },
     "total": 44,
     "src": "CALC",
@@ -1967,7 +1636,7 @@
    "website": "https://www.eternal.com",
    "beschreibungEn": "Eternal Limited, together with its subsidiaries, provides e-commerce platform services to restaurant partners, quick commerce merchants, delivery partners, theatres, sports facilities, event organizers, and users in India and internationally. The company operates through India Food Ordering and Delivery, Hyperpure Supplies (B2B Business), Quick Commerce, and Going Out segments. It offers a B2C technology platform und…",
    "ch": false,
-   "boersenwertChfMrd": 31.91,
+   "boersenwertChfMrd": 31.95,
    "boersenwert": 3491641425920,
    "kurs": {
     "preis": 379.0,
@@ -2037,7 +1706,7 @@
      "wachstum": 94.0,
      "bilanz": 33.0,
      "momentum": 83.0,
-     "analysten": 28.0
+     "analysten": 27.0
     },
     "total": 34,
     "src": "CALC",
@@ -2118,36 +1787,14 @@
     ],
     "x": [
      {
-      "id": "2129493548596916412",
+      "id": "2129455540078047674",
       "datum": "2026-12-06",
-      "autor": "sunilgurjar01",
+      "autor": "iamajaybki",
       "verifiziert": false,
-      "follower": 301232,
-      "likes": 135,
-      "text": "India’s Duopoly Market Explained!📊\n\n1- Telecom\nReliance – 39% | Bharti Airtel – 38.01%\n\n2- UPI Apps\nPhonePe – 45% | Google Pay – 35%\n\n3- Passenger Vehicles\nMaruti Suzuki – 41% | Tata Motors PV – 14.3%\n\n4- Food Delivery\nEternal – 58% | Swiggy – 40%\n\n5- Stock Exchange\nNSE – 90% |",
-      "url": "https://x.com/sunilgurjar01/status/2129493548596916412",
-      "src": "X"
-     },
-     {
-      "id": "2129602563809120446",
-      "datum": "2026-12-06",
-      "autor": "Value_Tracking",
-      "verifiziert": false,
-      "follower": 2541,
-      "likes": 19,
-      "text": "📊 AXIS SECURITIES' LARGE-CAP PICKS | 8 STOCKS TO TRACK\n\nAxis Securities sees potential upside of up to 23% across eight large-cap stocks.\n\n🔍 STOCKS IN FOCUS\n• Bharti Airtel – Telecom growth\n• Eternal – Digital commerce\n• Bajaj Finance – Consumer lending\n• Varun Beverages – https://t.co/9sMmjRIRqe",
-      "url": "https://x.com/Value_Tracking/status/2129602563809120446",
-      "src": "X"
-     },
-     {
-      "id": "2128327491744117131",
-      "datum": "2026-12-03",
-      "autor": "ETNOWlive",
-      "verifiziert": false,
-      "follower": 868741,
-      "likes": 17,
-      "text": "Eternal founder Deepinder Goyal has opened Ether: an enterprise AI platform built quietly by Zomato engineers and deployed internally at Eternal for the past nine months, to external businesses.\n\n@mitali1505 shares more - listen in\n\n#DeepinderGoyal #Eternal #Zomato #EtherAI https://t.co/M8kX2ggbCr",
-      "url": "https://x.com/ETNOWlive/status/2128327491744117131",
+      "follower": 1444,
+      "likes": 2,
+      "text": "📊 INDIAN STOCKS TO TRACK – SECTOR-WISE WATCHLIST 🇮🇳\n\nA curated list of companies across emerging industries, high-growth sectors and India's next potential investment themes.\n\n🔹 1. OPTICAL FIBRE\nSterlite Technologies | HFCL\n\n🔹 2. AI, GPUs & SUPERCOMPUTERS\nESDS | E2E Networks | Netweb Technologies\n\n🔹 3. CAPITAL MARKETS\nMCX | BSE | NSE | CDSL\n\n🔹 4. PHARMA & CDMO\nLaurus Labs | Acutaas | Shilpa Medica…",
+      "url": "https://x.com/iamajaybki/status/2129455540078047674",
       "src": "X"
      },
      {
@@ -2159,17 +1806,6 @@
       "likes": 56,
       "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
       "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
-      "src": "X"
-     },
-     {
-      "id": "2127654176607830506",
-      "datum": "2026-12-01",
-      "autor": "Finkhoj",
-      "verifiziert": false,
-      "follower": 813,
-      "likes": 27,
-      "text": "📉 20 STOCKS TO WATCH: CORRECTION OR OPPORTUNITY?\n\n🔍 Stocks on my watchlist:\n\n1. Suzlon Energy\n2. RVNL\n3. IRFC\n4. IREDA\n5. Ola Electric\n6. Paytm\n7. Eternal\n8. Nykaa\n9. Delhivery\n10. Cochin Shipyard\n11. Mazagon Dock\n12. Moneyview \n13. PC Jewellers \n14. Angel One\n15. CAMS\n16. CDSL",
-      "url": "https://x.com/Finkhoj/status/2127654176607830506",
       "src": "X"
      }
     ],
@@ -2191,7 +1827,7 @@
    "website": "https://www.nykaa.com",
    "beschreibungEn": "FSN E-Commerce Ventures Limited, through its subsidiaries, manufactures, sells, and distributes beauty and lifestyle products in India and internationally. It operates through three segments: Beauty, Fashion, and Others. The company offers makeup for face, eyes, lips, and nails, as well as makeup palettes and tools and brushes; body, eye lip, sun, and hands and feet care products, as well as moisturizers, serums, cle…",
    "ch": false,
-   "boersenwertChfMrd": 9.51,
+   "boersenwertChfMrd": 9.52,
    "boersenwert": 1040121266176,
    "kurs": {
     "preis": 363.0,
@@ -2257,7 +1893,7 @@
      "wachstum": 79.0,
      "bilanz": 38.0,
      "momentum": 89.0,
-     "analysten": 13.0
+     "analysten": 12.0
     },
     "total": 35,
     "src": "CALC",
@@ -2315,7 +1951,7 @@
    "website": "https://www.paytm.com",
    "beschreibungEn": "One97 Communications Limited engages in the provision of payment, commerce and cloud, and financial services to consumers and merchants in India, the United Arab Emirates, Saudi Arabia, and Singapore. The company offers payment and financial services, including payment facilitator services, facilitation of consumer and merchant lending to consumers and merchants, wealth management, etc. It also provides marketing ser…",
    "ch": false,
-   "boersenwertChfMrd": 10.19,
+   "boersenwertChfMrd": 10.2,
    "boersenwert": 1114856882176,
    "kurs": {
     "preis": 1735.0,
@@ -2417,7 +2053,7 @@
    "website": "https://www.goindigo.in",
    "beschreibungEn": "InterGlobe Aviation Limited, together with its subsidiaries, provides air transportation services under the IndiGo brand in India and internationally. The company offers pre-flight and post-flight ground handling operations; passenger and cargo services; and related allied services, such as in-flight sales, and other allied services at the airports. It also engages in aircraft and other aircraft-related equipment lea…",
    "ch": false,
-   "boersenwertChfMrd": 19.72,
+   "boersenwertChfMrd": 19.74,
    "boersenwert": 2157605158912,
    "kurs": {
     "preis": 5580.0,
@@ -2478,11 +2114,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 22.0,
+     "bewertung": 21.0,
      "qualitaet": 4.0,
      "wachstum": 76.0,
      "bilanz": 10.0,
-     "momentum": 58.0,
+     "momentum": 59.0,
      "analysten": 26.0
     },
     "total": 30,
@@ -2531,7 +2167,7 @@
    "website": "https://www.axis.bank.in",
    "beschreibungEn": "Axis Bank Limited provides various financial products and services in India and internationally. The company operates through four segments: Treasury, Retail Banking, Corporate/Wholesale Banking, and Other Banking Business. It provides fixed, recurring, and safe deposits; and saving, salary, current, safe custody, pension disbursement, and demat and trading accounts. The company also offers home, personal, car, two-w…",
    "ch": false,
-   "boersenwertChfMrd": 41.4,
+   "boersenwertChfMrd": 41.45,
    "boersenwert": 4530083201024,
    "kurs": {
     "preis": 1454.0,
@@ -2595,7 +2231,7 @@
      "bewertung": 80.0,
      "qualitaet": 82.0,
      "wachstum": 71.0,
-     "momentum": 60.0,
+     "momentum": 61.0,
      "analysten": 48.0
     },
     "total": 70,
@@ -2645,63 +2281,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129431352370208875",
-      "datum": "2026-12-06",
-      "autor": "hedgetraderr",
-      "verifiziert": false,
-      "follower": 1602,
-      "likes": 6,
-      "text": "Banks rally, Bajaj Finance slips 📉📈\n\nDec 4 split the financials:\n🟢 Axis Bank +2.52%\n🟢 Kotak +2.44%\n🔴 Bajaj Finance −2.8%\n\nBajaj Finance's problems go beyond the rate hike:\n🔹 Q2 profit rose 29%, but gold-loan stress and margin worries are weighing on the stock\n🔹 It has",
-      "url": "https://x.com/hedgetraderr/status/2129431352370208875",
-      "src": "X"
-     },
-     {
-      "id": "2129112704438997331",
-      "datum": "2026-12-05",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 17,
-      "text": "15 BANKING STOCKS TO TRACK 🏦📊\n\n1. HDFC Bank\n2. ICICI Bank\n3. SBI\n4. Axis Bank\n5. Kotak Mahindra Bank\n6. Bank of Baroda\n7. Canara Bank\n8. Union Bank\n9. Indian Bank\n10. PNB\n11. IDFC First Bank\n12. Federal Bank\n13. AU Small Finance Bank\n14. Ujjivan Small Finance Bank\n15. City",
-      "url": "https://x.com/BREAKOUTSWING/status/2129112704438997331",
-      "src": "X"
-     },
-     {
-      "id": "2127663314670862783",
-      "datum": "2026-12-01",
-      "autor": "business_today",
-      "verifiziert": false,
-      "follower": 1157215,
-      "likes": 0,
-      "text": "#MarketToday |  Axis Bank shares: Highest, lowest targets after analyst meet; key re-rating trigger https://t.co/kuNzwnCdsh",
-      "url": "https://x.com/business_today/status/2127663314670862783",
-      "src": "X"
-     },
-     {
-      "id": "2127621989334757491",
-      "datum": "2026-12-01",
-      "autor": "puba1983",
-      "verifiziert": false,
-      "follower": 5603,
-      "likes": 8,
-      "text": "Axis Bank: Analyst Day Takeaways | Brokerages Remain Constructive 📊\n\n• JPMorgan: OW | TP ₹1,620\n• CLSA: O-P | TP ₹1,550\n• HSBC: Buy | TP ₹1,620\n• Bernstein: O-P | TP ₹1,600\n• IIFL Capital: Buy | TP ₹1,790\n\nAxis Bank's medium-term growth and profitability ambitions https://t.co/imnVVh5kgk",
-      "url": "https://x.com/puba1983/status/2127621989334757491",
-      "src": "X"
-     },
-     {
-      "id": "2127787138146345249",
-      "datum": "2026-12-01",
-      "autor": "myAlerts_in",
-      "verifiziert": false,
-      "follower": 8626,
-      "likes": 0,
-      "text": "#AXISBANK\n📢 Axis Bank Allots 502,694 Equity Shares Under ESOP and RSU Schemes\n\n📌 Update: Axis Bank has allotted 502,694 equity shares of face value Rs. 2 each on 1st Dec'26 following the exercise of stock options and units under its ESOP and RSU scheme. Consequently, the bank's",
-      "url": "https://x.com/myAlerts_in/status/2127787138146345249",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -2754,7 +2334,7 @@
    "website": "https://www.titancompany.in",
    "beschreibungEn": "Titan Company Limited, together with its subsidiaries, manufactures and sells watches, jewelry, eyewear, fragrances, women's bags, and other accessories and products in India and internationally. The company operates through four segments: Watches and Wearables, Jewellery, Eyecare, and Others. The company designs, manufactures, and retails watches and wearables under the Nebula, Titan, Titan Clock, Zoop, Titan Octane…",
    "ch": false,
-   "boersenwertChfMrd": 37.86,
+   "boersenwertChfMrd": 37.9,
    "boersenwert": 4142328709120,
    "kurs": {
     "preis": 4668.4,
@@ -2819,7 +2399,7 @@
      "qualitaet": 79.0,
      "wachstum": 49.0,
      "bilanz": 12.0,
-     "momentum": 72.0,
+     "momentum": 73.0,
      "analysten": 54.0
     },
     "total": 44,
@@ -2870,6 +2450,26 @@
      },
      {
       "typ": "medien",
+      "titel": "Titan International Appoints Klaus G. Hoehn to Board of Directors",
+      "quelle": "PR Newswire",
+      "datum": "2026-11-30",
+      "url": "https://finance.yahoo.com/small-business/articles/titan-international-appoints-klaus-g-211500300.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "TITAN INTERNATIONAL, INC. TO PARTICIPATE IN DECEMBER INVESTOR CONFERENCES",
+      "quelle": "PR Newswire",
+      "datum": "2026-11-24",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/titan-international-inc-participate-december-211500609.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Titan Machinery Inc. Q3 Sales Decline",
       "quelle": "finanzen.ch",
       "datum": "2026-11-24",
@@ -2897,51 +2497,9 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Titan America (TTAM) Stock Fair Value Moves Lower After Analysts Cut Growth Views",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-11-13",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/titan-america-ttam-stock-fair-060955863.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Titan Mining Reports 146% Growth in Nine-Month Adjusted EBITDA to $19.8 Million and Advances U.S. Critical Minerals Strategy",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-11-12",
-      "url": "https://finance.yahoo.com/markets/commodities/articles/titan-mining-reports-146-growth-110000939.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
      }
     ],
     "x": [
-     {
-      "id": "2129470902693753234",
-      "datum": "2026-12-06",
-      "autor": "SouvikG1982",
-      "verifiziert": false,
-      "follower": 1875,
-      "likes": 18,
-      "text": "86.2% in mid &amp; small caps. \n\n9 complete stock exits in a single month (including Titan &amp; Bajaj Auto).\n\nOnly 13.1% in large caps.\n\nMost flexi-cap funds buy the same 30–40 mega-caps and sit on them for years.\n\nDeepak Shenoy built Capitalmind on one core rule: \"Respond, Don't",
-      "url": "https://x.com/SouvikG1982/status/2129470902693753234",
-      "src": "X"
-     },
-     {
-      "id": "2129425742593397116",
-      "datum": "2026-12-06",
-      "autor": "BigInvestorLens",
-      "verifiziert": false,
-      "follower": 98,
-      "likes": 6,
-      "text": "Super High Future Growth Stock based on Current Earnings,  Annual Earnings, New Highs, Shares Outstanding,  Leading Stocks, Institutional Ownership, Market Conditions having all  MultiBagger Qualities worth Studying. \n\nPoonawalla Fin\nPG Electroplast\nDhampur Sugar\nAvadh Sugar\nGHCL Textiles\nU P Hotels\nAditya Infotech\nFSN E-Commerce\nUttam Sug.Mills\nU. Y. Fincorp\nKopran\nKross Ltd\nEngineers India\nKrish…",
-      "url": "https://x.com/BigInvestorLens/status/2129425742593397116",
-      "src": "X"
-     },
      {
       "id": "2129455540078047674",
       "datum": "2026-12-06",
@@ -3050,7 +2608,7 @@
    "website": "https://www.mahindra.com",
    "beschreibungEn": "Mahindra & Mahindra Limited provides mobility products and farm solutions in India and internationally. It operates through Automotive; Farm Equipment; Auto Investments; Farm Investments; and Investments in Industrial Businesses and Consumer Services segments. The Automotive segment provides automobiles, two wheelers, spares, construction equipment and related services. The Farm Equipment segment sells tractors, impl…",
    "ch": false,
-   "boersenwertChfMrd": 36.99,
+   "boersenwertChfMrd": 37.03,
    "boersenwert": 4046568816640,
    "kurs": {
     "preis": 3370.0,
@@ -3116,7 +2674,7 @@
      "wachstum": 76.0,
      "bilanz": 31.0,
      "momentum": 32.0,
-     "analysten": 60.0
+     "analysten": 59.0
     },
     "total": 49,
     "src": "CALC",
@@ -3215,19 +2773,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129136452441420016",
-      "datum": "2026-12-05",
-      "autor": "gmigmt_",
-      "verifiziert": false,
-      "follower": 1314,
-      "likes": 3,
-      "text": "𝐖𝐡𝐚𝐭 𝐀𝐫𝐞 𝐌𝐮𝐭𝐮𝐚𝐥 𝐅𝐮𝐧𝐝𝐬 𝐁𝐮𝐲𝐢𝐧𝐠? 🚀\n\nTop 10 Large-Cap Stocks Bought by Mutual Funds in October!\n\nStock | Worth of Shares Bought\n\n🟢 ITC – ₹7,011 Cr\n🟢 BSE – ₹1,842 Cr\n🟢 Samvardhana Motherson – ₹1,714 Cr\n🟢 Divi’s Laboratories – ₹1,516 Cr\n🟢 Mahindra & Mahindra – ₹1,429 Cr\n🟢 HDFC Bank – ₹1,295 Cr\n🟢 Reliance Industries – ₹1,261 Cr\n🟢 Billionbrains Garage Ventures (Groww) – ₹1,068 Cr\n🟢 Shriram Finance – ₹908 …",
-      "url": "https://x.com/gmigmt_/status/2129136452441420016",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3246,7 +2792,7 @@
    "website": "https://www.dmartindia.com",
    "beschreibungEn": "Avenue Supermarts Limited engages in the business of organized retail and operation of supermarkets under the D-Mart brand name in India. The company offers food products, such as groceries, staples, processed food products, dairy, frozen products, beverages and confectionery products, and fruits and vegetables; non-food products, including home care and personal care products, toiletries, and other over the counter …",
    "ch": false,
-   "boersenwertChfMrd": 20.94,
+   "boersenwertChfMrd": 20.96,
    "boersenwert": 2290995429376,
    "kurs": {
     "preis": 3512.0,
@@ -3312,9 +2858,9 @@
      "wachstum": 65.0,
      "bilanz": 56.0,
      "momentum": 31.0,
-     "analysten": 19.0
+     "analysten": 18.0
     },
-    "total": 29,
+    "total": 28,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3323,7 +2869,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 29,
+    "score": 28,
     "text": "Stärken: Umsatz wächst stark (+17.8 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 52.7 vs. Median 21.8). Analysten-Konsens laut Yahoo: «Halten» (32 Meinungen, Kursziel-Mittel +10.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -3341,52 +2887,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129796402343706674",
-      "datum": "2026-12-07",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 4,
-      "text": "🚨 15 STOCKS WHERE PROMOTERS HOLD MORE THAN 65% 📊🔥\n\n1. TCS – 71.8%\n2. LIC – 90.0%\n3. Adani Ports – 66.0%\n4. Adani Power – 75.0%\n5. Hindustan Aeronautics (HAL) – 71.6%\n6. Adani Enterprises – 72.0%\n7. Avenue Supermarts (DMart) – 74.5%\n8. DLF – 74.1%\n9. Wipro – 72.6%\n10. Solar",
-      "url": "https://x.com/BREAKOUTSWING/status/2129796402343706674",
-      "src": "X"
-     },
-     {
-      "id": "2129566330764546074",
-      "datum": "2026-12-06",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 9,
-      "text": "🚨 RADHAKISHAN DAMANI'S STOCK PORTFOLIO 📊\n\n1. Avenue Supermarts (DMart)\n2. VST Industries\n3. Sundaram Finance\n4. 3M India\n5. United Breweries\n6. Blue Dart Express\n7. Bhagiradha Chemicals\n8. Advani Hotels\n9. BF Utilities\n10. Horizon Industrial Parks\n\n#RadhakishanDamani",
-      "url": "https://x.com/BREAKOUTSWING/status/2129566330764546074",
-      "src": "X"
-     },
-     {
-      "id": "2128098463309283331",
-      "datum": "2026-12-02",
-      "autor": "myAlerts_in",
-      "verifiziert": false,
-      "follower": 8626,
-      "likes": 0,
-      "text": "#DMART\n📢 Avenue Supermarts Allots 22,815 Equity Shares Under ESOP Scheme 2023\n\n📌 Update: Avenue Supermarts Limited announced that its Nomination and Remuneration Committee approved the allotment of 22,815 equity shares of face value Rs. 10 each on 2nd Dec'26. The allotment was",
-      "url": "https://x.com/myAlerts_in/status/2128098463309283331",
-      "src": "X"
-     },
-     {
-      "id": "2127666507815465434",
-      "datum": "2026-12-01",
-      "autor": "TradesByAnand",
-      "verifiziert": false,
-      "follower": 2844,
-      "likes": 1,
-      "text": "You can buy ONLY ONE retail stock for the next 3 years. Which one are you picking?\n\n1️⃣ Trent\n2️⃣ Avenue Supermarts (DMart)\n3️⃣ Nykaa\n4️⃣ Vishal Mega Mart\n5️⃣ Vedant Fashions\n6️⃣ Arvind\n\nYour pick? 👇\n\n#TechnicalAnalysis #optionbuying #intraday #PriceAction",
-      "url": "https://x.com/TradesByAnand/status/2127666507815465434",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -3472,7 +2973,7 @@
    "website": "https://www.asianpaints.com",
    "beschreibungEn": "Asian Paints Limited, together with its subsidiaries, engages in the manufacture, distribution, and sale of paints, coatings, and products related to home decoration and bath fittings, kitchen, and wardrobe in India, Asia, the Middle East, Africa, and the South Pacific region. The company offers wall coverings, waterproofing products, adhesives; and bath fittings and sanitaryware, modular kitchens and wardrobes, fabr…",
    "ch": false,
-   "boersenwertChfMrd": 22.37,
+   "boersenwertChfMrd": 22.39,
    "boersenwert": 2446960099328,
    "kurs": {
     "preis": 2553.0,
@@ -3538,9 +3039,9 @@
      "wachstum": 64.0,
      "bilanz": 73.0,
      "momentum": 28.0,
-     "analysten": 28.0
+     "analysten": 27.0
     },
-    "total": 39,
+    "total": 38,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3549,7 +3050,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 39,
+    "score": 38,
     "text": "Stärken: Umsatz wächst stark (+16.9 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 42.2 vs. Median 21.8). Analysten-Konsens laut Yahoo: «Kaufen» (34 Meinungen, Kursziel-Mittel +8.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -3567,30 +3068,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129425742593397116",
-      "datum": "2026-12-06",
-      "autor": "BigInvestorLens",
-      "verifiziert": false,
-      "follower": 98,
-      "likes": 6,
-      "text": "Super High Future Growth Stock based on Current Earnings,  Annual Earnings, New Highs, Shares Outstanding,  Leading Stocks, Institutional Ownership, Market Conditions having all  MultiBagger Qualities worth Studying. \n\nPoonawalla Fin\nPG Electroplast\nDhampur Sugar\nAvadh Sugar\nGHCL Textiles\nU P Hotels\nAditya Infotech\nFSN E-Commerce\nUttam Sug.Mills\nU. Y. Fincorp\nKopran\nKross Ltd\nEngineers India\nKrish…",
-      "url": "https://x.com/BigInvestorLens/status/2129425742593397116",
-      "src": "X"
-     },
-     {
-      "id": "2129146263375618060",
-      "datum": "2026-12-05",
-      "autor": "sunilgurjar01",
-      "verifiziert": false,
-      "follower": 301232,
-      "likes": 12,
-      "text": "🚨 EVERY GREAT BUSINESS HAS A HIDDEN RISK — DO YOU KNOW IT?\n\n1.Paytm — UPI regulation and monetisation rules directly affect payment economics.\n\n2.IndiGo — Fuel prices and rupee weakness directly affect operating costs.\n\n3.Asian Paints — Crude-linked raw-material costs directly",
-      "url": "https://x.com/sunilgurjar01/status/2129146263375618060",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3609,21 +3087,21 @@
    "website": "https://www.makemytrip.com",
    "beschreibungEn": "MakeMyTrip Limited, together with its subsidiaries, operates as a travel service provider in India, the United States, Singapore, Malaysia, Thailand, the United Arab Emirates, Peru, Colombia, Vietnam, Saudi Arabia, Cambodia, and Indonesia. The company operates through three segments: Air Ticketing, Hotels, and Packages and Bus Ticketing. Its products and services include air tickets, hotels and alternative accommodat…",
    "ch": false,
-   "boersenwertChfMrd": 4.21,
-   "boersenwert": 4933847552,
+   "boersenwertChfMrd": 4.2,
+   "boersenwert": 4929144320,
    "kurs": {
-    "preis": 52.455,
+    "preis": 52.405,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 2.7,
-    "r1j": -24.9,
-    "r5j": 82.8,
+    "r1m": 2.6,
+    "r1j": -25.0,
+    "r5j": 82.7,
     "hoch52": 86.94,
     "tief52": 32.67,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 194.3,
+    "kgv": 194.1,
     "kgvForward": 21.8,
     "umsatzWachstum": 2.5,
     "umsatzCagr3j": 20.7,
@@ -3659,8 +3137,8 @@
     "kurszielMittel": 67.7,
     "kurszielHoch": 80.0,
     "kurszielTief": 55.0,
-    "potenzial": 29.1,
-    "potenzialBasisKurs": 52.455,
+    "potenzial": 29.2,
+    "potenzialBasisKurs": 52.405,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3689,7 +3167,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 35.0,
+     "bewertung": 34.0,
      "qualitaet": 46.0,
      "wachstum": 23.0,
      "bilanz": 12.0,
@@ -3706,7 +3184,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 30,
-    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.7). Analysten-Konsens laut Yahoo: «kein Konsens» (10 Meinungen, Kursziel-Mittel +29.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.7); starker Kursrückgang (-25.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (10 Meinungen, Kursziel-Mittel +29.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3853,7 +3331,7 @@
    "website": "https://www.itcportal.com",
    "beschreibungEn": "ITC Limited engages in the fast-moving consumer goods, paperboards, paper and packaging, and agri businesses in India and internationally. The company offers cigarettes and cigars; foods, including staples, spices, biscuits, confectionery and gums, snacks, noodles and pasta, beverages, dairy products, ready-to-eat meals, chocolates, coffee, and frozen foods; personal care products; education and stationery, such as b…",
    "ch": false,
-   "boersenwertChfMrd": 34.88,
+   "boersenwertChfMrd": 34.92,
    "boersenwert": 3816206630912,
    "kurs": {
     "preis": 304.5,
@@ -3914,14 +3392,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 50.0,
+     "bewertung": 48.0,
      "qualitaet": 80.0,
      "wachstum": 27.0,
      "bilanz": 84.0,
      "momentum": 17.0,
-     "analysten": 26.0
+     "analysten": 25.0
     },
-    "total": 48,
+    "total": 47,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3931,7 +3409,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 48,
+    "score": 47,
     "text": "Stärken: hohe operative Marge (29.6 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (33 Meinungen, Kursziel-Mittel +5.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -3998,7 +3476,7 @@
    "website": "https://www.infosys.com",
    "beschreibungEn": "Infosys Limited provides consulting, technology, outsourcing, and digital services worldwide. The company offers insight services, such as applied and generative AI, sustainability services, and Infosys Topaz, an AI-first set of services, solutions, and platforms; blockchain, Internet of Things, and engineering services; cybersecurity and quality engineering services; and enterprise agile DevOps, API economy and micr…",
    "ch": false,
-   "boersenwertChfMrd": 45.24,
+   "boersenwertChfMrd": 45.29,
    "boersenwert": 4949501542400,
    "kurs": {
     "preis": 1221.9,
@@ -4164,19 +3642,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129565281844629850",
-      "datum": "2026-12-06",
-      "autor": "IndiaBizTakes",
-      "verifiziert": false,
-      "follower": 54,
-      "likes": 1,
-      "text": "🚨 When did India's biggest companies enter the stock market?\n\nSome of these household names have been listed for decades, while others went public only recently.\n\nHere are 10 major Indian companies and their IPO years:\n\nReliance Industries – 1977\nInfosys – 1993\nHDFC Bank – 1995",
-      "url": "https://x.com/IndiaBizTakes/status/2129565281844629850",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -4262,7 +3728,7 @@
    "website": "https://trentlimited.com",
    "beschreibungEn": "Trent Limited engages in the retailing and trading of apparels, footwear, accessories, food, grocery, and non-food products in India. The company provides apparel, footwear, and accessories for men, women, and children, as well as furnishings, decor, and a range of home accessories under the Westside brand; apparels and footwear for men, women, and children under the Zudio brand; apparel, footwear, innerwear, beauty,…",
    "ch": false,
-   "boersenwertChfMrd": 16.19,
+   "boersenwertChfMrd": 16.2,
    "boersenwert": 1770917855232,
    "kurs": {
     "preis": 3321.1,
@@ -4327,8 +3793,8 @@
      "qualitaet": 59.0,
      "wachstum": 72.0,
      "bilanz": 62.0,
-     "momentum": 20.0,
-     "analysten": 26.0
+     "momentum": 21.0,
+     "analysten": 25.0
     },
     "total": 37,
     "src": "CALC",
@@ -4428,63 +3894,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129441483069792439",
-      "datum": "2026-12-06",
-      "autor": "Technicalchart1",
-      "verifiziert": false,
-      "follower": 70504,
-      "likes": 6,
-      "text": "Top 10 stocks to watch for the next 5 years! 🚀\n\nIf you're investing with a 5-year horizon, these are 10 Indian companies worth keeping on your radar:\n\n1. Reliance Industries\n2. ICICI Bank\n3. Larsen &amp; Toubro\n4. Bharti Airtel\n5. Trent\n6. HAL\n7. BEL\n8. Persistent Systems\n9. Sun",
-      "url": "https://x.com/Technicalchart1/status/2129441483069792439",
-      "src": "X"
-     },
-     {
-      "id": "2129425742593397116",
-      "datum": "2026-12-06",
-      "autor": "BigInvestorLens",
-      "verifiziert": false,
-      "follower": 98,
-      "likes": 6,
-      "text": "Super High Future Growth Stock based on Current Earnings,  Annual Earnings, New Highs, Shares Outstanding,  Leading Stocks, Institutional Ownership, Market Conditions having all  MultiBagger Qualities worth Studying. \n\nPoonawalla Fin\nPG Electroplast\nDhampur Sugar\nAvadh Sugar\nGHCL Textiles\nU P Hotels\nAditya Infotech\nFSN E-Commerce\nUttam Sug.Mills\nU. Y. Fincorp\nKopran\nKross Ltd\nEngineers India\nKrish…",
-      "url": "https://x.com/BigInvestorLens/status/2129425742593397116",
-      "src": "X"
-     },
-     {
-      "id": "2129505384809590929",
-      "datum": "2026-12-06",
-      "autor": "TRADERapoorv",
-      "verifiziert": false,
-      "follower": 270,
-      "likes": 1,
-      "text": "9 STOCKS SEEING STEADY INSTITUTIONAL (FII + DII) INTEREST 🏦\n\n1. ICICI Bank\n2. Bharti Airtel\n3. Sun Pharmaceutical\n4. Mahindra &amp; Mahindra\n5. Trent\n6. Bharat Electronics (BEL)\n7. Coforge\n8. Max Healthcare\n9. Dixon Technologies\n\nSmart money leaves footprints before big moves. Which",
-      "url": "https://x.com/TRADERapoorv/status/2129505384809590929",
-      "src": "X"
-     },
-     {
-      "id": "2129471916616597756",
-      "datum": "2026-12-06",
-      "autor": "TRADERapoorv",
-      "verifiziert": false,
-      "follower": 270,
-      "likes": 1,
-      "text": "9 STOCKS SEEING STEADY INSTITUTIONAL (FII + DII) INTEREST 🏦\n\n1. ICICI Bank\n2. Bharti Airtel\n3. Sun Pharmaceutical\n4. Mahindra &amp; Mahindra\n5. Trent\n6. Bharat Electronics (BEL)\n7. Coforge\n8. Max Healthcare\n9. Dixon Technologies\n\nSmart money leaves footprints before big moves. Which",
-      "url": "https://x.com/TRADERapoorv/status/2129471916616597756",
-      "src": "X"
-     },
-     {
-      "id": "2127666507815465434",
-      "datum": "2026-12-01",
-      "autor": "TradesByAnand",
-      "verifiziert": false,
-      "follower": 2844,
-      "likes": 1,
-      "text": "You can buy ONLY ONE retail stock for the next 3 years. Which one are you picking?\n\n1️⃣ Trent\n2️⃣ Avenue Supermarts (DMart)\n3️⃣ Nykaa\n4️⃣ Vishal Mega Mart\n5️⃣ Vedant Fashions\n6️⃣ Arvind\n\nYour pick? 👇\n\n#TechnicalAnalysis #optionbuying #intraday #PriceAction",
-      "url": "https://x.com/TradesByAnand/status/2127666507815465434",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -4515,7 +3925,7 @@
    "website": "https://www.marutisuzuki.com",
    "beschreibungEn": "Maruti Suzuki India Limited manufactures and sells motor vehicles, parts, and accessories in India. The company offers passenger and commercial vehicles, including hatchbacks, sedans, SUVs, MPVs, and vans, as well as light commercial vehicles. It is also involved in the facilitation of pre-owned car sales, fleet management, and car financing activities. In addition, the company offers driving school, insurance, acces…",
    "ch": false,
-   "boersenwertChfMrd": 39.06,
+   "boersenwertChfMrd": 39.1,
    "boersenwert": 4273045241856,
    "kurs": {
     "preis": 13591.0,
@@ -4581,9 +3991,9 @@
      "wachstum": 77.0,
      "bilanz": 75.0,
      "momentum": 24.0,
-     "analysten": 38.0
+     "analysten": 37.0
     },
-    "total": 41,
+    "total": 40,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -4593,7 +4003,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 41,
+    "score": 40,
     "text": "Stärken: Umsatz wächst stark (+26.0 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Stark kaufen» (38 Meinungen, Kursziel-Mittel +7.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -4611,19 +4021,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128116307967214006",
-      "datum": "2026-12-02",
-      "autor": "Darshanj101",
-      "verifiziert": false,
-      "follower": 26273,
-      "likes": 42,
-      "text": "KEY INSIDER &amp; BULK DEALS 02-12-26\n\nMARUTI SUZUKI INDIA LIMITED (#MARUTI): The promoter / promoter group sold 63,06,431 shares (Open Market).\n\nONE 97 COMMUNICATIONS LTD (#PAYTM): 2,53,53,102 shares sold by Resilient Asset Management B V at ~1761.60; 30,89,000 shares bought by",
-      "url": "https://x.com/Darshanj101/status/2128116307967214006",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -4642,10 +4040,10 @@
    "website": "https://www.grab.com/sg",
    "beschreibungEn": "Grab Holdings Limited operates the Grab superapp in Cambodia, Indonesia, Malaysia, Myanmar, the Philippines, Singapore, Thailand, and Vietnam. The company offers delivery services on its platform, such as GrabFood, a food ordering and delivery booking service; Dine-Out for table reservations; GrabMart, a goods ordering and delivery booking service; GrabAds, an online advertising solution; GrabExpress, a package deliv…",
    "ch": false,
-   "boersenwertChfMrd": 9.49,
-   "boersenwert": 11128798208,
+   "boersenwertChfMrd": 9.48,
+   "boersenwert": 11121935360,
    "kurs": {
-    "preis": 2.7567,
+    "preis": 2.755,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": -19.2,
@@ -4657,7 +4055,7 @@
    },
    "fundamental": {
     "kgv": 27.6,
-    "kgvForward": 17.6,
+    "kgvForward": 17.5,
     "umsatzWachstum": 27.4,
     "umsatzCagr3j": 33.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4692,8 +4090,8 @@
     "kurszielMittel": 5.36,
     "kurszielHoch": 6.5,
     "kurszielTief": 4.0,
-    "potenzial": 94.5,
-    "potenzialBasisKurs": 2.7567,
+    "potenzial": 94.7,
+    "potenzialBasisKurs": 2.755,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4749,7 +4147,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 59,
-    "text": "Stärken: Umsatz wächst stark (+27.4 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-46.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (22 Meinungen, Kursziel-Mittel +94.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Umsatz wächst stark (+27.4 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-46.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (22 Meinungen, Kursziel-Mittel +94.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4797,16 +4195,6 @@
      },
      {
       "typ": "medien",
-      "titel": "Handelt es sich hier um das verschollene Grab von Alexander dem Grossen?",
-      "quelle": "GMX",
-      "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNEExQ3pGZTd6Q2FnYnlGSzgxeC1qdWI5c2VOcGp1cWMzUmlBd1p5NEFwUVJvbE1tbmNTcXRQaW4ycUpIQVhSUFFManN1VmFCbThhM0xjZnRWQ2Z3OXpwM3RHcjZnNDhXLVFDZGpNNjFhUkkxZFA4YjlhWFVFMjdhODlrS0xWXzBjcEJpaHJHUDJPZWNxUURZOUJsOUZ4SUp5?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Can Grab (GRAB) Turn Its Lending Expansion Into Lasting Profits?",
       "quelle": "Insider Monkey",
       "datum": "2026-12-04",
@@ -4831,6 +4219,16 @@
       "quelle": "Zacks",
       "datum": "2026-11-30",
       "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-uber-124200140.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Top Penny Stocks To Watch In November 2026",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-30",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/top-penny-stocks-watch-november-100921338.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -4978,21 +4376,21 @@
    "website": "https://www.sea.com",
    "beschreibungEn": "Sea Limited, through its subsidiaries, operates as a technology company in Southeast Asia, Latin America, the rest of Asia, and internationally. The company operates through E-commerce, Digital Financial Services, and Digital Entertainment segments. It offers Garena, a digital entertainment platform for users to access mobile and PC online games, as well as promotes eSports operations and develops games. The company …",
    "ch": false,
-   "boersenwertChfMrd": 36.96,
-   "boersenwert": 43357782016,
+   "boersenwertChfMrd": 36.93,
+   "boersenwert": 43308781568,
    "kurs": {
-    "preis": 70.79,
+    "preis": 70.71,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -6.5,
-    "r1j": -44.8,
-    "r5j": -70.2,
+    "r1m": -6.6,
+    "r1j": -44.9,
+    "r5j": -70.3,
     "hoch52": 148.26,
     "tief52": 62.39,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 25.5,
+    "kgv": 25.4,
     "kgvForward": 15.0,
     "umsatzWachstum": 43.4,
     "umsatzCagr3j": 22.6,
@@ -5028,8 +4426,8 @@
     "kurszielMittel": 130.0,
     "kurszielHoch": 170.0,
     "kurszielTief": 70.0,
-    "potenzial": 83.6,
-    "potenzialBasisKurs": 70.79,
+    "potenzial": 83.9,
+    "potenzialBasisKurs": 70.71,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5121,7 +4519,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 65,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.0 vs. Median 21.8); Umsatz wächst stark (+43.4 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-44.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (28 Meinungen, Kursziel-Mittel +83.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.0 vs. Median 21.8); Umsatz wächst stark (+43.4 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-44.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (28 Meinungen, Kursziel-Mittel +83.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5416,9 +4814,9 @@
      "wachstum": 24.0,
      "bilanz": 57.0,
      "momentum": 8.0,
-     "analysten": 75.0
+     "analysten": 73.0
     },
-    "total": 61,
+    "total": 60,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5428,7 +4826,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 61,
+    "score": 60,
     "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.0 vs. Median 21.8). Schwächen: starker Kursrückgang (-42.7 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (24 Meinungen, Kursziel-Mittel +41.7 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -5527,10 +4925,10 @@
      "bewertung": 80.0,
      "qualitaet": 93.0,
      "wachstum": 42.0,
-     "momentum": 14.0,
-     "analysten": 59.0
+     "momentum": 15.0,
+     "analysten": 58.0
     },
-    "total": 65,
+    "total": 64,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5540,7 +4938,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 65,
+    "score": 64,
     "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.5 vs. Median 21.8); hohe operative Marge (65.8 %). Schwächen: starker Kursrückgang (-27.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (25 Meinungen, Kursziel-Mittel +19.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -5787,7 +5185,7 @@
      {
       "typ": "medien",
       "titel": "DKSH-Aktie im Fokus: Marktexpansionsdienstleister vertreibt Motic-Mikroskope in Thailand",
-      "quelle": "finanzen.ch",
+      "quelle": "Finanzen.ch",
       "datum": "2026-12-01",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPamhqMWVKLTVFVkJGdlo5TDhUQ05wMFlVUWlid0RLaDYtMVFUb0FGTDJmQUlBakU2Y3dPbzdVMkIxLVZ6UFZleXZjUDhEdmppR0JPanVPUjVpWkxZOEJrU3VWcUpBcUU3QzZtVUFteWFienA0MEc0WW56Y3BqNmwyTXB4d1JhUFRrYzN2WDZxRjB5dDFGYzlQODY0ZUpNM2ZVci1pV0YyR3V2LUlhMGFodDQ0RzBRMEJEeGJJd1FtZVJ0SXF4bXoxUTA1Y29zMWRFS3hnVGpUdkk?oc=5",
       "src": "G_NW",
@@ -5807,7 +5205,7 @@
      {
       "typ": "medien",
       "titel": "DKSH-Aktie stabil: Rechte an Antibiotikamarke Rocephin von Roche übernommen",
-      "quelle": "Finanzen.ch",
+      "quelle": "finanzen.ch",
       "datum": "2026-10-28",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRVlvT2h6aHk2amFSOV9US1RGWUhIOFZ2ZWhaYnJtSG5WVHZnTHVwYVM2aXctMExLN0NrTmNBWWdJZFhWVG01d2Z6eE5ESFpna0oxTUczbDQwVFpOTjFDMEZHQ0U3RHJfY3BLTnlnRXNJUTVkM0F6Nm5pU1N1VE9YLUVVdkozSmllOHp5eTlnaXJPSFRxQWp0Yks2ZlZKYXlHUksxcFpQb2xJY2lKZndPbjRvUHJCNDV0elFfWWQwcmVZWnNjdjNXUQ?oc=5",
       "src": "G_NW",
@@ -5915,14 +5313,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 51.0,
+     "bewertung": 49.0,
      "qualitaet": 63.0,
      "wachstum": 11.0,
      "bilanz": 14.0,
-     "momentum": 57.0,
+     "momentum": 58.0,
      "analysten": 17.0
     },
-    "total": 38,
+    "total": 37,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5931,7 +5329,7 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 38,
+    "score": 37,
     "text": "Schwächen: Umsatz rückläufig (-2.5 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.5). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +1.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -6019,63 +5417,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129108547644313989",
-      "datum": "2026-12-05",
-      "autor": "TradeBrainsGrp",
-      "verifiziert": false,
-      "follower": 59643,
-      "likes": 4,
-      "text": "₹10,000 in Nestlé India in 2005. Then what?\n\nIt would have grown to around ₹4.06 lakh, excluding dividends.\nThe 2015 MAGGI crisis tested holders.\nAt about 60.5x earnings, can investors look away?\n\nRead the full article: https://t.co/Md6ljXgils https://t.co/iVQydkzqrI",
-      "url": "https://x.com/TradeBrainsGrp/status/2129108547644313989",
-      "src": "X"
-     },
-     {
-      "id": "2128582572754292821",
-      "datum": "2026-12-03",
-      "autor": "AktienmitFlow",
-      "verifiziert": false,
-      "follower": 3872,
-      "likes": 5,
-      "text": "Börsennotiertes Unternehmen in Frankfurt gesichtet! 👀📈\n\nAuch unterwegs habe ich als Anleger immer einen Blick für börsennotierte Unternehmen. Heute: Nestlé. 🇨🇭\n\nWie steht ihr zur Nestlé-Aktie $NESN?\n\nKaufkandidat, bereits im Depot oder bewusst kein Investment? https://t.co/ChEDVPBBZr",
-      "url": "https://x.com/AktienmitFlow/status/2128582572754292821",
-      "src": "X"
-     },
-     {
-      "id": "2128118167490728128",
-      "datum": "2026-12-02",
-      "autor": "FinanzKroko",
-      "verifiziert": false,
-      "follower": 29026,
-      "likes": 11,
-      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
-      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
-      "src": "X"
-     },
-     {
-      "id": "2128028215784423923",
-      "datum": "2026-12-02",
-      "autor": "cashInsider",
-      "verifiziert": false,
-      "follower": 14183,
-      "likes": 1,
-      "text": "Dividendenstarke Bankaktie: Londoner Analyst verliert die Geduld! Diese und weitere kursrelevante Informationen zum Schweizer Börsengeschehen, etwa zu #Nestlé, #ABB oder #SwissRe, finden Sie im brandaktuellen Insider Briefing unter: https://t.co/IREhyBoUK0",
-      "url": "https://x.com/cashInsider/status/2128028215784423923",
-      "src": "X"
-     },
-     {
-      "id": "2128072178184638552",
-      "datum": "2026-12-02",
-      "autor": "Apex__Invest",
-      "verifiziert": false,
-      "follower": 2063,
-      "likes": 2,
-      "text": "RESEARCH INSIGHT #3 | NESTLÉ NIGERIA Q3 2026 🇳🇬\n\nNestlé Nigeria's earnings growth is not yet translating into stronger cash generation. Despite a 42.62% increase in net profit, operating cash flow declined 15.22% to ₦210.62bn, while free cash flow fell 17.22% to ₦148.08bn.",
-      "url": "https://x.com/Apex__Invest/status/2128072178184638552",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -6158,9 +5500,9 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 209.26,
-    "kurszielHoch": 257.54,
-    "kurszielTief": 141.43,
+    "kurszielMittel": 209.23,
+    "kurszielHoch": 257.51,
+    "kurszielTief": 141.41,
     "potenzial": 19.7,
     "potenzialBasisKurs": 174.85,
     "potenzialExtrem": false,
@@ -6176,7 +5518,7 @@
      "qualitaet": 62.0,
      "wachstum": 61.0,
      "bilanz": 78.0,
-     "momentum": 44.0,
+     "momentum": 45.0,
      "analysten": 56.0
     },
     "total": 54,
@@ -6305,11 +5647,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 55.0,
+     "bewertung": 54.0,
      "qualitaet": 22.0,
      "wachstum": 18.0,
      "bilanz": 25.0,
-     "momentum": 42.0,
+     "momentum": 43.0,
      "analysten": 29.0
     },
     "total": 33,
@@ -6370,16 +5712,6 @@
      },
      {
       "typ": "medien",
-      "titel": "Holcim Aktie News: Holcim am Mittag mit negativen Vorzeichen",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT3pmclBzSXE5d3pXdlRBUUdaWEQ2LVE2dk93eUxmcWp1V0FjajNIV0NnaFFSRzhSRXNVcGtTVlIzSWpOcGRPcEx4SjRjcE10eDRYUS1oVVlrbFJySVQ1dHVtS3Jwd1d6R2hoMzBKRHNZQkxwVk1ydGVZa1pudFoySWtuaFk0T3pmLThnSGMwMWRyYXBO?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Cementos Pacasmayo Announces Intention to Voluntarily Delist Its American Depositary Shares From the New York Stock Exchange",
       "quelle": "Business Wire",
       "datum": "2026-12-03",
@@ -6406,6 +5738,16 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/holcim-swx-holn-stock-looks-211803744.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SMI-Papier Holcim-Aktie: So viel Gewinn hätte ein Investment in Holcim von vor 10 Jahren eingefahren",
+      "quelle": "Finanzen.net",
+      "datum": "2026-11-10",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPTUhGWFRTaFZlRlI1cnFOTVUyMDk4ZGpyTHlWQmVReUx3T25CbG1ISFFkNTJTczdNTnZCSkkzUDdVNnJFci1KbGROdU1OUk12NHQzdGxPempsSXdmN01rYURLdGFOa1c3anVPQWFJRk5Zd2JnVEp0RE5LcmlzanNRZlRnN243Z2d0aXFMVExjOFRzdFJVRU9DY2o2SEZwSlpobXQ4ekZuNFZ3Nk9sUFIzWWdCMWVTMWpPYzJUWlJ1b3A3elM3eWNEVk5wZUNnQWZMbXduU2JIdW9Rd3B5cGh6dzR2ZXFNZw?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
@@ -6677,7 +6019,7 @@
      "qualitaet": 54.0,
      "wachstum": 35.0,
      "bilanz": 89.0,
-     "momentum": 47.0,
+     "momentum": 48.0,
      "analysten": 11.0
     },
     "total": 37,
@@ -6761,7 +6103,7 @@
       "titel": "Schindler Holding: JP Morgan stuft die Aktie von Übergewicht auf neutral zurück.",
       "quelle": "MarketScreener Schweiz",
       "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQWWcycnFySWFSeFl2cmxFUDJuakZ2SFYtTmN5Q0tHY1VONWhmMnJRZDNVamZTWGQ4bFNfcldpNUxCSmpxM2xzcFhSSF81d3NPbTZsWW1qWEdMVEw0RGR4MHhLaWh1RUc0MDQ4RWtnNEdYRGNGaGlNSVRQTnhIUGczUlMyT042Qk5lSnBjZzNqbTlhZ1NwaFVyYzFMUTczZHU5X3U5X3lFRWVEcTdWUFNhcmstWEl1OXZvRVNDV25Vazlfa0dwZFNCelp2SElrdVIwVDRsbUZaWTAzRm5fckc0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNTWo4OHFpZHRfaG1samlnaEdTWENYYkl3cHRROHNTaUtsOWFiclpaUWl6LWJteDYySkVVTGhva3VxbGxhbkt1ZHcyeGFVN1FKRHhYb2g5Wjd2ejVMMDFuLThYbWp2VWR1U0Rab1JLVFJCNHREWVV3ajlpazFrejd3bThreDA3M2pfNGRWZWQzc3FXUGIzX0drLUQxOV9TbnVKMy1ET2F2WERHdFQ5S1ZmUllVSlpoVV9zNWJXN1YzVVd5ckRBNUI0NWRXaUhsUmZadWc0S0kxQUpIb0lhU0ow?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -6884,7 +6226,7 @@
      "qualitaet": 40.0,
      "wachstum": 41.0,
      "bilanz": 22.0,
-     "momentum": 71.0,
+     "momentum": 73.0,
      "analysten": 28.0
     },
     "total": 37,
@@ -6984,63 +6326,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129851991472128402",
-      "datum": "2026-12-07",
-      "autor": "stockkscreener",
-      "verifiziert": false,
-      "follower": 11326,
-      "likes": 6,
-      "text": "🚀 15 AEROSPACE & AVIATION STOCKS TO TRACK IN INDIA!\n\n1. Azad Engineering\n2. Hindustan Aeronautics (HAL)\n3. Unimech Aerospace\n4. Bharat Forge\n5. Aequs\n6. Data Patterns\n7. Dynamatic Technologies\n8. Bharat Electronics (BEL)\n9. MTAR Technologies\n10. Sansera Engineering\n11. Paras Defence\n12. Bharat Dynamics (BDL)\n13. Sika Interplant Systems\n14. Astra Microwave Products\n15. Samvardhana Motherson\n\n📌 A pr…",
-      "url": "https://x.com/stockkscreener/status/2129851991472128402",
-      "src": "X"
-     },
-     {
-      "id": "2129482859132178762",
-      "datum": "2026-12-06",
-      "autor": "11th_April__",
-      "verifiziert": false,
-      "follower": 6605,
-      "likes": 70,
-      "text": "Sika mp3 dede ooo\nYou di3 go and put your 20-30k on same stock next year\nYou go cry pass new born baby 😂😂 https://t.co/IV06z4P7Yj",
-      "url": "https://x.com/11th_April__/status/2129482859132178762",
-      "src": "X"
-     },
-     {
-      "id": "2129565821412467155",
-      "datum": "2026-12-06",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 22,
-      "text": "15 AEROSPACE & AVIATION R ELATED STOCKS ✈️\n\n1. HAL\n2. Bharat Forge\n3. MTAR Technologies\n4. Azad Engineering\n5. Data Patterns\n6. Paras Defence\n7. Astra Microwave\n8. Dynamatic Technologies\n9. Unimech Aerospace\n10. Aequs\n11. BEL\n12. BDL\n13. Sika Interplant Systems\n14. Sansera Engineering\n15. Samvardhana Motherson\n\nWhich aerospace stock has the strongest growth potential?\n\n#Aerospace #DefenceStocks #S…",
-      "url": "https://x.com/BREAKOUTSWING/status/2129565821412467155",
-      "src": "X"
-     },
-     {
-      "id": "2129095287197384727",
-      "datum": "2026-12-05",
-      "autor": "utvghana",
-      "verifiziert": false,
-      "follower": 1496337,
-      "likes": 1281,
-      "text": "The moment King Paluta shares the stage with KiDi at the Crazy World Concert for a thrilling performance of their hit song “Sika,” sending fans into excitement.\n\n#UTVGhana https://t.co/2Mh3jIVlnW",
-      "url": "https://x.com/utvghana/status/2129095287197384727",
-      "src": "X"
-     },
-     {
-      "id": "2128695438564061442",
-      "datum": "2026-12-04",
-      "autor": "NiftyBhaskar",
-      "verifiziert": false,
-      "follower": 6174,
-      "likes": 30,
-      "text": "🇮🇳 TOP 15 SMALL & MICRO-CAP DEFENCE STOCKS\n\nIndia's defence manufacturing sector is expanding rapidly. Keep these companies on your radar! 🚀\n\n✅ Paras Defence – ₹11,528 Cr\n✅ Unimech Aerospace – ₹9,722 Cr\n✅ Tonbo Imaging – ₹8,641 Cr\n✅ MIDHANI – ₹7,368 Cr\n✅ Cyient DLM – ₹6,955 Cr\n✅ Centum Electronics – ₹6,333 Cr\n✅ Rossell Techsys – ₹6,295 Cr\n✅ ideaForge – ₹4,399 Cr\n✅ Avantel – ₹4,264 Cr\n✅ Jaykay Ente…",
-      "url": "https://x.com/NiftyBhaskar/status/2128695438564061442",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -7490,14 +6776,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 40.0,
+     "bewertung": 39.0,
      "qualitaet": 17.0,
      "wachstum": 2.0,
      "bilanz": 16.0,
      "momentum": 51.0,
-     "analysten": 2.0
+     "analysten": 1.0
     },
-    "total": 21,
+    "total": 20,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7506,7 +6792,7 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 21,
+    "score": 20,
     "text": "Schwächen: Umsatz rückläufig (-27.5 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.2). Analysten-Konsens laut Yahoo: «Halten» (12 Meinungen, Kursziel-Mittel -8.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"

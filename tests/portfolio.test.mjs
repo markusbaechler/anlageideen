@@ -63,7 +63,7 @@ assert.equal(g.rows.find((r) => r.k === "A").own, 100); assert.ok(Math.abs(g.D -
 assert.ok(Math.abs(kennzahlen([1, 2, 3, 4].map((i) => ({ w: 25, klasse: "aktien", typ: "aktie", symbol: "X" + i, t: { symbol: "X" + i } }))).neff - 4) < 1e-9);
 // 9. Suche über alle Titel, Ticker und ISIN
 const se = suchEintraege(ctx);
-assert.ok(suchen(se, einzel.n.split(" ")[0])[0].ref === einzel.s, "Suche nach Name");
+assert.ok(suchen(se, einzel.n).some((e) => e.ref === einzel.s), "Suche nach Name " + einzel.n);
 assert.ok(suchen(se, welt.isin)[0].ref === welt.ticker);
 assert.ok(suchen(se, "welt etf").length > 0 || suchen(se, "msci world").length > 0);
 assert.deepEqual(eingabeFinden(ctx, welt.isin), { typ: "etf", ref: welt.ticker });

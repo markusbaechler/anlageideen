@@ -3,7 +3,7 @@
  "id": "nahrung",
  "name": "Nahrung (Boden, Dünger, Mechanisierung)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:05:53+01:00",
+ "erstellt": "2026-12-07T20:52:19+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 39 internationale und 8 Schweizer Kandidaten (config/themen.json), davon mit Daten: 39 + 8. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -53,9 +53,9 @@
    "kgvMedian": 13.8,
    "umsatzWachstumMedian": 0.4,
    "opMargeMedian": 7.7,
-   "r1jMedian": -1.2,
-   "r1mMedian": -2.9,
-   "potenzialMedian": 17.8,
+   "r1jMedian": -1.0,
+   "r1mMedian": -2.6,
+   "potenzialMedian": 18.2,
    "anteilKaufen": 46,
    "anzahlTitel": 37
   },
@@ -81,15 +81,15 @@
    "website": "https://www.deere.com",
    "beschreibungEn": "Deere & Company manufactures and distributes various equipment worldwide. It operates through four segments: Production and Precision Agriculture, Small Agriculture and Turf, Construction and Forestry, and Financial Services. The Production and Precision Agriculture segment provides track and row crop tractors, harvesters, cotton pickers and strippers, sugarcane harvesters and loaders, soil preparation, tillage, seed…",
    "ch": false,
-   "boersenwertChfMrd": 152.34,
-   "boersenwert": 178706366464,
+   "boersenwertChfMrd": 152.24,
+   "boersenwert": 178543247360,
    "kurs": {
-    "preis": 662.795,
+    "preis": 662.19,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -1.3,
-    "r1j": 42.1,
-    "r5j": 85.0,
+    "r1m": -1.4,
+    "r1j": 42.0,
+    "r5j": 84.8,
     "hoch52": 721.22,
     "tief52": 455.91,
     "src": "Y_CH"
@@ -131,8 +131,8 @@
     "kurszielMittel": 701.36,
     "kurszielHoch": 853.28,
     "kurszielTief": 590.0,
-    "potenzial": 5.8,
-    "potenzialBasisKurs": 662.795,
+    "potenzial": 5.9,
+    "potenzialBasisKurs": 662.19,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -219,7 +219,7 @@
      "qualitaet": 48.0,
      "wachstum": 11.0,
      "bilanz": 4.0,
-     "momentum": 87.0,
+     "momentum": 88.0,
      "analysten": 27.0
     },
     "total": 32,
@@ -232,7 +232,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 32,
-    "text": "Stärken: starkes Momentum (+42.1 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 25.0 vs. Median 13.2); Umsatz rückläufig (-1.8 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 6.2). Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +5.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: starkes Momentum (+42.0 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 25.0 vs. Median 13.2); Umsatz rückläufig (-1.8 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 6.2). Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +5.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -260,22 +260,22 @@
      },
      {
       "typ": "medien",
-      "titel": "DEERE & Turbo L 506.0972 open end (GS) | Kurs, Chart, Analysen | DE000GU9MKM7",
-      "quelle": "n-tv.de",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZ0xObDg1VndVLWNZb0RUeDNkN0FPSW9FaUhvUXVEaHp3VUhPMXctZEpqdDVDR2lNTHIzT3ZGZFN5TlRMX0V2dG1sZVR0MEphSE1QdGFwQ3pkX3J6blo2S3kxcE9GZnNzX0JLdmdDazNfZ09ZY2NEWkhSdzhxR282TFJSUDNLaG1TTWh5WURBdw?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Deere Share Price Gains 39% YTD: Buy, Sell or Hold the Stock?",
       "quelle": "Zacks",
       "datum": "2026-12-03",
       "url": "https://finance.yahoo.com/markets/stocks/articles/deere-share-price-gains-39-144800228.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Deere & Company (DED.BA) Saisonalitätsdiagramm",
+      "quelle": "Yahoo Finanzen Deutschland",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UVUp6T2ppS0xDM1BXVHdIdVJVbmpwT1pCTWplUWo5V2FwRjJLTkstSmhNbW5GUTdubnVtVDBKb2NDV3BDUHM2TkxBTXNOWl9pNFhjU1Z2eG8yWnJpVGRZOU1TUFM?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -420,15 +420,15 @@
    "website": "https://www.nutrien.com",
    "beschreibungEn": "Nutrien Ltd. provides crop inputs and services. The company operates through four segments: Retail, Potash, Nitrogen, and Phosphate. The Retail segment markets crop nutrients, crop protection products, seed, and merchandise, as well as provides agronomic application and financing services and solutions; and produces proprietary products, including proprietary crop nutrient, crop protection, and seed products. The Pot…",
    "ch": false,
-   "boersenwertChfMrd": 27.38,
-   "boersenwert": 32119984128,
+   "boersenwertChfMrd": 27.33,
+   "boersenwert": 32051232768,
    "kurs": {
-    "preis": 67.745,
+    "preis": 67.6,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -5.2,
-    "r1j": 14.6,
-    "r5j": -3.7,
+    "r1m": -5.4,
+    "r1j": 14.3,
+    "r5j": -3.9,
     "hoch52": 85.36,
     "tief52": 58.04,
     "src": "Y_CH"
@@ -450,7 +450,7 @@
     "divRendite": 3.21,
     "beta": 1.12,
     "evEbitda": 8.3,
-    "kgvBuch": 1.3,
+    "kgvBuch": 1.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -470,8 +470,8 @@
     "kurszielMittel": 77.19,
     "kurszielHoch": 90.0,
     "kurszielTief": 63.0,
-    "potenzial": 13.9,
-    "potenzialBasisKurs": 67.745,
+    "potenzial": 14.2,
+    "potenzialBasisKurs": 67.6,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -554,11 +554,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 77.0,
+     "bewertung": 76.0,
      "qualitaet": 31.0,
      "wachstum": 19.0,
      "bilanz": 27.0,
-     "momentum": 60.0,
+     "momentum": 61.0,
      "analysten": 35.0
     },
     "total": 44,
@@ -571,7 +571,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 44,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +13.9 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +14.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -605,6 +605,16 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/nutrien-targets-1-billion-cash-071219884.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Nutrien (Ex Potash Agrium) Outperform (RBC Capital Markets) 01.12.2026 | Analyse",
+      "quelle": "Finanzen.net",
+      "datum": "2026-12-01",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPS0pISTNxQjRPQlFIcFVuWHpkTnd4aUFfa2lQODZ2WVBIbjU0UjJLRnR2R1RqU0dINnJrMDFEMUJSMWlKcG9Ra21hZ0hJa1Y4SXN5X1lfaDBxb2NCcGxNcmtjWXRNYXVnMS1Lb0w5eFpnUzI0TS1CNVdOdFlZZ2ZWN0hnVktuN1RmWWpPc3U1OEJXcEdrbk4wZVozajI?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -645,16 +655,6 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMFhYUGYxMUsxZUVQaERWeDNzYk56Tm9MRDYxNm9UTDA4dDdndHJaQ0JHRkhoQ0JWOUdFQVFuYlctbGpQRlN0ZGh6ekhrWG9iQXFZQ1lkZmxBdFNDdzdwaWZTQmFuYmNjRVNJaVhhdnRWUlQ0ZXRid2xwYUtnTFp4X0FHNWJzM296MFJHTjR2R25PbW45di02eHJMWU1MUGYybWZrRVJHb3pZc0xt?oc=5",
       "src": "G_NW",
       "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Is Nutrien (TSX:NTR) Still Undervalued After Record Potash Sales?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-11-28",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nutrien-tsx-ntr-still-undervalued-010826847.html",
-      "src": "Y_NW",
-      "sprache": "en",
       "geruecht": false
      }
     ],
@@ -718,22 +718,22 @@
    "website": "https://www.adm.com",
    "beschreibungEn": "Archer-Daniels-Midland Company provides human and animal nutrition ingredients and solutions in the United States, Switzerland, the Cayman Islands, Brazil, Mexico, Canada, the United Kingdom, Germany, and internationally. It operates in three segments: Ag Services and Oilseeds; Carbohydrate Solutions; and Nutrition. The company engages in the origination, merchandising, transportation, and storage of agricultural raw…",
    "ch": false,
-   "boersenwertChfMrd": 26.59,
-   "boersenwert": 31189366784,
+   "boersenwertChfMrd": 26.51,
+   "boersenwert": 31091802112,
    "kurs": {
-    "preis": 65.535,
+    "preis": 65.33,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -6.3,
-    "r1j": 13.1,
-    "r5j": 3.3,
+    "r1m": -6.6,
+    "r1j": 12.8,
+    "r5j": 3.0,
     "hoch52": 88.75,
     "tief52": 57.17,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 12.8,
-    "kgvForward": 11.4,
+    "kgvForward": 11.3,
     "umsatzWachstum": 9.6,
     "umsatzCagr3j": -7.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -768,8 +768,8 @@
     "kurszielMittel": 77.2,
     "kurszielHoch": 95.0,
     "kurszielTief": 60.0,
-    "potenzial": 17.8,
-    "potenzialBasisKurs": 65.535,
+    "potenzial": 18.2,
+    "potenzialBasisKurs": 65.33,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -832,7 +832,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (10 Meinungen, Kursziel-Mittel +17.8 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (10 Meinungen, Kursziel-Mittel +18.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -919,19 +919,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129676957763711045",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
-      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -1005,22 +993,22 @@
    "website": "https://www.cnh.com",
    "beschreibungEn": "CNH Industrial N.V., an equipment company, engages in the develops, manufacture, and sale agricultural and construction equipment in North America, Europe, the Middle East, Africa, South America, and the Asia Pacific. The company operates through three segments: Agriculture, Construction, and Financial Services. The Agriculture segment develops, manufactures, distributes, and supports agriculture equipment, implement…",
    "ch": false,
-   "boersenwertChfMrd": 16.41,
-   "boersenwert": 19246069760,
+   "boersenwertChfMrd": 16.38,
+   "boersenwert": 19213953024,
    "kurs": {
-    "preis": 11.985,
+    "preis": 11.965,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.7,
-    "r1j": 29.7,
-    "r5j": -22.5,
+    "r1m": 3.5,
+    "r1j": 29.5,
+    "r5j": -22.6,
     "hoch52": 14.46,
     "tief52": 9.2,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 57.1,
-    "kgvForward": 17.7,
+    "kgv": 57.0,
+    "kgvForward": 17.6,
     "umsatzWachstum": -1.0,
     "umsatzCagr3j": -8.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1055,8 +1043,8 @@
     "kurszielMittel": 14.9,
     "kurszielHoch": 21.0,
     "kurszielTief": 11.5,
-    "potenzial": 24.3,
-    "potenzialBasisKurs": 11.985,
+    "potenzial": 24.5,
+    "potenzialBasisKurs": 11.965,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1143,8 +1131,8 @@
      "qualitaet": 14.0,
      "wachstum": 13.0,
      "bilanz": 0.0,
-     "momentum": 79.0,
-     "analysten": 60.0
+     "momentum": 80.0,
+     "analysten": 59.0
     },
     "total": 38,
     "src": "CALC",
@@ -1156,7 +1144,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 38,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 17.7 vs. Median 13.2); Umsatz rückläufig (-1.0 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 22.5). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +24.3 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 17.6 vs. Median 13.2); Umsatz rückläufig (-1.0 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 22.5). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +24.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1323,7 +1311,7 @@
    "website": "https://www.kubota.co.jp",
    "beschreibungEn": "Kubota Corporation engages in the manufacture and sale of agricultural and construction machinery in Japan, North America, Europe, Asia, and internationally. The company offers tractors, power tillers, combine harvesters, rice transplanters, turf equipment, utility vehicles, other agricultural machineries, implements, attachments, post-harvest machineries, vegetable production equipment, intermediate management machi…",
    "ch": false,
-   "boersenwertChfMrd": 14.84,
+   "boersenwertChfMrd": 14.85,
    "boersenwert": 2791763345408,
    "kurs": {
     "preis": 2478.5,
@@ -1384,12 +1372,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 80.0,
+     "bewertung": 79.0,
      "qualitaet": 30.0,
      "wachstum": 30.0,
      "bilanz": 10.0,
-     "momentum": 53.0,
-     "analysten": 51.0
+     "momentum": 54.0,
+     "analysten": 50.0
     },
     "total": 47,
     "src": "CALC",
@@ -1488,63 +1476,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129249322956935180",
-      "datum": "2026-12-05",
-      "autor": "Glynwebman",
-      "verifiziert": false,
-      "follower": 48716,
-      "likes": 1,
-      "text": "Tip for dealers: put a price on your stock where you can.\n\nA buyer comparing three Kubota KX057s will often ring the one with a price first. POA still has its place on rare kit, but on everyday machines it just adds a step.\n\n#PlantDealers",
-      "url": "https://x.com/Glynwebman/status/2129249322956935180",
-      "src": "X"
-     },
-     {
-      "id": "2128799053253148852",
-      "datum": "2026-12-04",
-      "autor": "Glynwebman",
-      "verifiziert": false,
-      "follower": 48716,
-      "likes": 0,
-      "text": "New at Plant And Tractor Trader: browse used machinery by brand, model and region, with 1,000+ new pages from Kubota and JCB to Scotland and Northern Ireland. Plus an Auctions page to register for and new dealer stock.\n\nhttps://t.co/469G63h8xk",
-      "url": "https://x.com/Glynwebman/status/2128799053253148852",
-      "src": "X"
-     },
-     {
-      "id": "2128097001153634699",
-      "datum": "2026-12-02",
-      "autor": "Equipment_World",
-      "verifiziert": false,
-      "follower": 15280,
-      "likes": 0,
-      "text": "Data centers are driving equipment demand — and the latest earnings prove it. Cat, Komatsu, Kubota, Deere and CNH all reported construction revenue gains in their most recent reports.\n\nHere's how they stacked up: https://t.co/91CtkGhCPC",
-      "url": "https://x.com/Equipment_World/status/2128097001153634699",
-      "src": "X"
-     },
-     {
-      "id": "2128269396259090927",
-      "datum": "2026-12-02",
-      "autor": "redoakcapitals",
-      "verifiziert": false,
-      "follower": 1362,
-      "likes": 1,
-      "text": "KUBOTA BX25 LOADER BACKHOE\n•2014 Kubota BX25 Loader Backhoe\n◦Stock #: T110-28\n◦Serial #: 27463\n◦Approximate Hours: 400\n◦Make: Kubota\n◦Model: BX25\n◦Year: 2014\n◦25 HP Kubota engine\n◦Front boom with buckets\n◦Rear backhoe attachment\n◦PTO for mower deck\n◦ROPS roll bar\n◦Good condition",
-      "url": "https://x.com/redoakcapitals/status/2128269396259090927",
-      "src": "X"
-     },
-     {
-      "id": "2127613897465016559",
-      "datum": "2026-12-01",
-      "autor": "Ipo_lens",
-      "verifiziert": false,
-      "follower": 6398,
-      "likes": 0,
-      "text": "Indian Stock Market Live News (14 New)\n\n1. Delhi may tighten liquor excise policy norms 🟢\n────────────────────\n2. Dr. Agrawals Eye Hospital shares flag large trade 🟢\n────────────────────\n3. Escorts Kubota November sales dip to 10,393 units 🔴\n────────────────────\n4. Govt cuts windfall tax on diesel, ATF exports 🔴\n────────────────────\n5. ABB eyes India as third largest market soon 🟢\n────────────────…",
-      "url": "https://x.com/Ipo_lens/status/2127613897465016559",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -1572,15 +1504,15 @@
    "website": "https://www.bunge.com",
    "beschreibungEn": "Bunge Global SA operates as an agribusiness and food company worldwide. It operates through four segments: Soybean Processing and Refining, Softseed Processing and Refining, Other Oilseeds Processing and Refining, and Grain Merchandising and Milling. The Soybean Processing and Refining segment is involved in the purchase, storage, transportation, processing, distribution, refining, marketing, and sale of soybeans and…",
    "ch": false,
-   "boersenwertChfMrd": 14.8,
-   "boersenwert": 17361020928,
+   "boersenwertChfMrd": 14.73,
+   "boersenwert": 17277437952,
    "kurs": {
-    "preis": 90.355,
+    "preis": 89.92,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -8.8,
-    "r1j": -1.7,
-    "r5j": 4.0,
+    "r1m": -9.3,
+    "r1j": -2.2,
+    "r5j": 3.5,
     "hoch52": 134.87,
     "tief52": 83.6,
     "src": "Y_CH"
@@ -1598,7 +1530,7 @@
     "roe": 6.9,
     "nettoschuldenEbitda": 5.14,
     "verschuldungsgrad": 105.0,
-    "fcfRendite": -17.4,
+    "fcfRendite": -17.5,
     "divRendite": 3.16,
     "beta": 0.7,
     "evEbitda": 10.6,
@@ -1622,8 +1554,8 @@
     "kurszielMittel": 139.22,
     "kurszielHoch": 155.0,
     "kurszielTief": 116.0,
-    "potenzial": 54.1,
-    "potenzialBasisKurs": 90.355,
+    "potenzial": 54.8,
+    "potenzialBasisKurs": 89.92,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1656,7 +1588,7 @@
      "qualitaet": 17.0,
      "wachstum": 40.0,
      "bilanz": 6.0,
-     "momentum": 39.0,
+     "momentum": 40.0,
      "analysten": 82.0
     },
     "total": 54,
@@ -1669,7 +1601,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 54,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.2 vs. Median 13.2). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.1). Analysten-Konsens laut Yahoo: «Kaufen» (9 Meinungen, Kursziel-Mittel +54.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.2 vs. Median 13.2). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.1). Analysten-Konsens laut Yahoo: «Kaufen» (9 Meinungen, Kursziel-Mittel +54.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1756,19 +1688,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129676957763711045",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
-      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -1873,21 +1793,21 @@
    "website": "https://www.cfindustries.com",
    "beschreibungEn": "CF Industries Holdings, Inc., together with its subsidiaries, engages in the production of ammonia in North America, Europe, and internationally. It operates through Ammonia, Granular Urea, UAN, AN, and Other segments. The company offers ammonia products; nitrogen products, such as granular urea, urea ammonium nitrate solution, and ammonium nitrate; diesel exhaust fluid, urea liquor, and nitric acid products. It serv…",
    "ch": false,
-   "boersenwertChfMrd": 14.78,
-   "boersenwert": 17333299200,
+   "boersenwertChfMrd": 14.7,
+   "boersenwert": 17239676928,
    "kurs": {
-    "preis": 118.49,
+    "preis": 117.85,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -0.8,
-    "r1j": 53.4,
-    "r5j": 93.7,
+    "r1m": -1.3,
+    "r1j": 52.5,
+    "r5j": 92.7,
     "hoch52": 141.96,
     "tief52": 75.42,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 8.4,
+    "kgv": 8.3,
     "kgvForward": 10.0,
     "umsatzWachstum": 12.1,
     "umsatzCagr3j": -14.1,
@@ -1923,8 +1843,8 @@
     "kurszielMittel": 130.09,
     "kurszielHoch": 195.72,
     "kurszielTief": 105.0,
-    "potenzial": 9.8,
-    "potenzialBasisKurs": 118.49,
+    "potenzial": 10.4,
+    "potenzialBasisKurs": 117.85,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2007,12 +1927,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 89.0,
+     "bewertung": 88.0,
      "qualitaet": 87.0,
      "wachstum": 55.0,
      "bilanz": 65.0,
      "momentum": 92.0,
-     "analysten": 20.0
+     "analysten": 21.0
     },
     "total": 68,
     "src": "CALC",
@@ -2024,7 +1944,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 68,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.0 vs. Median 13.2); hohe operative Marge (38.5 %); starkes Momentum (+53.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (20 Meinungen, Kursziel-Mittel +9.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.0 vs. Median 13.2); hohe operative Marge (38.5 %); starkes Momentum (+52.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (20 Meinungen, Kursziel-Mittel +10.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2111,19 +2031,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129676957763711045",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
-      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -2236,14 +2144,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 91.0,
+     "bewertung": 90.0,
      "qualitaet": 41.0,
      "wachstum": 44.0,
      "bilanz": 51.0,
-     "momentum": 41.0,
+     "momentum": 42.0,
      "analysten": 24.0
     },
-    "total": 52,
+    "total": 51,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -2252,7 +2160,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 52,
+    "score": 51,
     "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.6 vs. Median 13.2). Analysten-Konsens laut Yahoo: «Halten» (19 Meinungen, Kursziel-Mittel +12.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -2359,15 +2267,15 @@
    "website": "https://www.agcocorp.com",
    "beschreibungEn": "AGCO Corporation manufactures and distributes agricultural equipment and replacement parts worldwide. It offers horsepower tractors for row crop production, soil cultivation, planting, land leveling, seeding, and commercial hay operations; utility tractors for small- and medium-sized farms, as well as for dairy, livestock, orchards, and vineyards; and compact tractors for small farms, specialty agricultural industrie…",
    "ch": false,
-   "boersenwertChfMrd": 6.06,
-   "boersenwert": 7102969856,
+   "boersenwertChfMrd": 6.07,
+   "boersenwert": 7113657344,
    "kurs": {
-    "preis": 103.015,
+    "preis": 103.17,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -6.7,
-    "r1j": -1.2,
-    "r5j": -12.1,
+    "r1m": -6.6,
+    "r1j": -1.0,
+    "r5j": -12.0,
     "hoch52": 143.78,
     "tief52": 98.22,
     "src": "Y_CH"
@@ -2409,8 +2317,8 @@
     "kurszielMittel": 124.67,
     "kurszielHoch": 151.0,
     "kurszielTief": 97.0,
-    "potenzial": 21.0,
-    "potenzialBasisKurs": 103.015,
+    "potenzial": 20.8,
+    "potenzialBasisKurs": 103.17,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2493,14 +2401,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 72.0,
+     "bewertung": 71.0,
      "qualitaet": 18.0,
      "wachstum": 5.0,
      "bilanz": 25.0,
-     "momentum": 40.0,
-     "analysten": 44.0
+     "momentum": 42.0,
+     "analysten": 43.0
     },
-    "total": 38,
+    "total": 37,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -2509,8 +2417,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 38,
-    "text": "Schwächen: Umsatz rückläufig (-8.6 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +21.0 % zum Kurs vom 07.12.2026).",
+    "score": 37,
+    "text": "Schwächen: Umsatz rückläufig (-8.6 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +20.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2715,22 +2623,22 @@
    "website": "https://www.mosaicco.com",
    "beschreibungEn": "The Mosaic Company, through its subsidiaries, produces and markets concentrated phosphate and potash crop nutrients. It operates in three segments: Phosphates, Potash, and Mosaic Fertilizantes. The company owns and operates mines and production facilities, which produce concentrated phosphate crop nutrients and phosphate-based animal feed ingredients, as well as concentrated phosphate crop nutrients, such as diammoni…",
    "ch": false,
-   "boersenwertChfMrd": 5.6,
-   "boersenwert": 6571068416,
+   "boersenwertChfMrd": 5.58,
+   "boersenwert": 6548815360,
    "kurs": {
-    "preis": 20.67,
+    "preis": 20.6,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -7.6,
-    "r1j": -12.6,
-    "r5j": -43.7,
+    "r1m": -7.9,
+    "r1j": -12.9,
+    "r5j": -43.9,
     "hoch52": 32.25,
     "tief52": 16.99,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 16.9,
+    "kgvForward": 16.8,
     "umsatzWachstum": -10.2,
     "umsatzCagr3j": -14.3,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2765,8 +2673,8 @@
     "kurszielMittel": 24.89,
     "kurszielHoch": 35.0,
     "kurszielTief": 18.0,
-    "potenzial": 20.4,
-    "potenzialBasisKurs": 20.67,
+    "potenzial": 20.8,
+    "potenzialBasisKurs": 20.6,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2849,7 +2757,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 58.0,
+     "bewertung": 59.0,
      "qualitaet": 10.0,
      "wachstum": 4.0,
      "bilanz": 7.0,
@@ -2866,7 +2774,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 29,
-    "text": "Schwächen: Umsatz rückläufig (-10.2 % ggü. Vorjahresquartal); operativ defizitär (Marge -0.2 %); hohe Verschuldung (Nettoschulden/EBITDA 4.8). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +20.4 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Umsatz rückläufig (-10.2 % ggü. Vorjahresquartal); operativ defizitär (Marge -0.2 %); hohe Verschuldung (Nettoschulden/EBITDA 4.8). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +20.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3032,21 +2940,21 @@
    "website": "https://www.darlingii.com",
    "beschreibungEn": "Darling Ingredients Inc. develops, produces, and sells sustainable natural ingredients from edible and inedible bio-nutrients in North America, Europe, China, South America, and internationally. The Feed Ingredients segment collects and processes animal by-products into non-food grade oils and protein meals; bakery residuals into cookie meal used in poultry and swine rations; used cooking oil into non-food grade fats…",
    "ch": false,
-   "boersenwertChfMrd": 6.64,
-   "boersenwert": 7788585984,
+   "boersenwertChfMrd": 6.6,
+   "boersenwert": 7737457152,
    "kurs": {
-    "preis": 50.27,
+    "preis": 49.94,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.2,
-    "r1j": 38.9,
-    "r5j": -20.6,
+    "r1m": -0.5,
+    "r1j": 38.0,
+    "r5j": -21.1,
     "hoch52": 69.98,
     "tief52": 34.01,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 9.6,
+    "kgv": 9.5,
     "kgvForward": 7.8,
     "umsatzWachstum": 14.5,
     "umsatzCagr3j": -2.1,
@@ -3058,7 +2966,7 @@
     "roe": 16.7,
     "nettoschuldenEbitda": 3.01,
     "verschuldungsgrad": 68.0,
-    "fcfRendite": 5.4,
+    "fcfRendite": 5.5,
     "divRendite": 0.0,
     "beta": 1.0,
     "evEbitda": 9.6,
@@ -3082,8 +2990,8 @@
     "kurszielMittel": 80.25,
     "kurszielHoch": 90.0,
     "kurszielTief": 65.0,
-    "potenzial": 59.6,
-    "potenzialBasisKurs": 50.27,
+    "potenzial": 60.7,
+    "potenzialBasisKurs": 49.94,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3116,7 +3024,7 @@
      "qualitaet": 39.0,
      "wachstum": 59.0,
      "bilanz": 19.0,
-     "momentum": 86.0,
+     "momentum": 85.0,
      "analysten": 86.0
     },
     "total": 68,
@@ -3129,7 +3037,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 68,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 7.8 vs. Median 13.2). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.0). Analysten-Konsens laut Yahoo: «Stark kaufen» (12 Meinungen, Kursziel-Mittel +59.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 7.8 vs. Median 13.2). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.0). Analysten-Konsens laut Yahoo: «Stark kaufen» (12 Meinungen, Kursziel-Mittel +60.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3350,22 +3258,22 @@
    "website": "https://www.elanco.com",
    "beschreibungEn": "Elanco Animal Health Incorporated, an animal health company, innovates, develops, manufactures, and markets products for pets and farm animals worldwide. The company offers pet health products, such as parasiticides, vaccines, and therapeutics that protect pets from fleas, ticks, and internal parasites under the Seresto, K-9 Advantage, Advantix, and Advocate trademarks; prescription parasiticide products, an over-the…",
    "ch": false,
-   "boersenwertChfMrd": 11.88,
-   "boersenwert": 13932679168,
+   "boersenwertChfMrd": 11.87,
+   "boersenwert": 13916435456,
    "kurs": {
-    "preis": 27.875,
+    "preis": 27.8425,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 8.3,
-    "r1j": 28.5,
-    "r5j": -0.3,
+    "r1m": 8.2,
+    "r1j": 28.4,
+    "r5j": -0.5,
     "hoch52": 28.11,
     "tief52": 19.4,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 21.6,
+    "kgvForward": 21.5,
     "umsatzWachstum": 11.3,
     "umsatzCagr3j": 2.2,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -3400,8 +3308,8 @@
     "kurszielMittel": 31.15,
     "kurszielHoch": 35.0,
     "kurszielTief": 25.0,
-    "potenzial": 11.8,
-    "potenzialBasisKurs": 27.875,
+    "potenzial": 11.9,
+    "potenzialBasisKurs": 27.8425,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3448,12 +3356,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 35.0,
+     "bewertung": 36.0,
      "qualitaet": 14.0,
      "wachstum": 52.0,
      "bilanz": 15.0,
      "momentum": 78.0,
-     "analysten": 42.0
+     "analysten": 41.0
     },
     "total": 37,
     "src": "CALC",
@@ -3465,7 +3373,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 37,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 21.6 vs. Median 13.2); hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Kaufen» (13 Meinungen, Kursziel-Mittel +11.8 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 21.5 vs. Median 13.2); hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Kaufen» (13 Meinungen, Kursziel-Mittel +11.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3670,7 +3578,7 @@
    "website": "https://www.bayer.com",
    "beschreibungEn": "Bayer Aktiengesellschaft operates as a life science company in Europe, the Middle East, Africa, Germany, Switzerland, North America, the United States, the Asia Pacific, China, Latin America, and Brazil. It operates through Pharmaceuticals, Consumer Health, and Crop Science segments. The Pharmaceuticals segment provides prescription products primarily for cardiology and women's health care; specialty therapeutics in …",
    "ch": false,
-   "boersenwertChfMrd": 49.92,
+   "boersenwertChfMrd": 49.91,
    "boersenwert": 53856485376,
    "kurs": {
     "preis": 54.82,
@@ -3731,14 +3639,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 85.0,
+     "bewertung": 84.0,
      "qualitaet": 18.0,
      "wachstum": 28.0,
      "bilanz": 22.0,
      "momentum": 94.0,
-     "analysten": 45.0
+     "analysten": 44.0
     },
-    "total": 50,
+    "total": 49,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3747,7 +3655,7 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
-    "score": 50,
+    "score": 49,
     "text": "Stärken: starkes Momentum (+57.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +14.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -3835,63 +3743,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129546294301458724",
-      "datum": "2026-12-06",
-      "autor": "FinanzKroko",
-      "verifiziert": false,
-      "follower": 29026,
-      "likes": 12,
-      "text": "Börsen News\n\nNVIDIA verschiebt Quartalsbericht wegen Schwächen bei internen Kontrollen\n\nRoche erhält US-Zulassung für Gazyva bei Lupus\n\nARK reduziert Positionen in Amazon und Shopify und kauft Beam Therapeutics\n\nBabyboomer-Ruhestand soll Welltower Wachstum bringen\n\nMercedes-Benz sichert deutsche Werke mit Investitionen und Mehrarbeit\n\nOpenAI und Anthropic beschleunigen Umstellung auf Post-Quanten-…",
-      "url": "https://x.com/FinanzKroko/status/2129546294301458724",
-      "src": "X"
-     },
-     {
-      "id": "2129531308506329353",
-      "datum": "2026-12-06",
-      "autor": "sven_brostmeyer",
-      "verifiziert": false,
-      "follower": 985,
-      "likes": 23,
-      "text": "Welche DAX-Aktie hat gerade den stärksten MEQIRI Score ? 🇩🇪\n\nWir haben alle 40 DAX Konzerne bewertet\nStand 3. Dezember\n\n💪 Ganz oben\nMünchener Rück 86\nHannover Rück 85\nScout24 82\nAllianz 78\nGEA 77\n\n⚠️ Ganz unten\nVolkswagen 41\nRWE 42\nVonovia 49\nBASF 50\nBayer 53\n\nDrei Versicherer unter den Top 5. Langweilig gewinnt mal wieder 😅\n\nWelche DAX Aktie hast du im Depot ? 👇\n🔖 Speichern und mit deinem Depot v…",
-      "url": "https://x.com/sven_brostmeyer/status/2129531308506329353",
-      "src": "X"
-     },
-     {
-      "id": "2128988967588741244",
-      "datum": "2026-12-04",
-      "autor": "InvestorSMS",
-      "verifiziert": false,
-      "follower": 5182,
-      "likes": 0,
-      "text": "Bayer Aktie: Eylea HD dehnt die Abstände aus dlvr.​it/TWbXrW https://t.co/5iAS2NwMIR",
-      "url": "https://x.com/InvestorSMS/status/2128988967588741244",
-      "src": "X"
-     },
-     {
-      "id": "2128433105170026961",
-      "datum": "2026-12-03",
-      "autor": "wikifolio",
-      "verifiziert": false,
-      "follower": 6023,
-      "likes": 3,
-      "text": "Ordentlich Bewegung im November, mit Novo Nordisk und Bayer unterbrechen zwei Aktien die Tech-Herrschaft der meistgekauften Aktien.\n\nBei welcher Aktie hast du im November zugegriffen?\n\n#wikifolio https://t.co/TbBFgodKv3",
-      "url": "https://x.com/wikifolio/status/2128433105170026961",
-      "src": "X"
-     },
-     {
-      "id": "2127397277056544849",
-      "datum": "2026-11-30",
-      "autor": "cworldreport",
-      "verifiziert": false,
-      "follower": 14967,
-      "likes": 1,
-      "text": "“The idea that a reference to belief, or referencing God, is per se unconstitutional is just wrong,” legal analyst Andrea Picciotti-Bayer told EWTN News.https://t.co/0eaR9Gd8KZ",
-      "url": "https://x.com/cworldreport/status/2127397277056544849",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -4181,12 +4033,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 23.0,
+     "bewertung": 22.0,
      "qualitaet": 45.0,
      "wachstum": 39.0,
      "bilanz": 38.0,
-     "momentum": 62.0,
-     "analysten": 44.0
+     "momentum": 63.0,
+     "analysten": 43.0
     },
     "total": 39,
     "src": "CALC",
@@ -4321,22 +4173,22 @@
    "website": "https://www.valmont.com",
    "beschreibungEn": "Valmont Industries, Inc. operates as a manufacturer of products and services for infrastructure and agriculture markets in the United States, Australia, Brazil, and internationally. The company operates in two segments, Infrastructure and Agriculture. It manufactures and distributes steel, pre-stressed concrete, composite structures for electrical transmission, substation, and distribution applications; and designs, …",
    "ch": false,
-   "boersenwertChfMrd": 6.81,
-   "boersenwert": 7983930880,
+   "boersenwertChfMrd": 6.77,
+   "boersenwert": 7940100096,
    "kurs": {
-    "preis": 417.135,
+    "preis": 414.845,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.2,
-    "r1j": 0.8,
-    "r5j": 63.6,
+    "r1m": 2.6,
+    "r1j": 0.3,
+    "r5j": 62.7,
     "hoch52": 585.71,
     "tief52": 379.28,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 15.5,
-    "kgvForward": 15.9,
+    "kgv": 15.4,
+    "kgvForward": 15.8,
     "umsatzWachstum": 5.5,
     "umsatzCagr3j": -1.9,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4347,7 +4199,7 @@
     "roe": 30.2,
     "nettoschuldenEbitda": 1.08,
     "verschuldungsgrad": 51.0,
-    "fcfRendite": 1.6,
+    "fcfRendite": 1.7,
     "divRendite": 0.71,
     "beta": 1.39,
     "evEbitda": 12.7,
@@ -4371,8 +4223,8 @@
     "kurszielMittel": 590.75,
     "kurszielHoch": 623.0,
     "kurszielTief": 540.0,
-    "potenzial": 41.6,
-    "potenzialBasisKurs": 417.135,
+    "potenzial": 42.4,
+    "potenzialBasisKurs": 414.845,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4387,9 +4239,9 @@
      "wachstum": 32.0,
      "bilanz": 50.0,
      "momentum": 43.0,
-     "analysten": 76.0
+     "analysten": 75.0
     },
-    "total": 59,
+    "total": 58,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -4398,8 +4250,8 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
-    "score": 59,
-    "text": "Analysten-Konsens laut Yahoo: «Stark kaufen» (4 Meinungen, Kursziel-Mittel +41.6 % zum Kurs vom 07.12.2026).",
+    "score": 58,
+    "text": "Analysten-Konsens laut Yahoo: «Stark kaufen» (4 Meinungen, Kursziel-Mittel +42.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4557,6 +4409,108 @@
    }
   },
   {
+   "symbol": "KWS.DE",
+   "name": "KWS SAAT SE & Co. KGaA",
+   "kurzname": "KWS SAAT SE & Co. KGaA",
+   "anzeigename": "KWS Saat SE & Co. KGaA",
+   "boerse": "XETRA",
+   "land": "Germany",
+   "sektor": "Basic Materials",
+   "branche": "Agricultural Inputs",
+   "website": "https://www.kws.com",
+   "beschreibungEn": "KWS SAAT SE & Co. KGaA breeds, produces, and distributes seeds for agriculture. It operates through Sugarbeet, Corn, Cereals, and Vegetables segments. The Corn segment breeds, produces, and distributes seed for corn and sunflowers. The Sugarbeet segment engages in breeding, production, and distribution of sugarbeet seeds, as well as the development of diploid hybrid potatoes. The Cereals segment breeds, produces, and…",
+   "ch": false,
+   "boersenwertChfMrd": 1.91,
+   "boersenwert": 2062499968,
+   "kurs": {
+    "preis": 62.5,
+    "waehrung": "EUR",
+    "datum": "2026-12-07",
+    "r1m": -6.6,
+    "r1j": -5.3,
+    "r5j": -11.6,
+    "hoch52": 80.6,
+    "tief52": 62.1,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 15.7,
+    "kgvForward": 11.2,
+    "umsatzWachstum": 3.6,
+    "umsatzCagr3j": 1.9,
+    "umsatzCagrPeriode": "GJ 2022–2026",
+    "gewinnWachstum": null,
+    "bruttomarge": 61.4,
+    "opMarge": 10.6,
+    "nettomarge": 8.1,
+    "roe": 8.0,
+    "nettoschuldenEbitda": 0.56,
+    "verschuldungsgrad": 21.0,
+    "fcfRendite": 1.4,
+    "divRendite": 2.05,
+    "beta": 0.34,
+    "evEbitda": 8.7,
+    "kgvBuch": 1.2,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "EUR",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "none",
+    "mittel": null,
+    "anzahl": 5,
+    "verteilung": {
+     "strongBuy": 2,
+     "buy": 2,
+     "hold": 1,
+     "sell": 0,
+     "strongSell": 0
+    },
+    "kurszielMittel": 84.0,
+    "kurszielHoch": 95.0,
+    "kurszielTief": 72.0,
+    "potenzial": 34.4,
+    "potenzialBasisKurs": 62.5,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "EUR",
+    "aenderungen": [],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 85.0,
+     "qualitaet": 26.0,
+     "wachstum": 26.0,
+     "bilanz": 60.0,
+     "momentum": 36.0
+    },
+    "total": 50,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "kategorie": "rising",
+   "rang": 7,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 50,
+    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +34.4 % zum Kurs vom 07.12.2026).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [],
+    "x": [],
+    "insider": [],
+    "grossanleger": [],
+    "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "ANDE",
    "name": "The Andersons, Inc.",
    "kurzname": "The Andersons, Inc.",
@@ -4569,14 +4523,14 @@
    "beschreibungEn": "The Andersons, Inc. operates as an agriculture and renewable fuels company in the United States, Canada, Mexico, and internationally. It operates through Agribusiness and Renewables segments. The Agribusiness segment sells commodities, such as corn, wheat, and soybeans. It also manufactures, distributes, and retails agricultural and related plant nutrients; and agricultural fertilizers. This segment also engages in t…",
    "ch": false,
    "boersenwertChfMrd": 1.25,
-   "boersenwert": 1471221248,
+   "boersenwert": 1463983744,
    "kurs": {
-    "preis": 43.705,
+    "preis": 43.49,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -20.7,
-    "r1j": -13.1,
-    "r5j": 25.1,
+    "r1m": -21.1,
+    "r1j": -13.5,
+    "r5j": 24.4,
     "hoch52": 82.11,
     "tief52": 42.29,
     "src": "Y_CH"
@@ -4594,7 +4548,7 @@
     "roe": 15.2,
     "nettoschuldenEbitda": 2.94,
     "verschuldungsgrad": 78.0,
-    "fcfRendite": -28.8,
+    "fcfRendite": -28.9,
     "divRendite": 1.81,
     "beta": 0.74,
     "evEbitda": 7.3,
@@ -4618,8 +4572,8 @@
     "kurszielMittel": 90.0,
     "kurszielHoch": 100.0,
     "kurszielTief": 80.0,
-    "potenzial": 105.9,
-    "potenzialBasisKurs": 43.705,
+    "potenzial": 106.9,
+    "potenzialBasisKurs": 43.49,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4644,19 +4598,19 @@
      "wachstum": 34.0,
      "bilanz": 20.0,
      "momentum": 27.0,
-     "analysten": 96.0
+     "analysten": 95.0
     },
     "total": 58,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 7,
+   "rang": 8,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 58,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.8 vs. Median 13.2). Analysten-Konsens laut Yahoo: «Stark kaufen» (3 Meinungen, Kursziel-Mittel +105.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.8 vs. Median 13.2). Analysten-Konsens laut Yahoo: «Stark kaufen» (3 Meinungen, Kursziel-Mittel +106.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4798,108 +4752,6 @@
    }
   },
   {
-   "symbol": "KWS.DE",
-   "name": "KWS SAAT SE & Co. KGaA",
-   "kurzname": "KWS SAAT SE & Co. KGaA",
-   "anzeigename": "KWS Saat SE & Co. KGaA",
-   "boerse": "XETRA",
-   "land": "Germany",
-   "sektor": "Basic Materials",
-   "branche": "Agricultural Inputs",
-   "website": "https://www.kws.com",
-   "beschreibungEn": "KWS SAAT SE & Co. KGaA breeds, produces, and distributes seeds for agriculture. It operates through Sugarbeet, Corn, Cereals, and Vegetables segments. The Corn segment breeds, produces, and distributes seed for corn and sunflowers. The Sugarbeet segment engages in breeding, production, and distribution of sugarbeet seeds, as well as the development of diploid hybrid potatoes. The Cereals segment breeds, produces, and…",
-   "ch": false,
-   "boersenwertChfMrd": 1.91,
-   "boersenwert": 2062499968,
-   "kurs": {
-    "preis": 62.5,
-    "waehrung": "EUR",
-    "datum": "2026-12-07",
-    "r1m": -6.6,
-    "r1j": -5.3,
-    "r5j": -11.6,
-    "hoch52": 80.6,
-    "tief52": 62.1,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 15.7,
-    "kgvForward": 11.2,
-    "umsatzWachstum": 3.6,
-    "umsatzCagr3j": 1.9,
-    "umsatzCagrPeriode": "GJ 2022–2026",
-    "gewinnWachstum": null,
-    "bruttomarge": 61.4,
-    "opMarge": 10.6,
-    "nettomarge": 8.1,
-    "roe": 8.0,
-    "nettoschuldenEbitda": 0.56,
-    "verschuldungsgrad": 21.0,
-    "fcfRendite": 1.4,
-    "divRendite": 2.05,
-    "beta": 0.34,
-    "evEbitda": 8.7,
-    "kgvBuch": 1.2,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "EUR",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "none",
-    "mittel": null,
-    "anzahl": 5,
-    "verteilung": {
-     "strongBuy": 2,
-     "buy": 2,
-     "hold": 1,
-     "sell": 0,
-     "strongSell": 0
-    },
-    "kurszielMittel": 84.0,
-    "kurszielHoch": 95.0,
-    "kurszielTief": 72.0,
-    "potenzial": 34.4,
-    "potenzialBasisKurs": 62.5,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "EUR",
-    "aenderungen": [],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 85.0,
-     "qualitaet": 26.0,
-     "wachstum": 26.0,
-     "bilanz": 60.0,
-     "momentum": 35.0
-    },
-    "total": 50,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "kategorie": "rising",
-   "rang": 8,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Neutral",
-    "score": 50,
-    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +34.4 % zum Kurs vom 07.12.2026).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [],
-    "x": [],
-    "insider": [],
-    "grossanleger": [],
-    "insiderNetto": null,
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "LW",
    "name": "Lamb Weston Holdings, Inc.",
    "kurzname": "Lamb Weston Holdings, Inc.",
@@ -4911,21 +4763,21 @@
    "website": "https://www.lambweston.com",
    "beschreibungEn": "Lamb Weston Holdings, Inc. engages in the production, distribution, and marketing of frozen potato products in the United States, Canada, Mexico, and internationally. The company offers frozen potatoes, commercial ingredients, and appetizers under the Lamb Weston brand, as well as under various customer labels. It also provides its products under its owned or licensed brands, such as Grown in Idaho and Alexia, and ot…",
    "ch": false,
-   "boersenwertChfMrd": 6.23,
-   "boersenwert": 7307737600,
+   "boersenwertChfMrd": 6.21,
+   "boersenwert": 7278252032,
    "kurs": {
-    "preis": 53.039,
+    "preis": 52.825,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -4.0,
-    "r1j": -10.9,
-    "r5j": -7.0,
+    "r1m": -4.4,
+    "r1j": -11.3,
+    "r5j": -7.4,
     "hoch52": 60.55,
     "tief52": 37.62,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 29.0,
+    "kgv": 28.9,
     "kgvForward": 15.0,
     "umsatzWachstum": 0.7,
     "umsatzCagr3j": 7.3,
@@ -4937,7 +4789,7 @@
     "roe": 14.2,
     "nettoschuldenEbitda": 3.55,
     "verschuldungsgrad": 219.0,
-    "fcfRendite": 4.5,
+    "fcfRendite": 4.6,
     "divRendite": 2.89,
     "beta": 0.48,
     "evEbitda": 10.3,
@@ -4961,8 +4813,8 @@
     "kurszielMittel": 55.69,
     "kurszielHoch": 65.0,
     "kurszielTief": 52.0,
-    "potenzial": 5.0,
-    "potenzialBasisKurs": 53.039,
+    "potenzial": 5.4,
+    "potenzialBasisKurs": 52.825,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5040,7 +4892,7 @@
      "qualitaet": 34.0,
      "wachstum": 18.0,
      "bilanz": 13.0,
-     "momentum": 30.0,
+     "momentum": 29.0,
      "analysten": 17.0
     },
     "total": 34,
@@ -5053,7 +4905,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.5). Analysten-Konsens laut Yahoo: «Halten» (13 Meinungen, Kursziel-Mittel +5.0 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.5). Analysten-Konsens laut Yahoo: «Halten» (13 Meinungen, Kursziel-Mittel +5.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5177,13 +5029,13 @@
    "beschreibungEn": "Bioceres Crop Solutions Corp., together with its subsidiaries, develops and commercializes crop productivity solutions in Argentina, Brazil, the rest of Latin America, and internationally. It operates through Seed and Integrated Products, Crop Protection, and Crop Nutrition segments. The company offers biological crop nutrition products comprising seed inoculants under the Rizoliq and UHC brands, biofertilizers, and …",
    "ch": false,
    "boersenwertChfMrd": 0.01,
-   "boersenwert": 10529623,
+   "boersenwert": 10567912,
    "kurs": {
-    "preis": 0.165,
+    "preis": 0.1656,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -29.5,
-    "r1j": -88.9,
+    "r1m": -29.2,
+    "r1j": -88.8,
     "r5j": -98.8,
     "hoch52": 1.7,
     "tief52": 0.16,
@@ -5202,7 +5054,7 @@
     "roe": -56.1,
     "nettoschuldenEbitda": null,
     "verschuldungsgrad": 959.0,
-    "fcfRendite": 457.7,
+    "fcfRendite": 456.1,
     "divRendite": 0.0,
     "beta": 0.61,
     "evEbitda": -40.4,
@@ -5252,7 +5104,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 0.3 vs. Median 13.2). Schwächen: Umsatz rückläufig (-21.8 % ggü. Vorjahresquartal); operativ defizitär (Marge -7.9 %); starker Kursrückgang (-88.9 % in 1 Jahr). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 0.3 vs. Median 13.2). Schwächen: Umsatz rückläufig (-21.8 % ggü. Vorjahresquartal); operativ defizitär (Marge -7.9 %); starker Kursrückgang (-88.8 % in 1 Jahr). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5400,14 +5252,14 @@
    "beschreibungEn": "American Vanguard Corporation, through its subsidiaries, develops, manufactures, and markets synthetic, biological, and biorational products for agricultural, commercial, and consumer uses in the United States and internationally. The company synthesizes and formulates chemicals and ferments and extracts microbial products for crops, turf, ornamental plants, and human and animal health protection, such as insecticide…",
    "ch": false,
    "boersenwertChfMrd": 0.02,
-   "boersenwert": 22498760,
+   "boersenwert": 22176632,
    "kurs": {
-    "preis": 0.7613,
+    "preis": 0.7504,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -20.7,
-    "r1j": -81.6,
-    "r5j": -94.9,
+    "r1m": -21.8,
+    "r1j": -81.8,
+    "r5j": -95.0,
     "hoch52": 5.55,
     "tief52": 0.65,
     "src": "Y_CH"
@@ -5425,7 +5277,7 @@
     "roe": -31.2,
     "nettoschuldenEbitda": 7.91,
     "verschuldungsgrad": 174.0,
-    "fcfRendite": 73.0,
+    "fcfRendite": 74.1,
     "divRendite": 0.0,
     "beta": 1.61,
     "evEbitda": 8.9,
@@ -5700,22 +5552,22 @@
    "website": "https://www.fmc.com",
    "beschreibungEn": "FMC Corporation, an agricultural sciences company, develops, markets, and sells crop protection chemicals in Latin America, North America, Europe, the Middle East, Africa, and Asia. The company offers crop protection chemicals, including insecticides, herbicides, and fungicides. It also provides biologicals, crop nutrition, and seed treatment products. It markets its products through its sales organization and allian…",
    "ch": false,
-   "boersenwertChfMrd": 0.5,
-   "boersenwert": 590344128,
+   "boersenwertChfMrd": 0.49,
+   "boersenwert": 579455040,
    "kurs": {
-    "preis": 3.795,
+    "preis": 3.725,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -32.6,
-    "r1j": -71.0,
-    "r5j": -96.5,
+    "r1m": -33.8,
+    "r1j": -71.6,
+    "r5j": -96.6,
     "hoch52": 18.29,
     "tief52": 3.65,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 4.4,
+    "kgvForward": 4.3,
     "umsatzWachstum": -80.5,
     "umsatzCagr3j": -15.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -5726,7 +5578,7 @@
     "roe": null,
     "nettoschuldenEbitda": null,
     "verschuldungsgrad": 45224.0,
-    "fcfRendite": 123.3,
+    "fcfRendite": 125.7,
     "divRendite": 7.8,
     "beta": 0.6,
     "evEbitda": -15.4,
@@ -5755,8 +5607,8 @@
     "kurszielMittel": 7.55,
     "kurszielHoch": 18.0,
     "kurszielTief": 4.0,
-    "potenzial": 98.9,
-    "potenzialBasisKurs": 3.795,
+    "potenzial": 102.7,
+    "potenzialBasisKurs": 3.725,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5857,7 +5709,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.4 vs. Median 13.2). Schwächen: Umsatz rückläufig (-80.5 % ggü. Vorjahresquartal); operativ defizitär (Marge -15.7 %); starker Kursrückgang (-71.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (14 Meinungen, Kursziel-Mittel +98.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.3 vs. Median 13.2). Schwächen: Umsatz rückläufig (-80.5 % ggü. Vorjahresquartal); operativ defizitär (Marge -15.7 %); starker Kursrückgang (-71.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (14 Meinungen, Kursziel-Mittel +102.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6027,21 +5879,21 @@
    "beschreibungEn": "Vital Farms, Inc., a food company, packages, markets, and distributes shell eggs, butter, and other products in the United States. The company produces products sourced from animals raised on family farms, including shell eggs, stick butter, hard-boiled eggs, and liquid whole eggs under the Vital Farms brand and other trade names. It offers its products through third parties and direct to retailers, and commercial an…",
    "ch": false,
    "boersenwertChfMrd": 0.34,
-   "boersenwert": 396728704,
+   "boersenwert": 398016800,
    "kurs": {
-    "preis": 9.24,
+    "preis": 9.27,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -2.9,
-    "r1j": -70.9,
-    "r5j": -45.2,
+    "r1m": -2.6,
+    "r1j": -70.8,
+    "r5j": -45.0,
     "hoch52": 36.09,
     "tief52": 7.95,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 159.3,
+    "kgvForward": 159.8,
     "umsatzWachstum": -8.4,
     "umsatzCagr3j": 28.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6052,7 +5904,7 @@
     "roe": -7.4,
     "nettoschuldenEbitda": null,
     "verschuldungsgrad": 67.0,
-    "fcfRendite": -19.4,
+    "fcfRendite": -19.3,
     "divRendite": 0.0,
     "beta": 1.16,
     "evEbitda": -36.3,
@@ -6076,8 +5928,8 @@
     "kurszielMittel": 12.11,
     "kurszielHoch": 18.0,
     "kurszielTief": 8.0,
-    "potenzial": 31.1,
-    "potenzialBasisKurs": 9.24,
+    "potenzial": 30.6,
+    "potenzialBasisKurs": 9.27,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6141,7 +5993,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 6,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 159.3 vs. Median 13.2); Umsatz rückläufig (-8.4 % ggü. Vorjahresquartal); operativ defizitär (Marge -4.0 %). Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel +31.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 159.8 vs. Median 13.2); Umsatz rückläufig (-8.4 % ggü. Vorjahresquartal); operativ defizitär (Marge -4.0 %). Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel +30.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6335,14 +6187,14 @@
    "beschreibungEn": "Ag Growth International Inc., together with its subsidiaries, provides equipment solutions for bulk agriculture commodities Canada, the United States, and internationally. It operates through Farm and Commercial segments. The company offers grain, bolted, hopper, and smooth wall bins; temporary storage; unloads and sweeps systems; water tanks; secondary containment systems; liquid storage tanks; and accessories, as w…",
    "ch": false,
    "boersenwertChfMrd": 0.12,
-   "boersenwert": 194663408,
+   "boersenwert": 194474592,
    "kurs": {
-    "preis": 10.31,
+    "preis": 10.3,
     "waehrung": "CAD",
     "datum": "2026-12-07",
-    "r1m": 27.3,
+    "r1m": 27.2,
     "r1j": -51.7,
-    "r5j": -68.6,
+    "r5j": -68.7,
     "hoch52": 32.75,
     "tief52": 5.8,
     "src": "Y_CH"
@@ -6384,8 +6236,8 @@
     "kurszielMittel": 14.57,
     "kurszielHoch": 20.0,
     "kurszielTief": 10.0,
-    "potenzial": 41.3,
-    "potenzialBasisKurs": 10.31,
+    "potenzial": 41.5,
+    "potenzialBasisKurs": 10.3,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CAD",
@@ -6412,7 +6264,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 33,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.0 vs. Median 13.2). Schwächen: Umsatz rückläufig (-12.6 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 8.2); starker Kursrückgang (-51.7 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (7 Meinungen, Kursziel-Mittel +41.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.0 vs. Median 13.2). Schwächen: Umsatz rückläufig (-12.6 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 8.2); starker Kursrückgang (-51.7 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (7 Meinungen, Kursziel-Mittel +41.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6518,22 +6370,22 @@
    "website": "https://www.calmainefoods.com",
    "beschreibungEn": "Cal-Maine Foods, Inc., together with its subsidiaries, engages in the production, grading, packaging, marketing, and distribution of shell eggs, egg products, and prepared foods in the United Sates. It operates through Conventional Shell Eggs, Specialty Shell Eggs, and Prepared Foods segments. The company offers specialty shell eggs, including cage-free, organic, brown, free-range, and pasture-raised and nutritionall…",
    "ch": false,
-   "boersenwertChfMrd": 2.68,
-   "boersenwert": 3146894080,
+   "boersenwertChfMrd": 2.7,
+   "boersenwert": 3163943424,
    "kurs": {
-    "preis": 67.37,
+    "preis": 67.735,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 4.3,
-    "r1j": -21.0,
-    "r5j": 86.1,
+    "r1m": 4.9,
+    "r1j": -20.6,
+    "r5j": 87.1,
     "hoch52": 95.25,
     "tief52": 60.13,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 54.8,
-    "kgvForward": 66.4,
+    "kgv": 55.1,
+    "kgvForward": 66.7,
     "umsatzWachstum": -41.5,
     "umsatzCagr3j": -2.5,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -6568,8 +6420,8 @@
     "kurszielMittel": 68.33,
     "kurszielHoch": 75.0,
     "kurszielTief": 60.0,
-    "potenzial": 1.4,
-    "potenzialBasisKurs": 67.37,
+    "potenzial": 0.9,
+    "potenzialBasisKurs": 67.735,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6620,7 +6472,7 @@
      "qualitaet": 13.0,
      "wachstum": 1.0,
      "bilanz": 97.0,
-     "momentum": 19.0
+     "momentum": 20.0
     },
     "total": 19,
     "src": "CALC",
@@ -6633,7 +6485,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 19,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 66.4 vs. Median 13.2); Umsatz rückläufig (-41.5 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (3 Meinungen, Kursziel-Mittel +1.4 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 66.7 vs. Median 13.2); Umsatz rückläufig (-41.5 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (3 Meinungen, Kursziel-Mittel +0.9 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6764,22 +6616,22 @@
    "website": "https://www.corteva.com",
    "beschreibungEn": "Corteva, Inc. operates as a pure-play agriculture company in the United States, Canada, the Middle East, Africa, Europe, Latin America, and Asia. The company provides products that protect against weeds, insects, diseases, nematodes, and other pests, as well as supports crop health via nitrogen management and seed-applied technologies. Its crop protection solutions and digital solutions provide farmers tools to impro…",
    "ch": false,
-   "boersenwertChfMrd": 4.51,
-   "boersenwert": 5285198336,
+   "boersenwertChfMrd": 4.54,
+   "boersenwert": 5325237760,
    "kurs": {
-    "preis": 7.92,
+    "preis": 7.98,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -33.4,
-    "r1j": -18.9,
-    "r5j": 10.1,
+    "r1m": -32.9,
+    "r1j": -18.3,
+    "r5j": 10.9,
     "hoch52": 14.62,
     "tief52": 7.82,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 6.1,
-    "kgvForward": 9.1,
+    "kgvForward": 9.2,
     "umsatzWachstum": -5.8,
     "umsatzCagr3j": -0.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6814,8 +6666,8 @@
     "kurszielMittel": 12.72,
     "kurszielHoch": 16.0,
     "kurszielTief": 10.0,
-    "potenzial": 60.7,
-    "potenzialBasisKurs": 7.92,
+    "potenzial": 59.4,
+    "potenzialBasisKurs": 7.98,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6902,8 +6754,8 @@
      "qualitaet": 48.0,
      "wachstum": 7.0,
      "bilanz": 53.0,
-     "momentum": 20.0,
-     "analysten": 84.0
+     "momentum": 21.0,
+     "analysten": 83.0
     },
     "total": 58,
     "src": "CALC",
@@ -6916,7 +6768,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 58,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.1 vs. Median 13.2). Schwächen: Umsatz rückläufig (-5.8 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +60.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.2 vs. Median 13.2). Schwächen: Umsatz rückläufig (-5.8 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +59.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7003,19 +6855,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129676957763711045",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
-      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -7118,14 +6958,14 @@
    "beschreibungEn": "Ingredion Incorporated, together with its subsidiaries, engages in the manufacture and sale of sweeteners, starches, nutrition ingredients, and biomaterial solutions derived from wet milling and processing corn, and other starch-based materials to a range of industries worldwide. The company operates in Texture & Healthful Solutions; Food & Industrial IngredientsLATAM; and Food & Industrial IngredientsU.S./CANADA s…",
    "ch": false,
    "boersenwertChfMrd": 4.68,
-   "boersenwert": 5489089024,
+   "boersenwert": 5485040128,
    "kurs": {
-    "preis": 88.125,
+    "preis": 88.06,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -3.9,
-    "r1j": -17.2,
-    "r5j": -8.5,
+    "r1m": -4.0,
+    "r1j": -17.3,
+    "r5j": -8.6,
     "hoch52": 123.49,
     "tief52": 86.28,
     "src": "Y_CH"
@@ -7167,8 +7007,8 @@
     "kurszielMittel": 109.67,
     "kurszielHoch": 120.0,
     "kurszielTief": 98.0,
-    "potenzial": 24.4,
-    "potenzialBasisKurs": 88.125,
+    "potenzial": 24.5,
+    "potenzialBasisKurs": 88.06,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7210,7 +7050,7 @@
      "qualitaet": 36.0,
      "wachstum": 12.0,
      "bilanz": 57.0,
-     "momentum": 22.0,
+     "momentum": 23.0,
      "analysten": 49.0
     },
     "total": 50,
@@ -7224,7 +7064,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.7 vs. Median 13.2). Schwächen: Umsatz rückläufig (-1.3 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Halten» (6 Meinungen, Kursziel-Mittel +24.4 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.7 vs. Median 13.2). Schwächen: Umsatz rückläufig (-1.3 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Halten» (6 Meinungen, Kursziel-Mittel +24.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7382,22 +7222,22 @@
    "website": "https://www.lindsay.com",
    "beschreibungEn": "Lindsay Corporation, together with its subsidiaries, provides water management and road infrastructure products and services in the United States and internationally. It operates through two segments, Irrigation and Infrastructure. The Irrigation segment manufactures and markets center pivot, lateral move, and hose reel irrigation systems, as well as large diameter steel tubing and repair and replacement parts for it…",
    "ch": false,
-   "boersenwertChfMrd": 0.86,
-   "boersenwert": 1006034304,
+   "boersenwertChfMrd": 0.85,
+   "boersenwert": 999411584,
    "kurs": {
-    "preis": 98.74,
+    "preis": 98.09,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -7.1,
-    "r1j": -16.4,
-    "r5j": -33.5,
+    "r1m": -7.7,
+    "r1j": -17.0,
+    "r5j": -34.0,
     "hoch52": 148.0,
     "tief52": 94.47,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 18.5,
-    "kgvForward": 17.2,
+    "kgv": 18.4,
+    "kgvForward": 17.1,
     "umsatzWachstum": 5.2,
     "umsatzCagr3j": -1.9,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -7470,7 +7310,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 44,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 17.2 vs. Median 13.2). Analysten-Konsens laut Yahoo: «kein Konsens» (2 Meinungen). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (2 Meinungen). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7628,22 +7468,22 @@
    "website": "https://www.sqm.com",
    "beschreibungEn": "Sociedad Química y Minera de Chile S.A. produces and sells specialty plant nutrients, and iodine and its derivatives in Chile, Latin America, the Caribbean, Europe, North America, Asia, and internationally. It offers potassium nitrate, sodium nitrate, specialty blends, and other specialty fertilizers under the Ultrasol, Qrop, Speedfol, Allganic, Ultrasoline, Prop, and Prohydric brands. The company also provides iodin…",
    "ch": false,
-   "boersenwertChfMrd": 11.71,
-   "boersenwert": 13740607488,
+   "boersenwertChfMrd": 11.7,
+   "boersenwert": 13722041344,
    "kurs": {
-    "preis": 48.105,
+    "preis": 48.04,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -16.4,
-    "r1j": -20.4,
-    "r5j": -16.4,
+    "r1m": -16.5,
+    "r1j": -20.5,
+    "r5j": -16.5,
     "hoch52": 98.0,
     "tief52": 44.37,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 7.8,
-    "kgvForward": 8.4,
+    "kgvForward": 8.3,
     "umsatzWachstum": 80.0,
     "umsatzCagr3j": -24.7,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -7658,7 +7498,7 @@
     "divRendite": 4.97,
     "beta": 1.18,
     "evEbitda": 4.7,
-    "kgvBuch": 2.1,
+    "kgvBuch": 2.0,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -7678,8 +7518,8 @@
     "kurszielMittel": 75.21,
     "kurszielHoch": 110.0,
     "kurszielTief": 47.0,
-    "potenzial": 56.4,
-    "potenzialBasisKurs": 48.105,
+    "potenzial": 56.6,
+    "potenzialBasisKurs": 48.04,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7739,8 +7579,8 @@
      "qualitaet": 87.0,
      "wachstum": 95.0,
      "bilanz": 67.0,
-     "momentum": 19.0,
-     "analysten": 81.0
+     "momentum": 20.0,
+     "analysten": 80.0
     },
     "total": 80,
     "src": "CALC",
@@ -7753,7 +7593,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 80,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.4 vs. Median 13.2); Umsatz wächst stark (+80.0 % ggü. Vorjahresquartal); hohe operative Marge (41.8 %). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +56.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.3 vs. Median 13.2); Umsatz wächst stark (+80.0 % ggü. Vorjahresquartal); hohe operative Marge (41.8 %). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +56.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7915,14 +7755,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 40.0,
+     "bewertung": 39.0,
      "qualitaet": 17.0,
      "wachstum": 2.0,
      "bilanz": 16.0,
      "momentum": 51.0,
-     "analysten": 2.0
+     "analysten": 1.0
     },
-    "total": 21,
+    "total": 20,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7931,7 +7771,7 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 21,
+    "score": 20,
     "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 20.3 vs. Median 13.2); Umsatz rückläufig (-27.5 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.2). Analysten-Konsens laut Yahoo: «Halten» (12 Meinungen, Kursziel-Mittel -8.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -8038,21 +7878,21 @@
    "website": "https://www.bucherindustries.com",
    "beschreibungEn": "Bucher Industries AG manufactures and sells machinery, systems, and hydraulic components for harvesting, producing and packaging food products, and keeping roads and public spaces clean and safe in Asia, the United States, Europe, and internationally. The company operates through five divisions: Kuhn Group, Bucher Municipal, Bucher Hydraulics, Bucher Emhart Glass, and Bucher Specials. The Kuhn Group division manufact…",
    "ch": true,
-   "boersenwertChfMrd": 3.2,
-   "boersenwert": 3199176448,
+   "boersenwertChfMrd": 3.19,
+   "boersenwert": 3194269952,
    "kurs": {
-    "preis": 326.0,
+    "preis": 325.5,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -0.6,
-    "r1j": -9.4,
-    "r5j": -24.8,
+    "datum": "2026-12-07",
+    "r1m": -0.5,
+    "r1j": -10.1,
+    "r5j": -24.9,
     "hoch52": 391.5,
     "tief52": 299.5,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 18.0,
+    "kgv": 17.9,
     "kgvForward": 17.0,
     "umsatzWachstum": -4.3,
     "umsatzCagr3j": -6.8,
@@ -8088,8 +7928,8 @@
     "kurszielMittel": 334.0,
     "kurszielHoch": 366.0,
     "kurszielTief": 315.0,
-    "potenzial": 2.5,
-    "potenzialBasisKurs": 326.0,
+    "potenzial": 2.6,
+    "potenzialBasisKurs": 325.5,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -8104,7 +7944,7 @@
      "wachstum": 8.0,
      "bilanz": 86.0,
      "momentum": 31.0,
-     "analysten": 9.0
+     "analysten": 10.0
     },
     "total": 34,
     "src": "CALC",
@@ -8116,12 +7956,22 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-4.3 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Halten» (6 Meinungen, Kursziel-Mittel +2.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-4.3 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Halten» (6 Meinungen, Kursziel-Mittel +2.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Bucher Industries-Aktie: Schwaches H2/2016 bei Kuhn - Dividende gesenkt - Aktienanalyse",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaERiNUFtZDFXcXFzSnJpLWRPemtZbDlEVU9CT1lXV1ZIVUV6OEFnNVFrS1h4QUREZnNrVmJuMmtKbW5hM2RqVTVhbjJqa0RlV2NrZ2xkU2c2cklBUy1vLW9SOWNEcm55eUpPcFNNUlBkNV9LT3FnakVfeWY2ZHpHMm1aTDB2OVlyVm5fSlpMNUpXNWJQUHp1SmNsRGhqSTRnQ1l6cjhuR2VuWThWcFA3SS1NdFpRcFJwdkhjbkxDRG51R0hT?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Bucher Industries-Aktie: Stabilisierung bei Kuhn - Aktienanalyse",
@@ -8190,16 +8040,6 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/bucher-industries-notes-demand-stabilising-055337944.html",
       "src": "Y_NW",
       "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Bucher-Aktie tiefer: Umsatz und Auftragseingang leicht rückläufig - Schindler-Manager soll Verwaltungsrat ergänzen",
-      "quelle": "finanzen.ch",
-      "datum": "2026-10-27",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNbXMwYmFxUUpqS0M3SDh5N3NjdmIybmpjZFpnQXFOTm56VGFPSEJ4MUFib2RRM1VpUjlCU1FmdDVBVkVwTVY0UUdodThobXJsTHJHYXVvdllkWDlKV2g2TVVtZWg1M3VFZV9QRXYtVk5kTFRsNUhSX1BWZkltd2VDY0hpR3ZMaTdnRnNfYlg2Zkxzd0R5REptblI0aGk3NFgwRGVkN0hNdVBDczdrNGg2NnlyMDU0b1lpRGZEbFNlUkhhMFU1dldFaWFpNmUzdzRtbm80a3RtWVVjU0VlSVNJd3U0NXNPeTQzQk81UzBSR0pCMXE0WUZTOVJB?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
       "geruecht": false
      }
     ],
@@ -8283,14 +8123,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 51.0,
+     "bewertung": 49.0,
      "qualitaet": 63.0,
      "wachstum": 11.0,
      "bilanz": 14.0,
-     "momentum": 57.0,
+     "momentum": 58.0,
      "analysten": 17.0
     },
-    "total": 38,
+    "total": 37,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -8299,7 +8139,7 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 38,
+    "score": 37,
     "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 18.4 vs. Median 13.2); Umsatz rückläufig (-2.5 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.5). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +1.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -8387,63 +8227,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129108547644313989",
-      "datum": "2026-12-05",
-      "autor": "TradeBrainsGrp",
-      "verifiziert": false,
-      "follower": 59643,
-      "likes": 4,
-      "text": "₹10,000 in Nestlé India in 2005. Then what?\n\nIt would have grown to around ₹4.06 lakh, excluding dividends.\nThe 2015 MAGGI crisis tested holders.\nAt about 60.5x earnings, can investors look away?\n\nRead the full article: https://t.co/Md6ljXgils https://t.co/iVQydkzqrI",
-      "url": "https://x.com/TradeBrainsGrp/status/2129108547644313989",
-      "src": "X"
-     },
-     {
-      "id": "2128582572754292821",
-      "datum": "2026-12-03",
-      "autor": "AktienmitFlow",
-      "verifiziert": false,
-      "follower": 3872,
-      "likes": 5,
-      "text": "Börsennotiertes Unternehmen in Frankfurt gesichtet! 👀📈\n\nAuch unterwegs habe ich als Anleger immer einen Blick für börsennotierte Unternehmen. Heute: Nestlé. 🇨🇭\n\nWie steht ihr zur Nestlé-Aktie $NESN?\n\nKaufkandidat, bereits im Depot oder bewusst kein Investment? https://t.co/ChEDVPBBZr",
-      "url": "https://x.com/AktienmitFlow/status/2128582572754292821",
-      "src": "X"
-     },
-     {
-      "id": "2128118167490728128",
-      "datum": "2026-12-02",
-      "autor": "FinanzKroko",
-      "verifiziert": false,
-      "follower": 29026,
-      "likes": 11,
-      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
-      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
-      "src": "X"
-     },
-     {
-      "id": "2128028215784423923",
-      "datum": "2026-12-02",
-      "autor": "cashInsider",
-      "verifiziert": false,
-      "follower": 14183,
-      "likes": 1,
-      "text": "Dividendenstarke Bankaktie: Londoner Analyst verliert die Geduld! Diese und weitere kursrelevante Informationen zum Schweizer Börsengeschehen, etwa zu #Nestlé, #ABB oder #SwissRe, finden Sie im brandaktuellen Insider Briefing unter: https://t.co/IREhyBoUK0",
-      "url": "https://x.com/cashInsider/status/2128028215784423923",
-      "src": "X"
-     },
-     {
-      "id": "2128072178184638552",
-      "datum": "2026-12-02",
-      "autor": "Apex__Invest",
-      "verifiziert": false,
-      "follower": 2063,
-      "likes": 2,
-      "text": "RESEARCH INSIGHT #3 | NESTLÉ NIGERIA Q3 2026 🇳🇬\n\nNestlé Nigeria's earnings growth is not yet translating into stronger cash generation. Despite a 42.62% increase in net profit, operating cash flow declined 15.22% to ₦210.62bn, while free cash flow fell 17.22% to ₦148.08bn.",
-      "url": "https://x.com/Apex__Invest/status/2128072178184638552",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -8540,14 +8324,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 22.0,
+     "bewertung": 21.0,
      "qualitaet": 49.0,
      "wachstum": 15.0,
      "bilanz": 47.0,
-     "momentum": 15.0,
-     "analysten": 15.0
+     "momentum": 16.0,
+     "analysten": 14.0
     },
-    "total": 27,
+    "total": 26,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -8556,7 +8340,7 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 27,
+    "score": 26,
     "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 25.8 vs. Median 13.2); Umsatz rückläufig (-0.2 % ggü. Vorjahresquartal); starker Kursrückgang (-26.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (16 Meinungen, Kursziel-Mittel +8.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -8827,7 +8611,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 37.0,
+     "bewertung": 36.0,
      "qualitaet": 44.0,
      "wachstum": 22.0,
      "bilanz": 36.0,
@@ -8980,11 +8764,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 83.0,
+     "bewertung": 82.0,
      "qualitaet": 15.0,
      "wachstum": 17.0,
      "bilanz": 27.0,
-     "momentum": 65.0
+     "momentum": 66.0
     },
     "total": 44,
     "src": "CALC",
@@ -9086,7 +8870,7 @@
      "qualitaet": 58.0,
      "wachstum": 7.0,
      "bilanz": 11.0,
-     "momentum": 18.0,
+     "momentum": 19.0,
      "analysten": 53.0
     },
     "total": 50,

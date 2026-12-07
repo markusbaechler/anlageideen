@@ -3,7 +3,7 @@
  "id": "cybersecurity",
  "name": "Cybersicherheit",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:04:00+01:00",
+ "erstellt": "2026-12-07T20:49:57+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,49 +17,49 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 31 internationale und 7 Schweizer Kandidaten (config/themen.json), davon mit Daten: 31 + 7. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
   "signal": "Gesamtsignal (Positiv ≥ 60, Neutral 40–59, Vorsicht < 40) aus dem themenübergreifenden Score: gleich in allen Themen. Die Rolle im Thema (Kategorie) kann je Thema verschieden sein.",
   "reinheit": "Thematische Reinheit: «rein» = Kerngeschäft im Thema, «stark» = bedeutender Themenanteil, «breit» = profitiert, Thema ist nur ein Teil des Geschäfts (redaktionelle Einordnung in config/themen.json)."
  },
- "medianKgvPool": 22.1,
+ "medianKgvPool": 21.8,
  "einschaetzung": {
   "kennzahlen": {
-   "kgvMedian": 22.1,
+   "kgvMedian": 21.8,
    "umsatzWachstumMedian": 13.1,
    "opMargeMedian": 10.4,
-   "r1jMedian": 27.0,
-   "r1mMedian": 19.4,
+   "r1jMedian": 26.3,
+   "r1mMedian": 19.1,
    "potenzialMedian": -1.9,
    "anteilKaufen": 58,
    "anzahlTitel": 34
   },
-  "bewertungsniveau": "erhöht",
+  "bewertungsniveau": "fair",
   "momentum": "stark",
   "analystenpotenzial": "gering",
   "wachstum": "hoch",
@@ -81,15 +81,15 @@
    "website": "https://www.paloaltonetworks.com",
    "beschreibungEn": "Palo Alto Networks, Inc. provides cybersecurity solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. It offers Prisma Access, a secure access service edge solution; Strata Cloud Manager, a network security management solution; and Prisma AIRS to protect customers' entire AI ecosystem. It provides a comprehensive cloud native application protection platform; and Code to Cloud platfo…",
    "ch": false,
-   "boersenwertChfMrd": 317.13,
-   "boersenwert": 372010450944,
+   "boersenwertChfMrd": 317.05,
+   "boersenwert": 371814498304,
    "kurs": {
-    "preis": 453.1187,
+    "preis": 452.88,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 44.4,
-    "r1j": 132.0,
-    "r5j": 411.2,
+    "r1m": 44.3,
+    "r1j": 131.8,
+    "r5j": 410.9,
     "hoch52": 476.0,
     "tief52": 139.57,
     "src": "Y_CH"
@@ -116,7 +116,7 @@
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
     "ausreisser": {
-     "kgv": 794.9
+     "kgv": 794.5
     },
     "ausreisserHinweis": "Wert(e) ausserhalb des plausiblen Bereichs (Marge über ±100 %, ROE über ±200 %, KGV ≤ 0 oder über 500, Umsatzwachstum über 500 %) – meist sehr kleiner Umsatz oder Sondereffekt. Nicht im Score verwendet.",
     "verlust": false
@@ -135,8 +135,8 @@
     "kurszielMittel": 416.48,
     "kurszielHoch": 517.0,
     "kurszielTief": 190.0,
-    "potenzial": -8.1,
-    "potenzialBasisKurs": 453.1187,
+    "potenzial": -8.0,
+    "potenzialBasisKurs": 452.88,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -224,7 +224,7 @@
      "wachstum": 85.0,
      "bilanz": 73.0,
      "momentum": 99.0,
-     "analysten": 13.0
+     "analysten": 12.0
     },
     "total": 36,
     "src": "CALC",
@@ -236,12 +236,22 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 36,
-    "text": "Stärken: Umsatz wächst stark (+39.2 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+132.0 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 92.0 vs. Median 22.1). Analysten-Konsens laut Yahoo: «Kaufen» (52 Meinungen, Kursziel-Mittel -8.1 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+39.2 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+131.8 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 92.0 vs. Median 21.8). Analysten-Konsens laut Yahoo: «Kaufen» (52 Meinungen, Kursziel-Mittel -8.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Google Sets Crucial March Deadline After NSA Warning",
+      "quelle": "GuruFocus.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/ai/articles/google-sets-crucial-march-deadline-191401858.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Wall Street Spots New Winners in the AI Stock Boom",
@@ -308,16 +318,6 @@
       "quelle": "ACCESS Newswire",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/technology/ai/articles/kora-security-launches-20-million-152000562.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Is the Quantum Bitcoin Panic Overdone After Joint Letter?",
-      "quelle": "Zacks",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/quantum-bitcoin-panic-overdone-joint-134900060.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -457,22 +457,22 @@
    "website": "https://www.crowdstrike.com",
    "beschreibungEn": "CrowdStrike Holdings, Inc. provides cybersecurity solutions in the United States and internationally. Its unified platform provides cloud-delivered protection of endpoints, cloud workloads, identity, and data through a software as a service (SaaS) subscription-based model. The company offers corporate endpoint and cloud workload security, managed security, security and vulnerability management, IT operations manageme…",
    "ch": false,
-   "boersenwertChfMrd": 216.65,
-   "boersenwert": 254139957248,
+   "boersenwertChfMrd": 216.09,
+   "boersenwert": 253423681536,
    "kurs": {
-    "preis": 246.595,
+    "preis": 245.9,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 13.7,
-    "r1j": 91.5,
-    "r5j": 396.7,
+    "r1m": 13.4,
+    "r1j": 90.9,
+    "r5j": 395.3,
     "hoch52": 286.99,
     "tief52": 85.68,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 148.6,
+    "kgvForward": 148.2,
     "umsatzWachstum": 28.3,
     "umsatzCagr3j": 29.0,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -487,12 +487,12 @@
     "divRendite": 0.0,
     "beta": 1.17,
     "evEbitda": 1412.5,
-    "kgvBuch": 43.0,
+    "kgvBuch": 42.9,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
     "ausreisser": {
-     "kgv": 2055.0
+     "kgv": 2049.2
     },
     "ausreisserHinweis": "Wert(e) ausserhalb des plausiblen Bereichs (Marge über ±100 %, ROE über ±200 %, KGV ≤ 0 oder über 500, Umsatzwachstum über 500 %) – meist sehr kleiner Umsatz oder Sondereffekt. Nicht im Score verwendet.",
     "verlust": false
@@ -511,8 +511,8 @@
     "kurszielMittel": 252.55,
     "kurszielHoch": 320.0,
     "kurszielTief": 174.0,
-    "potenzial": 2.4,
-    "potenzialBasisKurs": 246.595,
+    "potenzial": 2.7,
+    "potenzialBasisKurs": 245.9,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -600,7 +600,7 @@
      "wachstum": 79.0,
      "bilanz": 99.0,
      "momentum": 97.0,
-     "analysten": 27.0
+     "analysten": 28.0
     },
     "total": 40,
     "src": "CALC",
@@ -612,7 +612,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 40,
-    "text": "Stärken: Umsatz wächst stark (+28.3 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+91.5 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 148.6 vs. Median 22.1); operativ defizitär (Marge -1.3 %). Analysten-Konsens laut Yahoo: «Kaufen» (47 Meinungen, Kursziel-Mittel +2.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+28.3 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+90.9 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 148.2 vs. Median 21.8); operativ defizitär (Marge -1.3 %). Analysten-Konsens laut Yahoo: «Kaufen» (47 Meinungen, Kursziel-Mittel +2.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -620,10 +620,30 @@
     "medien": [
      {
       "typ": "medien",
+      "titel": "Zscaler Sinks 7% as CrowdStrike Slides 8% and the Cybersecurity Rally Fades",
+      "quelle": "TIKR",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-sinks-7-crowdstrike-slides-191615969.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Wall Street Spots New Winners in the AI Stock Boom",
       "quelle": "GuruFocus.com",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/technology/ai/articles/wall-street-spots-winners-ai-184442406.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Tesla, SpaceX, Nvidia, Oracle, CoreWeave, Coinbase, and More Stocks That Explain Today’s Market",
+      "quelle": "Barrons.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/m/2b11f5a6-2627-3129-a462-e31846d2811d/tesla%2C-spacex%2C-nvidia%2C.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -670,30 +690,10 @@
      },
      {
       "typ": "medien",
-      "titel": "Tesla, SpaceX, Nvidia, Micron, CoreWeave, CrowdStrike, and More Stocks That Explain Today’s Market",
-      "quelle": "Barrons.com",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/m/2b11f5a6-2627-3129-a462-e31846d2811d/tesla%2C-spacex%2C-nvidia%2C.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Cybersecurity Stocks Fall Amid Questions Over Encryption Budget Boost",
       "quelle": "Investor's Business Daily",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/m/7a3137ee-51de-3852-b7c5-e42dd6f00a42/cybersecurity-stocks-fall.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Cloudflare and More Cybersecurity Stocks That Offer Upside After a Stunning Rally",
-      "quelle": "Barrons.com",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/m/bfef1c5a-9de7-3709-9d50-ccacf75f73f5/cloudflare-and-more.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -873,21 +873,21 @@
    "website": "https://www.fortinet.com",
    "beschreibungEn": "Fortinet, Inc. provides cybersecurity and convergence of networking and security solutions worldwide. The company offers FortiOS, a unified operating system designed to address cybersecurity threats; FortiASIC application-specific integrated circuit (ASIC)-based security processing units; FortiCloud, a private cloud software as a service platform; FortiAI, which provides a dual-layered defense across the Fortinet Sec…",
    "ch": false,
-   "boersenwertChfMrd": 105.16,
-   "boersenwert": 123363278848,
+   "boersenwertChfMrd": 104.98,
+   "boersenwert": 123115323392,
    "kurs": {
-    "preis": 167.9075,
+    "preis": 167.57,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 41.3,
-    "r1j": 101.0,
-    "r5j": 152.4,
+    "r1m": 41.0,
+    "r1j": 100.6,
+    "r5j": 151.9,
     "hoch52": 197.13,
     "tief52": 73.55,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 54.9,
+    "kgv": 54.8,
     "kgvForward": 43.0,
     "umsatzWachstum": 20.5,
     "umsatzCagr3j": 15.5,
@@ -903,7 +903,7 @@
     "divRendite": 0.0,
     "beta": 1.01,
     "evEbitda": 46.0,
-    "kgvBuch": 54.9,
+    "kgvBuch": 54.8,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -923,8 +923,8 @@
     "kurszielMittel": 148.33,
     "kurszielHoch": 240.0,
     "kurszielTief": 110.0,
-    "potenzial": -11.7,
-    "potenzialBasisKurs": 167.9075,
+    "potenzial": -11.5,
+    "potenzialBasisKurs": 167.57,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1024,12 +1024,22 @@
    "fazit": {
     "signal": "Neutral",
     "score": 51,
-    "text": "Stärken: Umsatz wächst stark (+20.5 % ggü. Vorjahresquartal); hohe operative Marge (32.9 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 43.0 vs. Median 22.1). Analysten-Konsens laut Yahoo: «Halten» (37 Meinungen, Kursziel-Mittel -11.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+20.5 % ggü. Vorjahresquartal); hohe operative Marge (32.9 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 43.0 vs. Median 21.8). Analysten-Konsens laut Yahoo: «Halten» (37 Meinungen, Kursziel-Mittel -11.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Zscaler Sinks 7% as CrowdStrike Slides 8% and the Cybersecurity Rally Fades",
+      "quelle": "TIKR",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-sinks-7-crowdstrike-slides-191615969.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Own Fortinet? Your Stake May Now Be Much Bigger",
@@ -1096,16 +1106,6 @@
       "quelle": "The Wall Street Journal",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-own-vulnerabilities-103000001.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "10 High-Flying Stocks That Can’t Risk an Earnings Miss",
-      "quelle": "Insider Monkey",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/10-high-flying-stocks-t-180456363.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1226,6 +1226,378 @@
    }
   },
   {
+   "symbol": "ZS",
+   "name": "Zscaler, Inc.",
+   "kurzname": "Zscaler, Inc.",
+   "anzeigename": "Zscaler",
+   "boerse": "NasdaqGS",
+   "land": "United States",
+   "sektor": "Technology",
+   "branche": "Software - Infrastructure",
+   "website": "https://www.zscaler.com",
+   "beschreibungEn": "Zscaler, Inc. operates as a cloud security company worldwide. The company offers cyberthreat protection products, including Zero Trust SASE, a solution that securely connects workforces, AI agents, workloads, and IoT/OT devices to cloud apps and AI services; Zscaler Internet Access, which provides advanced threat protection, sandbox, and zero trust firewall; Zscaler Private Access solution that includes cyberthreat a…",
+   "ch": false,
+   "boersenwertChfMrd": 38.35,
+   "boersenwert": 44976189440,
+   "kurs": {
+    "preis": 274.03,
+    "waehrung": "USD",
+    "datum": "2026-12-07",
+    "r1m": 38.6,
+    "r1j": 11.9,
+    "r5j": -10.4,
+    "hoch52": 309.58,
+    "tief52": 114.62,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": null,
+    "kgvForward": 48.2,
+    "umsatzWachstum": 20.5,
+    "umsatzCagr3j": 27.5,
+    "umsatzCagrPeriode": "GJ 2023–2026",
+    "gewinnWachstum": null,
+    "bruttomarge": 77.0,
+    "opMarge": -2.9,
+    "nettomarge": -2.2,
+    "roe": -3.3,
+    "nettoschuldenEbitda": -32.96,
+    "verschuldungsgrad": 67.0,
+    "fcfRendite": 2.4,
+    "divRendite": 0.0,
+    "beta": 0.8,
+    "evEbitda": 759.5,
+    "kgvBuch": 16.0,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "USD",
+    "verlust": true
+   },
+   "analysten": {
+    "konsens": "buy",
+    "mittel": 2.21,
+    "anzahl": 39,
+    "verteilung": {
+     "strongBuy": 3,
+     "buy": 16,
+     "hold": 23,
+     "sell": 0,
+     "strongSell": 1
+    },
+    "kurszielMittel": 258.44,
+    "kurszielHoch": 340.0,
+    "kurszielTief": 170.0,
+    "potenzial": -5.7,
+    "potenzialBasisKurs": 274.03,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "USD",
+    "aenderungen": [
+     {
+      "datum": "2026-10-22",
+      "haus": "Freedom Broker",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 270.0,
+      "kurszielVorher": 230.0
+     },
+     {
+      "datum": "2026-10-21",
+      "haus": "DA Davidson",
+      "aktion": "init",
+      "von": null,
+      "zu": "Neutral",
+      "kursziel": 215.0,
+      "kurszielVorher": null
+     },
+     {
+      "datum": "2026-10-15",
+      "haus": "Citigroup",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 260.0,
+      "kurszielVorher": 245.0
+     },
+     {
+      "datum": "2026-10-09",
+      "haus": "Citizens",
+      "aktion": "main",
+      "von": "Market Outperform",
+      "zu": "Market Outperform",
+      "kursziel": 265.0,
+      "kurszielVorher": 210.0
+     },
+     {
+      "datum": "2026-10-08",
+      "haus": "Amerx",
+      "aktion": "init",
+      "von": null,
+      "zu": "Buy",
+      "kursziel": 305.0,
+      "kurszielVorher": null
+     },
+     {
+      "datum": "2026-10-07",
+      "haus": "Macquarie",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 250.0,
+      "kurszielVorher": 200.0
+     },
+     {
+      "datum": "2026-10-07",
+      "haus": "UBS",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 250.0,
+      "kurszielVorher": 225.0
+     },
+     {
+      "datum": "2026-10-07",
+      "haus": "Citigroup",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 245.0,
+      "kurszielVorher": 205.0
+     }
+    ],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 5.0,
+     "qualitaet": 10.0,
+     "wachstum": 70.0,
+     "bilanz": 100.0,
+     "momentum": 57.0,
+     "analysten": 9.0
+    },
+    "total": 31,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "kategorie": "leader",
+   "rang": 4,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Vorsicht",
+    "score": 31,
+    "text": "Stärken: Umsatz wächst stark (+20.5 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 48.2 vs. Median 21.8); operativ defizitär (Marge -2.9 %). Analysten-Konsens laut Yahoo: «Kaufen» (39 Meinungen, Kursziel-Mittel -5.7 % zum Kurs vom 07.12.2026).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "Zscaler Sinks 7% as CrowdStrike Slides 8% and the Cybersecurity Rally Fades",
+      "quelle": "TIKR",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-sinks-7-crowdstrike-slides-191615969.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Own Fortinet? Your Stake May Now Be Much Bigger",
+      "quelle": "Trefis",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/own-fortinet-stake-may-now-184402022.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Why Did Fortinet Stock Jump About 20% in Two Days?",
+      "quelle": "Trefis",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-did-fortinet-stock-jump-180748111.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Wedbush Raises Price Target on Zscaler to $285 From $260, Keeps Neutral Rating",
+      "quelle": "MT Newswires",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wedbush-raises-price-target-zscaler-123447037.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "CrowdStrike Is Up 16.5% Since Its $43.9 Billion Zscaler Bet. Is the Rally Getting Ahead of Itself?",
+      "quelle": "TIKR",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-16-5-since-43-100843399.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "3 US Cloud Stocks Investors Are Watching As Encryption Spending Comes Into Focus",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/ai/articles/3-us-cloud-stocks-investors-091116606.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "The Zacks Analyst Blog Highlights CrowdStrike, MongoDB, Quanta, Vertiv, Celestica and Zscaler",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-crowdstrike-075700722.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Zscaler (ZS) Unveils AI Guard To Inspect Live Audio Threats In Enterprise AI",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/ai/articles/zscaler-zs-unveils-ai-guard-001138553.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-11-25",
+      "person": "Rubin Kevin E",
+      "rolle": "Chief Financial Officer",
+      "text": "Sale at price 215.65 - 229.88 per share.",
+      "art": "verkauf",
+      "aktien": 514,
+      "wert": 114506,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-11-02",
+      "person": "Geller Adam",
+      "rolle": "Officer",
+      "text": "Sale at price 238.00 per share.",
+      "art": "verkauf",
+      "aktien": 1041,
+      "wert": 247758,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-10-26",
+      "person": "Rubin Kevin E",
+      "rolle": "Chief Financial Officer",
+      "text": "Sale at price 253.26 - 261.27 per share.",
+      "art": "verkauf",
+      "aktien": 514,
+      "wert": 133201,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-10-12",
+      "person": "Geller Adam",
+      "rolle": "Officer",
+      "text": "Sale at price 225.00 - 235.95 per share.",
+      "art": "verkauf",
+      "aktien": 25000,
+      "wert": 5646826,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-09-25",
+      "person": "Rubin Kevin E",
+      "rolle": "Chief Financial Officer",
+      "text": "Sale at price 194.76 - 207.80 per share.",
+      "art": "verkauf",
+      "aktien": 519,
+      "wert": 102390,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-09-21",
+      "person": "Schlossman Robert S",
+      "rolle": "Officer",
+      "text": "Sale at price 200.00 per share.",
+      "art": "verkauf",
+      "aktien": 5394,
+      "wert": 1078800,
+      "src": "Y_IN"
+     }
+    ],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Blackrock Inc.",
+      "anteil": 5.36,
+      "veraenderung": -11.0,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "AQR Capital Management, LLC",
+      "anteil": 3.07,
+      "veraenderung": 269.8,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "UBS AM, a distinct business unit of UBS ASSET MANAGEMENT AMERICAS LLC",
+      "anteil": 1.2,
+      "veraenderung": 14.0,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "FMR, LLC",
+      "anteil": 1.09,
+      "veraenderung": 409.1,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Shaw D.E. & Co., Inc.",
+      "anteil": 0.97,
+      "veraenderung": 517.0,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": {
+     "periode": "6m",
+     "kaeufe": 5,
+     "verkaeufe": 24,
+     "nettoAktien": -19114,
+     "src": "Y_IN",
+     "datum": "2026-12-07"
+    },
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "OKTA",
    "name": "Okta, Inc.",
    "kurzname": "Okta, Inc.",
@@ -1237,22 +1609,22 @@
    "website": "https://www.okta.com",
    "beschreibungEn": "Okta, Inc. operates as an identity partner in the United States and internationally. It offers Single Sign-on to secure access to cloud and on-premises applications from any device; Adaptive MFA for a risk-based layer of security for an organization's cloud, mobile, and web applications; API Access Management, which enables organizations to secure APIs as systems; Access Gateway, which extends the Okta platform to hy…",
    "ch": false,
-   "boersenwertChfMrd": 31.29,
-   "boersenwert": 36702355456,
+   "boersenwertChfMrd": 31.13,
+   "boersenwert": 36502020096,
    "kurs": {
-    "preis": 209.77,
+    "preis": 208.625,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 24.4,
-    "r1j": 140.3,
-    "r5j": -6.2,
+    "r1m": 23.7,
+    "r1j": 139.0,
+    "r5j": -6.7,
     "hoch52": 244.99,
     "tief52": 62.66,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 126.4,
-    "kgvForward": 47.9,
+    "kgv": 125.7,
+    "kgvForward": 47.7,
     "umsatzWachstum": 12.4,
     "umsatzCagr3j": 16.3,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -1267,7 +1639,7 @@
     "divRendite": 0.0,
     "beta": 0.7,
     "evEbitda": 96.3,
-    "kgvBuch": 5.3,
+    "kgvBuch": 5.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -1287,8 +1659,8 @@
     "kurszielMittel": 225.31,
     "kurszielHoch": 250.0,
     "kurszielTief": 177.0,
-    "potenzial": 7.4,
-    "potenzialBasisKurs": 209.77,
+    "potenzial": 8.0,
+    "potenzialBasisKurs": 208.625,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1383,17 +1755,27 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 4,
+   "rang": 5,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 40,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+140.3 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 47.9 vs. Median 22.1). Analysten-Konsens laut Yahoo: «Kaufen» (42 Meinungen, Kursziel-Mittel +7.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+139.0 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 47.7 vs. Median 21.8). Analysten-Konsens laut Yahoo: «Kaufen» (42 Meinungen, Kursziel-Mittel +8.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Zscaler Sinks 7% as CrowdStrike Slides 8% and the Cybersecurity Rally Fades",
+      "quelle": "TIKR",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-sinks-7-crowdstrike-slides-191615969.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Okta Q3 Earnings Call Details Spending Plans After Record Deals",
@@ -1460,16 +1842,6 @@
       "quelle": "Investor's Business Daily",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/m/76064bf5-8525-30cd-9595-517acadff467/stock-market-review%3A-nasdaq.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Okta (OKTA) Surgesd as AI Agent Proliferation Fuels Identity Security Demand",
-      "quelle": "Insider Monkey",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/okta-okta-surgesd-ai-agent-164834208.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1609,14 +1981,14 @@
    "website": "https://www.rubrik.com",
    "beschreibungEn": "Rubrik, Inc. provides data security solutions to individuals and businesses worldwide. The company offers enterprise data protection, unstructured data protection, cloud data protection, SaaS data protection solutions, and identity provider services protection; data threat analytics; data security posture; identity recovery and resilience services; and cyber recovery solutions. It also provides RUBY, an AI agent for …",
    "ch": false,
-   "boersenwertChfMrd": 19.87,
-   "boersenwert": 23304048640,
+   "boersenwertChfMrd": 19.84,
+   "boersenwert": 23262214144,
    "kurs": {
-    "preis": 111.41,
+    "preis": 111.21,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.4,
-    "r1j": 25.0,
+    "r1m": 5.2,
+    "r1j": 24.8,
     "r5j": null,
     "hoch52": 139.92,
     "tief52": 42.25,
@@ -1624,7 +1996,7 @@
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 128.2,
+    "kgvForward": 128.0,
     "umsatzWachstum": 31.8,
     "umsatzCagr3j": 29.9,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -1635,7 +2007,7 @@
     "roe": null,
     "nettoschuldenEbitda": null,
     "verschuldungsgrad": null,
-    "fcfRendite": 2.2,
+    "fcfRendite": 2.3,
     "divRendite": 0.0,
     "beta": 1.17,
     "evEbitda": -102.1,
@@ -1659,8 +2031,8 @@
     "kurszielMittel": 125.18,
     "kurszielHoch": 150.0,
     "kurszielTief": 110.0,
-    "potenzial": 12.4,
-    "potenzialBasisKurs": 111.41,
+    "potenzial": 12.6,
+    "potenzialBasisKurs": 111.21,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1755,12 +2127,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 5,
+   "rang": 6,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
     "score": 33,
-    "text": "Stärken: Umsatz wächst stark (+31.8 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 128.2 vs. Median 22.1); operativ defizitär (Marge -16.0 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (28 Meinungen, Kursziel-Mittel +12.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+31.8 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 128.0 vs. Median 21.8); operativ defizitär (Marge -16.0 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (28 Meinungen, Kursziel-Mittel +12.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1965,14 +2337,14 @@
    "website": "https://www.netskope.com",
    "beschreibungEn": "Netskope, Inc., a cybersecurity company, provides security, networking, and analytics solutions to largest enterprises to mid-sized companies worldwide. The company develops Netskope One platform, a cloud-native platform for securing and accelerating the digital interactions of enterprises. Its platform offers security products comprising cloud inline security, cloud access security broker, data loss prevention, thre…",
    "ch": false,
-   "boersenwertChfMrd": 12.4,
-   "boersenwert": 14551093248,
+   "boersenwertChfMrd": 12.38,
+   "boersenwert": 14521974784,
    "kurs": {
-    "preis": 34.93,
+    "preis": 34.8601,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 64.0,
-    "r1j": 56.8,
+    "r1m": 63.7,
+    "r1j": 56.5,
     "r5j": null,
     "hoch52": 37.7,
     "tief52": 7.67,
@@ -1995,7 +2367,7 @@
     "divRendite": 0.0,
     "beta": null,
     "evEbitda": -43.8,
-    "kgvBuch": 182.9,
+    "kgvBuch": 182.5,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -2019,8 +2391,8 @@
     "kurszielMittel": 34.26,
     "kurszielHoch": 41.0,
     "kurszielTief": 27.0,
-    "potenzial": -1.9,
-    "potenzialBasisKurs": 34.93,
+    "potenzial": -1.7,
+    "potenzialBasisKurs": 34.8601,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2108,19 +2480,19 @@
      "wachstum": 77.0,
      "bilanz": 15.0,
      "momentum": 93.0,
-     "analysten": 22.0
+     "analysten": 23.0
     },
-    "total": 28,
+    "total": 29,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 6,
+   "rang": 7,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 28,
-    "text": "Stärken: Umsatz wächst stark (+26.7 % ggü. Vorjahresquartal); starkes Momentum (+56.8 % in 1 Jahr). Schwächen: schreibt Verluste (Nettomarge -51.2 %); operativ defizitär (Marge -44.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel -1.9 % zum Kurs vom 07.12.2026).",
+    "score": 29,
+    "text": "Stärken: Umsatz wächst stark (+26.7 % ggü. Vorjahresquartal); starkes Momentum (+56.5 % in 1 Jahr). Schwächen: schreibt Verluste (Nettomarge -51.2 %); operativ defizitär (Marge -44.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel -1.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2349,22 +2721,22 @@
    "website": "https://www.sentinelone.com",
    "beschreibungEn": "SentinelOne, Inc. operates as a cybersecurity provider in the United States and internationally. The company's Singularity Platform delivers an artificial intelligence-powered autonomous threat prevention, detection, and response capabilities across an organization's endpoints, cloud workloads, and identify credentials, which enables seamless and autonomous protection against a spectrum of cyber threats. It also offe…",
    "ch": false,
-   "boersenwertChfMrd": 9.69,
-   "boersenwert": 11368457216,
+   "boersenwertChfMrd": 9.7,
+   "boersenwert": 11377129472,
    "kurs": {
-    "preis": 32.77,
+    "preis": 32.795,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 50.5,
-    "r1j": 120.2,
-    "r5j": -34.9,
+    "r1m": 50.6,
+    "r1j": 120.4,
+    "r5j": -34.8,
     "hoch52": 33.57,
     "tief52": 11.81,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 71.1,
+    "kgvForward": 71.2,
     "umsatzWachstum": 21.5,
     "umsatzCagr3j": 33.4,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -2399,8 +2771,8 @@
     "kurszielMittel": 32.12,
     "kurszielHoch": 38.0,
     "kurszielTief": 17.5,
-    "potenzial": -2.0,
-    "potenzialBasisKurs": 32.77,
+    "potenzial": -2.1,
+    "potenzialBasisKurs": 32.795,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2495,12 +2867,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 7,
+   "rang": 8,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
     "score": 27,
-    "text": "Stärken: Umsatz wächst stark (+21.5 % ggü. Vorjahresquartal); starkes Momentum (+120.2 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 71.1 vs. Median 22.1); operativ defizitär (Marge -22.3 %). Analysten-Konsens laut Yahoo: «Kaufen» (30 Meinungen, Kursziel-Mittel -2.0 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+21.5 % ggü. Vorjahresquartal); starkes Momentum (+120.4 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 71.2 vs. Median 21.8); operativ defizitär (Marge -22.3 %). Analysten-Konsens laut Yahoo: «Kaufen» (30 Meinungen, Kursziel-Mittel -2.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2745,22 +3117,22 @@
    "website": "https://www.qualys.com",
    "beschreibungEn": "Qualys, Inc. provides cloud-based platform delivering information technology (IT), security, and compliance solutions in the United States and internationally. The company provides Qualys Cloud Apps, which include cybersecurity asset management; enterprise TruRisk management; vulnerability management, detection, and response; total application security; patch management; custom assessment and remediation; multi-vecto…",
    "ch": false,
-   "boersenwertChfMrd": 6.97,
-   "boersenwert": 8171596288,
+   "boersenwertChfMrd": 6.91,
+   "boersenwert": 8107362816,
    "kurs": {
-    "preis": 234.08,
+    "preis": 232.24,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 22.9,
-    "r1j": 56.3,
-    "r5j": 77.2,
+    "r1m": 22.0,
+    "r1j": 55.1,
+    "r5j": 75.8,
     "hoch52": 249.15,
     "tief52": 74.51,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 39.0,
-    "kgvForward": 26.8,
+    "kgv": 38.7,
+    "kgvForward": 26.6,
     "umsatzWachstum": 10.7,
     "umsatzCagr3j": 11.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2775,7 +3147,7 @@
     "divRendite": 0.0,
     "beta": 0.56,
     "evEbitda": 30.8,
-    "kgvBuch": 12.6,
+    "kgvBuch": 12.5,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -2795,8 +3167,8 @@
     "kurszielMittel": 196.81,
     "kurszielHoch": 220.0,
     "kurszielTief": 140.0,
-    "potenzial": -15.9,
-    "potenzialBasisKurs": 234.08,
+    "potenzial": -15.3,
+    "potenzialBasisKurs": 232.24,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2891,12 +3263,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 8,
+   "rang": 9,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 49,
-    "text": "Stärken: hohe operative Marge (34.5 %); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+56.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (18 Meinungen, Kursziel-Mittel -15.9 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (34.5 %); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+55.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (18 Meinungen, Kursziel-Mittel -15.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3102,13 +3474,13 @@
    "beschreibungEn": "Varonis Systems, Inc. provides software products and services that continuously discover and classify critical data, remediate exposures, and detect advanced threats with AI-powered technology in North America, Europe, APAC, and rest of worlds. The company offers Varonis Data Security Platform, a Software-as-a-Service solution which includes Data security posture management, Data access intelligence, Data discovery &…",
    "ch": false,
    "boersenwertChfMrd": 4.89,
-   "boersenwert": 5738560000,
+   "boersenwert": 5738409984,
    "kurs": {
-    "preis": 49.7713,
+    "preis": 49.77,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 2.0,
-    "r1j": 57.9,
+    "r1j": 57.8,
     "r5j": -0.4,
     "hoch52": 50.31,
     "tief52": 19.7,
@@ -3152,7 +3524,7 @@
     "kurszielHoch": 58.0,
     "kurszielTief": 48.0,
     "potenzial": 0.7,
-    "potenzialBasisKurs": 49.7713,
+    "potenzialBasisKurs": 49.77,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3247,12 +3619,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 9,
+   "rang": 10,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
     "score": 24,
-    "text": "Stärken: Umsatz wächst stark (+17.3 % ggü. Vorjahresquartal); starkes Momentum (+57.9 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 116.3 vs. Median 22.1); operativ defizitär (Marge -22.5 %). Analysten-Konsens laut Yahoo: «Halten» (18 Meinungen, Kursziel-Mittel +0.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+17.3 % ggü. Vorjahresquartal); starkes Momentum (+57.8 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 116.3 vs. Median 21.8); operativ defizitär (Marge -22.5 %). Analysten-Konsens laut Yahoo: «Halten» (18 Meinungen, Kursziel-Mittel +0.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3364,394 +3736,6 @@
    }
   },
   {
-   "symbol": "TENB",
-   "name": "Tenable Holdings, Inc.",
-   "kurzname": "Tenable Holdings, Inc.",
-   "anzeigename": "Tenable",
-   "boerse": "NasdaqGS",
-   "land": "United States",
-   "sektor": "Technology",
-   "branche": "Software - Infrastructure",
-   "website": "https://www.tenable.com",
-   "beschreibungEn": "Tenable Holdings, Inc. provides cyber exposure management solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. Its platforms include Tenable AI Exposure, a solution that helps organizations identify, assess, and reduce security risks associated with the use of artificial intelligence technologies; Tenable Vulnerability Management, a cloud-delivered software as a service that provid…",
-   "ch": false,
-   "boersenwertChfMrd": 4.85,
-   "boersenwert": 5692530176,
-   "kurs": {
-    "preis": 54.47,
-    "waehrung": "USD",
-    "datum": "2026-12-07",
-    "r1m": 29.3,
-    "r1j": 105.7,
-    "r5j": 14.8,
-    "hoch52": 57.45,
-    "tief52": 15.73,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 419.0,
-    "kgvForward": 22.1,
-    "umsatzWachstum": 9.5,
-    "umsatzCagr3j": 13.5,
-    "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": 433.1,
-    "bruttomarge": 78.1,
-    "opMarge": 5.7,
-    "nettomarge": 1.5,
-    "roe": 9.9,
-    "nettoschuldenEbitda": 6.16,
-    "verschuldungsgrad": null,
-    "fcfRendite": 4.7,
-    "divRendite": 0.0,
-    "beta": 0.89,
-    "evEbitda": 110.6,
-    "kgvBuch": null,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "USD",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "hold",
-    "mittel": 2.57,
-    "anzahl": 20,
-    "verteilung": {
-     "strongBuy": 3,
-     "buy": 5,
-     "hold": 13,
-     "sell": 1,
-     "strongSell": 1
-    },
-    "kurszielMittel": 48.35,
-    "kurszielHoch": 60.0,
-    "kurszielTief": 35.0,
-    "potenzial": -11.2,
-    "potenzialBasisKurs": 54.47,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "USD",
-    "aenderungen": [
-     {
-      "datum": "2026-10-30",
-      "haus": "Wells Fargo",
-      "aktion": "main",
-      "von": "Equal-Weight",
-      "zu": "Equal-Weight",
-      "kursziel": 45.0,
-      "kurszielVorher": 38.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "Canaccord Genuity",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 54.0,
-      "kurszielVorher": 36.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "JP Morgan",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 41.0,
-      "kurszielVorher": 40.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "TD Cowen",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 50.0,
-      "kurszielVorher": 44.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "Truist Securities",
-      "aktion": "reit",
-      "von": "Hold",
-      "zu": "Hold",
-      "kursziel": 45.0,
-      "kurszielVorher": 35.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "Barclays",
-      "aktion": "main",
-      "von": "Equal-Weight",
-      "zu": "Equal-Weight",
-      "kursziel": 54.0,
-      "kurszielVorher": 38.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "Wedbush",
-      "aktion": "main",
-      "von": "Underperform",
-      "zu": "Underperform",
-      "kursziel": 35.0,
-      "kurszielVorher": 29.0
-     },
-     {
-      "datum": "2026-10-29",
-      "haus": "Piper Sandler",
-      "aktion": "main",
-      "von": "Neutral",
-      "zu": "Neutral",
-      "kursziel": 47.0,
-      "kurszielVorher": 30.0
-     }
-    ],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 34.0,
-     "qualitaet": 22.0,
-     "wachstum": 47.0,
-     "bilanz": 4.0,
-     "momentum": 98.0,
-     "analysten": 3.0
-    },
-    "total": 31,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "kategorie": "leader",
-   "rang": 10,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Vorsicht",
-    "score": 31,
-    "text": "Stärken: starkes Momentum (+105.7 % in 1 Jahr). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 6.2). Analysten-Konsens laut Yahoo: «Halten» (20 Meinungen, Kursziel-Mittel -11.2 % zum Kurs vom 07.12.2026).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "How Did Fortinet Stock Leave Tenable Behind?",
-      "quelle": "Trefis",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/did-fortinet-stock-leave-tenable-160451413.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Wedbush Upgrades Tenable Holdings to Neutral From Underperform, Raises Price Target to $55 From $35",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wedbush-upgrades-tenable-holdings-neutral-124104686.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Wedbush stuft Tenable auf „Neutral“ hoch und hebt Kursziel auf 55 $ an",
-      "quelle": "Investing.com Deutsch",
-      "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNMzdQR0JITWtnb3ZsZi1SSGNKMjBhT3VObk1NeXFZeEttRm1ZRHJKT0tWVkFqWkZMTjNwVEM3bzZiOUtUaHFzdHduSVVfcnNQLXVzR1RGblVEeHZkWFFRdEFrczRabzdBbV9DdDB1SzcyZmtVbVZUbTQ2bW5jRi0yd0p2VWxMYm9yOE5hMWtxeUxhT184ZlU2TWg1dmdGandzc3VlV2tKYmRVSzlqLUlnR2U3RXRXSUFJdUtGNENWRnhielZo?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Wedbush stuft Tenable Holdings von „Underperform“ auf „Neutral“ hoch und hebt das Kursziel von $35 auf $55 an",
-      "quelle": "TradingView",
-      "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE51Z0E2eEFrRjRlVGJRR01EVHRDUTVfRm1XSDIzREtDTTVkSnB3Q0pkeHFYd1JGdnhSc1BtYnlScmFvSmd6RnhibUZiNnNUZ1lmZGt0UzE3a2tSb2FBMmhqVUpqWkZJRXNFYjJqMQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Tenable Holdings, Inc. : Von Wedbush auf Neutral hochgestuft",
-      "quelle": "MarketScreener Deutschland",
-      "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOS0haR3hvV21XRENqZmJxcHNPNmtCbDJsTFBjRFkyaHNuWVRCek51YzBaYWI2a3dLd0xocWdxWlF6dHhnSnQ2c28tcy0yUHduaGZVRG01elhwOE1aREozR2taam1mcVhJREh3SmJXbGFGd1NteGt3UkNXc3lsNGFLLVU1alZZV2Y4cXRqbTZRNTBNR093SkhrVEktaHk1TTM3dVdEZXZCOE9Vak5zTnFwRTVDTExUNktlQnpqdlRNQQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "3 Cybersecurity Stocks Tied To Rising Healthcare Breach Costs",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/healthcare/articles/3-cybersecurity-stocks-tied-rising-110918272.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Tenable Holdings: Vom Schwachstellen-Scanner zum KI-Schutzschild",
-      "quelle": "Finanzen.net",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZDJ2RHNGMmxtQlp0eUF6Qzc0Q3RuZko2UDhSU2REYVpJWnJrMDNDVlQ4dDVhQmRQMVpZRXpJMkJSVU54NTBzR2E4eXVXRkVXdkhadDFFSXdaRW1ZQ2FPYWpMSVpzNXJVQndFM05iRXN5aGMtZ1dQek5UQjljanFteTJBVTJaYzVQUG9xNFNWdXdpM2tMRU5leUIxbEF3RHI1YmM4WS1hWTdtTkhobFFXdC0yckM1ME1XRHRwakxNZkF4VTF5MFRBWk9USDY3OEpjOXRxNEtZV3lFbHZhVko5R1lFeEZqaHV5ZlE?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Tenable-Aktie mit neuem 3-Jahres-Hoch",
-      "quelle": "boerse.de",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNXBMXzJZX3VRM0hrekZpRzhtQVpleTNmeGxWU3duU0lLc1BKRlNyc0RDWVp0TEY1MWJWekw0aWRHUDFTdVctcUxPSEZiOHU0aTVzUUkzdWhra1ZNOHdfTlZRUDJXWlhNUUliVG5ydTZ5dWwzU0h2OXdCSS1MUjlCanppRHZJTXc?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [
-     {
-      "typ": "insider",
-      "datum": "2026-12-01",
-      "person": "Thurmond Mark Crosby",
-      "rolle": "Chief Executive Officer",
-      "text": "Sale at price 47.22 - 50.00 per share.",
-      "art": "verkauf",
-      "aktien": 25395,
-      "wert": 1257090,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-30",
-      "person": "Anschutz Barron",
-      "rolle": "Officer",
-      "text": "Sale at price 49.18 per share.",
-      "art": "verkauf",
-      "aktien": 30000,
-      "wert": 1475400,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-25",
-      "person": "Zecher Linda Kay",
-      "rolle": "Director",
-      "text": "Sale at price 45.37 per share.",
-      "art": "verkauf",
-      "aktien": 1100,
-      "wert": 49907,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-24",
-      "person": "Thurmond Mark Crosby",
-      "rolle": "Chief Executive Officer",
-      "text": "Sale at price 45.57 per share.",
-      "art": "verkauf",
-      "aktien": 3276,
-      "wert": 149287,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-13",
-      "person": "Coviello Arthur W Jr",
-      "rolle": "Director",
-      "text": "Sale at price 40.40 - 41.40 per share.",
-      "art": "verkauf",
-      "aktien": 12000,
-      "wert": 487993,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-13",
-      "person": "Thurmond Mark Crosby",
-      "rolle": "Chief Executive Officer",
-      "text": "Sale at price 41.54 per share.",
-      "art": "verkauf",
-      "aktien": 7830,
-      "wert": 325258,
-      "src": "Y_IN"
-     }
-    ],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Blackrock Inc.",
-      "anteil": 20.1,
-      "veraenderung": 55.4,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Ameriprise Financial, Inc.",
-      "anteil": 11.97,
-      "veraenderung": -17.8,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "FMR, LLC",
-      "anteil": 7.97,
-      "veraenderung": 101.3,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "State Street Corporation",
-      "anteil": 4.67,
-      "veraenderung": 50.8,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Arrowstreet Capital, Limited Partnership",
-      "anteil": 3.5,
-      "veraenderung": -16.9,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "First Trust Advisors LP",
-      "anteil": 3.27,
-      "veraenderung": 14.9,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Voya Investment Management LLC",
-      "anteil": 2.93,
-      "veraenderung": 90.5,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": {
-     "periode": "6m",
-     "kaeufe": 13,
-     "verkaeufe": 12,
-     "nettoAktien": 551864,
-     "src": "Y_IN",
-     "datum": "2026-12-07"
-    },
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "BB",
    "name": "BlackBerry Limited",
    "kurzname": "BlackBerry Limited",
@@ -3763,22 +3747,22 @@
    "website": "https://www.blackberry.com",
    "beschreibungEn": "BlackBerry Limited provides intelligent software and services to enterprises and governments worldwide. The company operates through three segments: Secure Communications, QNX, and Licensing. The company offers BlackBerry Dynamics, a development platform and secure container for mobile applications; BlackBerry Workspaces a secure Enterprise File Sync and Share (EFSS) solution; BlackBerry Messenger (BBM) Enterprise, a…",
    "ch": false,
-   "boersenwertChfMrd": 5.22,
-   "boersenwert": 6121513984,
+   "boersenwertChfMrd": 5.23,
+   "boersenwert": 6131551744,
    "kurs": {
-    "preis": 10.4279,
+    "preis": 10.445,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 19.3,
-    "r1j": 136.5,
-    "r5j": 18.6,
+    "r1m": 19.5,
+    "r1j": 136.8,
+    "r5j": 18.8,
     "hoch52": 13.59,
     "tief52": 3.12,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 80.2,
-    "kgvForward": 44.2,
+    "kgv": 80.3,
+    "kgvForward": 44.3,
     "umsatzWachstum": 26.0,
     "umsatzCagr3j": 1.4,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -3813,8 +3797,8 @@
     "kurszielMittel": 9.94,
     "kurszielHoch": 13.0,
     "kurszielTief": 6.6,
-    "potenzial": -4.7,
-    "potenzialBasisKurs": 10.4279,
+    "potenzial": -4.8,
+    "potenzialBasisKurs": 10.445,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3878,7 +3862,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 40,
-    "text": "Stärken: Umsatz wächst stark (+26.0 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+136.5 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 44.2 vs. Median 22.1). Analysten-Konsens laut Yahoo: «Halten» (7 Meinungen, Kursziel-Mittel -4.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+26.0 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+136.8 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 44.3 vs. Median 21.8). Analysten-Konsens laut Yahoo: «Halten» (7 Meinungen, Kursziel-Mittel -4.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4116,22 +4100,22 @@
    "website": "https://www.a10networks.com",
    "beschreibungEn": "A10 Networks, Inc. provides secure application and network infrastructure solutions in the United States, the rest of Americas, Japan, rest of the Asia Pacific, Europe, the Middle East, and Africa. The company offers security products, such as ThreatX, a web application protection platform; A10 Defend DDoS Detector, a network-wide anomaly detection product; A10 Defend DDoS Orchestrator, a defense, orchestration, and …",
    "ch": false,
-   "boersenwertChfMrd": 2.47,
-   "boersenwert": 2897627904,
+   "boersenwertChfMrd": 2.44,
+   "boersenwert": 2855990784,
    "kurs": {
-    "preis": 37.58,
+    "preis": 37.04,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 51.8,
-    "r1j": 111.4,
-    "r5j": 140.6,
+    "r1m": 49.6,
+    "r1j": 108.3,
+    "r5j": 137.1,
     "hoch52": 38.49,
     "tief52": 16.8,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 58.7,
-    "kgvForward": 29.5,
+    "kgv": 57.9,
+    "kgvForward": 29.1,
     "umsatzWachstum": 22.6,
     "umsatzCagr3j": 1.2,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4146,7 +4130,7 @@
     "divRendite": 0.68,
     "beta": 0.82,
     "evEbitda": 32.7,
-    "kgvBuch": 11.6,
+    "kgvBuch": 11.5,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -4166,8 +4150,8 @@
     "kurszielMittel": 35.33,
     "kurszielHoch": 45.0,
     "kurszielTief": 24.0,
-    "potenzial": -6.0,
-    "potenzialBasisKurs": 37.58,
+    "potenzial": -4.6,
+    "potenzialBasisKurs": 37.04,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4209,10 +4193,10 @@
      "qualitaet": 59.0,
      "wachstum": 73.0,
      "bilanz": 92.0,
-     "momentum": 99.0,
-     "analysten": 13.0
+     "momentum": 98.0,
+     "analysten": 14.0
     },
-    "total": 48,
+    "total": 49,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -4221,8 +4205,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 48,
-    "text": "Stärken: Umsatz wächst stark (+22.6 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+111.4 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.5 vs. Median 22.1). Analysten-Konsens laut Yahoo: «Kaufen» (6 Meinungen, Kursziel-Mittel -6.0 % zum Kurs vom 07.12.2026).",
+    "score": 49,
+    "text": "Stärken: Umsatz wächst stark (+22.6 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+108.3 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.1 vs. Median 21.8). Analysten-Konsens laut Yahoo: «Kaufen» (6 Meinungen, Kursziel-Mittel -4.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4418,22 +4402,22 @@
    "website": "https://www.f5.com",
    "beschreibungEn": "F5, Inc. provides multi-cloud application security and delivery solutions in the United States, Europe, the Middle East, Africa, and the Asia Pacific region. The company's distributed cloud services enable its customers to deploy, secure, and operate applications in architecture, from on-premises to the public cloud. It also offers unified, security, networking, and application management solutions, such as web app a…",
    "ch": false,
-   "boersenwertChfMrd": 19.13,
-   "boersenwert": 22435663872,
+   "boersenwertChfMrd": 19.26,
+   "boersenwert": 22586546176,
    "kurs": {
-    "preis": 394.05,
+    "preis": 396.7,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 26.8,
-    "r1j": 58.8,
-    "r5j": 71.7,
+    "r1m": 27.6,
+    "r1j": 59.8,
+    "r5j": 72.9,
     "hoch52": 483.3,
     "tief52": 247.6,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 31.5,
-    "kgvForward": 19.7,
+    "kgv": 31.7,
+    "kgvForward": 19.9,
     "umsatzWachstum": 13.3,
     "umsatzCagr3j": 6.7,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -4468,8 +4452,8 @@
     "kurszielMittel": 439.67,
     "kurszielHoch": 540.0,
     "kurszielTief": 300.0,
-    "potenzial": 11.6,
-    "potenzialBasisKurs": 394.05,
+    "potenzial": 10.8,
+    "potenzialBasisKurs": 396.7,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4534,7 +4518,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 42.0,
+     "bewertung": 41.0,
      "qualitaet": 65.0,
      "wachstum": 58.0,
      "bilanz": 90.0,
@@ -4551,7 +4535,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 55,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+58.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (9 Meinungen, Kursziel-Mittel +11.6 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+59.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (9 Meinungen, Kursziel-Mittel +10.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4619,20 +4603,20 @@
      },
      {
       "typ": "medien",
-      "titel": "F5 Networks \"outperform\"",
-      "quelle": "AktienCheck.de",
-      "datum": "2026-12-05",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9zSC1EYzEtaU1yYW1rVUVZU2lQVDhOelIySWx0MGtjNG5HSF82eDZQMno5RVJQVmVTeDh5bXg2U3psT25lSUhvWDRfN3JWbFZtRENaNkxDOHl3czBKREIyVWN0akVweHdCbDBoMEpReXBkSTRCbzQtdA?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Cybersecurity stocks are cashing in on a Y2K-style scramble to fix Washington's quantum problem: Chart of the Day",
       "quelle": "Yahoo Finance",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/markets/article/cybersecurity-stocks-are-cashing-in-on-a-y2k-style-scramble-to-fix-washingtons-quantum-problem-chart-of-the-day-110000188.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Why Is Paycom (PAYC) Down 0.4% Since Last Earnings Report?",
+      "quelle": "Zacks",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-paycom-payc-down-0-153010541.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -4788,15 +4772,15 @@
    "website": "https://www.onespan.com",
    "beschreibungEn": "OneSpan Inc., together with its subsidiaries, provides digital solutions for security, authentication, identity, electronic signature, and digital workflow products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific regions. It operates through Cybersecurity and Digital Agreements segments. The company offers Cloud Authentication, a cloud-based multifactor authentication solution; Mobile Security …",
    "ch": false,
-   "boersenwertChfMrd": 0.78,
-   "boersenwert": 919787072,
+   "boersenwertChfMrd": 0.79,
+   "boersenwert": 922369728,
    "kurs": {
-    "preis": 24.93,
+    "preis": 25.0,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 15.5,
-    "r1j": 100.2,
-    "r5j": 55.5,
+    "r1m": 15.8,
+    "r1j": 100.8,
+    "r5j": 56.0,
     "hoch52": 27.45,
     "tief52": 10.07,
     "src": "Y_CH"
@@ -4838,8 +4822,8 @@
     "kurszielMittel": 23.5,
     "kurszielHoch": 32.0,
     "kurszielTief": 18.0,
-    "potenzial": -5.7,
-    "potenzialBasisKurs": 24.93,
+    "potenzial": -6.0,
+    "potenzialBasisKurs": 25.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4877,7 +4861,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 53.0,
+     "bewertung": 52.0,
      "qualitaet": 67.0,
      "wachstum": 54.0,
      "bilanz": 82.0,
@@ -4893,7 +4877,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 66,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+100.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (4 Meinungen, Kursziel-Mittel -5.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+100.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (4 Meinungen, Kursziel-Mittel -6.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5089,22 +5073,22 @@
    "website": "https://www.commvault.com",
    "beschreibungEn": "Commvault Systems, Inc. provides cyber resiliency solutions for enterprises to protect, secure, and recover data, applications, and identity system. The company offers Operational Recovery for backup and recovery capabilities in hybrid enterprise workloads, such as backup, restore, recovery validation, and policy-based data movement to cloud storage; Autonomous Recovery, which adds automation, orchestration, and vali…",
    "ch": false,
-   "boersenwertChfMrd": 6.12,
-   "boersenwert": 7183841792,
+   "boersenwertChfMrd": 6.09,
+   "boersenwert": 7144361472,
    "kurs": {
-    "preis": 175.59,
+    "preis": 174.625,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 10.9,
-    "r1j": 44.6,
-    "r5j": 159.7,
+    "r1m": 10.3,
+    "r1j": 43.8,
+    "r5j": 158.2,
     "hoch52": 183.52,
     "tief52": 71.75,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 86.9,
-    "kgvForward": 27.8,
+    "kgv": 86.4,
+    "kgvForward": 27.7,
     "umsatzWachstum": 13.1,
     "umsatzCagr3j": 14.7,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -5119,7 +5103,7 @@
     "divRendite": 0.0,
     "beta": 0.9,
     "evEbitda": 53.2,
-    "kgvBuch": 572.0,
+    "kgvBuch": 568.8,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -5139,8 +5123,8 @@
     "kurszielMittel": 189.77,
     "kurszielHoch": 210.0,
     "kurszielTief": 164.11,
-    "potenzial": 8.1,
-    "potenzialBasisKurs": 175.59,
+    "potenzial": 8.7,
+    "potenzialBasisKurs": 174.625,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5240,7 +5224,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 54,
-    "text": "Stärken: starkes Momentum (+44.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +8.1 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: starkes Momentum (+43.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +8.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5458,144 +5442,144 @@
    }
   },
   {
-   "symbol": "AKAM",
-   "name": "Akamai Technologies, Inc.",
-   "kurzname": "Akamai Technologies, Inc.",
-   "anzeigename": "Akamai Technologies",
+   "symbol": "TENB",
+   "name": "Tenable Holdings, Inc.",
+   "kurzname": "Tenable Holdings, Inc.",
+   "anzeigename": "Tenable",
    "boerse": "NasdaqGS",
    "land": "United States",
    "sektor": "Technology",
    "branche": "Software - Infrastructure",
-   "website": "https://www.akamai.com",
-   "beschreibungEn": "Akamai Technologies, Inc. engages in the provision of security, delivery, and cloud computing solutions in the United States and internationally. It offers security solutions that include web application and application programming interfaces (API) protection solutions, which protect web, API, and mobile app traffic from attacks; Bot & Abuse portfolio, which provides solutions to help customers protect against threat…",
+   "website": "https://www.tenable.com",
+   "beschreibungEn": "Tenable Holdings, Inc. provides cyber exposure management solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. Its platforms include Tenable AI Exposure, a solution that helps organizations identify, assess, and reduce security risks associated with the use of artificial intelligence technologies; Tenable Vulnerability Management, a cloud-delivered software as a service that provid…",
    "ch": false,
-   "boersenwertChfMrd": 13.32,
-   "boersenwert": 15630115840,
+   "boersenwertChfMrd": 4.79,
+   "boersenwert": 5619375104,
    "kurs": {
-    "preis": 108.37,
+    "preis": 53.77,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 30.4,
-    "r1j": 27.0,
-    "r5j": -4.1,
-    "hoch52": 165.45,
-    "tief52": 77.37,
+    "r1m": 27.6,
+    "r1j": 103.1,
+    "r5j": 13.3,
+    "hoch52": 57.45,
+    "tief52": 15.73,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 42.2,
-    "kgvForward": 15.7,
-    "umsatzWachstum": 6.4,
-    "umsatzCagr3j": 5.2,
+    "kgv": 413.6,
+    "kgvForward": 21.8,
+    "umsatzWachstum": 9.5,
+    "umsatzCagr3j": 13.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": -20.6,
-    "bruttomarge": 56.4,
-    "opMarge": 10.5,
-    "nettomarge": 8.8,
-    "roe": 7.9,
-    "nettoschuldenEbitda": 5.73,
-    "verschuldungsgrad": 184.0,
-    "fcfRendite": 1.2,
+    "gewinnWachstum": 433.1,
+    "bruttomarge": 78.1,
+    "opMarge": 5.7,
+    "nettomarge": 1.5,
+    "roe": 9.9,
+    "nettoschuldenEbitda": 6.16,
+    "verschuldungsgrad": null,
+    "fcfRendite": 4.7,
     "divRendite": 0.0,
-    "beta": 0.65,
-    "evEbitda": 20.9,
-    "kgvBuch": 3.0,
+    "beta": 0.89,
+    "evEbitda": 110.6,
+    "kgvBuch": null,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
     "verlust": false
    },
    "analysten": {
-    "konsens": "buy",
-    "mittel": 2.0,
-    "anzahl": 22,
+    "konsens": "hold",
+    "mittel": 2.57,
+    "anzahl": 20,
     "verteilung": {
-     "strongBuy": 4,
-     "buy": 11,
-     "hold": 8,
+     "strongBuy": 3,
+     "buy": 5,
+     "hold": 13,
      "sell": 1,
-     "strongSell": 0
+     "strongSell": 1
     },
-    "kurszielMittel": 131.87,
-    "kurszielHoch": 225.0,
-    "kurszielTief": 73.0,
-    "potenzial": 21.7,
-    "potenzialBasisKurs": 108.37,
-    "potenzialExtrem": true,
+    "kurszielMittel": 48.35,
+    "kurszielHoch": 60.0,
+    "kurszielTief": 35.0,
+    "potenzial": -10.1,
+    "potenzialBasisKurs": 53.77,
+    "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
     "aenderungen": [
      {
-      "datum": "2026-11-11",
-      "haus": "Evercore ISI Group",
-      "aktion": "down",
-      "von": "Outperform",
-      "zu": "In-Line",
-      "kursziel": 90.0,
-      "kurszielVorher": 150.0
-     },
-     {
-      "datum": "2026-11-09",
-      "haus": "Baird",
+      "datum": "2026-10-30",
+      "haus": "Wells Fargo",
       "aktion": "main",
-      "von": "Neutral",
-      "zu": "Neutral",
-      "kursziel": 92.0,
-      "kurszielVorher": 140.0
+      "von": "Equal-Weight",
+      "zu": "Equal-Weight",
+      "kursziel": 45.0,
+      "kurszielVorher": 38.0
      },
      {
-      "datum": "2026-11-06",
-      "haus": "UBS",
-      "aktion": "main",
-      "von": "Neutral",
-      "zu": "Neutral",
-      "kursziel": 90.0,
-      "kurszielVorher": 100.0
-     },
-     {
-      "datum": "2026-11-06",
-      "haus": "DA Davidson",
+      "datum": "2026-10-29",
+      "haus": "Canaccord Genuity",
       "aktion": "main",
       "von": "Buy",
       "zu": "Buy",
-      "kursziel": 125.0,
-      "kurszielVorher": 150.0
+      "kursziel": 54.0,
+      "kurszielVorher": 36.0
      },
      {
-      "datum": "2026-11-06",
-      "haus": "Scotiabank",
-      "aktion": "main",
-      "von": "Sector Outperform",
-      "zu": "Sector Outperform",
-      "kursziel": 120.0,
-      "kurszielVorher": 180.0
-     },
-     {
-      "datum": "2026-11-06",
-      "haus": "RBC Capital",
-      "aktion": "main",
-      "von": "Sector Perform",
-      "zu": "Sector Perform",
-      "kursziel": 85.0,
-      "kurszielVorher": 135.0
-     },
-     {
-      "datum": "2026-11-06",
-      "haus": "Evercore ISI Group",
-      "aktion": "main",
-      "von": "Outperform",
-      "zu": "Outperform",
-      "kursziel": 150.0,
-      "kurszielVorher": 175.0
-     },
-     {
-      "datum": "2026-11-06",
-      "haus": "Keybanc",
+      "datum": "2026-10-29",
+      "haus": "JP Morgan",
       "aktion": "main",
       "von": "Overweight",
       "zu": "Overweight",
-      "kursziel": 175.0,
-      "kurszielVorher": 195.0
+      "kursziel": 41.0,
+      "kurszielVorher": 40.0
+     },
+     {
+      "datum": "2026-10-29",
+      "haus": "TD Cowen",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 50.0,
+      "kurszielVorher": 44.0
+     },
+     {
+      "datum": "2026-10-29",
+      "haus": "Truist Securities",
+      "aktion": "reit",
+      "von": "Hold",
+      "zu": "Hold",
+      "kursziel": 45.0,
+      "kurszielVorher": 35.0
+     },
+     {
+      "datum": "2026-10-29",
+      "haus": "Barclays",
+      "aktion": "main",
+      "von": "Equal-Weight",
+      "zu": "Equal-Weight",
+      "kursziel": 54.0,
+      "kurszielVorher": 38.0
+     },
+     {
+      "datum": "2026-10-29",
+      "haus": "Wedbush",
+      "aktion": "main",
+      "von": "Underperform",
+      "zu": "Underperform",
+      "kursziel": 35.0,
+      "kurszielVorher": 29.0
+     },
+     {
+      "datum": "2026-10-29",
+      "haus": "Piper Sandler",
+      "aktion": "main",
+      "von": "Neutral",
+      "zu": "Neutral",
+      "kursziel": 47.0,
+      "kurszielVorher": 30.0
      }
     ],
     "src": "Y_AN",
@@ -5603,24 +5587,24 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 65.0,
-     "qualitaet": 26.0,
-     "wachstum": 36.0,
-     "bilanz": 5.0,
-     "momentum": 76.0,
-     "analysten": 56.0
+     "bewertung": 34.0,
+     "qualitaet": 22.0,
+     "wachstum": 47.0,
+     "bilanz": 4.0,
+     "momentum": 98.0,
+     "analysten": 3.0
     },
-    "total": 46,
+    "total": 31,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
    "rang": 6,
-   "reinheit": "stark",
+   "reinheit": "rein",
    "fazit": {
-    "signal": "Neutral",
-    "score": 46,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.7 vs. Median 22.1). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.7). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +21.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "signal": "Vorsicht",
+    "score": 31,
+    "text": "Stärken: starkes Momentum (+103.1 % in 1 Jahr). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 6.2). Analysten-Konsens laut Yahoo: «Halten» (20 Meinungen, Kursziel-Mittel -10.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5628,82 +5612,82 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Akamai Technologies (AKAM) Wins New AI Deployments, Is It Fully Priced?",
-      "quelle": "Simply Wall St.",
+      "titel": "How Did Fortinet Stock Leave Tenable Behind?",
+      "quelle": "Trefis",
       "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-technologies-akam-wins-ai-150912836.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/did-fortinet-stock-leave-tenable-160451413.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Akamai Stock After AI Cloud Expansion Has The Bull Case Changed?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-stock-ai-cloud-expansion-141000325.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Production AI Scaling, Real-Time Edge Analytics, and Cloud Migrations Drive Global Adoption of Akamai Cloud",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/production-ai-scaling-real-time-113000667.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "HSBC sees 50% upside in an overlooked AI stock",
-      "quelle": "TheStreet",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/hsbc-sees-50-upside-overlooked-053700145.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Akamai Stock Is Up 20% This Week. HSBC Says It Can Go 50% Higher",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-stock-20-week-hsbc-145259718.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "BTIG Raises Its Cloudflare Target to $412. Is It Still Too Low?",
-      "quelle": "TIKR",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/btig-raises-cloudflare-target-412-114001676.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Michael Saylor Calls the Encryption Scare “Guerrilla Marketing” for Cloudflare. Its Stock Jumped 12% Anyway",
-      "quelle": "TIKR",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/michael-saylor-calls-encryption-scare-012747720.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Akamai Technologies Shares Rise After HSBC Upgrade",
+      "titel": "Wedbush Upgrades Tenable Holdings to Neutral From Underperform, Raises Price Target to $55 From $35",
       "quelle": "MT Newswires",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-technologies-shares-rise-hsbc-200332905.html",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wedbush-upgrades-tenable-holdings-neutral-124104686.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Wedbush stuft Tenable Holdings von „Underperform“ auf „Neutral“ hoch und hebt das Kursziel von $35 auf $55 an",
+      "quelle": "TradingView",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE51Z0E2eEFrRjRlVGJRR01EVHRDUTVfRm1XSDIzREtDTTVkSnB3Q0pkeHFYd1JGdnhSc1BtYnlScmFvSmd6RnhibUZiNnNUZ1lmZGt0UzE3a2tSb2FBMmhqVUpqWkZJRXNFYjJqMQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Wedbush stuft Tenable auf „Neutral“ hoch und hebt Kursziel auf 55 $ an",
+      "quelle": "Investing.com Deutsch",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNMzdQR0JITWtnb3ZsZi1SSGNKMjBhT3VObk1NeXFZeEttRm1ZRHJKT0tWVkFqWkZMTjNwVEM3bzZiOUtUaHFzdHduSVVfcnNQLXVzR1RGblVEeHZkWFFRdEFrczRabzdBbV9DdDB1SzcyZmtVbVZUbTQ2bW5jRi0yd0p2VWxMYm9yOE5hMWtxeUxhT184ZlU2TWg1dmdGandzc3VlV2tKYmRVSzlqLUlnR2U3RXRXSUFJdUtGNENWRnhielZo?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Tenable Holdings, Inc. : Von Wedbush auf Neutral hochgestuft",
+      "quelle": "MarketScreener Deutschland",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOS0haR3hvV21XRENqZmJxcHNPNmtCbDJsTFBjRFkyaHNuWVRCek51YzBaYWI2a3dLd0xocWdxWlF6dHhnSnQ2c28tcy0yUHduaGZVRG01elhwOE1aREozR2taam1mcVhJREh3SmJXbGFGd1NteGt3UkNXc3lsNGFLLVU1alZZV2Y4cXRqbTZRNTBNR093SkhrVEktaHk1TTM3dVdEZXZCOE9Vak5zTnFwRTVDTExUNktlQnpqdlRNQQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "3 Cybersecurity Stocks Tied To Rising Healthcare Breach Costs",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-06",
+      "url": "https://finance.yahoo.com/healthcare/articles/3-cybersecurity-stocks-tied-rising-110918272.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Tenable Holdings: Vom Schwachstellen-Scanner zum KI-Schutzschild",
+      "quelle": "Finanzen.net",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZDJ2RHNGMmxtQlp0eUF6Qzc0Q3RuZko2UDhSU2REYVpJWnJrMDNDVlQ4dDVhQmRQMVpZRXpJMkJSVU54NTBzR2E4eXVXRkVXdkhadDFFSXdaRW1ZQ2FPYWpMSVpzNXJVQndFM05iRXN5aGMtZ1dQek5UQjljanFteTJBVTJaYzVQUG9xNFNWdXdpM2tMRU5leUIxbEF3RHI1YmM4WS1hWTdtTkhobFFXdC0yckM1ME1XRHRwakxNZkF4VTF5MFRBWk9USDY3OEpjOXRxNEtZV3lFbHZhVko5R1lFeEZqaHV5ZlE?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Tenable-Aktie mit neuem 3-Jahres-Hoch",
+      "quelle": "boerse.de",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNXBMXzJZX3VRM0hrekZpRzhtQVpleTNmeGxWU3duU0lLc1BKRlNyc0RDWVp0TEY1MWJWekw0aWRHUDFTdVctcUxPSEZiOHU0aTVzUUkzdWhra1ZNOHdfTlZRUDJXWlhNUUliVG5ydTZ5dWwzU0h2OXdCSS1MUjlCanppRHZJTXc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
@@ -5711,68 +5695,68 @@
     "insider": [
      {
       "typ": "insider",
-      "datum": "2026-11-18",
-      "person": "Joseph Paul C",
-      "rolle": "Officer",
-      "text": "Sale at price 85.42 per share.",
+      "datum": "2026-12-01",
+      "person": "Thurmond Mark Crosby",
+      "rolle": "Chief Executive Officer",
+      "text": "Sale at price 47.22 - 50.00 per share.",
       "art": "verkauf",
-      "aktien": 3100,
-      "wert": 264802,
+      "aktien": 25395,
+      "wert": 1257090,
       "src": "Y_IN"
      },
      {
       "typ": "insider",
-      "datum": "2026-09-25",
-      "person": "Sundaram Mani",
+      "datum": "2026-11-30",
+      "person": "Anschutz Barron",
       "rolle": "Officer",
-      "text": "Sale at price 125.62 per share.",
+      "text": "Sale at price 49.18 per share.",
       "art": "verkauf",
-      "aktien": 7022,
-      "wert": 882104,
+      "aktien": 30000,
+      "wert": 1475400,
       "src": "Y_IN"
      },
      {
       "typ": "insider",
-      "datum": "2026-09-25",
-      "person": "Salem-Jackson Kim",
-      "rolle": "Officer",
-      "text": "Sale at price 128.00 per share.",
+      "datum": "2026-11-25",
+      "person": "Zecher Linda Kay",
+      "rolle": "Director",
+      "text": "Sale at price 45.37 per share.",
       "art": "verkauf",
-      "aktien": 2013,
-      "wert": 257664,
+      "aktien": 1100,
+      "wert": 49907,
       "src": "Y_IN"
      },
      {
       "typ": "insider",
-      "datum": "2026-09-15",
-      "person": "Joseph Paul C",
-      "rolle": "Officer",
-      "text": "Sale at price 105.63 per share.",
+      "datum": "2026-11-24",
+      "person": "Thurmond Mark Crosby",
+      "rolle": "Chief Executive Officer",
+      "text": "Sale at price 45.57 per share.",
       "art": "verkauf",
-      "aktien": 3100,
-      "wert": 327453,
+      "aktien": 3276,
+      "wert": 149287,
       "src": "Y_IN"
      },
      {
       "typ": "insider",
-      "datum": "2026-07-15",
-      "person": "Joseph Paul C",
-      "rolle": "Officer",
-      "text": "Sale at price 126.77 per share.",
+      "datum": "2026-11-13",
+      "person": "Coviello Arthur W Jr",
+      "rolle": "Director",
+      "text": "Sale at price 40.40 - 41.40 per share.",
       "art": "verkauf",
-      "aktien": 3100,
-      "wert": 392987,
+      "aktien": 12000,
+      "wert": 487993,
       "src": "Y_IN"
      },
      {
       "typ": "insider",
-      "datum": "2026-06-18",
-      "person": "Blumofe Robert",
-      "rolle": "Chief Technology Officer",
-      "text": "Sale at price 129.41 per share.",
+      "datum": "2026-11-13",
+      "person": "Thurmond Mark Crosby",
+      "rolle": "Chief Executive Officer",
+      "text": "Sale at price 41.54 per share.",
       "art": "verkauf",
-      "aktien": 243,
-      "wert": 31447,
+      "aktien": 7830,
+      "wert": 325258,
       "src": "Y_IN"
      }
     ],
@@ -5781,48 +5765,64 @@
       "typ": "grossanleger",
       "datum": "2026-09-30",
       "person": "Blackrock Inc.",
-      "anteil": 8.31,
-      "veraenderung": 14.6,
+      "anteil": 20.1,
+      "veraenderung": 55.4,
       "src": "Y_IN"
      },
      {
       "typ": "grossanleger",
       "datum": "2026-09-30",
-      "person": "Capital World Investors",
-      "anteil": 8.28,
-      "veraenderung": 6.7,
+      "person": "Ameriprise Financial, Inc.",
+      "anteil": 11.97,
+      "veraenderung": -17.8,
       "src": "Y_IN"
      },
      {
       "typ": "grossanleger",
       "datum": "2026-09-30",
-      "person": "Royal Bank of Canada",
-      "anteil": 2.45,
-      "veraenderung": 9.3,
+      "person": "FMR, LLC",
+      "anteil": 7.97,
+      "veraenderung": 101.3,
       "src": "Y_IN"
      },
      {
       "typ": "grossanleger",
       "datum": "2026-09-30",
-      "person": "Bank of America Corporation",
-      "anteil": 2.28,
-      "veraenderung": -7.9,
+      "person": "State Street Corporation",
+      "anteil": 4.67,
+      "veraenderung": 50.8,
       "src": "Y_IN"
      },
      {
       "typ": "grossanleger",
       "datum": "2026-09-30",
-      "person": "Invesco Ltd.",
-      "anteil": 2.07,
-      "veraenderung": -23.7,
+      "person": "Arrowstreet Capital, Limited Partnership",
+      "anteil": 3.5,
+      "veraenderung": -16.9,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "First Trust Advisors LP",
+      "anteil": 3.27,
+      "veraenderung": 14.9,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Voya Investment Management LLC",
+      "anteil": 2.93,
+      "veraenderung": 90.5,
       "src": "Y_IN"
      }
     ],
     "insiderNetto": {
      "periode": "6m",
-     "kaeufe": 2,
-     "verkaeufe": 7,
-     "nettoAktien": -20233,
+     "kaeufe": 13,
+     "verkaeufe": 12,
+     "nettoAktien": 551864,
      "src": "Y_IN",
      "datum": "2026-12-07"
     },
@@ -5842,20 +5842,20 @@
    "beschreibungEn": "NetScout Systems, Inc. provides carrier service assurance, cybersecurity, and Distributed Denial-of-Service (DDoS) solutions to protect digital business services against disruptions. It offers nGeniusONE management software to predict, preempt, and resolve network and service delivery problems, as well as facilitate the optimization and capacity planning of their network infrastructures; and specialized platforms and…",
    "ch": false,
    "boersenwertChfMrd": 2.19,
-   "boersenwert": 2569803776,
+   "boersenwert": 2563407616,
    "kurs": {
-    "preis": 36.16,
+    "preis": 36.07,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 14.8,
-    "r1j": 34.0,
-    "r5j": 12.9,
+    "r1m": 14.5,
+    "r1j": 33.6,
+    "r5j": 12.6,
     "hoch52": 45.28,
     "tief52": 26.16,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 20.7,
+    "kgv": 20.6,
     "kgvForward": 12.9,
     "umsatzWachstum": 1.4,
     "umsatzCagr3j": -2.0,
@@ -5916,9 +5916,9 @@
      "qualitaet": 33.0,
      "wachstum": 20.0,
      "bilanz": 94.0,
-     "momentum": 83.0
+     "momentum": 84.0
     },
-    "total": 58,
+    "total": 59,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5927,8 +5927,8 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
-    "score": 58,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.9 vs. Median 22.1); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (2 Meinungen).",
+    "score": 59,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.9 vs. Median 21.8); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (2 Meinungen).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6141,10 +6141,10 @@
    "website": "https://www.checkpoint.com",
    "beschreibungEn": "Check Point Software Technologies Ltd. develops, markets, and supports a range of products and services for IT security worldwide. It provides a multilevel security architecture that defends enterprises' cloud, network, mobile devices, endpoints information, and IOT solutions. The company offers Mesh Network Security, which comprises Firewall, Maestro Hyperscale Firewall, Firewall Software R82.10, Spark Firewall, and…",
    "ch": false,
-   "boersenwertChfMrd": 15.49,
-   "boersenwert": 18175954944,
+   "boersenwertChfMrd": 15.5,
+   "boersenwert": 18174423040,
    "kurs": {
-    "preis": 178.02,
+    "preis": 178.005,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 23.5,
@@ -6191,8 +6191,8 @@
     "kurszielMittel": 154.25,
     "kurszielHoch": 192.0,
     "kurszielTief": 130.0,
-    "potenzial": -13.4,
-    "potenzialBasisKurs": 178.02,
+    "potenzial": -13.3,
+    "potenzialBasisKurs": 178.005,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6275,7 +6275,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 63.0,
+     "bewertung": 62.0,
      "qualitaet": 82.0,
      "wachstum": 13.0,
      "bilanz": 73.0,
@@ -6293,7 +6293,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 45,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.1 vs. Median 22.1); hohe operative Marge (28.3 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-1.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (30 Meinungen, Kursziel-Mittel -13.4 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.1 vs. Median 21.8); hohe operative Marge (28.3 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-1.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (30 Meinungen, Kursziel-Mittel -13.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6341,6 +6341,16 @@
      },
      {
       "typ": "medien",
+      "titel": "Check Point holt Carsten Heidbrink als Deutschland-Chef",
+      "quelle": "CRN DE",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUE10SEFoMnA1MU5uakQ3LU9WMWJ2UDN3bktFbjhZUC1xNlEyMlQyalotaDBnQkRnUU5DXzVZdnROT2VQMHpkQ3hEbmxKTjNlSFUxVXRhUXVoTXp3ZVVPdjBndG5OTXVpZXZ0ZnRodERIVk9wQXc1dXQ1U1FHekRNYlhQU2FMMW1JT0FCMg?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Palo Alto Networks Is Up 139% in a Year. BTIG Still Sees More Upside",
       "quelle": "TIKR",
       "datum": "2026-12-05",
@@ -6365,16 +6375,6 @@
       "quelle": "Barrons.com",
       "datum": "2026-12-03",
       "url": "https://finance.yahoo.com/m/4ac8c383-926b-3760-883f-363803b3dfd6/cloudflare-and-cyber-stocks.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Encryption Migration Points To Multi-Year Security Upgrade Cycle, Says TD Cowen – Says NET, FTNT Have Strong Product Fit",
-      "quelle": "Stocktwits",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/technology/ai/articles/encryption-migration-points-multi-security-165535194.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -6539,21 +6539,21 @@
    "beschreibungEn": "Rapid7, Inc. provides cybersecurity software and services under the Rapid7, Nexpose, and Metasploit brand names. It offers Rapid7 Agent, a software-based agent that is used on assets across on-premises and cloud environments to centralize and monitor data on company's platform; Rapid7 Network Sensor that analyzes raw end-to-end network traffic to increase visibility into user activity, pinpoint real threats, and inve…",
    "ch": false,
    "boersenwertChfMrd": 1.02,
-   "boersenwert": 1201432064,
+   "boersenwert": 1193207680,
    "kurs": {
-    "preis": 17.53,
+    "preis": 17.41,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 19.4,
-    "r1j": 8.9,
-    "r5j": -84.9,
+    "r1m": 18.6,
+    "r1j": 8.2,
+    "r5j": -85.0,
     "hoch52": 19.11,
     "tief52": 4.97,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 83.5,
-    "kgvForward": 9.6,
+    "kgv": 82.9,
+    "kgvForward": 9.5,
     "umsatzWachstum": -2.5,
     "umsatzCagr3j": 7.9,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6564,7 +6564,7 @@
     "roe": 8.0,
     "nettoschuldenEbitda": 3.2,
     "verschuldungsgrad": 434.0,
-    "fcfRendite": 11.6,
+    "fcfRendite": 11.7,
     "divRendite": 0.0,
     "beta": 0.87,
     "evEbitda": 21.3,
@@ -6588,8 +6588,8 @@
     "kurszielMittel": 15.6,
     "kurszielHoch": 20.0,
     "kurszielTief": 9.0,
-    "potenzial": -11.0,
-    "potenzialBasisKurs": 17.53,
+    "potenzial": -10.4,
+    "potenzialBasisKurs": 17.41,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6676,7 +6676,7 @@
      "qualitaet": 17.0,
      "wachstum": 11.0,
      "bilanz": 16.0,
-     "momentum": 52.0,
+     "momentum": 53.0,
      "analysten": 1.0
     },
     "total": 35,
@@ -6690,7 +6690,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 35,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.6 vs. Median 22.1). Schwächen: Umsatz rückläufig (-2.5 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.2). Analysten-Konsens laut Yahoo: «Halten» (20 Meinungen, Kursziel-Mittel -11.0 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.5 vs. Median 21.8). Schwächen: Umsatz rückläufig (-2.5 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.2). Analysten-Konsens laut Yahoo: «Halten» (20 Meinungen, Kursziel-Mittel -10.4 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6728,16 +6728,6 @@
      },
      {
       "typ": "medien",
-      "titel": "Rapid7 Aktie: Vom 5-Dollar-Tief fast aufs Jahreshoch – was hinter der Übernahmefantasie steckt",
-      "quelle": "AktienCheck.de",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcHNlVlh1OTVWSmNQNkkwdjhSYjJmc3BqMzhZMHROTWFMRUdZQ0NsdDd2ei1aSVI0X3pQaEl1eTExM3VBRl9UbW44LWZ6ZWhianc5T0ZWeHJ2VmVsOTVkZ2RjVkt2OFRzTXMxNkJ4azRGRDV2U2p3X2dBYWdqUndacUZBZ2hjY0hISVpUbzhqODE5RlNjQmZOaks0ZWY4QQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": true
-     },
-     {
-      "typ": "medien",
       "titel": "Rapid7-Aktie mit neuem 12-Monats-Hoch",
       "quelle": "boerse.de",
       "datum": "2026-12-04",
@@ -6745,6 +6735,16 @@
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Rapid7 Aktie: Vom 5-Dollar-Tief fast aufs Jahreshoch – was hinter der Übernahmefantasie steckt",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcHNlVlh1OTVWSmNQNkkwdjhSYjJmc3BqMzhZMHROTWFMRUdZQ0NsdDd2ei1aSVI0X3pQaEl1eTExM3VBRl9UbW44LWZ6ZWhianc5T0ZWeHJ2VmVsOTVkZ2RjVkt2OFRzTXMxNkJ4azRGRDV2U2p3X2dBYWdqUndacUZBZ2hjY0hISVpUbzhqODE5RlNjQmZOaks0ZWY4QQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": true
      },
      {
       "typ": "medien",
@@ -6856,379 +6856,6 @@
    }
   },
   {
-   "symbol": "ZS",
-   "name": "Zscaler, Inc.",
-   "kurzname": "Zscaler, Inc.",
-   "anzeigename": "Zscaler",
-   "boerse": "NasdaqGS",
-   "land": "United States",
-   "sektor": "Technology",
-   "branche": "Software - Infrastructure",
-   "website": "https://www.zscaler.com",
-   "beschreibungEn": "Zscaler, Inc. operates as a cloud security company worldwide. The company offers cyberthreat protection products, including Zero Trust SASE, a solution that securely connects workforces, AI agents, workloads, and IoT/OT devices to cloud apps and AI services; Zscaler Internet Access, which provides advanced threat protection, sandbox, and zero trust firewall; Zscaler Private Access solution that includes cyberthreat a…",
-   "ch": false,
-   "boersenwertChfMrd": 38.48,
-   "boersenwert": 45137035264,
-   "kurs": {
-    "preis": 275.01,
-    "waehrung": "USD",
-    "datum": "2026-12-07",
-    "r1m": 39.1,
-    "r1j": 12.3,
-    "r5j": -10.1,
-    "hoch52": 309.58,
-    "tief52": 114.62,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": null,
-    "kgvForward": 48.4,
-    "umsatzWachstum": 20.5,
-    "umsatzCagr3j": 27.5,
-    "umsatzCagrPeriode": "GJ 2023–2026",
-    "gewinnWachstum": null,
-    "bruttomarge": 77.0,
-    "opMarge": -2.9,
-    "nettomarge": -2.2,
-    "roe": -3.3,
-    "nettoschuldenEbitda": -32.96,
-    "verschuldungsgrad": 67.0,
-    "fcfRendite": 2.4,
-    "divRendite": 0.0,
-    "beta": 0.8,
-    "evEbitda": 759.5,
-    "kgvBuch": 16.1,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "USD",
-    "verlust": true
-   },
-   "analysten": {
-    "konsens": "buy",
-    "mittel": 2.21,
-    "anzahl": 39,
-    "verteilung": {
-     "strongBuy": 3,
-     "buy": 16,
-     "hold": 23,
-     "sell": 0,
-     "strongSell": 1
-    },
-    "kurszielMittel": 258.44,
-    "kurszielHoch": 340.0,
-    "kurszielTief": 170.0,
-    "potenzial": -6.0,
-    "potenzialBasisKurs": 275.01,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "USD",
-    "aenderungen": [
-     {
-      "datum": "2026-10-22",
-      "haus": "Freedom Broker",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 270.0,
-      "kurszielVorher": 230.0
-     },
-     {
-      "datum": "2026-10-21",
-      "haus": "DA Davidson",
-      "aktion": "init",
-      "von": null,
-      "zu": "Neutral",
-      "kursziel": 215.0,
-      "kurszielVorher": null
-     },
-     {
-      "datum": "2026-10-15",
-      "haus": "Citigroup",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 260.0,
-      "kurszielVorher": 245.0
-     },
-     {
-      "datum": "2026-10-09",
-      "haus": "Citizens",
-      "aktion": "main",
-      "von": "Market Outperform",
-      "zu": "Market Outperform",
-      "kursziel": 265.0,
-      "kurszielVorher": 210.0
-     },
-     {
-      "datum": "2026-10-08",
-      "haus": "Amerx",
-      "aktion": "init",
-      "von": null,
-      "zu": "Buy",
-      "kursziel": 305.0,
-      "kurszielVorher": null
-     },
-     {
-      "datum": "2026-10-07",
-      "haus": "Macquarie",
-      "aktion": "main",
-      "von": "Outperform",
-      "zu": "Outperform",
-      "kursziel": 250.0,
-      "kurszielVorher": 200.0
-     },
-     {
-      "datum": "2026-10-07",
-      "haus": "UBS",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 250.0,
-      "kurszielVorher": 225.0
-     },
-     {
-      "datum": "2026-10-07",
-      "haus": "Citigroup",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 245.0,
-      "kurszielVorher": 205.0
-     }
-    ],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 5.0,
-     "qualitaet": 10.0,
-     "wachstum": 70.0,
-     "bilanz": 100.0,
-     "momentum": 57.0,
-     "analysten": 8.0
-    },
-    "total": 31,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "looserGruppe": "schwach",
-   "kategorie": "loosers",
-   "rang": 3,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Vorsicht",
-    "score": 31,
-    "text": "Stärken: Umsatz wächst stark (+20.5 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 48.4 vs. Median 22.1); operativ defizitär (Marge -2.9 %). Analysten-Konsens laut Yahoo: «Kaufen» (39 Meinungen, Kursziel-Mittel -6.0 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "Own Fortinet? Your Stake May Now Be Much Bigger",
-      "quelle": "Trefis",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/own-fortinet-stake-may-now-184402022.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Why Did Fortinet Stock Jump About 20% in Two Days?",
-      "quelle": "Trefis",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-did-fortinet-stock-jump-180748111.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Wedbush Raises Price Target on Zscaler to $285 From $260, Keeps Neutral Rating",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wedbush-raises-price-target-zscaler-123447037.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "CrowdStrike Is Up 16.5% Since Its $43.9 Billion Zscaler Bet. Is the Rally Getting Ahead of Itself?",
-      "quelle": "TIKR",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-16-5-since-43-100843399.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "3 US Cloud Stocks Investors Are Watching As Encryption Spending Comes Into Focus",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/3-us-cloud-stocks-investors-091116606.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "The Zacks Analyst Blog Highlights CrowdStrike, MongoDB, Quanta, Vertiv, Celestica and Zscaler",
-      "quelle": "Zacks",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-crowdstrike-075700722.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Zscaler (ZS) Unveils AI Guard To Inspect Live Audio Threats In Enterprise AI",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/zscaler-zs-unveils-ai-guard-001138553.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Wedbush Just Added CrowdStrike to Its Best Ideas List. What This Means for CRWD Stock.",
-      "quelle": "Barchart",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wedbush-just-added-crowdstrike-best-175519295.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [
-     {
-      "typ": "insider",
-      "datum": "2026-11-25",
-      "person": "Rubin Kevin E",
-      "rolle": "Chief Financial Officer",
-      "text": "Sale at price 215.65 - 229.88 per share.",
-      "art": "verkauf",
-      "aktien": 514,
-      "wert": 114506,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-02",
-      "person": "Geller Adam",
-      "rolle": "Officer",
-      "text": "Sale at price 238.00 per share.",
-      "art": "verkauf",
-      "aktien": 1041,
-      "wert": 247758,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-10-26",
-      "person": "Rubin Kevin E",
-      "rolle": "Chief Financial Officer",
-      "text": "Sale at price 253.26 - 261.27 per share.",
-      "art": "verkauf",
-      "aktien": 514,
-      "wert": 133201,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-10-12",
-      "person": "Geller Adam",
-      "rolle": "Officer",
-      "text": "Sale at price 225.00 - 235.95 per share.",
-      "art": "verkauf",
-      "aktien": 25000,
-      "wert": 5646826,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-09-25",
-      "person": "Rubin Kevin E",
-      "rolle": "Chief Financial Officer",
-      "text": "Sale at price 194.76 - 207.80 per share.",
-      "art": "verkauf",
-      "aktien": 519,
-      "wert": 102390,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-09-21",
-      "person": "Schlossman Robert S",
-      "rolle": "Officer",
-      "text": "Sale at price 200.00 per share.",
-      "art": "verkauf",
-      "aktien": 5394,
-      "wert": 1078800,
-      "src": "Y_IN"
-     }
-    ],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Blackrock Inc.",
-      "anteil": 5.36,
-      "veraenderung": -11.0,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "AQR Capital Management, LLC",
-      "anteil": 3.07,
-      "veraenderung": 269.8,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "UBS AM, a distinct business unit of UBS ASSET MANAGEMENT AMERICAS LLC",
-      "anteil": 1.2,
-      "veraenderung": 14.0,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "FMR, LLC",
-      "anteil": 1.09,
-      "veraenderung": 409.1,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Shaw D.E. & Co., Inc.",
-      "anteil": 0.97,
-      "veraenderung": 517.0,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": {
-     "periode": "6m",
-     "kaeufe": 5,
-     "verkaeufe": 24,
-     "nettoAktien": -19114,
-     "src": "Y_IN",
-     "datum": "2026-12-07"
-    },
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "HO.PA",
    "name": "Thales S.A.",
    "kurzname": "Thales S.A.",
@@ -7305,8 +6932,8 @@
      "qualitaet": 45.0,
      "wachstum": 37.0,
      "bilanz": 66.0,
-     "momentum": 60.0,
-     "analysten": 31.0
+     "momentum": 62.0,
+     "analysten": 30.0
     },
     "total": 43,
     "src": "CALC",
@@ -7314,7 +6941,7 @@
    },
    "looserGruppe": "schwach",
    "kategorie": "loosers",
-   "rang": 4,
+   "rang": 3,
    "reinheit": "breit",
    "fazit": {
     "signal": "Neutral",
@@ -7406,30 +7033,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128472020539043975",
-      "datum": "2026-12-03",
-      "autor": "AmsFinCoach",
-      "verifiziert": false,
-      "follower": 308,
-      "likes": 2,
-      "text": "My stock went UP. My take-profit triggered. I still LOST money.\n\nToday, one of my Thales (https://t.co/0wJFjJQAud) positions closed automatically.\n\nEntry price: €249.90\nExit price: €255.20\nShare price gain: +2.12%\nActual investment return: -5.31%\n\nHow is that possible? https://t.co/nwchfl4bc2",
-      "url": "https://x.com/AmsFinCoach/status/2128472020539043975",
-      "src": "X"
-     },
-     {
-      "id": "2128539160671567993",
-      "datum": "2026-12-03",
-      "autor": "JustoneFr",
-      "verifiziert": false,
-      "follower": 4,
-      "likes": 1,
-      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
-      "url": "https://x.com/JustoneFr/status/2128539160671567993",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -7457,15 +7061,15 @@
    "website": "https://www.boozallen.com",
    "beschreibungEn": "Booz Allen Hamilton Holding Corporation, a technology company, provides technology solutions using artificial intelligence, cyber, and other technologies for government's cabinet-level departments and commercial customers in the United States and internationally. The company offers artificial intelligence (AI) which creates purpose-built AI solutions that adapt commercial and technology to the needs of the federal go…",
    "ch": false,
-   "boersenwertChfMrd": 10.79,
-   "boersenwert": 12662610944,
+   "boersenwertChfMrd": 10.81,
+   "boersenwert": 12680400896,
    "kurs": {
-    "preis": 106.765,
+    "preis": 106.915,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 25.1,
-    "r1j": 16.9,
-    "r5j": 28.0,
+    "r1m": 25.3,
+    "r1j": 17.1,
+    "r5j": 28.1,
     "hoch52": 109.1,
     "tief52": 59.5,
     "src": "Y_CH"
@@ -7507,8 +7111,8 @@
     "kurszielMittel": 89.46,
     "kurszielHoch": 140.0,
     "kurszielTief": 68.0,
-    "potenzial": -16.2,
-    "potenzialBasisKurs": 106.765,
+    "potenzial": -16.3,
+    "potenzialBasisKurs": 106.915,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7591,11 +7195,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 65.0,
+     "bewertung": 64.0,
      "qualitaet": 92.0,
      "wachstum": 9.0,
      "bilanz": 13.0,
-     "momentum": 63.0
+     "momentum": 65.0
     },
     "total": 54,
     "src": "CALC",
@@ -7603,12 +7207,12 @@
    },
    "looserGruppe": "schwach",
    "kategorie": "loosers",
-   "rang": 5,
+   "rang": 4,
    "reinheit": "breit",
    "fazit": {
     "signal": "Neutral",
     "score": 54,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.8 vs. Median 22.1). Schwächen: Umsatz rückläufig (-3.9 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.6). Analysten-Konsens laut Yahoo: «kein Konsens» (13 Meinungen, Kursziel-Mittel -16.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.8 vs. Median 21.8). Schwächen: Umsatz rückläufig (-3.9 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.6). Analysten-Konsens laut Yahoo: «kein Konsens» (13 Meinungen, Kursziel-Mittel -16.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7793,22 +7397,22 @@
    "website": "https://www.gendigital.com",
    "beschreibungEn": "Gen Digital Inc. engages in the provision of cyber safety and trust-based solutions for individuals, families, and small businesses. The company offers security and performance management, identity protection, and online privacy, as well as technology platforms. It also provides restoration support services, digital reputation, and secure financial wellness. The company offers its products under the Norton, Avast, Li…",
    "ch": false,
-   "boersenwertChfMrd": 16.13,
-   "boersenwert": 18919573504,
+   "boersenwertChfMrd": 16.03,
+   "boersenwert": 18797953024,
    "kurs": {
-    "preis": 31.89,
+    "preis": 31.685,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 7.0,
-    "r1j": 18.8,
-    "r5j": 31.1,
+    "r1m": 6.4,
+    "r1j": 18.1,
+    "r5j": 30.3,
     "hoch52": 32.9,
     "tief52": 17.78,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 16.2,
-    "kgvForward": 9.6,
+    "kgv": 16.1,
+    "kgvForward": 9.5,
     "umsatzWachstum": 12.2,
     "umsatzCagr3j": 14.7,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -7843,8 +7447,8 @@
     "kurszielMittel": 32.27,
     "kurszielHoch": 46.0,
     "kurszielTief": 25.0,
-    "potenzial": 1.2,
-    "potenzialBasisKurs": 31.89,
+    "potenzial": 1.9,
+    "potenzialBasisKurs": 31.685,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7904,21 +7508,21 @@
      "qualitaet": 93.0,
      "wachstum": 55.0,
      "bilanz": 19.0,
-     "momentum": 66.0,
-     "analysten": 16.0
+     "momentum": 67.0,
+     "analysten": 17.0
     },
-    "total": 61,
+    "total": 62,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "looserGruppe": "schwach",
    "kategorie": "loosers",
-   "rang": 6,
+   "rang": 5,
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 61,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.6 vs. Median 22.1); hohe operative Marge (43.2 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.0). Analysten-Konsens laut Yahoo: «Kaufen» (10 Meinungen, Kursziel-Mittel +1.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "score": 62,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.5 vs. Median 21.8); hohe operative Marge (43.2 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.0). Analysten-Konsens laut Yahoo: «Kaufen» (10 Meinungen, Kursziel-Mittel +1.9 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7966,20 +7570,20 @@
      },
      {
       "typ": "medien",
-      "titel": "Gen Digital: Board-Mitglied Ondrej Vlcek veräußert Aktien im Wert von 7,95 Millionen Dollar",
-      "quelle": "Investing.com Deutsch",
-      "datum": "2026-12-05",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQQnhITlY2SEFfRTE2Um5KSDFxZ1dmZmlCVFVsMEhrM3RLbkxlWnV4S3lfSGdJV0Z0OHo1MWdUYWJMYThQVXFrRm9Lb0RXNHlJUGRVeTlFZXFWY1A3VHphM012dVZIX3N3NUtEVzF5c05GdXlwUzJxakZwT3l5RENqMG5mTE4weWtSSEFRck41dUxUYkJvMllEclhpb3pDRy1LUHJXYTNwZU5Uci1oV1VPNWlCSkRUWmpnamhNNU1tRVJzNDhtSWVRRFhBeXJMbFkyTm9lWVpLR29qR3Z1RU1sSTcxekJqc28?oc=5",
+      "titel": "Haben Insider kürzlich Aktien von Gen Digital verkauft?",
+      "quelle": "Simply Wall St",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY3NSdkl0MTZfSzdleVoySUdlWUFOV1VycGxIOXZBVEo1UnVhUldveVFUQnh3QVFMQzFjdHA4QWRINHlEdmdGeDl2N08xUFJVWG9ZVGg3Y2pjeW5qUEs2SU5rMXVhamZkWGxZdWVYSU5JWUtzQ3BkYlVyZ0pBTVphS3poX09Ha0ZCZW9KU1RnV2g3dWVFSU9raTJudWV1QjdGYVpZMnBWTXNZaXhKWnVWcEJFbi1pZWc2OE80elktOGVWMHpYWTBrX9IBzgFBVV95cUxPNU1nVTJLYW9GcVdsMExpU1FfY3RWbEZtQ0hrVG9LQThNRmcwLVhtT3VlRW80bVF6N2tORGFreS1qSW52NlhHTU1oMHIwbk11RW1IT3hRYzhUalVaeF9pZ1pTM3JibEo5LVE4T2dEN2xpTXBfZ05kUXB3am1VNjF6dHliRTdjS29IbDZyclFQYlRrNzlQaTd0aTZBSnhmMkpLdkVCMkZUbF83bVI4NzZibWJpZzRpRld5dnlMUGd0dm5RcThqNTR1NzMzLVlUUQ?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Gen Digital erreicht neues Allzeithoch: Norton-Hersteller über Kaufpunkt",
-      "quelle": "aktien.news",
+      "titel": "Gen Digital: Board-Mitglied Ondrej Vlcek veräußert Aktien im Wert von 7,95 Millionen Dollar",
+      "quelle": "Investing.com Deutsch",
       "datum": "2026-12-05",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQ01YQ2JDSEtzZDBwSmVBdjg0UmI3c0lzd1N5RDZJMzl1MWRoQmNjTWVoWlk2OW1mN2RzQjB2SmdxUDBVZW1pNUU1Yi04cGlYZUs5WE5Cam1pWERPdlZMV0xoaXhrNFRMOUl2bHZRZ3ZyOUpUM3RMUFpLYlhhR1ZBYTJxVjZab1VhWTNDbUlCV3ZnUW43MjhSNm9MTQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQQnhITlY2SEFfRTE2Um5KSDFxZ1dmZmlCVFVsMEhrM3RLbkxlWnV4S3lfSGdJV0Z0OHo1MWdUYWJMYThQVXFrRm9Lb0RXNHlJUGRVeTlFZXFWY1A3VHphM012dVZIX3N3NUtEVzF5c05GdXlwUzJxakZwT3l5RENqMG5mTE4weWtSSEFRck41dUxUYkJvMllEclhpb3pDRy1LUHJXYTNwZU5Uci1oV1VPNWlCSkRUWmpnamhNNU1tRVJzNDhtSWVRRFhBeXJMbFkyTm9lWVpLR29qR3Z1RU1sSTcxekJqc28?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -8123,14 +7727,14 @@
    "website": "https://www.sailpoint.com",
    "beschreibungEn": "SailPoint, Inc. delivers solutions to enable identity security for the enterprise in the Americas, Europe, the Middle East, Africa, the Asia-Pacific, and internationally. Its solutions enable organizations to establish, control, and automate policies that help define and maintain a robust security posture and achieve regulatory compliance; and address various types of systems and identities, including data and applic…",
    "ch": false,
-   "boersenwertChfMrd": 12.05,
-   "boersenwert": 14130062336,
+   "boersenwertChfMrd": 11.74,
+   "boersenwert": 13773242368,
    "kurs": {
-    "preis": 24.75,
+    "preis": 24.125,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 28.8,
-    "r1j": 22.2,
+    "r1m": 25.6,
+    "r1j": 19.1,
     "r5j": null,
     "hoch52": 27.86,
     "tief52": 10.3,
@@ -8138,7 +7742,7 @@
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 61.4,
+    "kgvForward": 59.9,
     "umsatzWachstum": 16.8,
     "umsatzCagr3j": 33.5,
     "umsatzCagrPeriode": "GJ 2022–2026",
@@ -8149,11 +7753,11 @@
     "roe": -2.9,
     "nettoschuldenEbitda": null,
     "verschuldungsgrad": 0.0,
-    "fcfRendite": 2.4,
+    "fcfRendite": 2.5,
     "divRendite": 0.0,
     "beta": null,
     "evEbitda": -1554.3,
-    "kgvBuch": 2.1,
+    "kgvBuch": 2.0,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -8173,8 +7777,8 @@
     "kurszielMittel": 23.48,
     "kurszielHoch": 30.0,
     "kurszielTief": 17.0,
-    "potenzial": -5.1,
-    "potenzialBasisKurs": 24.75,
+    "potenzial": -2.7,
+    "potenzialBasisKurs": 24.125,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -8261,21 +7865,21 @@
      "qualitaet": 8.0,
      "wachstum": 63.0,
      "bilanz": 15.0,
-     "momentum": 70.0,
-     "analysten": 14.0
+     "momentum": 68.0,
+     "analysten": 16.0
     },
-    "total": 23,
+    "total": 24,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "looserGruppe": "schwach",
    "kategorie": "loosers",
-   "rang": 7,
+   "rang": 6,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 23,
-    "text": "Stärken: Umsatz wächst stark (+16.8 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 61.4 vs. Median 22.1); operativ defizitär (Marge -18.9 %). Analysten-Konsens laut Yahoo: «Kaufen» (25 Meinungen, Kursziel-Mittel -5.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "score": 24,
+    "text": "Stärken: Umsatz wächst stark (+16.8 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 59.9 vs. Median 21.8); operativ defizitär (Marge -18.9 %). Analysten-Konsens laut Yahoo: «Kaufen» (25 Meinungen, Kursziel-Mittel -2.7 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8573,11 +8177,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 17.0,
+     "bewertung": 16.0,
      "qualitaet": 61.0,
      "wachstum": 47.0,
      "bilanz": 95.0,
-     "momentum": 71.0
+     "momentum": 72.0
     },
     "total": 50,
     "src": "CALC",
@@ -8585,12 +8189,12 @@
    },
    "looserGruppe": "schwach",
    "kategorie": "loosers",
-   "rang": 8,
+   "rang": 7,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.3 vs. Median 22.1). Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel -23.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.3 vs. Median 21.8). Analysten-Konsens laut Yahoo: «kein Konsens» (9 Meinungen, Kursziel-Mittel -23.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8677,19 +8281,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128705875380666844",
-      "datum": "2026-12-04",
-      "autor": "StockTickerZone",
-      "verifiziert": false,
-      "follower": 5503,
-      "likes": 0,
-      "text": "$T Trend Micro Incorporated (4704.T) stock price, news, quote and history - Yahoo Finance Singapore #stocks #news https://t.co/46PdozCOc5",
-      "url": "https://x.com/StockTickerZone/status/2128705875380666844",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -8717,22 +8309,22 @@
    "website": "https://www.leidos.com",
    "beschreibungEn": "Leidos Holdings, Inc., together with its subsidiaries, provides services and solutions for government and commercial customers in the United States and internationally. The National Security & Digital segment provides national security software; services by using artificial intelligence and machine learning to coordinate sea, ground, air, and space to help warfighters; offensive, defensive, and physical cyber operati…",
    "ch": false,
-   "boersenwertChfMrd": 14.32,
-   "boersenwert": 16803550208,
+   "boersenwertChfMrd": 14.31,
+   "boersenwert": 16776711168,
    "kurs": {
-    "preis": 137.74,
+    "preis": 137.52,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.8,
-    "r1j": -25.8,
-    "r5j": 56.3,
+    "r1m": 3.6,
+    "r1j": -25.9,
+    "r5j": 56.1,
     "hoch52": 205.0,
     "tief52": 98.86,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 12.3,
-    "kgvForward": 11.7,
+    "kgvForward": 11.6,
     "umsatzWachstum": 3.6,
     "umsatzCagr3j": 6.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -8767,8 +8359,8 @@
     "kurszielMittel": 153.73,
     "kurszielHoch": 225.0,
     "kurszielTief": 120.0,
-    "potenzial": 11.6,
-    "potenzialBasisKurs": 137.74,
+    "potenzial": 11.8,
+    "potenzialBasisKurs": 137.52,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -8855,7 +8447,7 @@
      "qualitaet": 60.0,
      "wachstum": 26.0,
      "bilanz": 25.0,
-     "momentum": 15.0,
+     "momentum": 16.0,
      "analysten": 28.0
     },
     "total": 46,
@@ -8864,12 +8456,12 @@
    },
    "looserGruppe": "erholung",
    "kategorie": "loosers",
-   "rang": 9,
+   "rang": 8,
    "reinheit": "breit",
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.7 vs. Median 22.1). Schwächen: starker Kursrückgang (-25.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +11.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.6 vs. Median 21.8). Schwächen: starker Kursrückgang (-25.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +11.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -9049,22 +8641,22 @@
    "website": "https://www.microsoft.com",
    "beschreibungEn": "Microsoft Corporation, a technology company, develops and supports a portfolio of technology solutions for individuals and businesses worldwide. Its products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games; and devices, such as PCs, tablets, gaming and entertainment consoles, other intelligent devices, and…",
    "ch": false,
-   "boersenwertChfMrd": 2862.2,
-   "boersenwert": 3357493952512,
+   "boersenwertChfMrd": 2860.62,
+   "boersenwert": 3354783383552,
    "kurs": {
-    "preis": 452.115,
+    "preis": 451.75,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -14.8,
-    "r1j": -7.9,
-    "r5j": 32.0,
+    "r1m": -14.9,
+    "r1j": -8.0,
+    "r5j": 31.9,
     "hoch52": 559.15,
     "tief52": 349.2,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 23.6,
-    "kgvForward": 18.7,
+    "kgvForward": 18.6,
     "umsatzWachstum": 18.8,
     "umsatzCagr3j": 16.1,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -9099,8 +8691,8 @@
     "kurszielMittel": 636.18,
     "kurszielHoch": 870.0,
     "kurszielTief": 440.0,
-    "potenzial": 40.7,
-    "potenzialBasisKurs": 452.115,
+    "potenzial": 40.8,
+    "potenzialBasisKurs": 451.75,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -9188,7 +8780,7 @@
      "wachstum": 67.0,
      "bilanz": 63.0,
      "momentum": 32.0,
-     "analysten": 75.0
+     "analysten": 74.0
     },
     "total": 65,
     "src": "CALC",
@@ -9196,17 +8788,37 @@
    },
    "looserGruppe": "erholung",
    "kategorie": "loosers",
-   "rang": 10,
+   "rang": 9,
    "reinheit": "breit",
    "fazit": {
     "signal": "Positiv",
     "score": 65,
-    "text": "Stärken: Umsatz wächst stark (+18.8 % ggü. Vorjahresquartal); hohe operative Marge (47.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (54 Meinungen, Kursziel-Mittel +40.7 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Umsatz wächst stark (+18.8 % ggü. Vorjahresquartal); hohe operative Marge (47.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (54 Meinungen, Kursziel-Mittel +40.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "This Tesla Spread Trade Pays Off If EV Stock Keeps Sliding After Collapsed SpaceX Merger Talks",
+      "quelle": "Investor's Business Daily",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/m/5c4375ce-511b-3aed-93a1-ebc0c3955c90/this-tesla-spread-trade-pays.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Nvidia Shares Plunge as Secret China Deal Surfaces, Board Sued Over Jensen Huang’s Return",
+      "quelle": "decrypt",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-plunge-secret-china-190209269.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Nvidia, OpenAI, Microsoft Reportedly Form New Consortium To Make AI Agents Work Better",
@@ -9263,26 +8875,6 @@
       "quelle": "GuruFocus.com",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stocks-rise-2-stifel-180557363.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Microsoft Stock Just Had Its Worst Week Since 2020 While the Market Barely Moved. History Says What Usually Comes Next.",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-just-had-worst-180102331.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "$1,000 in Nvidia Stock vs. $1,000 in AMD: Which Could Be Worth More by 2030?",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/1-000-nvidia-stock-vs-173316134.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -9387,6 +8979,379 @@
    }
   },
   {
+   "symbol": "AKAM",
+   "name": "Akamai Technologies, Inc.",
+   "kurzname": "Akamai Technologies, Inc.",
+   "anzeigename": "Akamai Technologies",
+   "boerse": "NasdaqGS",
+   "land": "United States",
+   "sektor": "Technology",
+   "branche": "Software - Infrastructure",
+   "website": "https://www.akamai.com",
+   "beschreibungEn": "Akamai Technologies, Inc. engages in the provision of security, delivery, and cloud computing solutions in the United States and internationally. It offers security solutions that include web application and application programming interfaces (API) protection solutions, which protect web, API, and mobile app traffic from attacks; Bot & Abuse portfolio, which provides solutions to help customers protect against threat…",
+   "ch": false,
+   "boersenwertChfMrd": 13.25,
+   "boersenwert": 15539250176,
+   "kurs": {
+    "preis": 107.74,
+    "waehrung": "USD",
+    "datum": "2026-12-07",
+    "r1m": 29.7,
+    "r1j": 26.3,
+    "r5j": -4.7,
+    "hoch52": 165.45,
+    "tief52": 77.37,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 41.9,
+    "kgvForward": 15.6,
+    "umsatzWachstum": 6.4,
+    "umsatzCagr3j": 5.2,
+    "umsatzCagrPeriode": "GJ 2022–2025",
+    "gewinnWachstum": -20.6,
+    "bruttomarge": 56.4,
+    "opMarge": 10.5,
+    "nettomarge": 8.8,
+    "roe": 7.9,
+    "nettoschuldenEbitda": 5.73,
+    "verschuldungsgrad": 184.0,
+    "fcfRendite": 1.2,
+    "divRendite": 0.0,
+    "beta": 0.65,
+    "evEbitda": 20.9,
+    "kgvBuch": 3.0,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "USD",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "buy",
+    "mittel": 2.0,
+    "anzahl": 22,
+    "verteilung": {
+     "strongBuy": 4,
+     "buy": 11,
+     "hold": 8,
+     "sell": 1,
+     "strongSell": 0
+    },
+    "kurszielMittel": 131.87,
+    "kurszielHoch": 225.0,
+    "kurszielTief": 73.0,
+    "potenzial": 22.4,
+    "potenzialBasisKurs": 107.74,
+    "potenzialExtrem": true,
+    "potenzialHinweis": null,
+    "waehrung": "USD",
+    "aenderungen": [
+     {
+      "datum": "2026-11-11",
+      "haus": "Evercore ISI Group",
+      "aktion": "down",
+      "von": "Outperform",
+      "zu": "In-Line",
+      "kursziel": 90.0,
+      "kurszielVorher": 150.0
+     },
+     {
+      "datum": "2026-11-09",
+      "haus": "Baird",
+      "aktion": "main",
+      "von": "Neutral",
+      "zu": "Neutral",
+      "kursziel": 92.0,
+      "kurszielVorher": 140.0
+     },
+     {
+      "datum": "2026-11-06",
+      "haus": "UBS",
+      "aktion": "main",
+      "von": "Neutral",
+      "zu": "Neutral",
+      "kursziel": 90.0,
+      "kurszielVorher": 100.0
+     },
+     {
+      "datum": "2026-11-06",
+      "haus": "DA Davidson",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 125.0,
+      "kurszielVorher": 150.0
+     },
+     {
+      "datum": "2026-11-06",
+      "haus": "Scotiabank",
+      "aktion": "main",
+      "von": "Sector Outperform",
+      "zu": "Sector Outperform",
+      "kursziel": 120.0,
+      "kurszielVorher": 180.0
+     },
+     {
+      "datum": "2026-11-06",
+      "haus": "RBC Capital",
+      "aktion": "main",
+      "von": "Sector Perform",
+      "zu": "Sector Perform",
+      "kursziel": 85.0,
+      "kurszielVorher": 135.0
+     },
+     {
+      "datum": "2026-11-06",
+      "haus": "Evercore ISI Group",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 150.0,
+      "kurszielVorher": 175.0
+     },
+     {
+      "datum": "2026-11-06",
+      "haus": "Keybanc",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 175.0,
+      "kurszielVorher": 195.0
+     }
+    ],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 65.0,
+     "qualitaet": 26.0,
+     "wachstum": 36.0,
+     "bilanz": 5.0,
+     "momentum": 76.0,
+     "analysten": 56.0
+    },
+    "total": 46,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "looserGruppe": "erholung",
+   "kategorie": "loosers",
+   "rang": 10,
+   "reinheit": "stark",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 46,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.6 vs. Median 21.8). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.7). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +22.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "Akamai Technologies (AKAM) Wins New AI Deployments, Is It Fully Priced?",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-technologies-akam-wins-ai-150912836.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Akamai Stock After AI Cloud Expansion Has The Bull Case Changed?",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-stock-ai-cloud-expansion-141000325.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Production AI Scaling, Real-Time Edge Analytics, and Cloud Migrations Drive Global Adoption of Akamai Cloud",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/ai/articles/production-ai-scaling-real-time-113000667.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "HSBC sees 50% upside in an overlooked AI stock",
+      "quelle": "TheStreet",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/ai/articles/hsbc-sees-50-upside-overlooked-053700145.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Akamai Stock Is Up 20% This Week. HSBC Says It Can Go 50% Higher",
+      "quelle": "24/7 Wall St.",
+      "datum": "2026-12-05",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-stock-20-week-hsbc-145259718.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "BTIG Raises Its Cloudflare Target to $412. Is It Still Too Low?",
+      "quelle": "TIKR",
+      "datum": "2026-12-05",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/btig-raises-cloudflare-target-412-114001676.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Michael Saylor Calls the Encryption Scare “Guerrilla Marketing” for Cloudflare. Its Stock Jumped 12% Anyway",
+      "quelle": "TIKR",
+      "datum": "2026-12-05",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/michael-saylor-calls-encryption-scare-012747720.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Akamai Technologies Shares Rise After HSBC Upgrade",
+      "quelle": "MT Newswires",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/akamai-technologies-shares-rise-hsbc-200332905.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-11-18",
+      "person": "Joseph Paul C",
+      "rolle": "Officer",
+      "text": "Sale at price 85.42 per share.",
+      "art": "verkauf",
+      "aktien": 3100,
+      "wert": 264802,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-09-25",
+      "person": "Sundaram Mani",
+      "rolle": "Officer",
+      "text": "Sale at price 125.62 per share.",
+      "art": "verkauf",
+      "aktien": 7022,
+      "wert": 882104,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-09-25",
+      "person": "Salem-Jackson Kim",
+      "rolle": "Officer",
+      "text": "Sale at price 128.00 per share.",
+      "art": "verkauf",
+      "aktien": 2013,
+      "wert": 257664,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-09-15",
+      "person": "Joseph Paul C",
+      "rolle": "Officer",
+      "text": "Sale at price 105.63 per share.",
+      "art": "verkauf",
+      "aktien": 3100,
+      "wert": 327453,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-07-15",
+      "person": "Joseph Paul C",
+      "rolle": "Officer",
+      "text": "Sale at price 126.77 per share.",
+      "art": "verkauf",
+      "aktien": 3100,
+      "wert": 392987,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-06-18",
+      "person": "Blumofe Robert",
+      "rolle": "Chief Technology Officer",
+      "text": "Sale at price 129.41 per share.",
+      "art": "verkauf",
+      "aktien": 243,
+      "wert": 31447,
+      "src": "Y_IN"
+     }
+    ],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Blackrock Inc.",
+      "anteil": 8.31,
+      "veraenderung": 14.6,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Capital World Investors",
+      "anteil": 8.28,
+      "veraenderung": 6.7,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Royal Bank of Canada",
+      "anteil": 2.45,
+      "veraenderung": 9.3,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Bank of America Corporation",
+      "anteil": 2.28,
+      "veraenderung": -7.9,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Invesco Ltd.",
+      "anteil": 2.07,
+      "veraenderung": -23.7,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": {
+     "periode": "6m",
+     "kaeufe": 2,
+     "verkaeufe": 7,
+     "nettoAktien": -20233,
+     "src": "Y_IN",
+     "datum": "2026-12-07"
+    },
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "KUD.SW",
    "name": "Kudelski SA",
    "kurzname": "Kudelski SA",
@@ -9463,9 +9428,9 @@
      "qualitaet": 9.0,
      "wachstum": 12.0,
      "bilanz": 15.0,
-     "momentum": 68.0
+     "momentum": 70.0
     },
-    "total": 16,
+    "total": 17,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -9474,7 +9439,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 16,
+    "score": 17,
     "text": "Schwächen: schreibt Verluste (Nettomarge -8.1 %); Umsatz rückläufig (-1.5 % ggü. Vorjahresquartal); operativ defizitär (Marge -5.6 %). Analysten-Konsens laut Yahoo: «kein Konsens» (2 Meinungen).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -9899,10 +9864,10 @@
      "sell": 2,
      "strongSell": 0
     },
-    "kurszielMittel": 86.82,
-    "kurszielHoch": 108.06,
-    "kurszielTief": 55.98,
-    "potenzial": 10.4,
+    "kurszielMittel": 86.9,
+    "kurszielHoch": 108.15,
+    "kurszielTief": 56.03,
+    "potenzial": 10.5,
     "potenzialBasisKurs": 78.65,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
@@ -9913,11 +9878,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 51.0,
+     "bewertung": 50.0,
      "qualitaet": 87.0,
      "wachstum": 57.0,
      "bilanz": 24.0,
-     "momentum": 46.0
+     "momentum": 47.0
     },
     "total": 57,
     "src": "CALC",
@@ -9929,22 +9894,12 @@
    "fazit": {
     "signal": "Neutral",
     "score": 57,
-    "text": "Stärken: hohe operative Marge (26.4 %). Analysten-Konsens laut Yahoo: «kein Konsens» (15 Meinungen, Kursziel-Mittel +10.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (26.4 %). Analysten-Konsens laut Yahoo: «kein Konsens» (15 Meinungen, Kursziel-Mittel +10.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
-     {
-      "typ": "medien",
-      "titel": "Temenos Aktie News: Temenos legt am Vormittag zu",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYVZxSXJGNmVQSlNKLS1WS0FyQVBkc1BRVWZGODR0aWw1Y01KcjI1Z1hDYmxGWUE4cUZjand0T0lfS2Q0VXV5N19PX1RXMmF0UUJGUk5GTC1taUJsMWI0ZUdTT3EtT0Z0aDdEVUxob2o1cktTNEhJVU15UGFyMUVSZlNPTVQ4NFdGNDJvRmNnRl90dWpRUGc?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
      {
       "typ": "medien",
       "titel": "Aktientipp: Temenos behauptet sich im KI-Zeitalter",
@@ -10014,32 +9969,19 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     }
-    ],
-    "x": [
-     {
-      "id": "2128201285992407516",
-      "datum": "2026-12-02",
-      "autor": "newsinvesting",
-      "verifiziert": false,
-      "follower": 246730,
-      "likes": 6,
-      "text": "JPMorgan named $SAP its top European software and IT pick for 2027, alongside Amadeus, Sage and Temenos, citing AI monetization, recurring revenue and forecast earnings growth.\nhttps://t.co/G34Ivrjn0D",
-      "url": "https://x.com/newsinvesting/status/2128201285992407516",
-      "src": "X"
      },
      {
-      "id": "2127656939622629767",
-      "datum": "2026-12-01",
-      "autor": "TheAsianBanker",
-      "verifiziert": false,
-      "follower": 6574,
-      "likes": 0,
-      "text": "Can banks adopt agentic AI and modernise core systems without increasing risk? Temenos' Cormac Flanagan shares insights on AI governance, core modernisation and operational resilience.\nRead more: https://t.co/Yfu77GOdLH\n#Temenos #AgenticAI #CoreBanking https://t.co/SN6u4pGwAX",
-      "url": "https://x.com/TheAsianBanker/status/2127656939622629767",
-      "src": "X"
+      "typ": "medien",
+      "titel": "Temenos (SWX:TEMN) Q3 Results Sharpen Focus On ARR Growth And Debt",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-10-29",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/temenos-swx-temn-q3-results-161006631.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
      }
     ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -10058,15 +10000,15 @@
    "website": "https://www.also.com",
    "beschreibungEn": "ALSO Holding AG, together with its subsidiaries, operates as a technology services provider for the ICT industry in Switzerland, Germany, the Netherlands, United Kingdom, Poland, and internationally. The company distributes hardware and software products, including printers. It also offers information technology, Internet of Things, and digital platform services; and cloud and as-a-service, logistics, and finance ser…",
    "ch": true,
-   "boersenwertChfMrd": 2.43,
-   "boersenwert": 2426749184,
+   "boersenwertChfMrd": 2.42,
+   "boersenwert": 2421656320,
    "kurs": {
-    "preis": 190.6,
+    "preis": 190.2,
     "waehrung": "CHF",
     "datum": "2026-12-07",
-    "r1m": -0.5,
-    "r1j": -12.0,
-    "r5j": -32.8,
+    "r1m": -0.7,
+    "r1j": -12.1,
+    "r5j": -32.9,
     "hoch52": 224.0,
     "tief52": 133.4,
     "src": "Y_CH"
@@ -10105,11 +10047,11 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 231.13,
-    "kurszielHoch": 259.05,
-    "kurszielTief": 194.72,
-    "potenzial": 21.3,
-    "potenzialBasisKurs": 190.6,
+    "kurszielMittel": 231.7,
+    "kurszielHoch": 259.69,
+    "kurszielTief": 195.21,
+    "potenzial": 21.8,
+    "potenzialBasisKurs": 190.2,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -10119,14 +10061,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 64.0,
+     "bewertung": 63.0,
      "qualitaet": 18.0,
      "wachstum": 70.0,
      "bilanz": 48.0,
      "momentum": 28.0,
      "analysten": 55.0
     },
-    "total": 49,
+    "total": 48,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -10135,8 +10077,8 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Neutral",
-    "score": 49,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.9 vs. Median 22.1); Umsatz wächst stark (+19.6 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (5 Meinungen, Kursziel-Mittel +21.3 % zum Kurs vom 07.12.2026).",
+    "score": 48,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.9 vs. Median 21.8); Umsatz wächst stark (+19.6 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (5 Meinungen, Kursziel-Mittel +21.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -10175,58 +10117,58 @@
     ],
     "x": [
      {
-      "id": "2128032239657115889",
-      "datum": "2026-12-02",
-      "autor": "gabcasla",
+      "id": "2128917297901527173",
+      "datum": "2026-12-04",
+      "autor": "Alfred3o3",
       "verifiziert": false,
-      "follower": 25609,
-      "likes": 155,
-      "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
-      "url": "https://x.com/gabcasla/status/2128032239657115889",
-      "src": "X"
-     },
-     {
-      "id": "2128155681366962559",
-      "datum": "2026-12-02",
-      "autor": "nettermike",
-      "verifiziert": false,
-      "follower": 117906,
-      "likes": 55,
-      "text": "Before Warren Buffett became one of the richest investors in history, he was a teenager with an unusual business idea: buy old pinball machines, make money from barbershops, and turn the profits into a vintage Rolls-Royce.\n\nThis photograph captures a little-known chapter from the early life of the man who would eventually become known as the \"Oracle of Omaha.\"\n\nWhile attending high school in Washi…",
-      "url": "https://x.com/nettermike/status/2128155681366962559",
-      "src": "X"
-     },
-     {
-      "id": "2128248110497599609",
-      "datum": "2026-12-02",
-      "autor": "cfromhertz",
-      "verifiziert": false,
-      "follower": 94366,
-      "likes": 13,
-      "text": "CF's Stock Market Recap\n\n🔹What to watch in $SPY $QQQ $IWM , levels &amp; scenarios \n🔹 Do we have leadership in $IBB? Let's review $AMGN $BIIB $GILD $MRNA $HNGE $CDNA $EXEL $TGTX $NTRA  \n🔹 Cons Discretionary $XLY also a must watch \n\n https://t.co/xpRHEP3MC7",
-      "url": "https://x.com/cfromhertz/status/2128248110497599609",
-      "src": "X"
-     },
-     {
-      "id": "2127380714496606627",
-      "datum": "2026-11-30",
-      "autor": "CoinTalk_Daily",
-      "verifiziert": false,
-      "follower": 458602,
+      "follower": 381,
       "likes": 2,
-      "text": "NOW: Japan Exchange Group (JPX) is reportedly considering extending stock market trading hours as global exchanges move toward longer trading sessions. \n\nThe discussions come as US markets prepare to introduce nearly 23-hour-a-day trading. The potential shift could give investors greater flexibility and improve access to international markets. \n\nIt also highlights growing competition among major e…",
-      "url": "https://x.com/CoinTalk_Daily/status/2127380714496606627",
+      "text": "#RIOT — RIOT PLATFORMS, INC.\n#AlfredsOpen — December fourth, 2026\n\nTHE READ\nRIOT's data-center contracts change the investment case, but they do not remove the financing and delivery risk. At the frozen $19.105 quote, down 6.39%, I favor a speculative long only after price recovers and holds a decision level. I would not treat today's decline as sufficient evidence for an immediate purchase. The s…",
+      "url": "https://x.com/Alfred3o3/status/2128917297901527173",
       "src": "X"
      },
      {
-      "id": "2127420283682189734",
-      "datum": "2026-11-30",
-      "autor": "mining",
+      "id": "2128889862447394897",
+      "datum": "2026-12-04",
+      "autor": "trustinstrpt",
       "verifiziert": false,
-      "follower": 95389,
-      "likes": 14,
-      "text": "UBS upgraded Antofagasta to buy from neutral today while cutting its price target 9.5% to 3,800 pence, after lowering its 2027 copper price forecast by 6%.\n\nThe bank puts the shares at 7 times 2028 EBITDA at spot prices, against a five-year average of 9.5 times.\n\nUBS also moved Rio Tinto and Boliden to buy from neutral.\n\nSource: Investing",
-      "url": "https://x.com/mining/status/2127420283682189734",
+      "follower": 194,
+      "likes": 1,
+      "text": "Nvidia opened down 7.7% this morning — not on earnings, but on a filing.\n\n- The shares opened at $140.05, down from a $150.57 close, after a report that Nvidia would delay its quarterly Form 10-Q\n- AMD fell 7%, Micron 5% and Broadcom 5% in the same live update, against a 1.1% decline in the S&P 500 and 2.3% in the Nasdaq Composite\n- The filing at issue covers the quarter ended October 25, 2026, an…",
+      "url": "https://x.com/trustinstrpt/status/2128889862447394897",
+      "src": "X"
+     },
+     {
+      "id": "2128149692748071387",
+      "datum": "2026-12-02",
+      "autor": "thegreygold",
+      "verifiziert": false,
+      "follower": 5126,
+      "likes": 1,
+      "text": "Tesla and SpaceX could be heading towards a historic $3.4 trillion merger, potentially as soon as this month, according to the WSJ.\n\nHere's what investors need to watch:\n\n- Reportedly an all-stock merger, with Tesla shareholders receiving shares in the combined entity.\n\n- Tesla investors would need to vote in favour, with more than 50% approval required.\n\n- The deal would face scrutiny from regula…",
+      "url": "https://x.com/thegreygold/status/2128149692748071387",
+      "src": "X"
+     },
+     {
+      "id": "2128240549027262539",
+      "datum": "2026-12-02",
+      "autor": "OptionKing666",
+      "verifiziert": false,
+      "follower": 3263,
+      "likes": 1,
+      "text": "Keyence's operating profit could rise 41% YoY to ¥838.9bn in FY2026, J.P. Morgan estimates, as the factory automation supplier captures AI-related investment across a broad range of supply chains. The forecast is up from a previous ¥782.3bn. Sales are also increasing in sectors",
+      "url": "https://x.com/OptionKing666/status/2128240549027262539",
+      "src": "X"
+     },
+     {
+      "id": "2127445878021726277",
+      "datum": "2026-11-30",
+      "autor": "OptionKing666",
+      "verifiziert": false,
+      "follower": 3263,
+      "likes": 3,
+      "text": "HD Hyundai Electric and Hyosung Heavy are discussing transformer deliveries for 2030–32, a sign of how far ahead utilities are planning. Power transformer lead times are still around 2.5–4 years. Utility orders and firm pricing are supporting margins, especially on higher-spec equipment. A Nov. 27 seminar recap flagged power availability as a constraint driving grid investment. The delivery dates …",
+      "url": "https://x.com/OptionKing666/status/2127445878021726277",
       "src": "X"
      }
     ],
@@ -10314,7 +10256,7 @@
      "wachstum": 94.0,
      "bilanz": 28.0,
      "momentum": 33.0,
-     "analysten": 66.0
+     "analysten": 64.0
     },
     "total": 60,
     "src": "CALC",
@@ -10326,7 +10268,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 60,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.9 vs. Median 22.1); Umsatz wächst stark (+68.2 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (10 Meinungen, Kursziel-Mittel +32.6 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.9 vs. Median 21.8); Umsatz wächst stark (+68.2 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (10 Meinungen, Kursziel-Mittel +32.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -10489,7 +10431,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 65,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.1 vs. Median 22.1); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+52.6 % in 1 Jahr). Schwächen: Umsatz rückläufig (-0.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (2 Meinungen).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.1 vs. Median 21.8); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+52.6 % in 1 Jahr). Schwächen: Umsatz rückläufig (-0.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (2 Meinungen).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -10497,10 +10439,10 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Ascom interessant",
+      "titel": "Ascom-Aktie: H1-Ergebnisse von geringer Qualität - Kursziel bei CHF 16 - Aktienanalyse",
       "quelle": "AktienCheck.de",
-      "datum": "2026-12-06",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB2ZUFQaUJqc3c3M1N4RmNOUkJjSVZnZXRaei1RSVZGOXhaRjNtVnJ2R2ttLUlaMnpPd3RORlZJMTlEVWN1Sl93emhXb1hldktSWk5pRnJ0d3A1c19ZSEtZRUhsMmFFUlowTVdtVU00NXJKdw?oc=5",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZ0JOb2MyWjdIZll2S0NwczcwZ3NBWnFoR3k4X0JRbnNZNDNKSjNHLTg0QjZXVmxneDh5QlU4M3RHc0hqRlpqRVQyb1U4UjZfVGUzTWY0RHhzeVptXzZJX2hBODd5cEdhUzl5cmdpUVlpcHd5M3hKd1E3ZlRrQll2eWJsS1BGMEMwd3NXREc3bnlZLS1mM0FPeEVsRVBLUzg1dWxFcEV0eTB2Rld6UlY4Y2JEbHg3UlN3VFZtSEVWUzZCRXJZ?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -10537,12 +10479,42 @@
      },
      {
       "typ": "medien",
+      "titel": "Global Hospital Asset Management Market to Reach $180.8 Billion by 2032; Benchmark IBM, Zebra Technologies, Ascom, and TeleTracking",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-11-26",
+      "url": "https://finance.yahoo.com/healthcare/articles/global-hospital-asset-management-market-145500621.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "SPI-Papier Ascom-Aktie: So viel Verlust hätte eine Investition in Ascom von vor 5 Jahren bedeutet",
       "quelle": "Finanzen.ch",
       "datum": "2026-11-19",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNNUJ0VVNYNFR1VWRybE4tbUdPY2hqdlhxWjdZMGVfTUdsVTRUN0VnM1VkZXFyRVFrWVdBbkZVS0NEYW5SWnp1VzluZkhsUUhjdHJZX3lPVWZTQnUxbE1UUmcyZ2Rtbzhud21faW02T2pOU3pDbWM3TVVpU0VNWl9nRlhMV2pKM0s4V2xRUTJGVGRKT2I4YUpQaWFaeHJLdmRWc01rOHBQamtzWXpEMlRLZDl2X01JR3RKZGtDbDdFLVNCcjk1akZ2NGNiRGtXczN5d2JVWXdYQlBWcHAxR09JQ3ptQnZIZw?oc=5",
       "src": "G_NW",
       "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Ascom completes share capital reduction following share buyback program",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-10-23",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ascom-completes-share-capital-reduction-050000158.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "TeleRay Virtual Care and Ascom Telligence Nurse Call Partner to Integrate Solutions in Support of Smart Room Initiatives",
+      "quelle": "PR Newswire",
+      "datum": "2026-10-22",
+      "url": "https://finance.yahoo.com/healthcare/articles/teleray-virtual-care-ascom-telligence-123200646.html",
+      "src": "Y_NW",
+      "sprache": "en",
       "geruecht": false
      }
     ],

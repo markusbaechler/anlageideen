@@ -3,7 +3,7 @@
  "id": "energie",
  "name": "Energie (Kernbrennstoff & Gasinfrastruktur)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:06:46+01:00",
+ "erstellt": "2026-12-07T20:53:37+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 38 internationale und 6 Schweizer Kandidaten (config/themen.json), davon mit Daten: 38 + 6. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -53,9 +53,9 @@
    "kgvMedian": 16.7,
    "umsatzWachstumMedian": 12.3,
    "opMargeMedian": 13.7,
-   "r1jMedian": -16.5,
-   "r1mMedian": 0.2,
-   "potenzialMedian": 32.9,
+   "r1jMedian": -16.6,
+   "r1mMedian": 0.6,
+   "potenzialMedian": 33.1,
    "anteilKaufen": 69,
    "anzahlTitel": 32
   },
@@ -81,22 +81,22 @@
    "website": "https://www.williams.com",
    "beschreibungEn": "The Williams Companies, Inc., together with its subsidiaries, operates as an energy infrastructure company primarily in the United States. It operates through Transmission, Power & Gulf, Northeast G&P, West, and Gas & NGL Marketing Services segments. The Transmission, Power & Gulf segment comprises Transco, NWP, and Mountain West interstate natural gas pipelines, and their related natural gas storage facilities, as w…",
    "ch": false,
-   "boersenwertChfMrd": 77.61,
-   "boersenwert": 91039744000,
+   "boersenwertChfMrd": 77.27,
+   "boersenwert": 90614546432,
    "kurs": {
-    "preis": 72.82,
+    "preis": 72.4799,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 13.6,
-    "r1j": 17.5,
-    "r5j": 173.3,
+    "r1m": 13.1,
+    "r1j": 17.0,
+    "r5j": 172.1,
     "hoch52": 80.08,
     "tief52": 58.09,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 26.9,
-    "kgvForward": 28.6,
+    "kgv": 26.7,
+    "kgvForward": 28.4,
     "umsatzWachstum": 12.3,
     "umsatzCagr3j": 2.9,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -107,7 +107,7 @@
     "roe": 18.3,
     "nettoschuldenEbitda": 4.58,
     "verschuldungsgrad": 158.0,
-    "fcfRendite": -3.1,
+    "fcfRendite": -3.2,
     "divRendite": 2.87,
     "beta": 0.66,
     "evEbitda": 18.4,
@@ -131,8 +131,8 @@
     "kurszielMittel": 86.29,
     "kurszielHoch": 104.0,
     "kurszielTief": 75.0,
-    "potenzial": 18.5,
-    "potenzialBasisKurs": 72.82,
+    "potenzial": 19.1,
+    "potenzialBasisKurs": 72.4799,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -197,11 +197,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 18.0,
+     "bewertung": 17.0,
      "qualitaet": 78.0,
      "wachstum": 56.0,
      "bilanz": 8.0,
-     "momentum": 64.0,
+     "momentum": 65.0,
      "analysten": 58.0
     },
     "total": 47,
@@ -214,7 +214,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 47,
-    "text": "Stärken: hohe operative Marge (36.6 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 28.6 vs. Median 15.5); hohe Verschuldung (Nettoschulden/EBITDA 4.6). Analysten-Konsens laut Yahoo: «Stark kaufen» (24 Meinungen, Kursziel-Mittel +18.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (36.6 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 28.4 vs. Median 15.5); hohe Verschuldung (Nettoschulden/EBITDA 4.6). Analysten-Konsens laut Yahoo: «Stark kaufen» (24 Meinungen, Kursziel-Mittel +19.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -246,6 +246,16 @@
       "quelle": "24/7 Wall St.",
       "datum": "2026-12-06",
       "url": "https://finance.yahoo.com/markets/stocks/articles/620-000-kinder-morgan-williams-161732437.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "6 Big Funds Bought Cheniere Energy Last Quarter, While 8 Sold. Who’s Right?",
+      "quelle": "TIKR",
+      "datum": "2026-12-06",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/6-big-funds-bought-cheniere-133546495.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -286,16 +296,6 @@
       "quelle": "Zacks",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/energy/articles/williams-expands-power-business-2-110100203.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "3 US Energy Infrastructure Stocks With Export Growth Investors Should Watch",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/energy/articles/3-us-energy-infrastructure-stocks-011007967.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -419,21 +419,21 @@
    "website": "https://www.kindermorgan.com",
    "beschreibungEn": "Kinder Morgan, Inc. operates as an energy infrastructure company primarily in North America. It operates through Natural Gas Pipelines, Products Pipelines, Terminals, and CO2 segments. The Natural Gas Pipelines segment owns and operates interstate and intrastate natural gas pipeline, and storage systems; natural gas gathering systems and natural gas processing and treating facilities; natural gas liquids fractionatio…",
    "ch": false,
-   "boersenwertChfMrd": 62.92,
-   "boersenwert": 73804210176,
+   "boersenwertChfMrd": 62.77,
+   "boersenwert": 73614852096,
    "kurs": {
-    "preis": 33.13,
+    "preis": 33.045,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 10.6,
-    "r1j": 21.4,
-    "r5j": 105.0,
+    "r1m": 10.3,
+    "r1j": 21.1,
+    "r5j": 104.5,
     "hoch52": 34.81,
     "tief52": 26.24,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 20.5,
+    "kgv": 20.4,
     "kgvForward": 21.5,
     "umsatzWachstum": 9.3,
     "umsatzCagr3j": -4.1,
@@ -469,8 +469,8 @@
     "kurszielMittel": 37.36,
     "kurszielHoch": 43.0,
     "kurszielTief": 32.0,
-    "potenzial": 12.8,
-    "potenzialBasisKurs": 33.13,
+    "potenzial": 13.1,
+    "potenzialBasisKurs": 33.045,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -557,7 +557,7 @@
      "qualitaet": 60.0,
      "wachstum": 46.0,
      "bilanz": 9.0,
-     "momentum": 69.0,
+     "momentum": 70.0,
      "analysten": 38.0
     },
     "total": 43,
@@ -570,7 +570,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 43,
-    "text": "Stärken: hohe operative Marge (28.6 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 21.5 vs. Median 15.5); hohe Verschuldung (Nettoschulden/EBITDA 4.2). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +12.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (28.6 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 21.5 vs. Median 15.5); hohe Verschuldung (Nettoschulden/EBITDA 4.2). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +13.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -775,21 +775,21 @@
    "website": "https://www.targaresources.com",
    "beschreibungEn": "Targa Resources Corp., together with its subsidiaries, owns, operates, acquires, and develops a portfolio of complementary domestic infrastructure assets in North America. It operates in two segments, Gathering and Processing, and Logistics and Transportation. The company is involved in gathering, compressing, treating, processing, transporting, and selling natural gas; storing, fractionating, treating, transporting,…",
    "ch": false,
-   "boersenwertChfMrd": 56.7,
-   "boersenwert": 66507558912,
+   "boersenwertChfMrd": 56.74,
+   "boersenwert": 66539732992,
    "kurs": {
-    "preis": 310.11,
+    "preis": 310.26,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 17.2,
-    "r1j": 73.1,
-    "r5j": 494.0,
+    "r1m": 17.3,
+    "r1j": 73.2,
+    "r5j": 494.3,
     "hoch52": 316.7,
     "tief52": 173.57,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 27.4,
+    "kgv": 27.5,
     "kgvForward": 25.1,
     "umsatzWachstum": 34.9,
     "umsatzCagr3j": -6.6,
@@ -826,7 +826,7 @@
     "kurszielHoch": 372.0,
     "kurszielTief": 311.0,
     "potenzial": 9.2,
-    "potenzialBasisKurs": 310.11,
+    "potenzialBasisKurs": 310.26,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -925,7 +925,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 61,
-    "text": "Stärken: Umsatz wächst stark (+34.9 % ggü. Vorjahresquartal); starkes Momentum (+73.1 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 25.1 vs. Median 15.5); hohe Verschuldung (Nettoschulden/EBITDA 3.4). Analysten-Konsens laut Yahoo: «kein Konsens» (18 Meinungen, Kursziel-Mittel +9.2 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+34.9 % ggü. Vorjahresquartal); starkes Momentum (+73.2 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 25.1 vs. Median 15.5); hohe Verschuldung (Nettoschulden/EBITDA 3.4). Analysten-Konsens laut Yahoo: «kein Konsens» (18 Meinungen, Kursziel-Mittel +9.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1012,19 +1012,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127376345982542168",
-      "datum": "2026-11-30",
-      "autor": "hi2morrow_x",
-      "verifiziert": true,
-      "follower": 216,
-      "likes": 1,
-      "text": "STOCKS MOVING ON COMPANY NEWS\n• $KNTK Kinetik — $TRGP Targa to buy it in a ~$13.3B cash-and-stock deal incl. ~$4.1B net debt: $56.00/share ($26.25 cash + 0.1042 Targa shares). Kinetik rose 9.25% Friday.\n• $NVS Novartis — Rhapsido met the primary endpoint in only one of two Phase III hidradenitis suppurativa trials.\n• $RIO Rio Tinto — UBS upgrade after steep share price falls.",
-      "url": "https://x.com/hi2morrow_x/status/2127376345982542168",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -1133,15 +1121,15 @@
    "website": "https://www.cheniere.com",
    "beschreibungEn": "Cheniere Energy, Inc., an energy infrastructure company, primarily engages in the liquefied natural gas (LNG) related businesses in the United States. The company owns and operates the Sabine Pass LNG terminal in Cameron Parish, Louisiana; and the Corpus Christi LNG terminal near Corpus Christi, Texas. It also owns and operates the Creole Trail pipeline, a 94-mile natural gas supply pipeline that interconnects the Sa…",
    "ch": false,
-   "boersenwertChfMrd": 55.71,
-   "boersenwert": 65351380992,
+   "boersenwertChfMrd": 55.78,
+   "boersenwert": 65412640768,
    "kurs": {
-    "preis": 320.03,
+    "preis": 320.33,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 15.1,
-    "r1j": 59.4,
-    "r5j": 210.6,
+    "r1m": 15.2,
+    "r1j": 59.5,
+    "r5j": 210.9,
     "hoch52": 330.73,
     "tief52": 186.2,
     "src": "Y_CH"
@@ -1159,7 +1147,7 @@
     "roe": 39.7,
     "nettoschuldenEbitda": 3.26,
     "verschuldungsgrad": 231.0,
-    "fcfRendite": 2.8,
+    "fcfRendite": 2.7,
     "divRendite": 0.77,
     "beta": 0.03,
     "evEbitda": 12.3,
@@ -1183,8 +1171,8 @@
     "kurszielMittel": 340.8,
     "kurszielHoch": 377.0,
     "kurszielTief": 275.0,
-    "potenzial": 6.5,
-    "potenzialBasisKurs": 320.03,
+    "potenzial": 6.4,
+    "potenzialBasisKurs": 320.33,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1272,7 +1260,7 @@
      "wachstum": 85.0,
      "bilanz": 16.0,
      "momentum": 94.0,
-     "analysten": 35.0
+     "analysten": 33.0
     },
     "total": 66,
     "src": "CALC",
@@ -1284,7 +1272,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 66,
-    "text": "Stärken: Umsatz wächst stark (+39.9 % ggü. Vorjahresquartal); hohe operative Marge (28.5 %); starkes Momentum (+59.4 % in 1 Jahr). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Kaufen» (20 Meinungen, Kursziel-Mittel +6.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+39.9 % ggü. Vorjahresquartal); hohe operative Marge (28.5 %); starkes Momentum (+59.5 % in 1 Jahr). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Kaufen» (20 Meinungen, Kursziel-Mittel +6.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1308,6 +1296,16 @@
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBETk9fZzJyVWh1U080TDkwdUEwa3R1bkM3aEhldEEyMlJZdTJ0NUhFcmlzTVJwOVBBVmo2bVdWZFpHQTR6RlFuVFpDTGFRODRFd01VVDRCdlpmNlBYaFdVVW1nN3N6WWZQTWFfN283cUJBbFlkTFdTMFpVYw?oc=5",
       "src": "G_NW",
       "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "6 Big Funds Bought Cheniere Energy Last Quarter, While 8 Sold. Who’s Right?",
+      "quelle": "TIKR",
+      "datum": "2026-12-06",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/6-big-funds-bought-cheniere-133546495.html",
+      "src": "Y_NW",
+      "sprache": "en",
       "geruecht": false
      },
      {
@@ -1356,16 +1354,6 @@
       "quelle": "Zacks",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/markets/stocks/articles/chord-energy-corporation-chrd-down-153031527.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Equinor Discovers Gas & Condensate in the Northern North Sea",
-      "quelle": "Zacks",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/energy/articles/equinor-discovers-gas-condensate-northern-131800081.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1423,21 +1411,21 @@
    "website": "https://energytransfer.com",
    "beschreibungEn": "Energy Transfer LP, together with its subsidiaries, provides energy-related services in the United States. It operates through Intrastate Transportation and Storage; Interstate Transportation and Storage; Midstream; Natural Gas Liquid (NGL) and Refined Products Transportation and Services; Crude Oil Transportation and Services; Investment in Sunoco LP; Investment in USA Compression Partners, LP (USAC); and All Other …",
    "ch": false,
-   "boersenwertChfMrd": 55.71,
-   "boersenwert": 65354694656,
+   "boersenwertChfMrd": 55.63,
+   "boersenwert": 65234149376,
    "kurs": {
-    "preis": 18.975,
+    "preis": 18.94,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.3,
-    "r1j": 12.9,
-    "r5j": 123.8,
+    "r1m": 0.1,
+    "r1j": 12.7,
+    "r5j": 123.3,
     "hoch52": 21.84,
     "tief52": 16.18,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 12.6,
+    "kgv": 12.5,
     "kgvForward": 10.7,
     "umsatzWachstum": 85.9,
     "umsatzCagr3j": -1.6,
@@ -1473,8 +1461,8 @@
     "kurszielMittel": 24.48,
     "kurszielHoch": 28.0,
     "kurszielTief": 22.0,
-    "potenzial": 29.0,
-    "potenzialBasisKurs": 18.975,
+    "potenzial": 29.3,
+    "potenzialBasisKurs": 18.94,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1544,7 +1532,7 @@
      "wachstum": 95.0,
      "bilanz": 10.0,
      "momentum": 58.0,
-     "analysten": 67.0
+     "analysten": 66.0
     },
     "total": 63,
     "src": "CALC",
@@ -1556,7 +1544,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 63,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.7 vs. Median 15.5); Umsatz wächst stark (+85.9 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.9). Analysten-Konsens laut Yahoo: «Stark kaufen» (23 Meinungen, Kursziel-Mittel +29.0 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.7 vs. Median 15.5); Umsatz wächst stark (+85.9 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.9). Analysten-Konsens laut Yahoo: «Stark kaufen» (23 Meinungen, Kursziel-Mittel +29.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1745,21 +1733,21 @@
    "website": "https://www.oneok.com",
    "beschreibungEn": "ONEOK, Inc. operates as a midstream service provider of gathering, processing, fractionation, transportation, storage, and marine export services in the United States. It operates in four segments: Natural Gas Gathering and Processing; Natural Gas Liquids; Natural Gas Pipelines; and Refined Products and Crude. The company owns natural gas gathering pipelines and processing plants in the Mid-Continent, Permian Basin, …",
    "ch": false,
-   "boersenwertChfMrd": 49.45,
-   "boersenwert": 58006986752,
+   "boersenwertChfMrd": 49.33,
+   "boersenwert": 57853284352,
    "kurs": {
-    "preis": 92.0088,
+    "preis": 91.765,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 8.0,
-    "r1j": 22.8,
-    "r5j": 48.4,
+    "r1m": 7.7,
+    "r1j": 22.5,
+    "r5j": 48.0,
     "hoch52": 99.85,
     "tief52": 70.41,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 14.3,
+    "kgv": 14.2,
     "kgvForward": 15.0,
     "umsatzWachstum": 44.3,
     "umsatzCagr3j": 14.5,
@@ -1795,8 +1783,8 @@
     "kurszielMittel": 102.43,
     "kurszielHoch": 115.0,
     "kurszielTief": 93.0,
-    "potenzial": 11.3,
-    "potenzialBasisKurs": 92.0088,
+    "potenzial": 11.6,
+    "potenzialBasisKurs": 91.765,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1883,7 +1871,7 @@
      "qualitaet": 44.0,
      "wachstum": 87.0,
      "bilanz": 12.0,
-     "momentum": 71.0
+     "momentum": 72.0
     },
     "total": 59,
     "src": "CALC",
@@ -1895,7 +1883,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 59,
-    "text": "Stärken: Umsatz wächst stark (+44.3 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.7). Analysten-Konsens laut Yahoo: «kein Konsens» (21 Meinungen, Kursziel-Mittel +11.3 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+44.3 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.7). Analysten-Konsens laut Yahoo: «kein Konsens» (21 Meinungen, Kursziel-Mittel +11.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2033,15 +2021,15 @@
    "website": "https://www.eqt.com",
    "beschreibungEn": "EQT Corporation engages in the exploration, production, gathering, and transmission of hydrocarbons and natural gas. The company sells natural gas, natural gas liquids, and oil to marketers, utilities, and industrial customers located in the Appalachian Basin. It also provides marketing services and contractual pipeline capacity management services, as well as engages in risk management and hedging activities. In add…",
    "ch": false,
-   "boersenwertChfMrd": 26.94,
-   "boersenwert": 31599630336,
+   "boersenwertChfMrd": 26.91,
+   "boersenwert": 31556405248,
    "kurs": {
-    "preis": 50.515,
+    "preis": 50.4459,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 2.3,
-    "r1j": -13.9,
-    "r5j": 142.2,
+    "r1m": 2.1,
+    "r1j": -14.0,
+    "r5j": 141.8,
     "hoch52": 68.24,
     "tief52": 47.94,
     "src": "Y_CH"
@@ -2083,8 +2071,8 @@
     "kurszielMittel": 66.43,
     "kurszielHoch": 77.0,
     "kurszielTief": 52.0,
-    "potenzial": 31.5,
-    "potenzialBasisKurs": 50.515,
+    "potenzial": 31.7,
+    "potenzialBasisKurs": 50.4459,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2184,7 +2172,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 55,
-    "text": "Stärken: hohe operative Marge (43.7 %). Schwächen: Umsatz rückläufig (-8.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Stark kaufen» (23 Meinungen, Kursziel-Mittel +31.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (43.7 %). Schwächen: Umsatz rückläufig (-8.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Stark kaufen» (23 Meinungen, Kursziel-Mittel +31.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2362,22 +2350,22 @@
    "website": "https://www.cameco.com",
    "beschreibungEn": "Cameco Corporation provides uranium for the generation of electricity in the Americas, Europe, and Asia. It operates in three segments: Uranium, Fuel Services, and Westinghouse. The Uranium segment engages in the exploration for, mining, milling, purchase, and sale of uranium concentrate. Its Fuel Services segment is involved in the refining, conversion, and fabrication of uranium concentrate, as well as purchase and…",
    "ch": false,
-   "boersenwertChfMrd": 23.82,
-   "boersenwert": 27939442688,
+   "boersenwertChfMrd": 23.85,
+   "boersenwert": 27969929216,
    "kurs": {
-    "preis": 64.15,
+    "preis": 64.22,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -10.0,
+    "r1m": -9.9,
     "r1j": -29.4,
-    "r5j": 192.3,
+    "r5j": 192.6,
     "hoch52": 135.24,
     "tief52": 56.75,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 97.2,
-    "kgvForward": 38.3,
+    "kgv": 97.3,
+    "kgvForward": 38.4,
     "umsatzWachstum": 0.7,
     "umsatzCagr3j": 23.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2409,11 +2397,11 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 114.01,
-    "kurszielHoch": 169.08,
-    "kurszielTief": 82.24,
-    "potenzial": 77.7,
-    "potenzialBasisKurs": 64.15,
+    "kurszielMittel": 113.96,
+    "kurszielHoch": 169.01,
+    "kurszielTief": 82.21,
+    "potenzial": 77.5,
+    "potenzialBasisKurs": 64.22,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2465,7 +2453,7 @@
      "wachstum": 18.0,
      "bilanz": 66.0,
      "momentum": 13.0,
-     "analysten": 91.0
+     "analysten": 90.0
     },
     "total": 36,
     "src": "CALC",
@@ -2477,7 +2465,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 36,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 38.3 vs. Median 15.5); starker Kursrückgang (-29.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (9 Meinungen, Kursziel-Mittel +77.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 38.4 vs. Median 15.5); starker Kursrückgang (-29.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (9 Meinungen, Kursziel-Mittel +77.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2616,7 +2604,7 @@
    "website": "https://www.snam.it",
    "beschreibungEn": "Snam S.p.A., together with its subsidiaries, engages in the operation of natural gas transport and storage infrastructure. It operates through Natural gas transportation; Natural gas storage; LNG regasification; and Market solutions segments. The company offers natural gas transportation and dispatching services; and owns and manages liquified natural gas (LNG) regasification plants. It also provides natural gas stor…",
    "ch": false,
-   "boersenwertChfMrd": 19.31,
+   "boersenwertChfMrd": 19.3,
    "boersenwert": 20829900800,
    "kurs": {
     "preis": 6.206,
@@ -2677,14 +2665,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 71.0,
+     "bewertung": 70.0,
      "qualitaet": 82.0,
      "wachstum": 43.0,
      "bilanz": 4.0,
-     "momentum": 54.0,
-     "analysten": 16.0
+     "momentum": 55.0,
+     "analysten": 15.0
     },
-    "total": 50,
+    "total": 49,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -2693,7 +2681,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 50,
+    "score": 49,
     "text": "Stärken: hohe operative Marge (47.7 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 6.0). Analysten-Konsens laut Yahoo: «Halten» (19 Meinungen, Kursziel-Mittel +4.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -2800,22 +2788,22 @@
    "website": "https://www.bwxt.com",
    "beschreibungEn": "BWX Technologies, Inc. manufactures and sells nuclear components in the United States, Canada, and internationally. The company operates through two segments, Government Operations and Commercial Operations. It manufactures precision naval nuclear components, reactors, and nuclear fuel; close-tolerance and high-quality equipment for nuclear applications; critical nuclear components, fuels and assemblies for governmen…",
    "ch": false,
-   "boersenwertChfMrd": 10.03,
-   "boersenwert": 11771089920,
+   "boersenwertChfMrd": 10.06,
+   "boersenwert": 11793080320,
    "kurs": {
-    "preis": 128.47,
+    "preis": 128.71,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 7.5,
-    "r1j": -28.1,
-    "r5j": 168.6,
+    "r1m": 7.7,
+    "r1j": -28.0,
+    "r5j": 169.1,
     "hoch52": 241.82,
     "tief52": 108.17,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 31.6,
-    "kgvForward": 24.6,
+    "kgvForward": 24.7,
     "umsatzWachstum": 10.0,
     "umsatzCagr3j": 12.7,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2850,8 +2838,8 @@
     "kurszielMittel": 197.67,
     "kurszielHoch": 250.0,
     "kurszielTief": 140.0,
-    "potenzial": 53.9,
-    "potenzialBasisKurs": 128.47,
+    "potenzial": 53.6,
+    "potenzialBasisKurs": 128.71,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2934,11 +2922,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 26.0,
+     "bewertung": 25.0,
      "qualitaet": 58.0,
      "wachstum": 49.0,
      "bilanz": 21.0,
-     "momentum": 14.0,
+     "momentum": 15.0,
      "analysten": 82.0
     },
     "total": 45,
@@ -2951,7 +2939,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 45,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 24.6 vs. Median 15.5); starker Kursrückgang (-28.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +53.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 24.7 vs. Median 15.5); starker Kursrückgang (-28.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +53.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3109,14 +3097,14 @@
    "website": "https://www.talenenergy.com",
    "beschreibungEn": "Talen Energy Corporation, an independent power producer and infrastructure company, produces and sells electricity, capacity, and ancillary services into wholesale power markets in the United States. The company's plants generate power using a variety of fuels, such as nuclear, fossil, oil, natural gas, and coal power plants. It owns and operates approximately 13.1 GW of power infrastructure. Talen Energy Corporation…",
    "ch": false,
-   "boersenwertChfMrd": 13.56,
-   "boersenwert": 15908587520,
+   "boersenwertChfMrd": 13.46,
+   "boersenwert": 15789817856,
    "kurs": {
-    "preis": 365.67,
+    "preis": 362.94,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 8.0,
-    "r1j": 3.5,
+    "r1m": 7.2,
+    "r1j": 2.7,
     "r5j": null,
     "hoch52": 449.84,
     "tief52": 279.77,
@@ -3124,7 +3112,7 @@
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 11.4,
+    "kgvForward": 11.3,
     "umsatzWachstum": 96.1,
     "umsatzCagr3j": 13.9,
     "umsatzCagrPeriode": "GJ 2021–2025",
@@ -3135,11 +3123,11 @@
     "roe": -16.5,
     "nettoschuldenEbitda": 13.69,
     "verschuldungsgrad": 597.0,
-    "fcfRendite": 5.9,
+    "fcfRendite": 6.0,
     "divRendite": 0.0,
     "beta": 1.49,
     "evEbitda": 38.3,
-    "kgvBuch": 11.0,
+    "kgvBuch": 10.9,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -3159,8 +3147,8 @@
     "kurszielMittel": 452.65,
     "kurszielHoch": 560.0,
     "kurszielTief": 307.0,
-    "potenzial": 23.8,
-    "potenzialBasisKurs": 365.67,
+    "potenzial": 24.7,
+    "potenzialBasisKurs": 362.94,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3248,7 +3236,7 @@
      "wachstum": 96.0,
      "bilanz": 1.0,
      "momentum": 46.0,
-     "analysten": 63.0
+     "analysten": 62.0
     },
     "total": 54,
     "src": "CALC",
@@ -3260,7 +3248,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 54,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.4 vs. Median 15.5); Umsatz wächst stark (+96.1 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 13.7). Analysten-Konsens laut Yahoo: «Stark kaufen» (20 Meinungen, Kursziel-Mittel +23.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.3 vs. Median 15.5); Umsatz wächst stark (+96.1 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 13.7). Analysten-Konsens laut Yahoo: «Stark kaufen» (20 Meinungen, Kursziel-Mittel +24.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3294,16 +3282,6 @@
       "url": "https://finance.yahoo.com/economy/policy/articles/tariffs-could-reprice-vistra-stock-210914021.html",
       "src": "Y_NW",
       "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Talen Energy Aktie: 13 Prozent in einer Woche, 3 Milliarden für Rückkäufe – doch warum verkaufen die eigenen Manager?",
-      "quelle": "AktienCheck.de",
-      "datum": "2026-12-05",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOX0s3V3BYSHZYZXlnLTEwOWhPWHVEX2luZTJINmYzNEJERTdtUzhZV2FENm1NTF9IVnpteF82VnJaZHdfaEs1d1QxRU82NUFXX0FMLV9ZVlJxa1h0dTZsVHpZd29ObndLdXN1QnQtT1BnTmhqMGtCLWZCWHJWak1lNDlLRUVEVDBzNmRlaWE3UVF0ZGYtQW1mU19KbHF2YTF1Ui1JRmF4VERRQ3RPeEIw?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
       "geruecht": false
      },
      {
@@ -3342,6 +3320,16 @@
       "quelle": "MarketBeat",
       "datum": "2026-12-03",
       "url": "https://finance.yahoo.com/energy/articles/uranium-sell-off-may-overshadowing-153000210.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Talen Energy Insider Sold Shares Worth $5,660,172, According to a Recent SEC Filing",
+      "quelle": "MT Newswires",
+      "datum": "2026-12-02",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/talen-energy-insider-sold-shares-213528002.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -3465,7 +3453,7 @@
    "website": "https://www.bossenergy.com",
    "beschreibungEn": "Boss Energy Limited engages in the exploration and production of uranium deposits in Australia and the United States. The company's flagship asset holds a 100% interest in the Honeymoon uranium project located in South Australia. The company was formerly known as Boss Resources Limited and changed its name to Boss Energy Limited in November 2020. Boss Energy Limited was incorporated in 2005 and is based in Subiaco, A…",
    "ch": false,
-   "boersenwertChfMrd": 0.35,
+   "boersenwertChfMrd": 0.34,
    "boersenwert": 614498496,
    "kurs": {
     "preis": 1.48,
@@ -3531,7 +3519,7 @@
      "wachstum": 98.0,
      "bilanz": 88.0,
      "momentum": 32.0,
-     "analysten": 20.0
+     "analysten": 19.0
     },
     "total": 55,
     "src": "CALC",
@@ -3557,6 +3545,16 @@
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVGh0OVFGWW85MWYyOVZBeWlPbEFWVTVybmllS3k2ZWE4Tk1RcllyUEkya2xqQTMzYlhIOGRvZ0JNcmhxUFNMMTE3WGREcmJIMlJTSEVzT3RKQ2NoNm83M0c5VW5YamVyRHNlZVp2R3BzRzFlT25tcWlJbHJoMXYwcmFVLTJTeUVJbWdF?oc=5",
       "src": "G_NW",
       "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Zeus Resources And 2 More Australian Uranium Stocks To Watch",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-05",
+      "url": "https://finance.yahoo.com/energy/articles/zeus-resources-2-more-australian-021352028.html",
+      "src": "Y_NW",
+      "sprache": "en",
       "geruecht": false
      },
      {
@@ -3597,6 +3595,26 @@
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNb1RqYjd6NFRlUURsQ1o2bXo4MlFfWmhHUG1qWUk5dnJLbTlXOWJpSlJDNmRnMjBTeENkQmVVTTFPdWV2MGN2X19JRkh1VENJNmxpMTVYN0tRdEs0Rm5fc0NjNGhONW9aMDNIXzlMSXE1QnB6c1BmUXNCcDRVUC03S1Nvc1JZNVZSenEtQTN1M2hHNFdCS0Zid2w5N2ZodVU?oc=5",
       "src": "G_NW",
       "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Worley And 2 Australian Uranium Stocks To Watch",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-07",
+      "url": "https://finance.yahoo.com/energy/articles/worley-2-australian-uranium-stocks-081347980.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Top 3 Australian Uranium Stocks To Watch In November 2026",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-04",
+      "url": "https://finance.yahoo.com/energy/articles/top-3-australian-uranium-stocks-071243511.html",
+      "src": "Y_NW",
+      "sprache": "en",
       "geruecht": false
      }
     ],
@@ -3689,10 +3707,10 @@
      "sell": 0,
      "strongSell": 1
     },
-    "kurszielMittel": 12.31,
-    "kurszielHoch": 17.62,
-    "kurszielTief": 8.5,
-    "potenzial": 77.1,
+    "kurszielMittel": 12.32,
+    "kurszielHoch": 17.63,
+    "kurszielTief": 8.51,
+    "potenzial": 77.3,
     "potenzialBasisKurs": 6.95,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
@@ -3708,7 +3726,7 @@
      "wachstum": 98.0,
      "bilanz": 69.0,
      "momentum": 22.0,
-     "analysten": 91.0
+     "analysten": 90.0
     },
     "total": 55,
     "src": "CALC",
@@ -3720,7 +3738,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 55,
-    "text": "Stärken: Umsatz ggü. Vorjahresquartal ausserordentlich gestiegen (+157 %, vermutlich Basis- oder Sondereffekt – Quartalsbericht prüfen). Analysten-Konsens laut Yahoo: «Kaufen» (14 Meinungen, Kursziel-Mittel +77.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Umsatz ggü. Vorjahresquartal ausserordentlich gestiegen (+157 %, vermutlich Basis- oder Sondereffekt – Quartalsbericht prüfen). Analysten-Konsens laut Yahoo: «Kaufen» (14 Meinungen, Kursziel-Mittel +77.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3808,7 +3826,30 @@
      }
     ],
     "x": [],
-    "insider": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-11-23",
+      "person": "Lawrenson (Cliff)",
+      "rolle": "Independent Non-Executive Chairman",
+      "text": "Purchase at price 3.97 per share.",
+      "art": "kauf",
+      "aktien": 8361,
+      "wert": 33154,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-11-19",
+      "person": "Main (Peter Robert)",
+      "rolle": "Independent Non-Executive Director",
+      "text": "Purchase at price 4.25 per share.",
+      "art": "kauf",
+      "aktien": 3000,
+      "wert": 12759,
+      "src": "Y_IN"
+     }
+    ],
     "grossanleger": [],
     "insiderNetto": null,
     "stand": "2026-12-07"
@@ -3826,22 +3867,22 @@
    "website": "https://vistracorp.com",
    "beschreibungEn": "Vistra Corp., together with its subsidiaries, operates as an integrated retail electricity and power generation company in the United States. The company operates through five segments: Retail, Texas, East, West, and Asset Closure. The company retails electricity and natural gas to residential, commercial, and industrial customers across states in the United States and the District of Columbia. It is also involved in…",
    "ch": false,
-   "boersenwertChfMrd": 37.34,
-   "boersenwert": 43798884352,
+   "boersenwertChfMrd": 36.49,
+   "boersenwert": 42797670400,
    "kurs": {
-    "preis": 129.05,
+    "preis": 126.1,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": 7.3,
-    "r1j": -22.8,
-    "r5j": 513.9,
+    "datum": "2026-12-07",
+    "r1m": 1.0,
+    "r1j": -24.1,
+    "r5j": 499.9,
     "hoch52": 182.56,
     "tief52": 110.89,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 17.4,
-    "kgvForward": 13.1,
+    "kgv": 17.0,
+    "kgvForward": 12.8,
     "umsatzWachstum": 27.7,
     "umsatzCagr3j": 8.9,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -3856,7 +3897,7 @@
     "divRendite": 0.72,
     "beta": 1.4,
     "evEbitda": 8.3,
-    "kgvBuch": 11.3,
+    "kgvBuch": 11.0,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -3876,8 +3917,8 @@
     "kurszielMittel": 197.14,
     "kurszielHoch": 270.0,
     "kurszielTief": 106.0,
-    "potenzial": 52.8,
-    "potenzialBasisKurs": 129.05,
+    "potenzial": 56.3,
+    "potenzialBasisKurs": 126.1,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3960,14 +4001,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 77.0,
+     "bewertung": 78.0,
      "qualitaet": 87.0,
      "wachstum": 78.0,
      "bilanz": 26.0,
      "momentum": 17.0,
-     "analysten": 83.0
+     "analysten": 84.0
     },
-    "total": 69,
+    "total": 70,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3976,13 +4017,33 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Positiv",
-    "score": 69,
-    "text": "Stärken: Umsatz wächst stark (+27.7 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Stark kaufen» (23 Meinungen, Kursziel-Mittel +52.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "score": 70,
+    "text": "Stärken: Umsatz wächst stark (+27.7 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Stark kaufen» (23 Meinungen, Kursziel-Mittel +56.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Could Cheap Vistra Stock Belong In Your Portfolio?",
+      "quelle": "Trefis",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/could-cheap-vistra-stock-belong-133453928.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Get Ready for the Natural-Gas Building Boom",
+      "quelle": "Barrons.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/m/c39f2715-863b-38a4-b4df-926774134666/get-ready-for-the-natural-gas.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "BMO Cut Its Vistra Target to $190 From $196. It Still Sees 47% Upside",
@@ -4041,26 +4102,6 @@
       "url": "https://finance.yahoo.com/energy/articles/texas-data-center-slowdown-vistra-124428977.html",
       "src": "Y_NW",
       "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "George Soros, David Tepper and 2 Other Famous Investors Own Vistra. Here’s Who Sold Recently",
-      "quelle": "TIKR",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/george-soros-david-tepper-2-121933179.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "BMO Capital belässt Vistra auf „Outperform“ und senkt das Kursziel von $196 auf $190",
-      "quelle": "TradingView",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBtdjFxOS16T0JsNjd6a01aSnRxWF9hVkVJdEhwNTBzZ2s0MlJ2ZHBKU29nYVpvN2RXOVFZUnJPamZESEZuQWNHdFp3STVHVV9ubFM1alhVcTFNTUF6V2RnSEp6REE0OVZFck1PMA?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
       "geruecht": false
      }
     ],
@@ -4190,22 +4231,22 @@
    "website": "https://www.curtisswright.com",
    "beschreibungEn": "Curtiss-Wright Corporation, together with its subsidiaries, provides engineered products, solutions, and services mainly to aerospace and defense, commercial nuclear power, process, and industrial markets worldwide. It operates through three segments: Aerospace & Industrial, Defense Electronics, and Naval & Power. The Aerospace & Industrial segment offers industrial and specialty vehicle products, such as power manag…",
    "ch": false,
-   "boersenwertChfMrd": 14.33,
-   "boersenwert": 16813280256,
+   "boersenwertChfMrd": 14.32,
+   "boersenwert": 16793149440,
    "kurs": {
-    "preis": 463.53,
+    "preis": 462.975,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.0,
-    "r1j": -15.4,
-    "r5j": 246.4,
+    "r1m": -0.1,
+    "r1j": -15.5,
+    "r5j": 245.9,
     "hoch52": 808.16,
     "tief52": 432.7,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 30.9,
-    "kgvForward": 26.5,
+    "kgvForward": 26.4,
     "umsatzWachstum": 9.6,
     "umsatzCagr3j": 11.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4240,8 +4281,8 @@
     "kurszielMittel": 616.25,
     "kurszielHoch": 870.0,
     "kurszielTief": 472.0,
-    "potenzial": 32.9,
-    "potenzialBasisKurs": 463.53,
+    "potenzial": 33.1,
+    "potenzialBasisKurs": 462.975,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4329,7 +4370,7 @@
      "wachstum": 48.0,
      "bilanz": 51.0,
      "momentum": 25.0,
-     "analysten": 68.0
+     "analysten": 67.0
     },
     "total": 46,
     "src": "CALC",
@@ -4341,7 +4382,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 26.5 vs. Median 15.5). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +32.9 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 26.4 vs. Median 15.5). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +33.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4599,9 +4640,9 @@
      "strongSell": 0
     },
     "kurszielMittel": 4.25,
-    "kurszielHoch": 5.65,
+    "kurszielHoch": 5.64,
     "kurszielTief": 3.47,
-    "potenzial": 119.6,
+    "potenzial": 119.5,
     "potenzialBasisKurs": 1.935,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
@@ -4615,8 +4656,8 @@
      "bewertung": 5.0,
      "qualitaet": 6.0,
      "wachstum": 16.0,
-     "momentum": 13.0,
-     "analysten": 97.0
+     "momentum": 14.0,
+     "analysten": 96.0
     },
     "total": 28,
     "src": "CALC",
@@ -4628,7 +4669,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 28,
-    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-29.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (3 Meinungen, Kursziel-Mittel +119.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-29.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (3 Meinungen, Kursziel-Mittel +119.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4662,6 +4703,16 @@
       "url": "https://finance.yahoo.com/energy/articles/foremost-clean-energy-anixa-biosciences-140000731.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Denison Mines-Aktie unter 38-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWjl5eVJQSmtyV1o4TUhiU0NIcXJsZHlObWdGSm9iU24yMGQwR2JpT3lwczBPcFN5cUZNTzNGWkpNVG5QcWRpZ21obERwaVJSQXJ1OG5MTThFNFBrc0tEc0wxRjlIazRHaTdTTDl5SmVvc0pZNm1ycUJCODVfTEV1U0liYTZsdTgtN1E?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -4700,16 +4751,6 @@
       "quelle": "boerse.de",
       "datum": "2026-12-01",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPc1J6Yjh5bGsyMVpIS2JiMW9XUFg1RzM5aGE4amJvR0JSeXVveVpsV3JhR3BBbDRYVGowcTlDYm9sSjZLWXRmcU9qRjdKbkdERHBCYTNURmQ1UmNLVE9YT3lzUDhGV1czRFk4SGtfQm1ScEdWaV9FcEl6dlB4V1ZWLThhdUliN2o3VGc?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Denison Mines Aktie: Kein Gramm Uran verkauft und trotzdem Milliarden wert – +4,7 % machen den Entwickler zum S&P/TSX Composite Gewinner",
-      "quelle": "AktienCheck.de",
-      "datum": "2026-11-30",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPazRBbXZpa2h3THlPOEpuVk5qbFRMMEZRTGFSMGFTRjdxYl9icHE4VVNZeS1femVvb1JKNW1TR2VDdFpiWENvTWJIWmdmbW1WMUVUWmRkUklNcE9fVE9ONE1heXUtcGpkbkxqTUNuc3BNdWRkbUF3U2ZVSml0aHJTNVFTX1hCQ1FSQXBKQkV1X0JqcjRSQTQ0em5LTUp3NWdMTDJkZ0JiLXhoQXc?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -4800,13 +4841,13 @@
    "beschreibungEn": "NuScale Power Corporation provides small modular reactor technology solutions. It offers NuScale Power Module (NPM), a light water nuclear reactor that can generate 77 megawatts of electricity (MWe). The company also provides design and nuclear regulatory licensing basis information to construct and operate the power plant; and licensing, design, development, construction, operation, and maintenance of the power plan…",
    "ch": false,
    "boersenwertChfMrd": 1.14,
-   "boersenwert": 1340505344,
+   "boersenwert": 1342558080,
    "kurs": {
-    "preis": 3.265,
+    "preis": 3.27,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -35.7,
-    "r1j": -84.9,
+    "r1m": -35.6,
+    "r1j": -84.8,
     "r5j": null,
     "hoch52": 22.96,
     "tief52": 2.97,
@@ -4853,8 +4894,8 @@
     "kurszielMittel": 8.09,
     "kurszielHoch": 19.0,
     "kurszielTief": 3.5,
-    "potenzial": 147.9,
-    "potenzialBasisKurs": 3.265,
+    "potenzial": 147.5,
+    "potenzialBasisKurs": 3.27,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4955,7 +4996,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 31,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: schreibt Verluste; Umsatz rückläufig (-96.6 % ggü. Vorjahresquartal); starker Kursrückgang (-84.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (16 Meinungen, Kursziel-Mittel +147.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: schreibt Verluste; Umsatz rückläufig (-96.6 % ggü. Vorjahresquartal); starker Kursrückgang (-84.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (16 Meinungen, Kursziel-Mittel +147.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5208,15 +5249,15 @@
    "website": "https://www.oklo.com",
    "beschreibungEn": "Oklo Inc. develops fission power plants to provide energy at scale to customers in the United States. The company offers Aurora Powerhouse, which is designed to produce between 15 and up to 75 megawatts of electricity. It is also commercializing nuclear fuel recycling and fuel fabrication technology that can convert used nuclear fuel into usable fuel for its reactors. The company was formerly known as AltC Acquisitio…",
    "ch": false,
-   "boersenwertChfMrd": 3.09,
-   "boersenwert": 3619770880,
+   "boersenwertChfMrd": 3.08,
+   "boersenwert": 3607975424,
    "kurs": {
-    "preis": 18.5354,
+    "preis": 18.475,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -21.3,
+    "r1m": -21.5,
     "r1j": -82.3,
-    "r5j": 87.2,
+    "r5j": 86.6,
     "hoch52": 115.72,
     "tief52": 17.28,
     "src": "Y_CH"
@@ -5262,8 +5303,8 @@
     "kurszielMittel": 55.43,
     "kurszielHoch": 100.0,
     "kurszielTief": 14.0,
-    "potenzial": 199.0,
-    "potenzialBasisKurs": 18.5354,
+    "potenzial": 200.0,
+    "potenzialBasisKurs": 18.475,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5362,7 +5403,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 31,
-    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-82.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +199.0 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-82.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +200.0 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5420,6 +5461,16 @@
      },
      {
       "typ": "medien",
+      "titel": "Oklo Inc. kündigt Lieferung von Americium-241 an Zeno Power für nukleare Batterien im Weltraum an",
+      "quelle": "MarketScreener Schweiz",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQNVFqM3BLUWN5N2tXR1ZaQkYzOUtWazVMUmlkMVJZVmxZc2tyTE5XNFI2VVZZOHU4b2hxRlpsLXJPREppelZNLXYyX0FMbERIdDFwNm9xNl9DRVZZOXA4OVlOS2NzcFR4MVdlbm5URzhSZTFNaGhYX0tzYzRFMzhYV0YzQW5WcHk4T0RJVjNqRGJuQ29sb0p3VXRmSXRFMGU5N1RBajgxRzBmZ29NQ0o5MC05Z21HY0YySlhIZGtCeHExQ2MxLXE0b2FpV0Z6cmtwdGNYa1padWF3VWtPdGgyRzdFZWVPcTl2amlzVzZVa0tZeXBVWVRz?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Nuclear Stocks Are Rallying Again. If I Could Own Only 1 Through 2030, This Would Be It.",
       "quelle": "Motley Fool",
       "datum": "2026-12-06",
@@ -5434,16 +5485,6 @@
       "quelle": "Motley Fool",
       "datum": "2026-12-05",
       "url": "https://finance.yahoo.com/energy/articles/oklo-vs-constellation-build-reactors-224102487.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "UBS Just Cut Its Oklo Target From $41 to $26",
-      "quelle": "TIKR",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ubs-just-cut-oklo-target-115827995.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -5616,13 +5657,13 @@
    "beschreibungEn": "NANO Nuclear Energy Inc. operates as a nuclear energy company. The company is developing KRONOS MMR Energy System, a high-temperature gas-cooled reactor; LOKI MMR, a compact microreactor designed for remote and specialized applications; ZEUS, a solid core battery reactor; and ODIN, a low-pressure salt coolant reactor. It is also developing a high-assay low-enriched uranium fuel processing facility to provide a fuel p…",
    "ch": false,
    "boersenwertChfMrd": 0.36,
-   "boersenwert": 426505536,
+   "boersenwert": 424562176,
    "kurs": {
-    "preis": 7.901,
+    "preis": 7.865,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -28.9,
-    "r1j": -77.9,
+    "r1m": -29.2,
+    "r1j": -78.0,
     "r5j": null,
     "hoch52": 39.87,
     "tief52": 7.8,
@@ -5669,8 +5710,8 @@
     "kurszielMittel": 34.38,
     "kurszielHoch": 50.0,
     "kurszielTief": 16.0,
-    "potenzial": 335.1,
-    "potenzialBasisKurs": 7.901,
+    "potenzial": 337.1,
+    "potenzialBasisKurs": 7.865,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5724,7 +5765,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 31,
-    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-77.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +335.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-78.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +337.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5954,14 +5995,14 @@
    "beschreibungEn": "Centrus Energy Corp. supplies nuclear fuel components for the nuclear power industry in the United States, Japan, the Netherlands, and internationally. The company operates through two segments: Low-Enriched Uranium (LEU) and Technical Solutions. The LEU segment sells separative work units (SWU) components of LEU; natural uranium hexafluoride, uranium concentrates, and uranium conversion; and enriched uranium product…",
    "ch": false,
    "boersenwertChfMrd": 1.3,
-   "boersenwert": 1524115840,
+   "boersenwert": 1523187968,
    "kurs": {
-    "preis": 73.92,
+    "preis": 73.875,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -29.3,
+    "r1m": -29.4,
     "r1j": -72.5,
-    "r5j": 27.5,
+    "r5j": 27.4,
     "hoch52": 345.6,
     "tief52": 72.73,
     "src": "Y_CH"
@@ -6003,8 +6044,8 @@
     "kurszielMittel": 172.5,
     "kurszielHoch": 300.0,
     "kurszielTief": 100.0,
-    "potenzial": 133.4,
-    "potenzialBasisKurs": 73.92,
+    "potenzial": 133.5,
+    "potenzialBasisKurs": 73.875,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6087,7 +6128,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 60.0,
+     "bewertung": 59.0,
      "qualitaet": 15.0,
      "wachstum": 2.0,
      "bilanz": 15.0,
@@ -6105,7 +6146,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 39,
-    "text": "Schwächen: Umsatz rückläufig (-25.9 % ggü. Vorjahresquartal); operativ defizitär (Marge -2.8 %); starker Kursrückgang (-72.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (20 Meinungen, Kursziel-Mittel +133.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: Umsatz rückläufig (-25.9 % ggü. Vorjahresquartal); operativ defizitär (Marge -2.8 %); starker Kursrückgang (-72.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (20 Meinungen, Kursziel-Mittel +133.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6277,14 +6318,14 @@
    "beschreibungEn": "Energy Fuels Inc., together with its subsidiaries, engages in the exploration, recovery, recycling, exploration, operation, development, permitting, evaluation, and sale of uranium mineral properties in the United States. It operates through three segments: Uranium, REE, and HMS. It produces and sells vanadium pentoxide, rare earth elements, carbonate, and heavy mineral sands, such as ilmenite, rutile, zircon, and mo…",
    "ch": false,
    "boersenwertChfMrd": 1.27,
-   "boersenwert": 1492305536,
+   "boersenwert": 1484360576,
    "kurs": {
-    "preis": 5.635,
+    "preis": 5.605,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -15.4,
-    "r1j": -63.6,
-    "r5j": -28.9,
+    "r1m": -15.8,
+    "r1j": -63.8,
+    "r5j": -29.3,
     "hoch52": 27.9,
     "tief52": 4.73,
     "src": "Y_CH"
@@ -6302,11 +6343,11 @@
     "roe": -14.1,
     "nettoschuldenEbitda": null,
     "verschuldungsgrad": 71.0,
-    "fcfRendite": -6.1,
+    "fcfRendite": -6.2,
     "divRendite": 0.0,
     "beta": 1.99,
     "evEbitda": -22.9,
-    "kgvBuch": 1.6,
+    "kgvBuch": 1.5,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -6326,8 +6367,8 @@
     "kurszielMittel": 18.88,
     "kurszielHoch": 22.5,
     "kurszielTief": 14.0,
-    "potenzial": 235.0,
-    "potenzialBasisKurs": 5.635,
+    "potenzial": 236.8,
+    "potenzialBasisKurs": 5.605,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6387,7 +6428,7 @@
      "qualitaet": 3.0,
      "wachstum": 93.0,
      "bilanz": 15.0,
-     "momentum": 3.0,
+     "momentum": 2.0,
      "analysten": 100.0
     },
     "total": 57,
@@ -6401,7 +6442,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 57,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.6 vs. Median 15.5); Umsatz wächst stark (+64.8 % ggü. Vorjahresquartal). Schwächen: operativ defizitär (Marge -62.1 %); starker Kursrückgang (-63.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (4 Meinungen, Kursziel-Mittel +235.0 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.6 vs. Median 15.5); Umsatz wächst stark (+64.8 % ggü. Vorjahresquartal). Schwächen: operativ defizitär (Marge -62.1 %); starker Kursrückgang (-63.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (4 Meinungen, Kursziel-Mittel +236.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6572,14 +6613,14 @@
    "beschreibungEn": "Uranium Energy Corp., together with its subsidiaries, engages in the exploration, pre-extraction, extraction, and processing of uranium and titanium concentrates properties in the United States, Canada, and the Republic of Paraguay. Its principal projects are located in Wyoming and Texas in the United States, as well as in Saskatchewan, Canada. The company was formerly known as Carlin Gold Inc. and changed its name t…",
    "ch": false,
    "boersenwertChfMrd": 2.49,
-   "boersenwert": 2924197376,
+   "boersenwert": 2916515840,
    "kurs": {
-    "preis": 5.9005,
+    "preis": 5.885,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -14.7,
-    "r1j": -56.8,
-    "r5j": 70.0,
+    "r1m": -15.0,
+    "r1j": -56.9,
+    "r5j": 69.6,
     "hoch52": 20.34,
     "tief52": 5.16,
     "src": "Y_CH"
@@ -6626,8 +6667,8 @@
     "kurszielMittel": 15.66,
     "kurszielHoch": 26.75,
     "kurszielTief": 8.0,
-    "potenzial": 165.5,
-    "potenzialBasisKurs": 5.9005,
+    "potenzial": 166.2,
+    "potenzialBasisKurs": 5.885,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6668,7 +6709,7 @@
      "bewertung": 5.0,
      "qualitaet": 7.0,
      "wachstum": 1.0,
-     "momentum": 4.0,
+     "momentum": 5.0,
      "analysten": 99.0
     },
     "total": 26,
@@ -6682,7 +6723,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 26,
-    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-56.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +165.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: schreibt Verluste; starker Kursrückgang (-56.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +166.2 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6829,22 +6870,22 @@
    "website": "https://www.firstsolar.com",
    "beschreibungEn": "First Solar, Inc., a solar technology company, provides photovoltaic (PV) solar energy solutions in the United States, France, India, Chile, and internationally. The company manufactures and sells PV solar modules with thin film semiconductor technology that provides conventional crystalline silicon PV solar modules. It also designs, manufactures, and sells cadmium telluride solar modules that convert sunlight into e…",
    "ch": false,
-   "boersenwertChfMrd": 13.71,
-   "boersenwert": 16085629952,
+   "boersenwertChfMrd": 13.26,
+   "boersenwert": 15553598464,
    "kurs": {
-    "preis": 149.66,
+    "preis": 144.71,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": -23.1,
-    "r1j": -41.9,
-    "r5j": 54.0,
+    "datum": "2026-12-07",
+    "r1m": -28.1,
+    "r1j": -43.4,
+    "r5j": 48.9,
     "hoch52": 320.95,
     "tief52": 136.71,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 8.7,
-    "kgvForward": 6.5,
+    "kgv": 8.4,
+    "kgvForward": 6.3,
     "umsatzWachstum": -22.8,
     "umsatzCagr3j": 25.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6855,11 +6896,11 @@
     "roe": 18.7,
     "nettoschuldenEbitda": -0.52,
     "verschuldungsgrad": 3.0,
-    "fcfRendite": 4.3,
+    "fcfRendite": 4.4,
     "divRendite": 0.0,
     "beta": 1.75,
     "evEbitda": 6.0,
-    "kgvBuch": 1.5,
+    "kgvBuch": 1.4,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -6879,8 +6920,8 @@
     "kurszielMittel": 250.67,
     "kurszielHoch": 328.0,
     "kurszielTief": 169.0,
-    "potenzial": 67.5,
-    "potenzialBasisKurs": 149.66,
+    "potenzial": 73.2,
+    "potenzialBasisKurs": 144.71,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6968,7 +7009,7 @@
      "wachstum": 3.0,
      "bilanz": 79.0,
      "momentum": 8.0,
-     "analysten": 87.0
+     "analysten": 88.0
     },
     "total": 67,
     "src": "CALC",
@@ -6981,12 +7022,22 @@
    "fazit": {
     "signal": "Positiv",
     "score": 67,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.5 vs. Median 15.5); hohe operative Marge (37.7 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-22.8 % ggü. Vorjahresquartal); starker Kursrückgang (-41.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (30 Meinungen, Kursziel-Mittel +67.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.3 vs. Median 15.5); hohe operative Marge (37.7 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-22.8 % ggü. Vorjahresquartal); starker Kursrückgang (-43.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (30 Meinungen, Kursziel-Mittel +73.2 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "How Much Further Could First Solar Stock Fall?",
+      "quelle": "Trefis",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/much-further-could-first-solar-110036214.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Tesla’s Megafactory Texas Builds “200 Megapack 3s/Week.” Here’s Why That Matters for Tesla’s Margins",
@@ -6995,6 +7046,16 @@
       "url": "https://finance.yahoo.com/energy/articles/tesla-megafactory-texas-builds-200-132732143.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "First Solar Aktie | US3364331070 | ETR:F3A | News & Aktienkurs | FRA:F3A",
+      "quelle": "LYNX Online Broker",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBjWGlLcnR1WkY4Ml9QM0FSMUNFNEZXalV0TnFnZzE1alFmZjlVTmJQc2stOVhGSFR0OVI1blVIbDdyQ1BsbVlRV3pILWp5SnVuc0MyNVhIenlwTVppYkpCLVpnRFJjTk1TX1VjQ2drZ1BJTTJmbmRqNGdJTQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -7046,41 +7107,9 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "First Solar Stock And Other U.S. Solar Names Facing New Trade Rules",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-01",
-      "url": "https://finance.yahoo.com/energy/articles/first-solar-stock-other-u-151427647.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "First Solar Enters $150 Million Accelerated Share Repurchase Agreement",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-01",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/first-solar-enters-150-million-092921017.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127823604377432362",
-      "datum": "2026-12-01",
-      "autor": "FakeTrading",
-      "verifiziert": false,
-      "follower": 8462,
-      "likes": 22,
-      "text": "Mega Solar call flow coming in these last 2 days\n\n$FSLR\n$ENPH\n$RUN\n$SEDG\n\nYou know I loaded",
-      "url": "https://x.com/FakeTrading/status/2127823604377432362",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -7198,15 +7227,15 @@
    "website": "https://www.nrg.com",
    "beschreibungEn": "NRG Energy, Inc., together with its subsidiaries, operates as an energy and home services company in the United States and Canada. It operates through the Texas, East, West/Other, Vivint Smart Home, and Corporate Activities segments. The company offers retail electricity, energy management, demand response and virtual power plant programs, carbon offsets, smart home security, and automation services. It also offers s…",
    "ch": false,
-   "boersenwertChfMrd": 17.36,
-   "boersenwert": 20360513536,
+   "boersenwertChfMrd": 17.34,
+   "boersenwert": 20336361472,
    "kurs": {
-    "preis": 96.945,
+    "preis": 96.83,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 9.8,
-    "r1j": -40.9,
-    "r5j": 149.5,
+    "r1m": 9.7,
+    "r1j": -41.0,
+    "r5j": 149.2,
     "hoch52": 189.96,
     "tief52": 79.65,
     "src": "Y_CH"
@@ -7248,8 +7277,8 @@
     "kurszielMittel": 154.35,
     "kurszielHoch": 221.0,
     "kurszielTief": 104.0,
-    "potenzial": 59.2,
-    "potenzialBasisKurs": 96.945,
+    "potenzial": 59.4,
+    "potenzialBasisKurs": 96.83,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7350,7 +7379,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 64,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.1 vs. Median 15.5); Umsatz wächst stark (+24.0 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.6); starker Kursrückgang (-40.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (17 Meinungen, Kursziel-Mittel +59.2 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.1 vs. Median 15.5); Umsatz wächst stark (+24.0 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.6); starker Kursrückgang (-41.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (17 Meinungen, Kursziel-Mittel +59.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7683,22 +7712,22 @@
    "website": "https://www.constellationenergy.com",
    "beschreibungEn": "Constellation Energy Corporation produces and sells energy products and services in the United States. The company operates through five segments: Mid-Atlantic, Midwest, New York, ERCOT, and Other Power Regions. It offers electricity, natural gas, energy-related products, and sustainable solutions. The company has approximately 31,676 megawatts of generating capacity consisting of nuclear, wind, solar, natural gas, a…",
    "ch": false,
-   "boersenwertChfMrd": 74.35,
-   "boersenwert": 87216488448,
+   "boersenwertChfMrd": 72.04,
+   "boersenwert": 84488003584,
    "kurs": {
-    "preis": 248.05,
+    "preis": 240.29,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": 0.9,
-    "r1j": -31.1,
+    "datum": "2026-12-07",
+    "r1m": -3.9,
+    "r1j": -32.8,
     "r5j": null,
     "hoch52": 380.78,
     "tief52": 228.63,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 19.9,
-    "kgvForward": 18.5,
+    "kgv": 19.3,
+    "kgvForward": 17.9,
     "umsatzWachstum": 45.4,
     "umsatzCagr3j": 1.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -7709,11 +7738,11 @@
     "roe": 18.3,
     "nettoschuldenEbitda": 2.4,
     "verschuldungsgrad": 71.0,
-    "fcfRendite": -6.2,
+    "fcfRendite": -6.4,
     "divRendite": 0.69,
     "beta": 1.15,
     "evEbitda": 11.6,
-    "kgvBuch": 2.7,
+    "kgvBuch": 2.6,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -7733,8 +7762,8 @@
     "kurszielMittel": 337.86,
     "kurszielHoch": 399.0,
     "kurszielTief": 240.0,
-    "potenzial": 36.2,
-    "potenzialBasisKurs": 248.05,
+    "potenzial": 40.6,
+    "potenzialBasisKurs": 240.29,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7817,14 +7846,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 50.0,
+     "bewertung": 53.0,
      "qualitaet": 54.0,
      "wachstum": 88.0,
      "bilanz": 27.0,
      "momentum": 12.0,
-     "analysten": 70.0
+     "analysten": 72.0
     },
-    "total": 54,
+    "total": 56,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7834,13 +7863,53 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
-    "score": 54,
-    "text": "Stärken: Umsatz wächst stark (+45.4 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-31.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +36.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "score": 56,
+    "text": "Stärken: Umsatz wächst stark (+45.4 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-32.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +40.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "GE Vernova Stock Rises 20.1% YTD: Right Time to Buy the Stock?",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ge-vernova-stock-rises-20-172000494.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Why Did Constellation Energy Stock Fall?",
+      "quelle": "Trefis",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-did-constellation-energy-stock-160700532.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "U.S. Hyperscaler Nuclear Offtake Market Forecast to Grow from $7.9 Billion (2026) to $19.8 Billion by 2036 as Constellation Energy and PSEG Hold Most Remaining Saleable Supply",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/energy/articles/u-hyperscaler-nuclear-offtake-market-153500102.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Is CEG Stock's Drop A Chance To Buy?",
+      "quelle": "Trefis",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ceg-stocks-drop-chance-buy-110450032.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "George Soros, Cathie Wood and Another Famous Investor Own Cameco. Here’s Who Bought Recently",
@@ -7877,46 +7946,6 @@
       "quelle": "Insider Monkey",
       "datum": "2026-12-06",
       "url": "https://finance.yahoo.com/energy/articles/constellation-google-deal-large-first-004510213.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Oklo vs. Constellation: Build New Reactors or Own Existing Ones? Which Nuclear Bet Is Safer?",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/energy/articles/oklo-vs-constellation-build-reactors-224102487.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "How Tariffs Could Reprice Vistra Stock And Other U.S. Utility Names",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/economy/policy/articles/tariffs-could-reprice-vistra-stock-210914021.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Constellation Energy Stock: Is CEG Underperforming the Utility Sector?",
-      "quelle": "Barchart",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/constellation-energy-stock-ceg-underperforming-134953970.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "George Soros, David Tepper and 2 Other Famous Investors Own Vistra. Here’s Who Sold Recently",
-      "quelle": "TIKR",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/george-soros-david-tepper-2-121933179.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -8039,11 +8068,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 47.0,
+     "bewertung": 45.0,
      "qualitaet": 69.0,
      "wachstum": 4.0,
      "bilanz": 79.0,
-     "momentum": 45.0
+     "momentum": 46.0
     },
     "total": 48,
     "src": "CALC",
@@ -8141,22 +8170,22 @@
    "website": "https://www.bkw.ch",
    "beschreibungEn": "BKW AG, an energy and infrastructure company, plans, builds, and operates infrastructure to produce and supply energy to businesses, households, and the public sector in Switzerland, Germany, Italy, France, and internationally. It operates in three segments: Energy Solutions, Power Grid, and Infrastructure & Buildings. The Energy Solutions segment builds, operates, and maintains its portfolio of power plants. This se…",
    "ch": true,
-   "boersenwertChfMrd": 6.84,
-   "boersenwert": 6844327424,
+   "boersenwertChfMrd": 6.78,
+   "boersenwert": 6781003264,
    "kurs": {
-    "preis": 129.7,
+    "preis": 128.5,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 4.3,
-    "r1j": -22.7,
-    "r5j": 9.4,
+    "datum": "2026-12-07",
+    "r1m": 2.3,
+    "r1j": -23.0,
+    "r5j": 8.3,
     "hoch52": 180.2,
     "tief52": 115.1,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 18.4,
-    "kgvForward": 15.5,
+    "kgv": 18.2,
+    "kgvForward": 15.4,
     "umsatzWachstum": 0.9,
     "umsatzCagr3j": -6.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -8191,8 +8220,8 @@
     "kurszielMittel": 142.67,
     "kurszielHoch": 170.0,
     "kurszielTief": 115.0,
-    "potenzial": 10.0,
-    "potenzialBasisKurs": 129.7,
+    "potenzial": 11.0,
+    "potenzialBasisKurs": 128.5,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -8218,12 +8247,22 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 38,
-    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel +10.0 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel +11.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "BKW Aktie News: BKW präsentiert sich am Freitagmittag stärker",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONnNHRFNPSUtoU2dGMkhiNGZUbHVIX3ctS2V5bWhWVXc3V2tuYmJTcTFGTFg2bWpUYlVwUzljM2FNeHo4UDl1T0tXWkQyRlBxQ3E4MjZSR183cklSbVpJWXdMYUZzMWNPSkQ4enJ0dXhhMHhpX1hnSFBWdFZRVDRVcUl6X3FyMEIzY2Y4dlR3VlA?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "BKW AG: Konsensus der Analysten und Kursziel | A1JLZG | CH0130293662",
@@ -8240,16 +8279,6 @@
       "quelle": "finanzen.ch",
       "datum": "2026-12-04",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOT3JyQmc3aEd0UGROZXJHcnlxaXlVNmtCZWtBaFZSSHBHdE9fTGljOUl0N1cyNzBTMDZZZ2pjSnVzRkNiQmZOXzI0UDZpREpaRUVRdURTRlZlQXlrY2RvNjBFSFk4VEJjU3YyZnJRZ0pwZnhReXVfYzQxV3VNUE5XdVZpWGVpdmx1NzctQUlKUUQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "BKW Aktie News: BKW stabilisiert sich am Mittag",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZS14a1NtUlBCNFRaZnlmcTVSNHhGRE5KUU9Ea3J4YW9lZnpqWkpkSmNjcHBDR2tpaW8wM2RsLTRfU1ZRa0U0MDFRWlBObEp0dUF2TW1ZUkRta01HWll1d3I3T1h2eWIzYUtPMlBvVUZpSFhmQXhIR25UeTM3RU1BRkdqc0QxSDNTVy1rQW5qOGY?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -8304,22 +8333,22 @@
    "website": "https://www.abb.com",
    "beschreibungEn": "ABB Ltd provides electrification, motion, and automation solutions and products for customers in utilities, industry and transport, and infrastructure in Europe, the Americas, Asia, the Middle East, and Africa. The company operates through Electrification, Motion, and Automation segments. Its Electrification segment offers renewable power solutions, modular substation packages, distribution automation products, switc…",
    "ch": true,
-   "boersenwertChfMrd": 127.17,
-   "boersenwert": 127170052096,
+   "boersenwertChfMrd": 125.15,
+   "boersenwert": 125150347264,
    "kurs": {
-    "preis": 70.52,
+    "preis": 69.4,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 0.1,
-    "r1j": 20.9,
-    "r5j": 117.9,
+    "datum": "2026-12-07",
+    "r1m": 3.6,
+    "r1j": 17.1,
+    "r5j": 114.5,
     "hoch52": 89.14,
     "tief52": 57.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 32.1,
-    "kgvForward": 23.1,
+    "kgv": 31.5,
+    "kgvForward": 22.7,
     "umsatzWachstum": 14.3,
     "umsatzCagr3j": 4.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -8334,7 +8363,7 @@
     "divRendite": 1.33,
     "beta": 1.05,
     "evEbitda": 17.7,
-    "kgvBuch": 9.3,
+    "kgvBuch": 9.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -8351,11 +8380,11 @@
      "sell": 0,
      "strongSell": 1
     },
-    "kurszielMittel": 82.48,
-    "kurszielHoch": 99.44,
-    "kurszielTief": 60.11,
-    "potenzial": 17.0,
-    "potenzialBasisKurs": 70.52,
+    "kurszielMittel": 82.44,
+    "kurszielHoch": 99.39,
+    "kurszielTief": 60.08,
+    "potenzial": 18.8,
+    "potenzialBasisKurs": 69.4,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -8365,12 +8394,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 32.0,
+     "bewertung": 33.0,
      "qualitaet": 72.0,
      "wachstum": 58.0,
      "bilanz": 64.0,
-     "momentum": 68.0,
-     "analysten": 33.0
+     "momentum": 65.0,
+     "analysten": 36.0
     },
     "total": 51,
     "src": "CALC",
@@ -8382,7 +8411,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 51,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 23.1 vs. Median 15.5). Analysten-Konsens laut Yahoo: «Halten» (28 Meinungen, Kursziel-Mittel +17.0 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 22.7 vs. Median 15.5). Analysten-Konsens laut Yahoo: «Halten» (28 Meinungen, Kursziel-Mittel +18.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8485,22 +8514,22 @@
    "website": "https://accelleron.com",
    "beschreibungEn": "Accelleron Industries AG designs, manufactures, sells, and services turbochargers, fuel injection equipment, and digital solutions for heavy-duty applications. The company operates in two segments, Medium & Low Speed and High Speed. Its products are used in electric power generation, such as gas-fired engines for base load power, combined heat and power, balancing power, and back-up power; and onshore oil and gas, in…",
    "ch": true,
-   "boersenwertChfMrd": 6.48,
-   "boersenwert": 6484488704,
+   "boersenwertChfMrd": 6.38,
+   "boersenwert": 6381037568,
    "kurs": {
-    "preis": 68.95,
+    "preis": 67.85,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
+    "datum": "2026-12-07",
     "r1m": 6.9,
-    "r1j": 9.1,
+    "r1j": 5.4,
     "r5j": null,
     "hoch52": 90.5,
     "tief52": 60.7,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 30.6,
-    "kgvForward": 24.0,
+    "kgv": 30.2,
+    "kgvForward": 23.6,
     "umsatzWachstum": 21.3,
     "umsatzCagr3j": 17.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -8515,7 +8544,7 @@
     "divRendite": 2.17,
     "beta": 0.4,
     "evEbitda": 17.1,
-    "kgvBuch": 18.3,
+    "kgvBuch": 18.1,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -8532,11 +8561,11 @@
      "sell": 0,
      "strongSell": 1
     },
-    "kurszielMittel": 85.07,
-    "kurszielHoch": 99.29,
-    "kurszielTief": 63.6,
-    "potenzial": 23.4,
-    "potenzialBasisKurs": 68.95,
+    "kurszielMittel": 85.02,
+    "kurszielHoch": 99.24,
+    "kurszielTief": 63.57,
+    "potenzial": 25.3,
+    "potenzialBasisKurs": 67.85,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -8546,14 +8575,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 28.0,
+     "bewertung": 29.0,
      "qualitaet": 94.0,
      "wachstum": 71.0,
      "bilanz": 55.0,
-     "momentum": 52.0,
-     "analysten": 49.0
+     "momentum": 48.0,
+     "analysten": 53.0
     },
-    "total": 57,
+    "total": 58,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -8562,13 +8591,23 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Neutral",
-    "score": 57,
-    "text": "Stärken: Umsatz wächst stark (+21.3 % ggü. Vorjahresquartal); hohe operative Marge (25.9 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 24.0 vs. Median 15.5). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +23.4 % zum Kurs vom 07.12.2026).",
+    "score": 58,
+    "text": "Stärken: Umsatz wächst stark (+21.3 % ggü. Vorjahresquartal); hohe operative Marge (25.9 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 23.6 vs. Median 15.5). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +25.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Transcript : Accelleron Industries AG, DESMI A/S - M&A Call",
+      "quelle": "MarketScreener Schweiz",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQRDlVaUhvQzllb25PXzBfTExWWEkzV3dKQXBRNlFaaWpVeVZUcXFjYWNQRG1VaDdRMk9ncTVvc3lfVXcySDlIOHphNDFQUkloeDVMam5pNWlhdmh4X2ZuVXhSd3N5YVdIaW1EMW8wTmVnbTBvVFA2UU1LWHVRZ1FoMkRoRXdNSmlnZ1JqX3FqbTlEN04xay0zblkwY0pIcVUwNk00b2VucUw4NGVkSWlNc2FZdHVwUE1sSXBJbjNFQlZHQlY2d1ktRXlRRFhRR2tNaXRjTWRKZmVFbzVabVE?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Accelleron Industries : Bank Vontobel hält die Empfehlung Hold aufrecht und erhöht das Kursziel von 75 CHF auf 76 CHF.",
@@ -8592,7 +8631,7 @@
      {
       "typ": "medien",
       "titel": "Accelleron-Aktie steigt: Konzern übernimmt dänischen Pumpenhersteller Desmi",
-      "quelle": "finanzen.ch",
+      "quelle": "Finanzen.ch",
       "datum": "2026-11-30",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcTcxYTY1MHdFS01NMU5mdHptSnJtNF9KZWpTbmxpcGlLVGpGWXRaR0ZYaXdiSWtUUVh4eDhZdHNzVFRxRjdaeHFNN0lNWTMzbjNxMnJtbG9heXZraW9lLVdpLTlPQ3dsM3dHNU1rYVgtMDVtUS12OUktazZqbDNSdTNNZnJzTjhZb0JHOFY5WmktVE1YMy11UHNMX0xkUDl3SmI0UXpBV3FMZ3dOQVl0QnA0Nm9McTVIMWd6ZzFtc0lQelpvQzdmVA?oc=5",
       "src": "G_NW",
@@ -8649,22 +8688,22 @@
    "website": "https://www.sulzer.com",
    "beschreibungEn": "Sulzer AG develops and sells products and services for fluid engineering and chemical processing applications worldwide. It operates through Flow, Services, and Chemtech divisions. The Flow division provides pumps, agitators, compressors, grinders, screens, and filters for water, oil and gas, power, chemicals, and industrial. Its Services division offers parts, as well as maintenance and repair solutions for pumps, t…",
    "ch": true,
-   "boersenwertChfMrd": 6.28,
-   "boersenwert": 6277234176,
+   "boersenwertChfMrd": 6.26,
+   "boersenwert": 6256920064,
    "kurs": {
-    "preis": 185.4,
+    "preis": 184.8,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -0.6,
-    "r1j": 30.2,
-    "r5j": 105.1,
+    "datum": "2026-12-07",
+    "r1m": 3.5,
+    "r1j": 29.4,
+    "r5j": 104.4,
     "hoch52": 188.0,
     "tief52": 131.1,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 21.1,
-    "kgvForward": 17.0,
+    "kgv": 21.0,
+    "kgvForward": 16.9,
     "umsatzWachstum": -4.1,
     "umsatzCagr3j": 3.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -8699,8 +8738,8 @@
     "kurszielMittel": 198.2,
     "kurszielHoch": 235.0,
     "kurszielTief": 130.0,
-    "potenzial": 6.9,
-    "potenzialBasisKurs": 185.4,
+    "potenzial": 7.3,
+    "potenzialBasisKurs": 184.8,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -8714,7 +8753,7 @@
      "qualitaet": 56.0,
      "wachstum": 8.0,
      "bilanz": 58.0,
-     "momentum": 80.0
+     "momentum": 79.0
     },
     "total": 51,
     "src": "CALC",
@@ -8726,7 +8765,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 51,
-    "text": "Schwächen: Umsatz rückläufig (-4.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +6.9 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Umsatz rückläufig (-4.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (5 Meinungen, Kursziel-Mittel +7.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8813,21 +8852,21 @@
    "beschreibungEn": "Romande Energie Holding SA engages in the production, distribution, and marketing of electrical and thermal energy in Switzerland and France. It generates electricity through hydro, solar, wind, and biomass plants. The company also engages in managing and developing distribution of infrastructure for electricity and fibre optics; and develops installations fuelled by renewable energy sources, as well as the generatio…",
    "ch": true,
    "boersenwertChfMrd": 1.21,
-   "boersenwert": 1205920128,
+   "boersenwert": 1211051776,
    "kurs": {
-    "preis": 47.0,
+    "preis": 47.2,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -3.5,
-    "r1j": 6.8,
-    "r5j": -12.6,
+    "datum": "2026-12-07",
+    "r1m": -2.3,
+    "r1j": 6.5,
+    "r5j": -12.3,
     "hoch52": 53.2,
     "tief52": 42.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 13.6,
-    "kgvForward": 12.4,
+    "kgv": 13.7,
+    "kgvForward": 12.5,
     "umsatzWachstum": 5.1,
     "umsatzCagr3j": 1.9,
     "umsatzCagrPeriode": "GJ 2022–2025",

@@ -3,7 +3,7 @@
  "id": "infrastruktur",
  "name": "Infrastruktur & Reshoring",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:07:58+01:00",
+ "erstellt": "2026-12-07T20:54:29+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 37 internationale und 12 Schweizer Kandidaten (config/themen.json), davon mit Daten: 37 + 12. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -50,12 +50,12 @@
  "medianKgvPool": 17.4,
  "einschaetzung": {
   "kennzahlen": {
-   "kgvMedian": 17.1,
+   "kgvMedian": 16.9,
    "umsatzWachstumMedian": 9.6,
-   "opMargeMedian": 11.1,
-   "r1jMedian": -1.3,
-   "r1mMedian": 3.9,
-   "potenzialMedian": 17.0,
+   "opMargeMedian": 10.3,
+   "r1jMedian": -3.2,
+   "r1mMedian": 4.8,
+   "potenzialMedian": 16.8,
    "anteilKaufen": 56,
    "anzahlTitel": 40
   },
@@ -81,7 +81,7 @@
    "website": "https://www.vinci.com",
    "beschreibungEn": "Vinci SA, together with its subsidiaries, engages in concessions, energy, and construction businesses in France and internationally. It operates through Concessions, Energy Solutions, and Construction segments. The company's Concessions segment operates motorways, autoroutes, airports, highways, railways, and stadiums. Its Energy segment provides services to the manufacturing sector, infrastructure, building solution…",
    "ch": false,
-   "boersenwertChfMrd": 60.27,
+   "boersenwertChfMrd": 60.26,
    "boersenwert": 65021517824,
    "kurs": {
     "preis": 118.2,
@@ -146,8 +146,8 @@
      "qualitaet": 43.0,
      "wachstum": 22.0,
      "bilanz": 32.0,
-     "momentum": 39.0,
-     "analysten": 50.0
+     "momentum": 40.0,
+     "analysten": 49.0
     },
     "total": 49,
     "src": "CALC",
@@ -246,63 +246,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129396260117303769",
-      "datum": "2026-12-06",
-      "autor": "Paysferemart",
-      "verifiziert": false,
-      "follower": 635,
-      "likes": 1,
-      "text": "Little Black Classics Box Set\n\nby Various\n\nIn stock December 8\n\nA stunning collection of all 80 exquisite Little Black Classics from Penguin\n\nThis spectacular box set of the 80 books in the Little Black Classics series showcases the many wonderful and varied writers in Penguin Black Classics. From India to Greece, Denmark to Iran, the United States to Britain, this assortment of books will transpo…",
-      "url": "https://x.com/Paysferemart/status/2129396260117303769",
-      "src": "X"
-     },
-     {
-      "id": "2128880819015971320",
-      "datum": "2026-12-04",
-      "autor": "VirginRadioUK",
-      "verifiziert": false,
-      "follower": 104632,
-      "likes": 3,
-      "text": "AI CRISIS, TRAITORS, DATING AND THE DA VINCI OF MATHS! 🧠🤖 Professor Hannah Fry shares her thoughts and theories on ALL of it! 🔥✨\n\nWatch the full TFI Unplugged episode on the Virgin Radio UK YouTube channel at 6PM! 📺📻🔊✨ https://t.co/g9gWft1Qi6",
-      "url": "https://x.com/VirginRadioUK/status/2128880819015971320",
-      "src": "X"
-     },
-     {
-      "id": "2128529515240444192",
-      "datum": "2026-12-03",
-      "autor": "VINCIEnergies",
-      "verifiziert": false,
-      "follower": 7667,
-      "likes": 1,
-      "text": "🏣 From smart buildings and AI to energy efficiency and the user experience, Fabrice Montesi, Managing Director at VINCI Energies, shares his view of the sweeping changes currently redefining the business of building.👉https://t.co/9Fh5prDN5R\n\n#AgilityEffect https://t.co/OJzwlS3WDx",
-      "url": "https://x.com/VINCIEnergies/status/2128529515240444192",
-      "src": "X"
-     },
-     {
-      "id": "2128083861741695235",
-      "datum": "2026-12-02",
-      "autor": "RailwayPROMag",
-      "verifiziert": false,
-      "follower": 2865,
-      "likes": 0,
-      "text": "The French group Vinci has become the majority shareholder in LISEA, the company that operates the Tours–Bordeaux high-speed #rail line, following the acquisition of an additional block of shares. \n\nhttps://t.co/v3TnjQksTC https://t.co/ohsaKGZ2dM",
-      "url": "https://x.com/RailwayPROMag/status/2128083861741695235",
-      "src": "X"
-     },
-     {
-      "id": "2127755619759198555",
-      "datum": "2026-12-01",
-      "autor": "CK_Cryptoklepto",
-      "verifiziert": false,
-      "follower": 7864,
-      "likes": 39,
-      "text": "$MARA x TAE x $DJT = ???\n\nLet's take a moment to connect the dots before the DJT x TAE merger shareholder vote on December 14.\n\nMARA x TAE\n◆ June 2025: MARA and TAE Power Solutions announced a strategic collaboration to jointly develop a real-time, grid-responsive load management system for hyperscale data centers\n◆ The plan: a 10MW energy storage network built on TAE's D-Series battery system\n◆ T…",
-      "url": "https://x.com/CK_Cryptoklepto/status/2127755619759198555",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -330,22 +274,22 @@
    "website": "https://www.unitedrentals.com",
    "beschreibungEn": "United Rentals, Inc., through its subsidiaries, operates as an equipment rental company in the United States, Canada, Europe, Australia, and New Zealand. It operates through two segments, General Rentals and Specialty. The General Rentals segment rents general construction and industrial equipment, such as backhoes, skid-steer loaders, forklifts, earthmoving equipment, and material handling equipment; aerial work pla…",
    "ch": false,
-   "boersenwertChfMrd": 59.75,
-   "boersenwert": 70092677120,
+   "boersenwertChfMrd": 59.9,
+   "boersenwert": 70253035520,
    "kurs": {
-    "preis": 1132.05,
+    "preis": 1134.64,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 7.2,
-    "r1j": 44.2,
-    "r5j": 225.5,
+    "r1m": 7.5,
+    "r1j": 44.5,
+    "r5j": 226.2,
     "hoch52": 1202.12,
     "tief52": 701.59,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 24.9,
-    "kgvForward": 18.2,
+    "kgv": 25.0,
+    "kgvForward": 18.3,
     "umsatzWachstum": 15.7,
     "umsatzCagr3j": 11.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -360,7 +304,7 @@
     "divRendite": 0.69,
     "beta": 1.82,
     "evEbitda": 17.1,
-    "kgvBuch": 7.2,
+    "kgvBuch": 7.3,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -380,8 +324,8 @@
     "kurszielMittel": 1298.05,
     "kurszielHoch": 1652.0,
     "kurszielTief": 950.0,
-    "potenzial": 14.7,
-    "potenzialBasisKurs": 1132.05,
+    "potenzial": 14.4,
+    "potenzialBasisKurs": 1134.64,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -464,14 +408,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 52.0,
+     "bewertung": 50.0,
      "qualitaet": 80.0,
      "wachstum": 61.0,
      "bilanz": 17.0,
-     "momentum": 89.0,
-     "analysten": 45.0
+     "momentum": 90.0,
+     "analysten": 44.0
     },
-    "total": 58,
+    "total": 57,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -480,8 +424,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 58,
-    "text": "Stärken: Umsatz wächst stark (+15.7 % ggü. Vorjahresquartal); hohe operative Marge (26.3 %); starkes Momentum (+44.2 % in 1 Jahr). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.1). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +14.7 % zum Kurs vom 07.12.2026).",
+    "score": 57,
+    "text": "Stärken: Umsatz wächst stark (+15.7 % ggü. Vorjahresquartal); hohe operative Marge (26.3 %); starkes Momentum (+44.5 % in 1 Jahr). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.1). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +14.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -647,6 +591,311 @@
    }
   },
   {
+   "symbol": "CRH",
+   "name": "CRH plc",
+   "kurzname": "CRH plc",
+   "anzeigename": "CRH",
+   "boerse": "NYSE",
+   "land": "Ireland",
+   "sektor": "Basic Materials",
+   "branche": "Building Materials",
+   "website": "https://www.crh.com",
+   "beschreibungEn": "CRH plc, together with its subsidiaries, provides building materials solutions in Ireland, the United States, the United Kingdom, rest of Europe, and internationally. It operates through three segments: Americas Materials Solutions, Americas Building Solutions, and International Solutions. The company offers building materials for the construction and maintenance of public infrastructure, and commercial and residenti…",
+   "ch": false,
+   "boersenwertChfMrd": 53.52,
+   "boersenwert": 62771171328,
+   "kurs": {
+    "preis": 94.36,
+    "waehrung": "USD",
+    "datum": "2026-12-07",
+    "r1m": -0.5,
+    "r1j": -25.4,
+    "r5j": 87.2,
+    "hoch52": 131.55,
+    "tief52": 78.62,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 17.6,
+    "kgvForward": 15.9,
+    "umsatzWachstum": 3.0,
+    "umsatzCagr3j": 4.6,
+    "umsatzCagrPeriode": "GJ 2022–2025",
+    "gewinnWachstum": -15.8,
+    "bruttomarge": 36.2,
+    "opMarge": 14.1,
+    "nettomarge": 9.2,
+    "roe": 13.9,
+    "nettoschuldenEbitda": 2.12,
+    "verschuldungsgrad": 82.0,
+    "fcfRendite": 3.6,
+    "divRendite": 1.62,
+    "beta": 1.19,
+    "evEbitda": 10.5,
+    "kgvBuch": 2.5,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "USD",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "strong_buy",
+    "mittel": 1.35,
+    "anzahl": 24,
+    "verteilung": {
+     "strongBuy": 6,
+     "buy": 16,
+     "hold": 1,
+     "sell": 0,
+     "strongSell": 0
+    },
+    "kurszielMittel": 120.79,
+    "kurszielHoch": 160.0,
+    "kurszielTief": 95.0,
+    "potenzial": 28.0,
+    "potenzialBasisKurs": 94.36,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "USD",
+    "aenderungen": [
+     {
+      "datum": "2026-11-06",
+      "haus": "Wells Fargo",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 107.0,
+      "kurszielVorher": 100.0
+     },
+     {
+      "datum": "2026-11-04",
+      "haus": "Morgan Stanley",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 129.0,
+      "kurszielVorher": 139.0
+     },
+     {
+      "datum": "2026-11-03",
+      "haus": "Truist Securities",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 120.0,
+      "kurszielVorher": 105.0
+     },
+     {
+      "datum": "2026-11-02",
+      "haus": "Stephens & Co.",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 110.0,
+      "kurszielVorher": 105.0
+     },
+     {
+      "datum": "2026-11-02",
+      "haus": "Citigroup",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 108.0,
+      "kurszielVorher": 106.0
+     },
+     {
+      "datum": "2026-11-02",
+      "haus": "DA Davidson",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 114.0,
+      "kurszielVorher": 117.0
+     },
+     {
+      "datum": "2026-10-30",
+      "haus": "Wells Fargo",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 100.0,
+      "kurszielVorher": 106.0
+     },
+     {
+      "datum": "2026-10-19",
+      "haus": "Barclays",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 110.0,
+      "kurszielVorher": 131.0
+     }
+    ],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 63.0,
+     "qualitaet": 41.0,
+     "wachstum": 24.0,
+     "bilanz": 30.0,
+     "momentum": 16.0,
+     "analysten": 66.0
+    },
+    "total": 45,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "kategorie": "leader",
+   "rang": 3,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 45,
+    "text": "Schwächen: starker Kursrückgang (-25.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (24 Meinungen, Kursziel-Mittel +28.0 % zum Kurs vom 07.12.2026).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "Owens Corning (OC) Down 1.7% Since Last Earnings Report: Can It Rebound?",
+      "quelle": "Zacks",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/owens-corning-oc-down-1-153016440.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "CRH Jan 2027 92.500 put (CRH270115P00092500) Saisonalitätsdiagramm",
+      "quelle": "Yahoo! Finanzen Deutschland",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5KRFAxUm1Rdmt4enR6cTRyODI5ZVZNdW1lYlB4V3NBcFVjOU5Gd1VEWEVoenIwdkFtR3ZMZVp6bnl6Qkd3TTVKYW1uMXRaSllLTVZObFdBb29zMDlXWmNJaVJMYzNLM0JPZTVvZlBjOVNUd3J4?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Can CRH Strengthen Australian Aggregates Business With Karreman Deal?",
+      "quelle": "Zacks",
+      "datum": "2026-12-01",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/crh-strengthen-australian-aggregates-business-164200032.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Why Does CRH Stock Get Half Vulcan's Multiple?",
+      "quelle": "Trefis",
+      "datum": "2026-12-01",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-does-crh-stock-half-113436516.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "S&P 500-Titel CRH-Aktie: So viel hätte eine Investition in CRH von vor 5 Jahren abgeworfen",
+      "quelle": "Finanzen.net",
+      "datum": "2026-12-01",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPMzJsUlBQLUszSzN6bmVsdnMyZUZJdzJXdENCcmVrQXF2RlhudG9vU3VIbnpWc2Y1ZXlVVzRlLWtmSVdZbWpYYnVBRWd5ZGpvTHd1czEyZURjMkJQSDJ2em1HY1p3UkdUaE9CMDFrbnJwYnd4SkxtT3N0WVdvWGVPNUhGZllzbXE3YzhRSEJrTHlLTVcxRWVlYU1QU3laa1ItdTc1b3BpVGJZTlNPS1d3UWFvVWFGcDM5SWtsUXcweElSME9KbUJRdjkwYVZXRGNQeWlDQVg5a08?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "CRH Agrees to Acquire Karreman Quarries in Australia",
+      "quelle": "MT Newswires",
+      "datum": "2026-11-30",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/crh-agrees-acquire-karreman-quarries-135552124.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "CRH to acquire leading aggregates position in Brisbane, Australia",
+      "quelle": "Business Wire",
+      "datum": "2026-11-30",
+      "url": "https://finance.yahoo.com/real-estate/articles/crh-acquire-leading-aggregates-position-130000521.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "CRH Aktie: Brisbane im Visier",
+      "quelle": "Börse Express",
+      "datum": "2026-11-30",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTTJoZWV6TlN6VkpmSDBnT09vZTQyMGJwZVZ6ZDZyRnpiUnNzMDVBSmVOdjBKU0FUa3hvbEVsbVlleEhHTTBuVVc4V3VMWE02OVVObDdycnNSdlBHUDNDUlcyelg4ZXYwREhHbW5jNDl6UW5vdkM2d2NrVHdZdmlWUUNDMXBzczg?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-11-06",
+      "person": "Fearon Richard H",
+      "rolle": "Director",
+      "text": "Purchase at price 94.95 per share.",
+      "art": "kauf",
+      "aktien": 6000,
+      "wert": 569700,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-11-03",
+      "person": "Talbot Siobhan",
+      "rolle": "Director",
+      "text": "Purchase at price 94.63 per share.",
+      "art": "kauf",
+      "aktien": 2000,
+      "wert": 189260,
+      "src": "Y_IN"
+     }
+    ],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "FMR, LLC",
+      "anteil": 4.42,
+      "veraenderung": -22.6,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Franklin Templeton, Inc.",
+      "anteil": 3.1,
+      "veraenderung": 51.8,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Bank Of New York Mellon Corporation",
+      "anteil": 1.85,
+      "veraenderung": 13.2,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "FER",
    "name": "Ferrovial N.V.",
    "kurzname": "Ferrovial N.V.",
@@ -658,22 +907,22 @@
    "website": "https://www.ferrovial.com",
    "beschreibungEn": "Ferrovial N.V., together with its subsidiaries, engages in the development, construction, and operation of highways and airports in the United States, Poland, Spain, the United Kingdom, Canada, and internationally. It operates through four segments: Construction, Highways, Airports, and Energy. The company is involved in the development, financing, and operation of toll road infrastructure and construction activities…",
    "ch": false,
-   "boersenwertChfMrd": 37.07,
-   "boersenwert": 43484966912,
+   "boersenwertChfMrd": 37.04,
+   "boersenwert": 43441905664,
    "kurs": {
-    "preis": 60.59,
+    "preis": 60.53,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.2,
-    "r1j": -9.1,
-    "r5j": 120.3,
+    "r1m": 3.1,
+    "r1j": -9.2,
+    "r5j": 120.1,
     "hoch52": 74.79,
     "tief52": 48.0,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 33.3,
-    "kgvForward": 42.6,
+    "kgvForward": 42.5,
     "umsatzWachstum": 5.2,
     "umsatzCagr3j": 8.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -705,11 +954,11 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 68.2,
-    "kurszielHoch": 76.57,
-    "kurszielTief": 58.84,
+    "kurszielMittel": 68.17,
+    "kurszielHoch": 76.54,
+    "kurszielTief": 58.82,
     "potenzial": 12.6,
-    "potenzialBasisKurs": 60.59,
+    "potenzialBasisKurs": 60.53,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -759,12 +1008,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 3,
+   "rang": 4,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
     "score": 22,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 42.6 vs. Median 17.4); hohe Verschuldung (Nettoschulden/EBITDA 4.4). Analysten-Konsens laut Yahoo: «Halten» (3 Meinungen, Kursziel-Mittel +12.6 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 42.5 vs. Median 17.4); hohe Verschuldung (Nettoschulden/EBITDA 4.4). Analysten-Konsens laut Yahoo: «Halten» (3 Meinungen, Kursziel-Mittel +12.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -927,22 +1176,22 @@
    "website": "https://comfortsystemsusa.com",
    "beschreibungEn": "Comfort Systems USA, Inc., together with its subsidiaries, provides mechanical and electrical installation, renovation, maintenance, repair, and replacement services for the mechanical and electrical services industry in the United States. The company operates through two segments: Mechanical and Electrical. It offers heating, ventilation, and air conditioning systems, as well as plumbing, electrical, piping and cont…",
    "ch": false,
-   "boersenwertChfMrd": 33.64,
-   "boersenwert": 39464099840,
+   "boersenwertChfMrd": 33.81,
+   "boersenwert": 39654076416,
    "kurs": {
-    "preis": 1128.0,
+    "preis": 1133.43,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 10.9,
-    "r1j": 14.0,
-    "r5j": 1064.8,
+    "r1m": 11.4,
+    "r1j": 14.5,
+    "r5j": 1070.4,
     "hoch52": 2073.99,
     "tief52": 878.59,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 24.4,
-    "kgvForward": 16.8,
+    "kgv": 24.5,
+    "kgvForward": 16.9,
     "umsatzWachstum": 53.7,
     "umsatzCagr3j": 30.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -957,7 +1206,7 @@
     "divRendite": 0.34,
     "beta": 1.66,
     "evEbitda": 17.4,
-    "kgvBuch": 11.8,
+    "kgvBuch": 11.9,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -977,8 +1226,8 @@
     "kurszielMittel": 1738.58,
     "kurszielHoch": 2053.0,
     "kurszielTief": 1050.0,
-    "potenzial": 54.1,
-    "potenzialBasisKurs": 1128.0,
+    "potenzial": 53.4,
+    "potenzialBasisKurs": 1133.43,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1043,79 +1292,29 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 59.0,
+     "bewertung": 58.0,
      "qualitaet": 90.0,
      "wachstum": 91.0,
      "bilanz": 83.0,
-     "momentum": 60.0,
-     "analysten": 82.0
+     "momentum": 61.0,
+     "analysten": 81.0
     },
     "total": 77,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 4,
+   "rang": 5,
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
     "score": 77,
-    "text": "Stärken: Umsatz wächst stark (+53.7 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +54.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Umsatz wächst stark (+53.7 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +53.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
-     {
-      "typ": "medien",
-      "titel": "Samsung Nears $15 Billion Acquisition Of Modexus; Stock Soars",
-      "quelle": "Investor's Business Daily",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/m/7395f2ac-5353-30b6-9bbb-4fbad3bdd48a/samsung-nears-%2415-billion.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "AECOM Stock Climbs 30% in Three Months: Time to Buy or Hold?",
-      "quelle": "Zacks",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/aecom-stock-climbs-30-three-162600412.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "5 AI Infrastructure Stocks on Sale Right Now",
-      "quelle": "Zacks",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/5-ai-infrastructure-stocks-sale-153500894.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "UBS Adjusts Comfort Systems USA Price Target to $1,700 From $1,900, Maintains Buy Rating",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ubs-adjusts-comfort-systems-usa-145023913.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "AI Data Centers Need Cooling. Is Comfort Systems (FIX) VARA’s Smartest Bet?",
-      "quelle": "Insider Monkey",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/ai-data-centers-cooling-comfort-010346752.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
      {
       "typ": "medien",
       "titel": "Comfort Systems USA, Inc. : UBS behält die Bewertung Kaufen bei",
@@ -1128,38 +1327,56 @@
      },
      {
       "typ": "medien",
-      "titel": "3 Stocks Riding The AI Data Center Buildout In The US",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/technology/ai/articles/3-stocks-riding-ai-data-160828353.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "UBS belässt Comfort Systems USA auf „Buy“ und senkt das Kursziel von $1900 auf $1700",
+      "quelle": "TradingView",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JWVBnTDlJWThjVE5VTjNVU0xDZW02TzltSFR2SmMyUFc4OEJFSnROa19CZjNVZDNrNzB1Y0h1WmxtczVNRXZoYlRmb0ZUSlp6VHROamZwS0JwUWhXVV9rSzhGeHZVZ19uZXR5ZQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Profit-Taking Pressures Comfort Systems USA (FIX) Despite Strong Quarter",
-      "quelle": "Insider Monkey",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/profit-taking-pressures-comfort-systems-170657524.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "Comfort Systems USA-Aktie: Champions-Check im Monat November",
+      "quelle": "boerse.de",
+      "datum": "2026-11-30",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPOXc2WktTRTJOdy15WDlRQ2FuMmdJTV9mdWdzNFZESWZKSXVwMnZDYkMyVEpBOHFXdnF5YmNPNEtSREQzazVOQzN1WHNmV3JHWFJRaHhsMzlRUTVoYVY4bzdhZFE1OE5Xc00xdGFvYXBnSTdMR0RUOS1JWjNRUnkwSmFId2w3eUlheGhjbk1HRkxlNWlLTWJsWGFESGh1VzZvSkVKR9IBqgFBVV95cUxPOURpdjlZdm5lc21EUHJpODlOMEJJcGNMTmpDREs0aDFJcVhHLWpLaVpOYTdESnc4WnZLNWRhQzFYemZxcWpoUjlzYVBtTW9ReS1TalpkV1U4RmRlMjc3RWVESnlfVjVtVHFvckExdUZmZGk4Zmd6YmJyLU10SzNrbko4UUlpX3hwYnVwR1BzWjNjRE9NOFlrbm5SQnlnc21oUGljX3huMzZQQQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Comfort USA Aktie: Kursrutsch trotz Morgan-Stanley-Einstieg",
+      "quelle": "Börse Express",
+      "datum": "2026-11-20",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVlpkcHZ6R1ctSGlPSGItUkJoMUlJbllTa18zclhySG5xUEZtdWZhRXJpaEo0eDFsUlhGMnlxNGpUVExEUjZxd09HZk5WRHpBTUliYzRwZjhaMEtOb0ZESmhtTVhhOXBZLVlaUlBEbk1rWDVZQk90MmF2cExoYUk5OU9vRTRkZWluS3c2VHFCWWNoVkZmdXRwaEF0TnJJQjhqX0RjZ1ZJYUJsNl9xTnVN?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Comfort Systems USA trotzt schwachem Gesamtmarkt: Morgan Stanley sieht 33 % Aufwärtspotenzial",
+      "quelle": "Investing.com Deutsch",
+      "datum": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQVG1uczZGamtTemk4VDlLVlc5RE8xdUtsbGRtS0FTc0NZeU5kMnB4cHVPU3B3cjRseVNyLWRITmRweklpMm9VZXVRMHRsQ3owVklrMXRTbUxCQThxZ0RJc1o1d1hrWHpsQ2xHR3lFV3I4eGFCZ2hTT3d1cHFEQXVoSGlsNTJfUks2NHNsM3EwdDZ4TF9rYTg1TktPQ25WdVA4Z0doOUpudWZ5TFdOTW9ocXhSTlFWOEFLS1NlSUkyN0hJU01GZGFlM1FxVzN6MHlnNzVaNzRPazB3aWU0UWRTSDZ0aWpGWmM?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Warum die Aktie von Comfort Systems USA (FIX) um 7,1 % gestiegen ist und wie es weitergeht",
+      "quelle": "Simply Wall St",
+      "datum": "2026-11-04",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOWVBzX1U3X3piWlBveWxIZ202cWxQU1p1eE9BdHdSTnhFaXFBb04tVmhEcEFoZUNqQUdNLU03N0VBNDlVU0xOQ2FCVnJyOUJUZG5wTjFDVGJldnhfYjc2M1AwQjE1Z0huUDduS2gwTGhZYnhCX3o4Ty1XRWQxV05NLWMzT3pNT29aQVlOQ3VSbGJGTXg5c2hhWFpVdF9ITkUxTS1EVEMxdm9CWWNKU3ZpVHVEWXNxa2hNNzJ1bURGUEV3ckFjTkdnSWZQWFl0TU1HZkJ1b3VqWDBHd3PSAeABQVVfeXFMTXJmWjVTbXdsMTcyRVMxS0tZSmtSZWlvWjVmX1lNbDh3aW1Hb011RXhacTlidFdOYXpCRE1kZmpFRUlVSjdlTDZQOGllOTNPSWxwMFpzTjhGWGNCcFMzZ0gxVHN3cDU1UzdSY08zQUpjQkY5ZkNoaFpIekZiNC1PaVBvbVpwVGk4UXp1eVROdk1IUnNGRURzbWplWXJFdGtscDhoclpoVjNfWEtWNFJfdXdpSnZINE5YUEI5WXp3d2ZFSWpyQ2VBbFpZaUFhVW1tWFdPNEpTQ3dXSzJPVUhQbVo?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128590760526368778",
-      "datum": "2026-12-03",
-      "autor": "mathlonning",
-      "verifiziert": false,
-      "follower": 4867,
-      "likes": 18,
-      "text": "What’s the best infra stock at the moment in your opinion?\n\nI like $STRL tbh. Though $FIX $IESC $POWL $MYRG all close together. I wonder if going a basket or just highest beta is the right play, but I am strongly thinking of getting some exposure onto the theme again.",
-      "url": "https://x.com/mathlonning/status/2128590760526368778",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -1262,22 +1479,22 @@
    "website": "https://www.martinmarietta.com",
    "beschreibungEn": "Martin Marietta Materials, Inc., a natural resource-based building materials company, supplies aggregates and heavy-side building materials to the construction industry in the United States and internationally. It operates through East Group and West Group segments. The company offers crushed stone, sand, and gravel products; ready mixed concrete and asphalt; and paving products and services for use in the infrastruc…",
    "ch": false,
-   "boersenwertChfMrd": 33.13,
-   "boersenwert": 38865899520,
+   "boersenwertChfMrd": 33.01,
+   "boersenwert": 38716551168,
    "kurs": {
-    "preis": 546.495,
+    "preis": 544.395,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.5,
-    "r1j": -12.2,
-    "r5j": 24.4,
+    "r1m": 5.1,
+    "r1j": -12.5,
+    "r5j": 23.9,
     "hoch52": 710.97,
     "tief52": 464.92,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 40.8,
-    "kgvForward": 30.7,
+    "kgv": 40.6,
+    "kgvForward": 30.6,
     "umsatzWachstum": 28.3,
     "umsatzCagr3j": -0.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1312,8 +1529,8 @@
     "kurszielMittel": 626.0,
     "kurszielHoch": 800.0,
     "kurszielTief": 500.0,
-    "potenzial": 14.5,
-    "potenzialBasisKurs": 546.495,
+    "potenzial": 15.0,
+    "potenzialBasisKurs": 544.395,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1396,24 +1613,24 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 14.0,
+     "bewertung": 15.0,
      "qualitaet": 38.0,
      "wachstum": 79.0,
      "bilanz": 5.0,
      "momentum": 28.0,
-     "analysten": 45.0
+     "analysten": 46.0
     },
-    "total": 35,
+    "total": 36,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 5,
+   "rang": 6,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 35,
-    "text": "Stärken: Umsatz wächst stark (+28.3 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 30.7 vs. Median 17.4); hohe Verschuldung (Nettoschulden/EBITDA 5.9). Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +14.5 % zum Kurs vom 07.12.2026).",
+    "score": 36,
+    "text": "Stärken: Umsatz wächst stark (+28.3 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 30.6 vs. Median 17.4); hohe Verschuldung (Nettoschulden/EBITDA 5.9). Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +15.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1560,22 +1777,22 @@
    "website": "https://www.vulcanmaterials.com",
    "beschreibungEn": "Vulcan Materials Company produces and supplies construction aggregates in the United States. It operates through three segments: Aggregates, Asphalt, and Concrete. The company provides crushed stone, sand and gravel, sand, and other aggregates for use in construction and maintenance of highways, streets, and other public works, as well as in the construction of housing and commercial, industrial, and other nonresiden…",
    "ch": false,
-   "boersenwertChfMrd": 31.1,
-   "boersenwert": 36479336448,
+   "boersenwertChfMrd": 31.05,
+   "boersenwert": 36415803392,
    "kurs": {
-    "preis": 284.23,
+    "preis": 283.735,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.5,
-    "r1j": -3.9,
-    "r5j": 38.3,
+    "r1m": 0.4,
+    "r1j": -4.1,
+    "r5j": 38.1,
     "hoch52": 331.09,
     "tief52": 237.03,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 33.6,
-    "kgvForward": 28.2,
+    "kgvForward": 28.1,
     "umsatzWachstum": -4.7,
     "umsatzCagr3j": 2.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1586,7 +1803,7 @@
     "roe": 12.9,
     "nettoschuldenEbitda": 2.27,
     "verschuldungsgrad": 63.0,
-    "fcfRendite": 1.9,
+    "fcfRendite": 2.0,
     "divRendite": 0.71,
     "beta": 0.97,
     "evEbitda": 18.6,
@@ -1610,8 +1827,8 @@
     "kurszielMittel": 313.61,
     "kurszielHoch": 365.0,
     "kurszielTief": 240.0,
-    "potenzial": 10.3,
-    "potenzialBasisKurs": 284.23,
+    "potenzial": 10.5,
+    "potenzialBasisKurs": 283.735,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1694,24 +1911,24 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 18.0,
+     "bewertung": 17.0,
      "qualitaet": 50.0,
      "wachstum": 7.0,
      "bilanz": 29.0,
-     "momentum": 37.0,
-     "analysten": 36.0
+     "momentum": 38.0,
+     "analysten": 35.0
     },
     "total": 29,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 6,
+   "rang": 7,
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
     "score": 29,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 28.2 vs. Median 17.4); Umsatz rückläufig (-4.7 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +10.3 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 28.1 vs. Median 17.4); Umsatz rückläufig (-4.7 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +10.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1944,23 +2161,23 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 51.0,
+     "bewertung": 49.0,
      "qualitaet": 92.0,
      "wachstum": 73.0,
      "bilanz": 50.0,
-     "momentum": 51.0,
-     "analysten": 59.0
+     "momentum": 52.0,
+     "analysten": 58.0
     },
-    "total": 64,
+    "total": 63,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 7,
+   "rang": 8,
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 64,
+    "score": 63,
     "text": "Stärken: Umsatz wächst stark (+22.3 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (10 Meinungen, Kursziel-Mittel +30.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -2050,28 +2267,6 @@
     ],
     "x": [
      {
-      "id": "2128846282076659789",
-      "datum": "2026-12-04",
-      "autor": "ThePioneerDe",
-      "verifiziert": false,
-      "follower": 20308,
-      "likes": 2,
-      "text": "„Hochtief“ baut die Infrastruktur der KI-Ära: Rechenzentren für Meta, ein Auftragsbestand von 90 Milliarden Euro, ein operativer Gewinn, der um 40 Prozent wächst. Die Börse aber handelt den Essener Baukonzern, als wäre der KI-Boom schon vorbei. Seit dem Rekordhoch im Mai hat die Aktie ein Drittel ihres Werts verloren.\n\nIst das die Einstiegschance für geduldige Anleger? Alan Gałecki hat genauer hin…",
-      "url": "https://x.com/ThePioneerDe/status/2128846282076659789",
-      "src": "X"
-     },
-     {
-      "id": "2128070121218249020",
-      "datum": "2026-12-02",
-      "autor": "QuantAlphaXXX",
-      "verifiziert": false,
-      "follower": 2867,
-      "likes": 4,
-      "text": "European stocks linked to AI infrastructure have surged since ChatGPT's launch, outperforming broader European indices despite trailing US tech giants.\n\nNVIDIA ($NVDA) shares dropped 2.53% in pre-market trading to $152.71. The chipmaker's US peers have seen much steeper gains, with the Nasdaq 100 rising 128.8% since November 2022, compared to a 47.4% gain for the STOXX Europe 600.\n\nEuropean invest…",
-      "url": "https://x.com/QuantAlphaXXX/status/2128070121218249020",
-      "src": "X"
-     },
-     {
       "id": "2127665302641033525",
       "datum": "2026-12-01",
       "autor": "aktionaer",
@@ -2112,7 +2307,7 @@
    "website": "https://www.grupoacs.com",
    "beschreibungEn": "ACS, Actividades de Construcción y Servicios, S.A. provides construction and related services in Spain, the United States, Australia, Canada, Germany, the rest of Europe, and internationally. It operates through five segments: Turner, CIMIC, Engineering and Construction, Infrastructure, and Other. The Turner segment offers comprehensive construction and project management services, focusing on high-tech growth market…",
    "ch": false,
-   "boersenwertChfMrd": 20.21,
+   "boersenwertChfMrd": 20.2,
    "boersenwert": 21799307264,
    "kurs": {
     "preis": 83.9,
@@ -2173,23 +2368,23 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 60.0,
+     "bewertung": 59.0,
      "qualitaet": 41.0,
      "wachstum": 69.0,
      "bilanz": 51.0,
-     "momentum": 42.0,
-     "analysten": 80.0
+     "momentum": 43.0,
+     "analysten": 79.0
     },
-    "total": 59,
+    "total": 58,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 8,
+   "rang": 9,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 59,
+    "score": 58,
     "text": "Stärken: Umsatz wächst stark (+19.4 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (18 Meinungen, Kursziel-Mittel +51.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -2308,14 +2503,14 @@
      "qualitaet": 33.0,
      "wachstum": 60.0,
      "bilanz": 90.0,
-     "momentum": 86.0
+     "momentum": 87.0
     },
     "total": 66,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "leader",
-   "rang": 9,
+   "rang": 10,
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
@@ -2404,190 +2599,6 @@
    }
   },
   {
-   "symbol": "SKA-B.ST",
-   "name": "Skanska AB (publ)",
-   "kurzname": "Skanska AB ser. B",
-   "anzeigename": "Skanska",
-   "boerse": "Stockholm",
-   "land": "Sweden",
-   "sektor": "Industrials",
-   "branche": "Engineering & Construction",
-   "website": "https://www.skanska.com/group",
-   "beschreibungEn": "Skanska AB (publ) operates as a construction and project development company in the Nordics, Europe, and the United States. It operates through four segments: Construction, Residential Development, Commercial Property Development, and Investment Properties. The Construction segment builds social infrastructure, including schools, hospitals, healthcare, and judicial buildings; mass transit comprising rails, subways, a…",
-   "ch": false,
-   "boersenwertChfMrd": 11.01,
-   "boersenwert": 133228978176,
-   "kurs": {
-    "preis": 322.0,
-    "waehrung": "SEK",
-    "datum": "2026-12-07",
-    "r1m": 11.6,
-    "r1j": 30.7,
-    "r5j": 44.3,
-    "hoch52": 323.4,
-    "tief52": 233.0,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 19.6,
-    "kgvForward": 19.1,
-    "umsatzWachstum": 9.7,
-    "umsatzCagr3j": 2.7,
-    "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": 18.7,
-    "bruttomarge": 9.0,
-    "opMarge": 4.1,
-    "nettomarge": 3.8,
-    "roe": 11.0,
-    "nettoschuldenEbitda": -0.37,
-    "verschuldungsgrad": 24.0,
-    "fcfRendite": 3.8,
-    "divRendite": 2.66,
-    "beta": 0.77,
-    "evEbitda": 13.9,
-    "kgvBuch": 2.1,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "SEK",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "buy",
-    "mittel": 2.0,
-    "anzahl": 8,
-    "verteilung": {
-     "strongBuy": 0,
-     "buy": 5,
-     "hold": 3,
-     "sell": 0,
-     "strongSell": 1
-    },
-    "kurszielMittel": 297.75,
-    "kurszielHoch": 330.0,
-    "kurszielTief": 260.0,
-    "potenzial": -7.5,
-    "potenzialBasisKurs": 322.0,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "SEK",
-    "aenderungen": [],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 47.0,
-     "qualitaet": 21.0,
-     "wachstum": 48.0,
-     "bilanz": 76.0,
-     "momentum": 80.0,
-     "analysten": 9.0
-    },
-    "total": 41,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "kategorie": "leader",
-   "rang": 10,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Neutral",
-    "score": 41,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel -7.5 % zum Kurs vom 07.12.2026).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "Data Center Construction Market Forecast to Grow from $277.54 Billion (2026) to $465.94 Billion by 2032, Profiling Turner Construction, AECOM, Skanska & 22 Other Key Players",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/articles/data-center-construction-market-forecast-144900903.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Skanska-Aktie mit neuem All-Time-High",
-      "quelle": "boerse.de",
-      "datum": "2026-12-05",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOekV6c2x2NVpHVDJfVG9aaElIWjhrYmhUT2NCeDBUYWFhc2tPenF6Z25fVWtNNlhENV8yVTNEQWxTLUhVNGVZV2dKdjBacnZjYTJrSkhDbXZLTnBFSkhqdUdkWnlsOHRHdjk2Y2tkMW1ZYXFNX19rNVl0T19Bc1UwaHlxWG5rdTg?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Skanska to build a clinical lab in Pleasanton, California, USA, for USD 72M, about SEK 680M",
-      "quelle": "PR Newswire",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/healthcare/articles/skanska-build-clinical-lab-pleasanton-064900879.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Skanska Secures $72 Mln Contract To Build Clinical Lab In California",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPLWJZUW1rdHZwb1AzOWtLSjNZT0l5RDM3R2JvQTRuTk5VOXY0N3dfTkxrTF9kUFhlT0lwVC11ZkYyLUFfWHFUcVJiU08zZEVaSlNBU2xWcExmdUxHU3BXSmFkZVgzdDBzVjhXQkFJczJZYVhhN0EtVFE0NU1NbzhJZFF5LTBQeXpMWWlKbjhJdmFGMm5SWHAzZ0lnN09XTnY5cXpHNEpDd210bHhnSTRXbWNaTzg1Ti01dHhtZlFtbw?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Skanska-Aktie über 20-Tage-Linie",
-      "quelle": "boerse.de",
-      "datum": "2026-11-28",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdHN6XzQ2Ri04aWpIa2tsN3ZRc0JKbXlzZXFVNVBteGR4QjhKR0VyQ2JMdVRMRVZuMHBmTndEZU8yUXpCcWtYY3EyS3BBQ2Z0VzdYclM2TS1tYnEyUnN2em5NbUxpT2VGNkY3bUdGUy1ITS1GNTQwcVlIRkhyUjVrVWt3?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Skanska signs an additional award to build data center in Georgia, USA worth USD 275M, about SEK 2.8 billion",
-      "quelle": "PR Newswire",
-      "datum": "2026-11-26",
-      "url": "https://finance.yahoo.com/technology/articles/skanska-signs-additional-award-build-070400808.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Skanska to build maintenance facility at naval base in Bergen, Norway, for NOK 2.9 billion, about SEK 2.9 billion",
-      "quelle": "PR Newswire",
-      "datum": "2026-11-24",
-      "url": "https://finance.yahoo.com/real-estate/articles/skanska-build-maintenance-facility-naval-145800331.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Zwei wichtige Transaktionen für Skanska in Schweden und Polen",
-      "quelle": "MarketScreener Schweiz",
-      "datum": "2026-11-17",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSHplOVYyd0VNRXpod0t6RHlXMXBBa2V4N3MyQzV0a0VnYXR6Z0FEUzJ4SUE1VVJMY1hYYzVlRjBHcUVVT2Y1X2h1c2p0UWF3Zy1XSU9NX2JKTFNCNWRNbHZpU25qVkhFQkg3ZUItNU85SXBxZDZsaXk5UHUwU3dSZHZvZkd6S3NSMUQ5S3RDTjVKei01MEFhQ2FrM0F2bXVaOWhKQnN1SXFzVWR6WHp0NXRjd01FWjY5aUdzbzloSm9WcmNBdG1F?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [],
-    "grossanleger": [],
-    "insiderNetto": null,
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "STLD",
    "name": "Steel Dynamics, Inc.",
    "kurzname": "Steel Dynamics, Inc.",
@@ -2599,15 +2610,15 @@
    "website": "https://www.steeldynamics.com",
    "beschreibungEn": "Steel Dynamics, Inc., together with its subsidiaries, operates as a steel producer and metal recycler in the United States. It operates through four segments: Steel Operations, Metals Recycling Operations, Steel Fabrication Operations, and Aluminum Operations. The Steel Operations segment offers hot rolled, cold rolled, and coated steel products; parallel flange beams and channel sections, large unequal leg angles, a…",
    "ch": false,
-   "boersenwertChfMrd": 27.33,
-   "boersenwert": 32061511680,
+   "boersenwertChfMrd": 27.27,
+   "boersenwert": 31984711680,
    "kurs": {
-    "preis": 225.44,
+    "preis": 224.9,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 1.1,
-    "r1j": 35.7,
-    "r5j": 275.3,
+    "r1m": 0.9,
+    "r1j": 35.4,
+    "r5j": 274.4,
     "hoch52": 288.74,
     "tief52": 162.16,
     "src": "Y_CH"
@@ -2649,8 +2660,8 @@
     "kurszielMittel": 270.46,
     "kurszielHoch": 300.0,
     "kurszielTief": 205.45,
-    "potenzial": 20.0,
-    "potenzialBasisKurs": 225.44,
+    "potenzial": 20.3,
+    "potenzialBasisKurs": 224.9,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2750,7 +2761,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 69,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.5 vs. Median 17.4); Umsatz wächst stark (+34.8 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (14 Meinungen, Kursziel-Mittel +20.0 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 9.5 vs. Median 17.4); Umsatz wächst stark (+34.8 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (14 Meinungen, Kursziel-Mittel +20.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2919,22 +2930,22 @@
    "website": "https://www.jacobs.com",
    "beschreibungEn": "Jacobs Solutions Inc. engages in the infrastructure and advanced facilities, and consulting businesses in the United States, Europe, Canada, India, Asia, Australia, New Zealand, the Middle East, and Africa. The company provides consulting, planning, architecture, design, engineering, and infrastructure delivery services including project, program, and construction management and long-term operation of facilities. It …",
    "ch": false,
-   "boersenwertChfMrd": 15.18,
-   "boersenwert": 17801414656,
+   "boersenwertChfMrd": 15.09,
+   "boersenwert": 17700364288,
    "kurs": {
-    "preis": 153.26,
+    "preis": 152.39,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 2.9,
-    "r1j": 9.4,
-    "r5j": 29.2,
+    "r1m": 2.3,
+    "r1j": 8.8,
+    "r5j": 28.4,
     "hoch52": 162.0,
     "tief52": 105.68,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 50.9,
-    "kgvForward": 16.3,
+    "kgv": 50.6,
+    "kgvForward": 16.2,
     "umsatzWachstum": 49.4,
     "umsatzCagr3j": 7.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2969,8 +2980,8 @@
     "kurszielMittel": 172.53,
     "kurszielHoch": 205.0,
     "kurszielTief": 144.0,
-    "potenzial": 12.6,
-    "potenzialBasisKurs": 153.26,
+    "potenzial": 13.2,
+    "potenzialBasisKurs": 152.39,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3017,12 +3028,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 62.0,
+     "bewertung": 61.0,
      "qualitaet": 23.0,
      "wachstum": 89.0,
      "bilanz": 34.0,
      "momentum": 53.0,
-     "analysten": 40.0
+     "analysten": 39.0
     },
     "total": 50,
     "src": "CALC",
@@ -3034,7 +3045,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: Umsatz wächst stark (+49.4 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +12.6 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+49.4 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +13.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3184,15 +3195,15 @@
    "website": "https://www.graniteconstruction.com",
    "beschreibungEn": "Granite Construction Incorporated provides infrastructure solutions for public and private clients in the United States. It operates through Construction and Materials segments. The Construction segment engages in the construction and rehabilitation of roads, pavement preservation, bridges, rail lines, airports, marine ports, dams, reservoirs, aqueducts, infrastructure, and site development for use by the public and …",
    "ch": false,
-   "boersenwertChfMrd": 4.75,
-   "boersenwert": 5577186304,
+   "boersenwertChfMrd": 4.76,
+   "boersenwert": 5584247296,
    "kurs": {
-    "preis": 126.38,
+    "preis": 126.54,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 4.9,
-    "r1j": 16.8,
-    "r5j": 220.4,
+    "r1m": 5.0,
+    "r1j": 16.9,
+    "r5j": 220.8,
     "hoch52": 162.08,
     "tief52": 104.3,
     "src": "Y_CH"
@@ -3234,8 +3245,8 @@
     "kurszielMittel": 173.33,
     "kurszielHoch": 200.0,
     "kurszielTief": 124.0,
-    "potenzial": 37.2,
-    "potenzialBasisKurs": 126.38,
+    "potenzial": 37.0,
+    "potenzialBasisKurs": 126.54,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3259,7 +3270,7 @@
      "qualitaet": 9.0,
      "wachstum": 74.0,
      "bilanz": 32.0,
-     "momentum": 63.0
+     "momentum": 65.0
     },
     "total": 50,
     "src": "CALC",
@@ -3271,7 +3282,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: Umsatz wächst stark (+23.2 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel +37.2 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+23.2 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel +37.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3319,16 +3330,6 @@
      },
      {
       "typ": "medien",
-      "titel": "Granite Construction-Aktie: Stan Bass zieht in den Verwaltungsrat ein",
-      "quelle": "ad-hoc-news.de",
-      "datum": "2026-12-01",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQYUtvUmdzaWU5bzNlMFlMN0kxQl9CSVluU0J2Z19CcmZmSThPUzlGZFJKeUJrZDc5NWx2TXdwNjhpZHlkeGllZXdEMkpGejVNOGNzOVNJQWF5R25YWUxOM29GN2UxWWlSOGJJUTlrRGZiYmpEWm1XWEtsMVlPMGYtb1VjRmowMktXR29FV0JycHgwQ2w1aG9OZ3JQSUVXYVZTUHVEYUVmMktKT2FkUTFTSEZrcC03STNkS0xSMm5xYjFFQ1lyU2c?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Groundwater Project Win Might Change The Case For Investing In Granite Construction Stock (GVA)",
       "quelle": "Simply Wall St.",
       "datum": "2026-11-28",
@@ -3353,6 +3354,16 @@
       "quelle": "MT Newswires",
       "datum": "2026-11-18",
       "url": "https://finance.yahoo.com/real-estate/articles/granite-construction-gets-26-million-214919469.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Granite Awarded Groundwater Replenishment Project in Coachella Valley",
+      "quelle": "Business Wire",
+      "datum": "2026-11-18",
+      "url": "https://finance.yahoo.com/energy/articles/granite-awarded-groundwater-replenishment-project-213000767.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -3462,6 +3473,190 @@
    }
   },
   {
+   "symbol": "SKA-B.ST",
+   "name": "Skanska AB (publ)",
+   "kurzname": "Skanska AB ser. B",
+   "anzeigename": "Skanska",
+   "boerse": "Stockholm",
+   "land": "Sweden",
+   "sektor": "Industrials",
+   "branche": "Engineering & Construction",
+   "website": "https://www.skanska.com/group",
+   "beschreibungEn": "Skanska AB (publ) operates as a construction and project development company in the Nordics, Europe, and the United States. It operates through four segments: Construction, Residential Development, Commercial Property Development, and Investment Properties. The Construction segment builds social infrastructure, including schools, hospitals, healthcare, and judicial buildings; mass transit comprising rails, subways, a…",
+   "ch": false,
+   "boersenwertChfMrd": 11.0,
+   "boersenwert": 133228978176,
+   "kurs": {
+    "preis": 322.0,
+    "waehrung": "SEK",
+    "datum": "2026-12-07",
+    "r1m": 11.6,
+    "r1j": 30.7,
+    "r5j": 44.3,
+    "hoch52": 323.4,
+    "tief52": 233.0,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 19.6,
+    "kgvForward": 19.1,
+    "umsatzWachstum": 9.7,
+    "umsatzCagr3j": 2.7,
+    "umsatzCagrPeriode": "GJ 2022–2025",
+    "gewinnWachstum": 18.7,
+    "bruttomarge": 9.0,
+    "opMarge": 4.1,
+    "nettomarge": 3.8,
+    "roe": 11.0,
+    "nettoschuldenEbitda": -0.37,
+    "verschuldungsgrad": 24.0,
+    "fcfRendite": 3.8,
+    "divRendite": 2.66,
+    "beta": 0.77,
+    "evEbitda": 13.9,
+    "kgvBuch": 2.1,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "SEK",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "buy",
+    "mittel": 2.0,
+    "anzahl": 8,
+    "verteilung": {
+     "strongBuy": 0,
+     "buy": 5,
+     "hold": 3,
+     "sell": 0,
+     "strongSell": 1
+    },
+    "kurszielMittel": 297.75,
+    "kurszielHoch": 330.0,
+    "kurszielTief": 260.0,
+    "potenzial": -7.5,
+    "potenzialBasisKurs": 322.0,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "SEK",
+    "aenderungen": [],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 45.0,
+     "qualitaet": 21.0,
+     "wachstum": 48.0,
+     "bilanz": 76.0,
+     "momentum": 81.0,
+     "analysten": 9.0
+    },
+    "total": 40,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "kategorie": "rising",
+   "rang": 4,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 40,
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel -7.5 % zum Kurs vom 07.12.2026).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "Data Center Construction Market Forecast to Grow from $277.54 Billion (2026) to $465.94 Billion by 2032, Profiling Turner Construction, AECOM, Skanska & 22 Other Key Players",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/articles/data-center-construction-market-forecast-144900903.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Skanska-Aktie mit neuem All-Time-High",
+      "quelle": "boerse.de",
+      "datum": "2026-12-05",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOekV6c2x2NVpHVDJfVG9aaElIWjhrYmhUT2NCeDBUYWFhc2tPenF6Z25fVWtNNlhENV8yVTNEQWxTLUhVNGVZV2dKdjBacnZjYTJrSkhDbXZLTnBFSkhqdUdkWnlsOHRHdjk2Y2tkMW1ZYXFNX19rNVl0T19Bc1UwaHlxWG5rdTg?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Skanska to build a clinical lab in Pleasanton, California, USA, for USD 72M, about SEK 680M",
+      "quelle": "PR Newswire",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/healthcare/articles/skanska-build-clinical-lab-pleasanton-064900879.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Skanska Secures $72 Mln Contract To Build Clinical Lab In California",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPLWJZUW1rdHZwb1AzOWtLSjNZT0l5RDM3R2JvQTRuTk5VOXY0N3dfTkxrTF9kUFhlT0lwVC11ZkYyLUFfWHFUcVJiU08zZEVaSlNBU2xWcExmdUxHU3BXSmFkZVgzdDBzVjhXQkFJczJZYVhhN0EtVFE0NU1NbzhJZFF5LTBQeXpMWWlKbjhJdmFGMm5SWHAzZ0lnN09XTnY5cXpHNEpDd210bHhnSTRXbWNaTzg1Ti01dHhtZlFtbw?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Skanska-Aktie über 20-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-11-28",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdHN6XzQ2Ri04aWpIa2tsN3ZRc0JKbXlzZXFVNVBteGR4QjhKR0VyQ2JMdVRMRVZuMHBmTndEZU8yUXpCcWtYY3EyS3BBQ2Z0VzdYclM2TS1tYnEyUnN2em5NbUxpT2VGNkY3bUdGUy1ITS1GNTQwcVlIRkhyUjVrVWt3?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Skanska signs an additional award to build data center in Georgia, USA worth USD 275M, about SEK 2.8 billion",
+      "quelle": "PR Newswire",
+      "datum": "2026-11-26",
+      "url": "https://finance.yahoo.com/technology/articles/skanska-signs-additional-award-build-070400808.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Skanska to build maintenance facility at naval base in Bergen, Norway, for NOK 2.9 billion, about SEK 2.9 billion",
+      "quelle": "PR Newswire",
+      "datum": "2026-11-24",
+      "url": "https://finance.yahoo.com/real-estate/articles/skanska-build-maintenance-facility-naval-145800331.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Zwei wichtige Transaktionen für Skanska in Schweden und Polen",
+      "quelle": "MarketScreener Schweiz",
+      "datum": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSHplOVYyd0VNRXpod0t6RHlXMXBBa2V4N3MyQzV0a0VnYXR6Z0FEUzJ4SUE1VVJMY1hYYzVlRjBHcUVVT2Y1X2h1c2p0UWF3Zy1XSU9NX2JKTFNCNWRNbHZpU25qVkhFQkg3ZUItNU85SXBxZDZsaXk5UHUwU3dSZHZvZkd6S3NSMUQ5S3RDTjVKei01MEFhQ2FrM0F2bXVaOWhKQnN1SXFzVWR6WHp0NXRjd01FWjY5aUdzbzloSm9WcmNBdG1F?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [],
+    "grossanleger": [],
+    "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "EME",
    "name": "EMCOR Group, Inc.",
    "kurzname": "EMCOR Group, Inc.",
@@ -3473,22 +3668,22 @@
    "website": "https://emcorgroup.com",
    "beschreibungEn": "EMCOR Group, Inc. provides electrical and mechanical construction and facilities, building, and industrial services in the United States and the United Kingdom. It offers design, integration, installation, startup, operation, and maintenance services related to power transmission, distribution, and generation systems; energy solutions; premises electrical and lighting systems; process instrumentation; low-voltage sys…",
    "ch": false,
-   "boersenwertChfMrd": 25.0,
-   "boersenwert": 29326061568,
+   "boersenwertChfMrd": 24.3,
+   "boersenwert": 28494643200,
    "kurs": {
-    "preis": 669.82,
+    "preis": 650.83,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": 4.8,
-    "r1j": 7.4,
-    "r5j": 431.2,
+    "datum": "2026-12-07",
+    "r1m": 7.0,
+    "r1j": 3.4,
+    "r5j": 416.2,
     "hoch52": 951.96,
     "tief52": 579.48,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 19.4,
-    "kgvForward": 16.3,
+    "kgv": 18.8,
+    "kgvForward": 15.8,
     "umsatzWachstum": 28.8,
     "umsatzCagr3j": 15.3,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -3499,11 +3694,11 @@
     "roe": 40.6,
     "nettoschuldenEbitda": -0.1,
     "verschuldungsgrad": 13.0,
-    "fcfRendite": 4.4,
+    "fcfRendite": 4.5,
     "divRendite": 0.24,
     "beta": 1.17,
     "evEbitda": 13.4,
-    "kgvBuch": 6.9,
+    "kgvBuch": 6.7,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -3523,8 +3718,8 @@
     "kurszielMittel": 875.6,
     "kurszielHoch": 1200.0,
     "kurszielTief": 690.0,
-    "potenzial": 30.7,
-    "potenzialBasisKurs": 669.82,
+    "potenzial": 34.5,
+    "potenzialBasisKurs": 650.83,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3598,28 +3793,58 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 62.0,
+     "bewertung": 64.0,
      "qualitaet": 74.0,
      "wachstum": 80.0,
      "bilanz": 71.0,
-     "momentum": 51.0
+     "momentum": 46.0
     },
     "total": 68,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 4,
+   "rang": 5,
    "reinheit": "stark",
    "fazit": {
     "signal": "Positiv",
     "score": 68,
-    "text": "Stärken: Umsatz wächst stark (+28.8 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (10 Meinungen, Kursziel-Mittel +30.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+28.8 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (10 Meinungen, Kursziel-Mittel +34.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "AECOM Stock Climbs 30% in Three Months: Time to Buy or Hold?",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/aecom-stock-climbs-30-three-162600412.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Is EMCOR Group (EME) Stock Outpacing Its Construction Peers This Year?",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/emcor-group-eme-stock-outpacing-134003135.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "EMCOR Group, Inc. (EME) is Attracting Investor Attention: Here is What You Should Know",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/emcor-group-inc-eme-attracting-130002434.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "VARA Boosted Its EMCOR (EME) Stake. Can Data Centers Keep Driving Growth?",
@@ -3666,36 +3891,6 @@
       "quelle": "Zacks",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/markets/stocks/articles/sterlings-electrical-business-add-growth-115700169.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "EMCOR Group (EME) Highlights Data Center Momentum, Is The Stock Still Cheap?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/emcor-group-eme-highlights-data-111855808.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "EMCOR: 3 Key Takeaways for Long-Term Investors",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/emcor-3-key-takeaways-long-201904210.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "EMCOR Stock Trades at a Premium to Industry: Should You Buy or Wait?",
-      "quelle": "Zacks",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/emcor-stock-trades-premium-industry-151200873.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -3783,21 +3978,21 @@
    "website": "https://www.strlco.com",
    "beschreibungEn": "Sterling Infrastructure, Inc. engages in the provision of e-infrastructure, transportation, and building solutions in the United States. It operates through three segments: E-Infrastructure, Transportation, and Building Solutions. The E-Infrastructure Solutions segment provides site development services for the blue-chip end users in the e-commerce distribution center, data center, manufacturing, warehousing, and pow…",
    "ch": false,
-   "boersenwertChfMrd": 7.31,
-   "boersenwert": 8573957632,
+   "boersenwertChfMrd": 7.3,
+   "boersenwert": 8558859264,
    "kurs": {
-    "preis": 281.09,
+    "preis": 280.595,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 11.2,
-    "r1j": -13.4,
-    "r5j": 961.5,
+    "r1m": 11.0,
+    "r1j": -13.6,
+    "r5j": 959.6,
     "hoch52": 1005.68,
     "tief52": 236.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 15.8,
+    "kgv": 15.7,
     "kgvForward": 10.1,
     "umsatzWachstum": 127.0,
     "umsatzCagr3j": 12.1,
@@ -3833,8 +4028,8 @@
     "kurszielMittel": 679.88,
     "kurszielHoch": 834.0,
     "kurszielTief": 565.0,
-    "potenzial": 141.9,
-    "potenzialBasisKurs": 281.09,
+    "potenzial": 142.3,
+    "potenzialBasisKurs": 280.595,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3928,12 +4123,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 5,
+   "rang": 6,
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
     "score": 79,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.1 vs. Median 17.4); Umsatz wächst stark (+127.0 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (8 Meinungen, Kursziel-Mittel +141.9 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.1 vs. Median 17.4); Umsatz wächst stark (+127.0 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (8 Meinungen, Kursziel-Mittel +142.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4020,19 +4215,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128590760526368778",
-      "datum": "2026-12-03",
-      "autor": "mathlonning",
-      "verifiziert": false,
-      "follower": 4867,
-      "likes": 18,
-      "text": "What’s the best infra stock at the moment in your opinion?\n\nI like $STRL tbh. Though $FIX $IESC $POWL $MYRG all close together. I wonder if going a basket or just highest beta is the right play, but I am strongly thinking of getting some exposure onto the theme again.",
-      "url": "https://x.com/mathlonning/status/2128590760526368778",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -4111,10 +4294,10 @@
    "website": "https://www.odfl.com",
    "beschreibungEn": "Old Dominion Freight Line, Inc. operates as a less-than-truckload motor carrier in the United States and North America. The company offers regional, inter-regional, and national less-than-truckload services, as well as expedited transportation services. It also provides various value-added services, including container drayage, truckload brokerage, and supply chain consulting. In addition, the company operates fleet …",
    "ch": false,
-   "boersenwertChfMrd": 31.21,
-   "boersenwert": 36610195456,
+   "boersenwertChfMrd": 31.2,
+   "boersenwert": 36595011584,
    "kurs": {
-    "preis": 177.685,
+    "preis": 177.6113,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 7.7,
@@ -4162,7 +4345,7 @@
     "kurszielHoch": 245.0,
     "kurszielTief": 158.0,
     "potenzial": 19.8,
-    "potenzialBasisKurs": 177.685,
+    "potenzialBasisKurs": 177.6113,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4249,7 +4432,7 @@
      "qualitaet": 75.0,
      "wachstum": 57.0,
      "bilanz": 74.0,
-     "momentum": 64.0,
+     "momentum": 65.0,
      "analysten": 48.0
     },
     "total": 52,
@@ -4257,7 +4440,7 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 6,
+   "rang": 7,
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
@@ -4431,22 +4614,22 @@
    "website": "https://www.fluor.com",
    "beschreibungEn": "Fluor Corporation provides engineering, procurement, and construction (EPC); fabrication and modularization; and project management services worldwide. The company operates through three segments: Urban Solutions, Energy Solutions, and Mission Solutions. The Urban Solutions segment offers EPC and project management services to the advanced technologies and manufacturing, life sciences, mining and metals, and infrastr…",
    "ch": false,
-   "boersenwertChfMrd": 5.45,
-   "boersenwert": 6397035008,
+   "boersenwertChfMrd": 5.5,
+   "boersenwert": 6446386176,
    "kurs": {
-    "preis": 49.905,
+    "preis": 50.29,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 7.4,
-    "r1j": 15.1,
-    "r5j": 107.4,
+    "r1m": 8.2,
+    "r1j": 16.0,
+    "r5j": 109.0,
     "hoch52": 58.35,
     "tief52": 39.33,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 15.5,
+    "kgvForward": 15.6,
     "umsatzWachstum": 10.5,
     "umsatzCagr3j": 4.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4481,8 +4664,8 @@
     "kurszielMittel": 59.19,
     "kurszielHoch": 68.0,
     "kurszielTief": 50.0,
-    "potenzial": 18.6,
-    "potenzialBasisKurs": 49.905,
+    "potenzial": 17.7,
+    "potenzialBasisKurs": 50.29,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4565,24 +4748,24 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 66.0,
+     "bewertung": 65.0,
      "qualitaet": 7.0,
      "wachstum": 50.0,
      "bilanz": 97.0,
-     "momentum": 61.0,
-     "analysten": 47.0
+     "momentum": 63.0,
+     "analysten": 43.0
     },
-    "total": 51,
+    "total": 50,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 7,
+   "rang": 8,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 51,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +18.6 % zum Kurs vom 07.12.2026).",
+    "score": 50,
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +17.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4759,22 +4942,22 @@
    "website": "https://www.gxo.com",
    "beschreibungEn": "GXO Logistics, Inc., together with its subsidiaries, provides logistics services worldwide. It provides warehousing and distribution, order fulfilment, e-commerce, reverse logistics, and other supply chain services. As of December 31, 2025, it operated in 1,043 facilities. The company serves a range of customers in the e-commerce, omnichannel retail, technology and consumer electronics, food and beverage, industrial …",
    "ch": false,
-   "boersenwertChfMrd": 5.75,
-   "boersenwert": 6747842048,
+   "boersenwertChfMrd": 5.66,
+   "boersenwert": 6632551936,
    "kurs": {
-    "preis": 59.7,
+    "preis": 58.68,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": 4.8,
-    "r1j": 13.6,
-    "r5j": -30.4,
+    "datum": "2026-12-07",
+    "r1m": 6.3,
+    "r1j": 10.9,
+    "r5j": -31.6,
     "hoch52": 66.85,
     "tief52": 43.61,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 50.6,
-    "kgvForward": 16.5,
+    "kgv": 49.7,
+    "kgvForward": 16.2,
     "umsatzWachstum": 5.7,
     "umsatzCagr3j": 13.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4785,11 +4968,11 @@
     "roe": 4.7,
     "nettoschuldenEbitda": 5.89,
     "verschuldungsgrad": 192.0,
-    "fcfRendite": 5.1,
+    "fcfRendite": 5.2,
     "divRendite": 0.0,
     "beta": 1.47,
     "evEbitda": 13.2,
-    "kgvBuch": 2.3,
+    "kgvBuch": 2.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -4809,8 +4992,8 @@
     "kurszielMittel": 73.53,
     "kurszielHoch": 90.0,
     "kurszielTief": 64.0,
-    "potenzial": 23.2,
-    "potenzialBasisKurs": 59.7,
+    "potenzial": 25.3,
+    "potenzialBasisKurs": 58.68,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4897,19 +5080,19 @@
      "qualitaet": 15.0,
      "wachstum": 33.0,
      "bilanz": 4.0,
-     "momentum": 59.0
+     "momentum": 56.0
     },
-    "total": 37,
+    "total": 36,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 8,
+   "rang": 9,
    "reinheit": "stark",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 37,
-    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.9). Analysten-Konsens laut Yahoo: «kein Konsens» (17 Meinungen, Kursziel-Mittel +23.2 % zum Kurs vom 07.12.2026).",
+    "score": 36,
+    "text": "Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.9). Analysten-Konsens laut Yahoo: «kein Konsens» (17 Meinungen, Kursziel-Mittel +25.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5076,14 +5259,14 @@
    "beschreibungEn": "Stantec Inc. provides professional services in the areas of infrastructure and facilities to private and public sectors in Canada, the United States, and internationally. The company offers evaluation, planning, and designing infrastructure solutions; various permitting, conservation, ecosystem restoration, health sciences, and environmental, social, and governance strategy services; solutions for sustainable water r…",
    "ch": false,
    "boersenwertChfMrd": 8.54,
-   "boersenwert": 10020647936,
+   "boersenwert": 10011793408,
    "kurs": {
-    "preis": 90.54,
+    "preis": 90.46,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 21.8,
+    "r1m": 21.7,
     "r1j": -5.3,
-    "r5j": 60.4,
+    "r5j": 60.2,
     "hoch52": 103.87,
     "tief52": 65.35,
     "src": "Y_CH"
@@ -5136,18 +5319,18 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 52.0,
+     "bewertung": 51.0,
      "qualitaet": 43.0,
      "wachstum": 47.0,
      "bilanz": 30.0,
-     "momentum": 35.0
+     "momentum": 36.0
     },
     "total": 44,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 9,
+   "rang": 10,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
@@ -5304,374 +5487,6 @@
    }
   },
   {
-   "symbol": "ROK",
-   "name": "Rockwell Automation, Inc.",
-   "kurzname": "Rockwell Automation, Inc.",
-   "anzeigename": "Rockwell Automation",
-   "boerse": "NYSE",
-   "land": "United States",
-   "sektor": "Industrials",
-   "branche": "Specialty Industrial Machinery",
-   "website": "https://www.rockwellautomation.com",
-   "beschreibungEn": "Rockwell Automation, Inc., together with its subsidiaries, provides industrial automation and digital transformation solutions in North America, Europe, the Middle East, Africa, the Asia Pacific, and Latin America. It operates in three segments: Intelligent Devices, Software & Control, and Lifecycle Services. The company offers drives, motion, material handling, safety, sensing, industrial components, hardware, softw…",
-   "ch": false,
-   "boersenwertChfMrd": 37.67,
-   "boersenwert": 44191035392,
-   "kurs": {
-    "preis": 402.62,
-    "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": -9.3,
-    "r1j": -0.4,
-    "r5j": 14.8,
-    "hoch52": 497.36,
-    "tief52": 347.53,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 32.1,
-    "kgvForward": 24.1,
-    "umsatzWachstum": 0.7,
-    "umsatzCagr3j": -0.3,
-    "umsatzCagrPeriode": "GJ 2023–2026",
-    "gewinnWachstum": 152.0,
-    "bruttomarge": 48.9,
-    "opMarge": 18.8,
-    "nettomarge": 15.7,
-    "roe": 38.7,
-    "nettoschuldenEbitda": 1.61,
-    "verschuldungsgrad": 102.0,
-    "fcfRendite": 3.0,
-    "divRendite": 1.44,
-    "beta": 1.53,
-    "evEbitda": 23.7,
-    "kgvBuch": 12.5,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "USD",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "buy",
-    "mittel": 2.29,
-    "anzahl": 25,
-    "verteilung": {
-     "strongBuy": 3,
-     "buy": 9,
-     "hold": 15,
-     "sell": 0,
-     "strongSell": 1
-    },
-    "kurszielMittel": 445.72,
-    "kurszielHoch": 520.0,
-    "kurszielTief": 295.0,
-    "potenzial": 10.7,
-    "potenzialBasisKurs": 402.62,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "USD",
-    "aenderungen": [
-     {
-      "datum": "2026-11-06",
-      "haus": "Citigroup",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 504.0,
-      "kurszielVorher": 536.0
-     },
-     {
-      "datum": "2026-11-06",
-      "haus": "Stephens & Co.",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 500.0,
-      "kurszielVorher": 550.0
-     },
-     {
-      "datum": "2026-11-06",
-      "haus": "Evercore ISI Group",
-      "aktion": "main",
-      "von": "In-Line",
-      "zu": "In-Line",
-      "kursziel": 425.0,
-      "kurszielVorher": 485.0
-     },
-     {
-      "datum": "2026-10-15",
-      "haus": "Mizuho",
-      "aktion": "main",
-      "von": "Neutral",
-      "zu": "Neutral",
-      "kursziel": 430.0,
-      "kurszielVorher": 445.0
-     },
-     {
-      "datum": "2026-09-25",
-      "haus": "Wells Fargo",
-      "aktion": "init",
-      "von": null,
-      "zu": "Equal-Weight",
-      "kursziel": 426.0,
-      "kurszielVorher": null
-     },
-     {
-      "datum": "2026-09-02",
-      "haus": "Morgan Stanley",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 545.0,
-      "kurszielVorher": 525.0
-     },
-     {
-      "datum": "2026-08-21",
-      "haus": "DA Davidson",
-      "aktion": "main",
-      "von": "Neutral",
-      "zu": "Neutral",
-      "kursziel": 490.0,
-      "kurszielVorher": 500.0
-     },
-     {
-      "datum": "2026-08-14",
-      "haus": "Bernstein",
-      "aktion": "main",
-      "von": "Market Perform",
-      "zu": "Market Perform",
-      "kursziel": 514.0,
-      "kurszielVorher": 501.0
-     }
-    ],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 27.0,
-     "qualitaet": 81.0,
-     "wachstum": 18.0,
-     "bilanz": 39.0,
-     "momentum": 41.0,
-     "analysten": 29.0
-    },
-    "total": 39,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "kategorie": "rising",
-   "rang": 10,
-   "reinheit": "stark",
-   "fazit": {
-    "signal": "Vorsicht",
-    "score": 39,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 24.1 vs. Median 17.4). Analysten-Konsens laut Yahoo: «Kaufen» (25 Meinungen, Kursziel-Mittel +10.7 % zum Kurs vom 07.12.2026).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "3 Automation Stocks Investors Are Watching As Skilled Labor Shortages Deepen",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/3-automation-stocks-investors-watching-021017150.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Rockwell Automation (ROK) Stock Looks Fully Priced On Cash Flow",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rockwell-automation-rok-stock-looks-191700235.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Rockwell Automation (ROK) Expands AI Partnership, Is It Still Above Fair Value?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rockwell-automation-rok-expands-ai-111343534.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Rockwell Automation (ROK) Unveils Fully Offline AI For Factories With A New Partnership",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/technology/ai/articles/rockwell-automation-rok-unveils-fully-081535112.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Will Plex Client Win Change Rockwell Automation (ROK) Narrative",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/plex-client-win-change-rockwell-031537910.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Hubbell Incorporated Appoints Greg Gumbs President and Chief Operating Officer",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/technology/articles/hubbell-incorporated-appoints-greg-gumbs-220000401.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Rockwell Automation Demonstrates Secure, Fully Offline Agentic AI for Industrial Automation with NVIDIA",
-      "quelle": "PR Newswire",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/technology/ai/articles/rockwell-automation-demonstrates-secure-fully-205100927.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Rockwell Automation: 3 Key Takeaways for Long-Term Investors",
-      "quelle": "Motley Fool",
-      "datum": "2026-11-29",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rockwell-automation-3-key-takeaways-222533845.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     }
-    ],
-    "x": [
-     {
-      "id": "2129700663642689663",
-      "datum": "2026-12-06",
-      "autor": "SaudiMarketPro",
-      "verifiziert": false,
-      "follower": 2757,
-      "likes": 0,
-      "text": "📊 Interested in the growing demand for industrial automation?\n👉 https://t.co/Lk4QRk1S70\nDiscover companies and market trends worth researching.\n\n$ROK $CGNX $ZBRA $TER $KEYS #Investing https://t.co/6n6sby3xC5",
-      "url": "https://x.com/SaudiMarketPro/status/2129700663642689663",
-      "src": "X"
-     }
-    ],
-    "insider": [
-     {
-      "typ": "insider",
-      "datum": "2026-11-30",
-      "person": "Perducat Cyril",
-      "rolle": "Chief Technology Officer",
-      "text": "Sale at price 399.08 - 402.68 per share.",
-      "art": "verkauf",
-      "aktien": 2980,
-      "wert": 1194522,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-09",
-      "person": "Moret Blake D",
-      "rolle": "Chief Executive Officer",
-      "text": "Purchase at price 385.59 - 387.44 per share.",
-      "art": "kauf",
-      "aktien": 4000,
-      "wert": 1545450,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-09-08",
-      "person": "Woods Isaac",
-      "rolle": "Officer and Treasurer",
-      "text": "Sale at price 432.11 - 432.83 per share.",
-      "art": "verkauf",
-      "aktien": 154,
-      "wert": 66624,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-09-02",
-      "person": "Bulho Matheus De A G Viera",
-      "rolle": "Officer",
-      "text": "Sale at price 420.14 - 426.96 per share.",
-      "art": "verkauf",
-      "aktien": 867,
-      "wert": 367446,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-08-27",
-      "person": "Watson Patricia A",
-      "rolle": "Director",
-      "text": "Sale at price 431.43 per share.",
-      "art": "verkauf",
-      "aktien": 1100,
-      "wert": 474569,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-08-20",
-      "person": "Rothe Christian E.",
-      "rolle": "Chief Financial Officer",
-      "text": "Sale at price 434.30 per share.",
-      "art": "verkauf",
-      "aktien": 590,
-      "wert": 256237,
-      "src": "Y_IN"
-     }
-    ],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "JPMORGAN CHASE & CO",
-      "anteil": 2.84,
-      "veraenderung": 6.8,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "UBS Group AG",
-      "anteil": 1.75,
-      "veraenderung": -11.9,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Goldman Sachs Group Inc",
-      "anteil": 1.67,
-      "veraenderung": -5.2,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": {
-     "periode": "6m",
-     "kaeufe": 7,
-     "verkaeufe": 6,
-     "nettoAktien": 4884,
-     "src": "Y_IN",
-     "datum": "2026-12-07"
-    },
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "PRIM",
    "name": "Primoris Services Corporation",
    "kurzname": "Primoris Services Corporation",
@@ -5683,21 +5498,21 @@
    "website": "https://www.prim.com",
    "beschreibungEn": "Primoris Services Corporation provides infrastructure services primarily in the United States and Canada. The company operates in two segments: Utilities and Energy. The Utilities segment offers installation and maintenance of new and existing natural gas and electric utility distribution and transmission systems, and communications systems. The Energy segment provides engineering, procurement, construction, and main…",
    "ch": false,
-   "boersenwertChfMrd": 2.86,
-   "boersenwert": 3353957632,
+   "boersenwertChfMrd": 2.85,
+   "boersenwert": 3342401536,
    "kurs": {
-    "preis": 63.85,
+    "preis": 63.63,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -2.4,
-    "r1j": -52.5,
-    "r5j": 161.1,
+    "r1m": -2.7,
+    "r1j": -52.7,
+    "r5j": 160.2,
     "hoch52": 205.5,
     "tief52": 51.7,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 36.1,
+    "kgv": 35.9,
     "kgvForward": 12.0,
     "umsatzWachstum": -10.4,
     "umsatzCagr3j": 19.7,
@@ -5713,7 +5528,7 @@
     "divRendite": 0.48,
     "beta": 1.48,
     "evEbitda": 15.8,
-    "kgvBuch": 2.2,
+    "kgvBuch": 2.1,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -5733,8 +5548,8 @@
     "kurszielMittel": 97.53,
     "kurszielHoch": 125.0,
     "kurszielTief": 64.0,
-    "potenzial": 52.8,
-    "potenzialBasisKurs": 63.85,
+    "potenzial": 53.3,
+    "potenzialBasisKurs": 63.63,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5822,7 +5637,7 @@
      "wachstum": 4.0,
      "bilanz": 12.0,
      "momentum": 5.0,
-     "analysten": 79.0
+     "analysten": 78.0
     },
     "total": 42,
     "src": "CALC",
@@ -5835,7 +5650,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 42,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.0 vs. Median 17.4). Schwächen: Umsatz rückläufig (-10.4 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.6); starker Kursrückgang (-52.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +52.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.0 vs. Median 17.4). Schwächen: Umsatz rückläufig (-10.4 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.6); starker Kursrückgang (-52.7 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +53.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6043,22 +5858,22 @@
    "website": "https://www.mastec.com",
    "beschreibungEn": "MasTec, Inc., an infrastructure engineering and construction company, provides engineering, building, installation, maintenance, and upgrade services for communications, energy, utility, and other infrastructure primarily in the United States and Canada. It operates through five segments: Communications, Clean Energy and Infrastructure, Power Delivery, Pipeline Infrastructure, and Other. The company builds infrastruc…",
    "ch": false,
-   "boersenwertChfMrd": 11.69,
-   "boersenwert": 13708053504,
+   "boersenwertChfMrd": 11.65,
+   "boersenwert": 13660272640,
    "kurs": {
-    "preis": 170.7,
+    "preis": 170.105,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -2.0,
-    "r1j": -22.6,
-    "r5j": 85.6,
+    "r1m": -2.3,
+    "r1j": -22.9,
+    "r5j": 85.0,
     "hoch52": 441.43,
     "tief52": 142.37,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 27.8,
-    "kgvForward": 14.0,
+    "kgv": 27.7,
+    "kgvForward": 13.9,
     "umsatzWachstum": 29.9,
     "umsatzCagr3j": 13.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6093,8 +5908,8 @@
     "kurszielMittel": 298.86,
     "kurszielHoch": 500.0,
     "kurszielTief": 220.0,
-    "potenzial": 75.1,
-    "potenzialBasisKurs": 170.7,
+    "potenzial": 75.7,
+    "potenzialBasisKurs": 170.105,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6194,7 +6009,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: Umsatz wächst stark (+29.9 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.1). Analysten-Konsens laut Yahoo: «kein Konsens» (22 Meinungen, Kursziel-Mittel +75.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.9 vs. Median 17.4); Umsatz wächst stark (+29.9 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.1). Analysten-Konsens laut Yahoo: «kein Konsens» (22 Meinungen, Kursziel-Mittel +75.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6202,82 +6017,52 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "3 AI Infrastructure Stocks To Watch With Up To 43% Earnings Growth",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-watch-130850258.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "MasTec Aktie: Kurs, Prognose & Kursziel",
+      "quelle": "Goldesel",
+      "datum": "2026-11-20",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE0yNVVNVU9LNkp6U1dsX0FhSjMwcUhfYXBxZWRuNlRIS0FUZTRRUU8yWk4zVHdPZXBMTjE0YjlPRkRSanJ1WlNIUEU0V2s?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "3 US Industrial Stocks Built for the AI Infrastructure Shift",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/technology/ai/articles/3-us-industrial-stocks-built-043502532.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "Morgan Stanley nimmt MasTec mit „Equal-Weight“ in die Bewertung auf und legt das Kursziel auf $220 fest",
+      "quelle": "TradingView",
+      "datum": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kRS1KSF9DNnBldndEcERMSmI1SHEwdnJhOTVueFk1TTMtLTlSbHhmeVhfSmh4c0RKbHdKb25SZjRHOWMzcmJtS2JqZVRVZVk5eU5DUTExYmJ4Uy0xRUR5SVhBVmttN0xzazJkSw?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "EMCOR Stock Trades at a Premium to Industry: Should You Buy or Wait?",
-      "quelle": "Zacks",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/emcor-stock-trades-premium-industry-151200873.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "MasTec-Aktie: Morgan Stanley startet neutral – Kursziel 220 Dollar",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNN3NsamlNTWYwME9BV2piLVpzbEpqQWZEaVlsYzRyOXBiU01CV2xRTG5pcFJDSERTRHQwR1VhbkpRZlZpcDM5ZVJYNVFnbzhhczlSNU1LbUcxaWEwS3poVElXVGpsRkQ2Zm5Nd0ZGbVRxWXI4TldyZkZ0RXRTN09ac21ZT2JZMmVST3lUalVjU2RZbG9iblh1U1dn?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Sterling Stock Rebounds 16% After Months of Weakness: What's Next?",
-      "quelle": "Zacks",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/sterling-stock-rebounds-16-months-150200757.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "MasTec im Fokus: Können Rechenzentren die Schwäche im Pipeline-Geschäft ausgleichen?",
+      "quelle": "Investing.com Deutsch",
+      "datum": "2026-10-29",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPN1JtUXBlNGRtUjYtQUFMbUU5ckVXUHNrYVpTV2R0SDVsWmxab3Zka3BMajVwcEg5ZWtJRVFONG9tVUkwdmdCUkpGbGpiUVd6V2RLRG10M2F4OVdfOUxNWmg2SlRvTUJPQ3FaZmRfSHhOeHVBYUJDWU94a2NhbHpUVTNQaDZheFNXdTVlZ3lZZUJrVW44WS1rRDhxaWNyenE5d3o5N29FY1d6QUJZVzNpRzZzc01DNUJ6Vmc1R2R4d25rUUpGYWt4YkhVaWp5QQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Can Dycom's Long-Haul and Data Center Work Offset Slower Fiber Builds?",
-      "quelle": "Zacks",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dycoms-long-haul-data-center-143000847.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Will Acquisitions Strengthen Quanta's Integrated Model Through 2027?",
-      "quelle": "Zacks",
-      "datum": "2026-12-02",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/acquisitions-strengthen-quantas-integrated-model-150700602.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Bipartisan Energy Bill Has Many Winners",
-      "quelle": "The Wall Street Journal",
-      "datum": "2026-12-02",
-      "url": "https://finance.yahoo.com/m/62a48a3d-5d68-3ddb-9d78-e5c0d606715e/bipartisan-energy-bill-has.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "MasTec Prices $1.5 Billion Senior Notes Offering",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-01",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mastec-prices-1-5-billion-091128299.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "MasTec: Volle Auftragsbücher, fallende Kurse",
+      "quelle": "LYNX Online Broker",
+      "datum": "2026-10-28",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRWJtVV8tckNIRG1MYkUxMzcwanZxVDJWSGI3emFuSWxuWVJ6azByUHlWRnAtOTZPMkxQc1FWdnhQMWZMNnZFRDBJVXRWei01azVwb2FnZ01OUEltd3hTTVg4S3JrRW5iSWxEd2gwRzBHMmZyMHBobXNDMmJEVjlBb3JlczhXRFVk?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
@@ -6379,7 +6164,7 @@
    "website": "https://www.kajima.co.jp",
    "beschreibungEn": "Kajima Corporation engages in civil engineering, building construction, real estate development, architectural and civil engineering design, engineering and other businesses. The company is involved in the construction of power stations, railways, roads, airports, and seaports, as well as water purification and wastewater treatment plants, steel works, and chemical production facilities; and research and development …",
    "ch": false,
-   "boersenwertChfMrd": 11.51,
+   "boersenwertChfMrd": 11.52,
    "boersenwert": 2166021292032,
    "kurs": {
     "preis": 4701.0,
@@ -6440,12 +6225,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 55.0,
+     "bewertung": 54.0,
      "qualitaet": 28.0,
      "wachstum": 8.0,
      "bilanz": 33.0,
-     "momentum": 21.0,
-     "analysten": 77.0
+     "momentum": 22.0,
+     "analysten": 76.0
     },
     "total": 41,
     "src": "CALC",
@@ -6505,19 +6290,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129592701406339204",
-      "datum": "2026-12-06",
-      "autor": "TradeIdeasFlow",
-      "verifiziert": false,
-      "follower": 667,
-      "likes": 2,
-      "text": "Opened this expecting one more cheap Japanese small cap, stayed for the government land price data.\n\n$5921.T pitched by @RogersDeepValue\n\nKawagishi Bridge Works makes and puts up the steel frames of Japan's big new buildings, office towers beside Tokyo Station, a terminal complex at Fukuoka Airport. Founded in Osaka in 1906, listed in Tokyo since 1962.\n\nA contractor like Kajima or Shimizu wins a t…",
-      "url": "https://x.com/TradeIdeasFlow/status/2129592701406339204",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -6536,21 +6309,21 @@
    "website": "https://www.wsp.com",
    "beschreibungEn": "WSP Global Inc. operates as a professional services consulting firm in the United States, Canada, the United Kingdom, Sweden, Australia, and internationally. The company advises, plans, designs, and manages projects for rail, transit, aviation, highways, bridges, tunnels, water, maritime, and urban infrastructure for public and private clients, construction contractors, and other partners. It also provides engineerin…",
    "ch": false,
-   "boersenwertChfMrd": 16.28,
-   "boersenwert": 27209670656,
+   "boersenwertChfMrd": 16.31,
+   "boersenwert": 27259553792,
    "kurs": {
-    "preis": 201.82,
+    "preis": 202.19,
     "waehrung": "CAD",
     "datum": "2026-12-07",
-    "r1m": 11.2,
-    "r1j": -16.4,
-    "r5j": 12.9,
+    "r1m": 11.4,
+    "r1j": -16.3,
+    "r5j": 13.1,
     "hoch52": 275.24,
     "tief52": 156.64,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 27.6,
+    "kgv": 27.7,
     "kgvForward": 15.6,
     "umsatzWachstum": 16.6,
     "umsatzCagr3j": 15.3,
@@ -6586,8 +6359,8 @@
     "kurszielMittel": 274.0,
     "kurszielHoch": 325.0,
     "kurszielTief": 216.0,
-    "potenzial": 35.8,
-    "potenzialBasisKurs": 201.82,
+    "potenzial": 35.5,
+    "potenzialBasisKurs": 202.19,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CAD",
@@ -6601,9 +6374,9 @@
      "qualitaet": 29.0,
      "wachstum": 63.0,
      "bilanz": 18.0,
-     "momentum": 23.0
+     "momentum": 24.0
     },
-    "total": 44,
+    "total": 45,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -6613,8 +6386,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 44,
-    "text": "Stärken: Umsatz wächst stark (+16.6 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.1). Analysten-Konsens laut Yahoo: «kein Konsens» (14 Meinungen, Kursziel-Mittel +35.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "score": 45,
+    "text": "Stärken: Umsatz wächst stark (+16.6 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.1). Analysten-Konsens laut Yahoo: «kein Konsens» (14 Meinungen, Kursziel-Mittel +35.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6730,14 +6503,14 @@
    "beschreibungEn": "Eagle Materials Inc., through its subsidiaries, manufactures and sells heavy construction products and light building materials in the United States. The company operates in four segments: Cement, Concrete and Aggregates, Gypsum Wallboard, and Recycled Paperboard. It engages in the mining of limestone for the manufacture, production, distribution, and sale of portland cement, including Portland limestone cement; grin…",
    "ch": false,
    "boersenwertChfMrd": 4.81,
-   "boersenwert": 5637430784,
+   "boersenwert": 5641079296,
    "kurs": {
-    "preis": 185.45,
+    "preis": 185.57,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": -0.3,
     "r1j": -15.5,
-    "r5j": 12.6,
+    "r5j": 12.7,
     "hoch52": 245.53,
     "tief52": 160.02,
     "src": "Y_CH"
@@ -6779,8 +6552,8 @@
     "kurszielMittel": 191.9,
     "kurszielHoch": 225.0,
     "kurszielTief": 148.0,
-    "potenzial": 3.5,
-    "potenzialBasisKurs": 185.45,
+    "potenzial": 3.4,
+    "potenzialBasisKurs": 185.57,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6863,7 +6636,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 64.0,
+     "bewertung": 63.0,
      "qualitaet": 69.0,
      "wachstum": 22.0,
      "bilanz": 28.0,
@@ -6881,7 +6654,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 40,
-    "text": "Analysten-Konsens laut Yahoo: «Halten» (10 Meinungen, Kursziel-Mittel +3.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Analysten-Konsens laut Yahoo: «Halten» (10 Meinungen, Kursziel-Mittel +3.4 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7047,6 +6820,309 @@
    }
   },
   {
+   "symbol": "ACM",
+   "name": "AECOM",
+   "kurzname": "AECOM",
+   "anzeigename": "Aecom",
+   "boerse": "NYSE",
+   "land": "United States",
+   "sektor": "Industrials",
+   "branche": "Engineering & Construction",
+   "website": "https://aecom.com",
+   "beschreibungEn": "AECOM, together with its subsidiaries, provides professional infrastructure consulting services for governments, businesses, and organizations internationally. The company operates in three segments: Americas, International, and AECOM Capital. The company offers advisory, planning, consulting, architectural and engineering design, construction and program management services, and investment and development services t…",
+   "ch": false,
+   "boersenwertChfMrd": 9.48,
+   "boersenwert": 11112442880,
+   "kurs": {
+    "preis": 86.27,
+    "waehrung": "USD",
+    "datum": "2026-12-07",
+    "r1m": 29.3,
+    "r1j": -15.0,
+    "r5j": 18.1,
+    "hoch52": 109.0,
+    "tief52": 56.39,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 30.4,
+    "kgvForward": 12.2,
+    "umsatzWachstum": -7.1,
+    "umsatzCagr3j": 1.6,
+    "umsatzCagrPeriode": "GJ 2023–2026",
+    "gewinnWachstum": 8.3,
+    "bruttomarge": 5.8,
+    "opMarge": 4.9,
+    "nettomarge": 1.9,
+    "roe": 15.9,
+    "nettoschuldenEbitda": 2.19,
+    "verschuldungsgrad": 134.0,
+    "fcfRendite": 4.5,
+    "divRendite": 1.58,
+    "beta": 0.79,
+    "evEbitda": 14.0,
+    "kgvBuch": 4.8,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "USD",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "buy",
+    "mittel": 1.54,
+    "anzahl": 12,
+    "verteilung": {
+     "strongBuy": 3,
+     "buy": 8,
+     "hold": 2,
+     "sell": 0,
+     "strongSell": 0
+    },
+    "kurszielMittel": 96.79,
+    "kurszielHoch": 110.0,
+    "kurszielTief": 87.0,
+    "potenzial": 12.2,
+    "potenzialBasisKurs": 86.27,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "USD",
+    "aenderungen": [
+     {
+      "datum": "2026-10-23",
+      "haus": "Citigroup",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 79.0,
+      "kurszielVorher": 84.0
+     },
+     {
+      "datum": "2026-10-15",
+      "haus": "RBC Capital",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 89.0,
+      "kurszielVorher": 90.0
+     },
+     {
+      "datum": "2026-10-15",
+      "haus": "Keybanc",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 78.0,
+      "kurszielVorher": 79.0
+     },
+     {
+      "datum": "2026-10-08",
+      "haus": "UBS",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 103.0,
+      "kurszielVorher": 106.0
+     },
+     {
+      "datum": "2026-10-05",
+      "haus": "Truist Securities",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 75.0,
+      "kurszielVorher": 85.0
+     },
+     {
+      "datum": "2026-08-25",
+      "haus": "Argus Research",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 75.0,
+      "kurszielVorher": 85.0
+     },
+     {
+      "datum": "2026-08-14",
+      "haus": "Baird",
+      "aktion": "main",
+      "von": "Neutral",
+      "zu": "Neutral",
+      "kursziel": 65.0,
+      "kurszielVorher": 73.0
+     },
+     {
+      "datum": "2026-08-13",
+      "haus": "RBC Capital",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 90.0,
+      "kurszielVorher": 105.0
+     }
+    ],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 81.0,
+     "qualitaet": 29.0,
+     "wachstum": 7.0,
+     "bilanz": 30.0,
+     "momentum": 25.0,
+     "analysten": 44.0
+    },
+    "total": 41,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "looserGruppe": "schwach",
+   "kategorie": "loosers",
+   "rang": 6,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 41,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.2 vs. Median 17.4). Schwächen: Umsatz rückläufig (-7.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +12.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "AECOM Stock Climbs 30% in Three Months: Time to Buy or Hold?",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/aecom-stock-climbs-30-three-162600412.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "3 Stocks Retail Investors Are Watching As TSMC Expands Its Arizona Chip Buildout",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-05",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-retail-investors-watching-001542364.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Aecom Technology-Aktie: Kursziel gesenkt",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-12-05",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdTBNM0pjVHBSdjhjWFJqRkJ1alJGd2RKLUdqeHFpSS1HZmEyU3VaQ01hVXhqeUt4UURwbjQtemRpMWwzbzFSMkJoSnJjd2N1eUFvWTJqZ054QUc0dEFsODMzb25vU0gzOV9laWg4Wk5ncVpDbWlLYjBxQ2hDdWNyc1lXWXk4M09PYTdrOFVDLUc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Aecom Technology Corp Delawa-Aktie mit neuem 6-Monats-Hoch",
+      "quelle": "boerse.de",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTVZxeXpZNzd3emdHR0NrNUR1UzVVN3dlYlJFSi0zakZCSTkwS3ktMjBXdHRwLVZfQ3NMQjFzQVduUDQ4R1JuUmRqQnpCLWl6d0RxT0ZycUgzeTVrejZSVG5uUzdXaWlWNW5ScGk3bDBaZEpFSDF0U25RMzctQUhic0l2T3VtV1FYaE9uWDFfdTJUUnc5LWluY3hsSFZzMjJJaXhN?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Can Jacobs' 135-Million-Gallon Project Reinforce Its Water Expertise?",
+      "quelle": "Zacks",
+      "datum": "2026-12-02",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jacobs-135-million-gallon-project-152600652.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Can AECOM's Adani Deal Expand Its India Infrastructure Footprint?",
+      "quelle": "Zacks",
+      "datum": "2026-11-24",
+      "url": "https://finance.yahoo.com/energy/articles/aecoms-adani-deal-expand-india-162400357.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Does Waste Management Stock Steady Your Portfolio?",
+      "quelle": "Trefis",
+      "datum": "2026-11-23",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/does-waste-management-stock-steady-131642781.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Aecom Secures Program Management Role Across $15 Billion Adani Projects in India",
+      "quelle": "MT Newswires",
+      "datum": "2026-11-23",
+      "url": "https://finance.yahoo.com/energy/articles/aecom-secures-program-management-role-122634947.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-06-16",
+      "person": "Poloni Lara Maria Lucia",
+      "rolle": "President",
+      "text": "Purchase at price 70.63 per share.",
+      "art": "kauf",
+      "aktien": 4224,
+      "wert": 298341,
+      "src": "Y_IN"
+     }
+    ],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Barrow, Hanley Mewhinney & Strauss, LLC",
+      "anteil": 6.06,
+      "veraenderung": 42.0,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "UBS AM, a distinct business unit of UBS ASSET MANAGEMENT AMERICAS LLC",
+      "anteil": 3.41,
+      "veraenderung": 23.3,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Invesco Ltd.",
+      "anteil": 2.76,
+      "veraenderung": 11.3,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "AQR Capital Management, LLC",
+      "anteil": 2.06,
+      "veraenderung": 48.0,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "DY",
    "name": "Dycom Industries, Inc.",
    "kurzname": "Dycom Industries, Inc.",
@@ -7059,14 +7135,14 @@
    "beschreibungEn": "Dycom Industries, Inc. provides specialty contracting services to the digital infrastructure, telecommunications infrastructure, and utility industries in the United States. It operates through Communications and Building Systems segments. The company offers engineering services to telecommunications providers, including the planning and design of aerial, underground, and buried fiber optic, copper, and coaxial cable…",
    "ch": false,
    "boersenwertChfMrd": 4.56,
-   "boersenwert": 5344577024,
+   "boersenwert": 5350541312,
    "kurs": {
-    "preis": 179.22,
+    "preis": 179.42,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -13.6,
+    "r1m": -13.5,
     "r1j": -48.6,
-    "r5j": 90.0,
+    "r5j": 90.2,
     "hoch52": 566.47,
     "tief52": 164.06,
     "src": "Y_CH"
@@ -7108,8 +7184,8 @@
     "kurszielMittel": 291.64,
     "kurszielHoch": 400.0,
     "kurszielTief": 180.0,
-    "potenzial": 62.7,
-    "potenzialBasisKurs": 179.22,
+    "potenzial": 62.5,
+    "potenzialBasisKurs": 179.42,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7205,12 +7281,12 @@
    },
    "looserGruppe": "erholung",
    "kategorie": "loosers",
-   "rang": 6,
+   "rang": 7,
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
     "score": 63,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.7 vs. Median 17.4); Umsatz wächst stark (+41.6 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-48.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (11 Meinungen, Kursziel-Mittel +62.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.7 vs. Median 17.4); Umsatz wächst stark (+41.6 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-48.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (11 Meinungen, Kursziel-Mittel +62.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7359,21 +7435,21 @@
    "website": "https://www.constructionpartners.net",
    "beschreibungEn": "Construction Partners, Inc., a civil infrastructure company, provides construction and maintenance of roadways in the United States. The company offers various products and services to public and private infrastructure projects, including highways, roads, bridges, airports, and commercial and residential developments. It also manufactures and distributes hot-mix asphalt for internal use, as well as sales to third par…",
    "ch": false,
-   "boersenwertChfMrd": 3.56,
-   "boersenwert": 4176445440,
+   "boersenwertChfMrd": 3.57,
+   "boersenwert": 4181328128,
    "kurs": {
-    "preis": 72.705,
+    "preis": 72.79,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -5.8,
+    "r1m": -5.7,
     "r1j": -30.2,
-    "r5j": 121.5,
+    "r5j": 121.8,
     "hoch52": 151.0,
     "tief52": 66.98,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 28.7,
+    "kgv": 28.8,
     "kgvForward": 19.5,
     "umsatzWachstum": 21.8,
     "umsatzCagr3j": 29.3,
@@ -7409,8 +7485,8 @@
     "kurszielMittel": 103.71,
     "kurszielHoch": 120.0,
     "kurszielTief": 80.0,
-    "potenzial": 42.7,
-    "potenzialBasisKurs": 72.705,
+    "potenzial": 42.5,
+    "potenzialBasisKurs": 72.79,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7461,21 +7537,21 @@
      "qualitaet": 32.0,
      "wachstum": 72.0,
      "bilanz": 11.0,
-     "momentum": 12.0,
+     "momentum": 13.0,
      "analysten": 76.0
     },
-    "total": 45,
+    "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "looserGruppe": "erholung",
    "kategorie": "loosers",
-   "rang": 7,
+   "rang": 8,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 45,
-    "text": "Stärken: Umsatz wächst stark (+21.8 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.8); starker Kursrückgang (-30.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (7 Meinungen, Kursziel-Mittel +42.7 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "score": 46,
+    "text": "Stärken: Umsatz wächst stark (+21.8 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.8); starker Kursrückgang (-30.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (7 Meinungen, Kursziel-Mittel +42.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7647,312 +7723,6 @@
    }
   },
   {
-   "symbol": "CRH",
-   "name": "CRH plc",
-   "kurzname": "CRH plc",
-   "anzeigename": "CRH",
-   "boerse": "NYSE",
-   "land": "Ireland",
-   "sektor": "Basic Materials",
-   "branche": "Building Materials",
-   "website": "https://www.crh.com",
-   "beschreibungEn": "CRH plc, together with its subsidiaries, provides building materials solutions in Ireland, the United States, the United Kingdom, rest of Europe, and internationally. It operates through three segments: Americas Materials Solutions, Americas Building Solutions, and International Solutions. The company offers building materials for the construction and maintenance of public infrastructure, and commercial and residenti…",
-   "ch": false,
-   "boersenwertChfMrd": 53.47,
-   "boersenwert": 62724603904,
-   "kurs": {
-    "preis": 94.29,
-    "waehrung": "USD",
-    "datum": "2026-12-07",
-    "r1m": -0.5,
-    "r1j": -25.5,
-    "r5j": 87.0,
-    "hoch52": 131.55,
-    "tief52": 78.62,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 17.6,
-    "kgvForward": 15.9,
-    "umsatzWachstum": 3.0,
-    "umsatzCagr3j": 4.6,
-    "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": -15.8,
-    "bruttomarge": 36.2,
-    "opMarge": 14.1,
-    "nettomarge": 9.2,
-    "roe": 13.9,
-    "nettoschuldenEbitda": 2.12,
-    "verschuldungsgrad": 82.0,
-    "fcfRendite": 3.6,
-    "divRendite": 1.62,
-    "beta": 1.19,
-    "evEbitda": 10.5,
-    "kgvBuch": 2.5,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "USD",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "strong_buy",
-    "mittel": 1.35,
-    "anzahl": 24,
-    "verteilung": {
-     "strongBuy": 6,
-     "buy": 16,
-     "hold": 1,
-     "sell": 0,
-     "strongSell": 0
-    },
-    "kurszielMittel": 120.79,
-    "kurszielHoch": 160.0,
-    "kurszielTief": 95.0,
-    "potenzial": 28.1,
-    "potenzialBasisKurs": 94.29,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "USD",
-    "aenderungen": [
-     {
-      "datum": "2026-11-06",
-      "haus": "Wells Fargo",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 107.0,
-      "kurszielVorher": 100.0
-     },
-     {
-      "datum": "2026-11-04",
-      "haus": "Morgan Stanley",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 129.0,
-      "kurszielVorher": 139.0
-     },
-     {
-      "datum": "2026-11-03",
-      "haus": "Truist Securities",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 120.0,
-      "kurszielVorher": 105.0
-     },
-     {
-      "datum": "2026-11-02",
-      "haus": "Stephens & Co.",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 110.0,
-      "kurszielVorher": 105.0
-     },
-     {
-      "datum": "2026-11-02",
-      "haus": "Citigroup",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 108.0,
-      "kurszielVorher": 106.0
-     },
-     {
-      "datum": "2026-11-02",
-      "haus": "DA Davidson",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 114.0,
-      "kurszielVorher": 117.0
-     },
-     {
-      "datum": "2026-10-30",
-      "haus": "Wells Fargo",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 100.0,
-      "kurszielVorher": 106.0
-     },
-     {
-      "datum": "2026-10-19",
-      "haus": "Barclays",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 110.0,
-      "kurszielVorher": 131.0
-     }
-    ],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 64.0,
-     "qualitaet": 41.0,
-     "wachstum": 24.0,
-     "bilanz": 30.0,
-     "momentum": 16.0,
-     "analysten": 67.0
-    },
-    "total": 46,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "looserGruppe": "erholung",
-   "kategorie": "loosers",
-   "rang": 8,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Neutral",
-    "score": 46,
-    "text": "Schwächen: starker Kursrückgang (-25.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (24 Meinungen, Kursziel-Mittel +28.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "Owens Corning (OC) Down 1.7% Since Last Earnings Report: Can It Rebound?",
-      "quelle": "Zacks",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/owens-corning-oc-down-1-153016440.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "CRH Jan 2027 92.500 put (CRH270115P00092500) Saisonalitätsdiagramm",
-      "quelle": "Yahoo! Finanzen Deutschland",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5KRFAxUm1Rdmt4enR6cTRyODI5ZVZNdW1lYlB4V3NBcFVjOU5Gd1VEWEVoenIwdkFtR3ZMZVp6bnl6Qkd3TTVKYW1uMXRaSllLTVZObFdBb29zMDlXWmNJaVJMYzNLM0JPZTVvZlBjOVNUd3J4?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Can CRH Strengthen Australian Aggregates Business With Karreman Deal?",
-      "quelle": "Zacks",
-      "datum": "2026-12-01",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/crh-strengthen-australian-aggregates-business-164200032.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Why Does CRH Stock Get Half Vulcan's Multiple?",
-      "quelle": "Trefis",
-      "datum": "2026-12-01",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-does-crh-stock-half-113436516.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "S&P 500-Titel CRH-Aktie: So viel hätte eine Investition in CRH von vor 5 Jahren abgeworfen",
-      "quelle": "Finanzen.net",
-      "datum": "2026-12-01",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPMzJsUlBQLUszSzN6bmVsdnMyZUZJdzJXdENCcmVrQXF2RlhudG9vU3VIbnpWc2Y1ZXlVVzRlLWtmSVdZbWpYYnVBRWd5ZGpvTHd1czEyZURjMkJQSDJ2em1HY1p3UkdUaE9CMDFrbnJwYnd4SkxtT3N0WVdvWGVPNUhGZllzbXE3YzhRSEJrTHlLTVcxRWVlYU1QU3laa1ItdTc1b3BpVGJZTlNPS1d3UWFvVWFGcDM5SWtsUXcweElSME9KbUJRdjkwYVZXRGNQeWlDQVg5a08?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "CRH Agrees to Acquire Karreman Quarries in Australia",
-      "quelle": "MT Newswires",
-      "datum": "2026-11-30",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/crh-agrees-acquire-karreman-quarries-135552124.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "CRH to acquire leading aggregates position in Brisbane, Australia",
-      "quelle": "Business Wire",
-      "datum": "2026-11-30",
-      "url": "https://finance.yahoo.com/real-estate/articles/crh-acquire-leading-aggregates-position-130000521.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "CRH Aktie: Brisbane im Visier",
-      "quelle": "Börse Express",
-      "datum": "2026-11-30",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTTJoZWV6TlN6VkpmSDBnT09vZTQyMGJwZVZ6ZDZyRnpiUnNzMDVBSmVOdjBKU0FUa3hvbEVsbVlleEhHTTBuVVc4V3VMWE02OVVObDdycnNSdlBHUDNDUlcyelg4ZXYwREhHbW5jNDl6UW5vdkM2d2NrVHdZdmlWUUNDMXBzczg?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [
-     {
-      "typ": "insider",
-      "datum": "2026-11-06",
-      "person": "Fearon Richard H",
-      "rolle": "Director",
-      "text": "Purchase at price 94.95 per share.",
-      "art": "kauf",
-      "aktien": 6000,
-      "wert": 569700,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-11-03",
-      "person": "Talbot Siobhan",
-      "rolle": "Director",
-      "text": "Purchase at price 94.63 per share.",
-      "art": "kauf",
-      "aktien": 2000,
-      "wert": 189260,
-      "src": "Y_IN"
-     }
-    ],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "FMR, LLC",
-      "anteil": 4.42,
-      "veraenderung": -22.6,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Franklin Templeton, Inc.",
-      "anteil": 3.1,
-      "veraenderung": 51.8,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Bank Of New York Mellon Corporation",
-      "anteil": 1.85,
-      "veraenderung": 13.2,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": null,
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "1801.T",
    "name": "Taisei Corporation",
    "kurzname": "Taisei Corporation",
@@ -8030,7 +7800,7 @@
      "wachstum": 67.0,
      "bilanz": 44.0,
      "momentum": 23.0,
-     "analysten": 73.0
+     "analysten": 72.0
     },
     "total": 47,
     "src": "CALC",
@@ -8149,7 +7919,7 @@
    "website": "https://www.heidelbergmaterials.de",
    "beschreibungEn": "Heidelberg Materials AG, together with its subsidiaries, produces and distributes cement, aggregates, ready-mixed concrete, and asphalt worldwide. The company provides cement products; natural stone aggregates, including sand and gravel; crushed aggregates comprising stone chippings and crushed stones; and ready-mixed concrete for use in the construction of tunnels or bridges, office buildings, or schools, as well as…",
    "ch": false,
-   "boersenwertChfMrd": 30.67,
+   "boersenwertChfMrd": 30.66,
    "boersenwert": 33085917184,
    "kurs": {
     "preis": 188.2,
@@ -8215,7 +7985,7 @@
      "wachstum": 21.0,
      "bilanz": 33.0,
      "momentum": 25.0,
-     "analysten": 38.0
+     "analysten": 37.0
     },
     "total": 43,
     "src": "CALC",
@@ -8315,19 +8085,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129864646580449651",
-      "datum": "2026-12-07",
-      "autor": "brokertest",
-      "verifiziert": false,
-      "follower": 1729,
-      "likes": 2,
-      "text": "Aktie im Fokus: Heidelberg Materials – Analysten von J.P. Morgan sehen 20% Kurspotential 👉 Mehr dazu auf BROKER-TEST 🎯",
-      "url": "https://x.com/brokertest/status/2129864646580449651",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -8416,11 +8174,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 55.0,
+     "bewertung": 54.0,
      "qualitaet": 22.0,
      "wachstum": 18.0,
      "bilanz": 25.0,
-     "momentum": 42.0,
+     "momentum": 43.0,
      "analysten": 29.0
     },
     "total": 33,
@@ -8481,16 +8239,6 @@
      },
      {
       "typ": "medien",
-      "titel": "Holcim Aktie News: Holcim am Mittag mit negativen Vorzeichen",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT3pmclBzSXE5d3pXdlRBUUdaWEQ2LVE2dk93eUxmcWp1V0FjajNIV0NnaFFSRzhSRXNVcGtTVlIzSWpOcGRPcEx4SjRjcE10eDRYUS1oVVlrbFJySVQ1dHVtS3Jwd1d6R2hoMzBKRHNZQkxwVk1ydGVZa1pudFoySWtuaFk0T3pmLThnSGMwMWRyYXBO?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Cementos Pacasmayo Announces Intention to Voluntarily Delist Its American Depositary Shares From the New York Stock Exchange",
       "quelle": "Business Wire",
       "datum": "2026-12-03",
@@ -8517,6 +8265,16 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/holcim-swx-holn-stock-looks-211803744.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SMI-Papier Holcim-Aktie: So viel Gewinn hätte ein Investment in Holcim von vor 10 Jahren eingefahren",
+      "quelle": "Finanzen.net",
+      "datum": "2026-11-10",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPTUhGWFRTaFZlRlI1cnFOTVUyMDk4ZGpyTHlWQmVReUx3T25CbG1ISFFkNTJTczdNTnZCSkkzUDdVNnJFci1KbGROdU1OUk12NHQzdGxPempsSXdmN01rYURLdGFOa1c3anVPQWFJRk5Zd2JnVEp0RE5LcmlzanNRZlRnN243Z2d0aXFMVExjOFRzdFJVRU9DY2o2SEZwSlpobXQ4ekZuNFZ3Nk9sUFIzWWdCMWVTMWpPYzJUWlJ1b3A3elM3eWNEVk5wZUNnQWZMbXduU2JIdW9Rd3B5cGh6dzR2ZXFNZw?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
@@ -8604,7 +8362,7 @@
      "qualitaet": 40.0,
      "wachstum": 41.0,
      "bilanz": 22.0,
-     "momentum": 71.0,
+     "momentum": 73.0,
      "analysten": 28.0
     },
     "total": 37,
@@ -8704,63 +8462,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129851991472128402",
-      "datum": "2026-12-07",
-      "autor": "stockkscreener",
-      "verifiziert": false,
-      "follower": 11326,
-      "likes": 6,
-      "text": "🚀 15 AEROSPACE & AVIATION STOCKS TO TRACK IN INDIA!\n\n1. Azad Engineering\n2. Hindustan Aeronautics (HAL)\n3. Unimech Aerospace\n4. Bharat Forge\n5. Aequs\n6. Data Patterns\n7. Dynamatic Technologies\n8. Bharat Electronics (BEL)\n9. MTAR Technologies\n10. Sansera Engineering\n11. Paras Defence\n12. Bharat Dynamics (BDL)\n13. Sika Interplant Systems\n14. Astra Microwave Products\n15. Samvardhana Motherson\n\n📌 A pr…",
-      "url": "https://x.com/stockkscreener/status/2129851991472128402",
-      "src": "X"
-     },
-     {
-      "id": "2129482859132178762",
-      "datum": "2026-12-06",
-      "autor": "11th_April__",
-      "verifiziert": false,
-      "follower": 6605,
-      "likes": 70,
-      "text": "Sika mp3 dede ooo\nYou di3 go and put your 20-30k on same stock next year\nYou go cry pass new born baby 😂😂 https://t.co/IV06z4P7Yj",
-      "url": "https://x.com/11th_April__/status/2129482859132178762",
-      "src": "X"
-     },
-     {
-      "id": "2129565821412467155",
-      "datum": "2026-12-06",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 22,
-      "text": "15 AEROSPACE & AVIATION R ELATED STOCKS ✈️\n\n1. HAL\n2. Bharat Forge\n3. MTAR Technologies\n4. Azad Engineering\n5. Data Patterns\n6. Paras Defence\n7. Astra Microwave\n8. Dynamatic Technologies\n9. Unimech Aerospace\n10. Aequs\n11. BEL\n12. BDL\n13. Sika Interplant Systems\n14. Sansera Engineering\n15. Samvardhana Motherson\n\nWhich aerospace stock has the strongest growth potential?\n\n#Aerospace #DefenceStocks #S…",
-      "url": "https://x.com/BREAKOUTSWING/status/2129565821412467155",
-      "src": "X"
-     },
-     {
-      "id": "2129095287197384727",
-      "datum": "2026-12-05",
-      "autor": "utvghana",
-      "verifiziert": false,
-      "follower": 1496337,
-      "likes": 1281,
-      "text": "The moment King Paluta shares the stage with KiDi at the Crazy World Concert for a thrilling performance of their hit song “Sika,” sending fans into excitement.\n\n#UTVGhana https://t.co/2Mh3jIVlnW",
-      "url": "https://x.com/utvghana/status/2129095287197384727",
-      "src": "X"
-     },
-     {
-      "id": "2128695438564061442",
-      "datum": "2026-12-04",
-      "autor": "NiftyBhaskar",
-      "verifiziert": false,
-      "follower": 6174,
-      "likes": 30,
-      "text": "🇮🇳 TOP 15 SMALL & MICRO-CAP DEFENCE STOCKS\n\nIndia's defence manufacturing sector is expanding rapidly. Keep these companies on your radar! 🚀\n\n✅ Paras Defence – ₹11,528 Cr\n✅ Unimech Aerospace – ₹9,722 Cr\n✅ Tonbo Imaging – ₹8,641 Cr\n✅ MIDHANI – ₹7,368 Cr\n✅ Cyient DLM – ₹6,955 Cr\n✅ Centum Electronics – ₹6,333 Cr\n✅ Rossell Techsys – ₹6,295 Cr\n✅ ideaForge – ₹4,399 Cr\n✅ Avantel – ₹4,264 Cr\n✅ Jaykay Ente…",
-      "url": "https://x.com/NiftyBhaskar/status/2128695438564061442",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -8826,10 +8528,10 @@
      "sell": 1,
      "strongSell": 1
     },
-    "kurszielMittel": 40.05,
-    "kurszielHoch": 61.12,
-    "kurszielTief": 29.62,
-    "potenzial": 7.9,
+    "kurszielMittel": 40.06,
+    "kurszielHoch": 61.14,
+    "kurszielTief": 29.64,
+    "potenzial": 8.0,
     "potenzialBasisKurs": 37.1,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
@@ -8930,7 +8632,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Analysten-Konsens laut Yahoo: «Halten» (12 Meinungen, Kursziel-Mittel +7.9 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «Halten» (12 Meinungen, Kursziel-Mittel +8.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -9233,7 +8935,7 @@
      "qualitaet": 20.0,
      "wachstum": 7.0,
      "bilanz": 13.0,
-     "momentum": 53.0
+     "momentum": 54.0
     },
     "total": 38,
     "src": "CALC",
@@ -9283,10 +8985,10 @@
      },
      {
       "typ": "medien",
-      "titel": "Implenia Aktie News: Implenia gewinnt am Donnerstagnachmittag an Boden",
+      "titel": "Implenia Aktie News: Implenia zeigt sich am Freitagvormittag fester",
       "quelle": "finanzen.ch",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeGZSOEdIQzROSThLN3h2czNLQmRoWlpIYkY1TUJLZUlSYVY0QXVZV0NfcUQ0NWxLZXVhUmFZRUQ4SXY2OG5sU1JqOWFoMTh5c0VzQ25mdUZQR0U0OEF2SUpsSzdlLS1WR0d4dFdEZHdiYzBHa3BvSVFDa1lBeGFEbGxTU1Noek9XNW9FVi1xRGQ4eUtNQmg0?oc=5",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdzZNZW5XXzRvSS15R1NMSzBya2MzYjEwWXNfSDBRWW1IMFU1b0J6TFNCcWdSUE1ZVGpJWXdQSHByYmRtU0pDWFdSbGlseGlvajN2S0o5cVIwbXE1LVVhanpUWm83UVJDb0dtSVdhbTk1Qmh1ZHphOXgzNFo2YjVpeWp3OU1Obkpac3BUd0hZNWNPLWJPeGVR?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -9312,19 +9014,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129258725533757667",
-      "datum": "2026-12-05",
-      "autor": "l_m_s15",
-      "verifiziert": false,
-      "follower": 4143,
-      "likes": 6,
-      "text": "22 Gespräche und ein Besuch in Raum 106\n\nDrei intensive Tage auf dem Deutschen Eigenkapitalforum in Frankfurt in der vergangenen Woche liegen hinter mir. Insgesamt standen 22 Gruppen- und Einzelgespräche mit Unternehmen aus den unterschiedlichsten Branchen auf meiner Agenda. Von Halbleitern und KI über IT, Bau und Infrastruktur bis hin zu Konsum, Verteidigung und Energieinfrastruktur war ein breit…",
-      "url": "https://x.com/l_m_s15/status/2129258725533757667",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -9438,20 +9128,20 @@
      },
      {
       "typ": "medien",
-      "titel": "AFG Arbonia Forster-Aktie: GJ16-Umsatz leicht tiefer als erwartet - Aktienanalyse",
-      "quelle": "AktienCheck.de",
+      "titel": "Personeller Wechsel in der Konzernleitung der Arbonia",
+      "quelle": "boerse.de",
       "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZGM1VVBUaER0dFVrZHlUcjFpSGdRb0VvLTJsM1dQYlVKUEhhcXVzaE1QdEFWeDZZWmJPdWdvX0dyTUhvOG9fY01XZ0JpQWVsQlRHRm1jb3BMUXNLYzFMczZtMV9CamNxNTIwYl8zdTFjamdCaGxVeFoxb3hfb1ZOSm9vNW8xMVo0Q21SUUxiV0hLMEpIX0VqUGZpYkNueENIcEpmRExDUF95ekNlcEhZTlpBWnMxTG9sZS1SY1RmWDd0OVBK?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMHk3a2tTSmlDcFVBVnE2TFNpMElMSUtqSFo1azN5SDJVREdGRkhBUEpZcFU3ZlgtYnZnRkhwOVpuTEtHenVpUXJmcDNuWlBCZVlKNlZ2dXF0dTdUYkZNTGtDS3lDdnVXdzMyR0ZObUpRYlFXN01BdW4wUVJLanJFSU9UVXdFUUtTN1pQM09ueDI4VF91NEdkYl9tOGI?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "AFG Arbonia Forster-Aktie: Positiver Akquisitionseffekt - Kursziel angehoben! Aktienanalyse",
+      "titel": "AFG Arbonia Forster-Aktie: GJ16-Umsatz leicht tiefer als erwartet - Aktienanalyse",
       "quelle": "AktienCheck.de",
-      "datum": "2026-12-06",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQMm0zdVBnWnEwNkxvUlp6dXBpX2RWazZKN25UcHdWaU45NU10d0JMdDVJWmt3MllGZDZvWjMyaWdaY1JELWRiWHlkYzltVnpFamVVMVFOVzMtWE9ZanA3SzlGVkFPdkNDYzRFbHVxeHd3bnpZUmphUk5sMDI4Nmd3SmlhQTQ2N1B1a3Q4bkVkS2JzSHdrZ3FHR1RnU1lDNVZRYWwwUVJnbDUxUVFhUEFRWW1abGh1a1RtdlBzbk5yLUhPTzBkRUJaaHlXSzlPNmNW?oc=5",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZGM1VVBUaER0dFVrZHlUcjFpSGdRb0VvLTJsM1dQYlVKUEhhcXVzaE1QdEFWeDZZWmJPdWdvX0dyTUhvOG9fY01XZ0JpQWVsQlRHRm1jb3BMUXNLYzFMczZtMV9CamNxNTIwYl8zdTFjamdCaGxVeFoxb3hfb1ZOSm9vNW8xMVo0Q21SUUxiV0hLMEpIX0VqUGZpYkNueENIcEpmRExDUF95ekNlcEhZTlpBWnMxTG9sZS1SY1RmWDd0OVBK?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -9571,7 +9261,7 @@
      "qualitaet": 54.0,
      "wachstum": 35.0,
      "bilanz": 89.0,
-     "momentum": 47.0,
+     "momentum": 48.0,
      "analysten": 11.0
     },
     "total": 37,
@@ -9655,7 +9345,7 @@
       "titel": "Schindler Holding: JP Morgan stuft die Aktie von Übergewicht auf neutral zurück.",
       "quelle": "MarketScreener Schweiz",
       "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQWWcycnFySWFSeFl2cmxFUDJuakZ2SFYtTmN5Q0tHY1VONWhmMnJRZDNVamZTWGQ4bFNfcldpNUxCSmpxM2xzcFhSSF81d3NPbTZsWW1qWEdMVEw0RGR4MHhLaWh1RUc0MDQ4RWtnNEdYRGNGaGlNSVRQTnhIUGczUlMyT042Qk5lSnBjZzNqbTlhZ1NwaFVyYzFMUTczZHU5X3U5X3lFRWVEcTdWUFNhcmstWEl1OXZvRVNDV25Vazlfa0dwZFNCelp2SElrdVIwVDRsbUZaWTAzRm5fckc0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNTWo4OHFpZHRfaG1samlnaEdTWENYYkl3cHRROHNTaUtsOWFiclpaUWl6LWJteDYySkVVTGhva3VxbGxhbkt1ZHcyeGFVN1FKRHhYb2g5Wjd2ejVMMDFuLThYbWp2VWR1U0Rab1JLVFJCNHREWVV3ajlpazFrejd3bThreDA3M2pfNGRWZWQzc3FXUGIzX0drLUQxOV9TbnVKMy1ET2F2WERHdFQ5S1ZmUllVSlpoVV9zNWJXN1YzVVd5ckRBNUI0NWRXaUhsUmZadWc0S0kxQUpIb0lhU0ow?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -9972,7 +9662,7 @@
      "wachstum": 31.0,
      "bilanz": 42.0,
      "momentum": 35.0,
-     "analysten": 7.0
+     "analysten": 8.0
     },
     "total": 33,
     "src": "CALC",
@@ -9992,20 +9682,20 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Geberit AG: Konsensus der Analysten und Kursziel | A0MQWG | CH0030170408",
-      "quelle": "MarketScreener Schweiz",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTTNOc1F1U1NtNHFpdm9mV29HZVRVWEstcFByNzZscVQyMDJaOWhpZ2pxUXUtRGVnbW5QNl9SNkVUYnIyRHRUQ1VxMjVrN0pjNzZQRzVVWGdKQkNUYXBJRWd2clFTVFktVjBJYjIxc1VzRXJhNGMxUjZQLWk4cUJEQW1rZDFPMTZH?oc=5",
+      "titel": "Geberit Aktie News: Anleger schicken Geberit am Mittwochnachmittag ins Plus",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTTBIbkplSjJiN0k5SE9sNVA1cGNwWGZ0eU9BbHpYYkNwT0U4emhweGwwNnFCaDhFSTdBNmhwQVUzUkE4azFrcUVISjNMeUZaQzZzaXhieng5QXVfbWUtOEplejM2MEJPb3BtdHRhQzRmYkxUYXViT0NHV0k4TlBLTGFtcE10bk1FMkswb3JPczBkMmJ1YWc?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Geberit Aktie News: Anleger schicken Geberit am Mittwochnachmittag ins Plus",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTTBIbkplSjJiN0k5SE9sNVA1cGNwWGZ0eU9BbHpYYkNwT0U4emhweGwwNnFCaDhFSTdBNmhwQVUzUkE4azFrcUVISjNMeUZaQzZzaXhieng5QXVfbWUtOEplejM2MEJPb3BtdHRhQzRmYkxUYXViT0NHV0k4TlBLTGFtcE10bk1FMkswb3JPczBkMmJ1YWc?oc=5",
+      "titel": "SMI-Papier Geberit-Aktie: So viel hätte eine Investition in Geberit von vor 3 Jahren abgeworfen",
+      "quelle": "Finanzen.net",
+      "datum": "2026-12-01",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVTBVMExoTzkxb2RVS1pZUV83SG1paW40U1hKQUY4SWxYRU1FbXdNa19kWkY0VDNFOTNVSWJtNFAtaUR1eWZvSUVXeUZDbFR0QXlZVk94cFR5T3RIbTVFaEtjeGVFeDBFZ0JPc1J4LXJwd2ZQZm8zY3ZOVzcwQjl2TmM1ME1UYzYtNE90dklDRTVfallNV052NDladXRXbnlLRnNNNU1VNmFldDRXR05MTmJrLVl5NWNtWWhKaklWdEl1UjJibThuSnRCTjY5SjA0UlNHXzZoMG9xNUkwaUR3?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -10099,22 +9789,22 @@
    "website": "https://www.sfs.com/ch/en",
    "beschreibungEn": "SFS Group AG supplies precision components and assemblies, mechanical fastening systems, tools, and procurement solutions in Switzerland and internationally. It operates in three segments: Engineered Components, Fastening Systems, and Distribution & Logistics. The company offers airbag restraint systems; automation; brake systems; building technology; clip nuts; communication technology; components, assemblies, and c…",
    "ch": true,
-   "boersenwertChfMrd": 5.78,
-   "boersenwert": 5784666112,
+   "boersenwertChfMrd": 5.76,
+   "boersenwert": 5761340928,
    "kurs": {
-    "preis": 148.8,
+    "preis": 148.2,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 4.5,
-    "r1j": 40.1,
-    "r5j": 24.6,
+    "datum": "2026-12-07",
+    "r1m": 5.6,
+    "r1j": 40.3,
+    "r5j": 24.1,
     "hoch52": 149.4,
     "tief52": 104.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 22.6,
-    "kgvForward": 19.2,
+    "kgv": 22.5,
+    "kgvForward": 19.1,
     "umsatzWachstum": 1.1,
     "umsatzCagr3j": 3.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -10149,8 +9839,8 @@
     "kurszielMittel": 146.67,
     "kurszielHoch": 152.0,
     "kurszielTief": 140.0,
-    "potenzial": -1.4,
-    "potenzialBasisKurs": 148.8,
+    "potenzial": -1.0,
+    "potenzialBasisKurs": 148.2,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -10160,13 +9850,13 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 46.0,
+     "bewertung": 45.0,
      "qualitaet": 43.0,
      "wachstum": 19.0,
      "bilanz": 58.0,
      "momentum": 87.0
     },
-    "total": 47,
+    "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -10175,13 +9865,74 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
-    "score": 47,
-    "text": "Stärken: starkes Momentum (+40.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel -1.4 % zum Kurs vom 07.12.2026).",
+    "score": 46,
+    "text": "Stärken: starkes Momentum (+40.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel -1.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
-    "medien": [],
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "SFS Aktie News: SFS verteidigt am Montagvormittag Vortagesniveau",
+      "quelle": "Finanzen.ch",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU3A4T2tCb2Z4bmFLeWFpMHozcnp2dXdocExiNnhFY295MDBtTWhqNWY1ZzlnZVlld3RBMjhVQlBqcnljMTZjeGNTN3pZaXloZVB0MXlfckdxMDNIdkJOa2VLZnJXRmhLQnBLMnY0Rk5IZnNZMDhwYnMtdmZTOHA3bVhEYndZSktXT1NJVEpVTlI?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Aktie News: SFS am Vormittag schwächer",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdlNGXzIzZFc5RlgxeFVlV0I2TkZVbUx2OUM5NGluMk91ZnZPQ29FamVRal9BaTBtc2V4aDk3dElpNWRXQWlUV2hhVzQwU2dxbFhLODZXaWhOQjQtMEJUbVo2TnFPRDA5aVNVOVFxS0tsWHpKQnM1eGFmZVZFcHFRUnU5NjBqX3BxRDJVVWtDSVQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Aktie News: SFS am Donnerstagvormittag im Plus",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY1YxbEE5REt5OFpEc2pWRnhmc3o5NzY0eTVIUllEeFROTi1Qa2RYNEpwMkxIWjhxaUZqOFNHTE1LT3QtNkpWdmNHaGh0TTlic2R4NVZMQmtsVE8wMEdBN1NtdjRKM0xSU3RrZmhzeEoxbUtfV2ZLSzZjZXFKMGkzdG1Wc2pPekg5d3JHUGxZdHc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Group-Aktie über 38-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-11-21",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQU1hINmZLOXhPQ1Eya0hGTWdsdy1LRDZZT2JyNWRMTmhZYUd2YUhYd29YV2pLeHN4ckFUU0xxRUxpYlNwZEhtQ01abDAxUFZZS0g1LVN3Yk1ZclZ4Rmo5MDloUW11X0pja3lWdmNUUDk0OVhER1dpLW9ZV1BGZXZRNFVyM1E?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Group-Aktie unter 38-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-11-20",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPV0pqUFV5SXpVd1c1bVJUZnpNMkJrVkJaczdaUHl6ZXpySThSZVV4WHc4UElfUmRaRXVfcS1vWFFwdkJSbjlaNVdBbWd2UTNYUmxEM1g3VUxlVkhqWTlFUy1hclVFWjVoWnZnVnoyM1BaZy1XbFJrelI4VWlfTms2YXlLeGs?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS sucht Wachstum jenseits von Europa",
+      "quelle": "Finanz und Wirtschaft",
+      "datum": "2026-10-28",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5KeENPdWpKWjFIYnFJcjdmY3pjUGxFakYwUGdCaUQ0SG5ONnBhQndqLUgtSGdXN0MwVm5ic1pXdm1WWERTYmlpbGVPX1NkZG84UnZsbllmUDV1M0RGbWM5T3NYWHdSc09ISEQ3VW9KUEQxSWZIbVRzR213?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     }
+    ],
     "x": [],
     "insider": [],
     "grossanleger": [],
@@ -10201,21 +9952,21 @@
    "website": "https://www.bucherindustries.com",
    "beschreibungEn": "Bucher Industries AG manufactures and sells machinery, systems, and hydraulic components for harvesting, producing and packaging food products, and keeping roads and public spaces clean and safe in Asia, the United States, Europe, and internationally. The company operates through five divisions: Kuhn Group, Bucher Municipal, Bucher Hydraulics, Bucher Emhart Glass, and Bucher Specials. The Kuhn Group division manufact…",
    "ch": true,
-   "boersenwertChfMrd": 3.2,
-   "boersenwert": 3199176448,
+   "boersenwertChfMrd": 3.19,
+   "boersenwert": 3194269952,
    "kurs": {
-    "preis": 326.0,
+    "preis": 325.5,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -0.6,
-    "r1j": -9.4,
-    "r5j": -24.8,
+    "datum": "2026-12-07",
+    "r1m": -0.5,
+    "r1j": -10.1,
+    "r5j": -24.9,
     "hoch52": 391.5,
     "tief52": 299.5,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 18.0,
+    "kgv": 17.9,
     "kgvForward": 17.0,
     "umsatzWachstum": -4.3,
     "umsatzCagr3j": -6.8,
@@ -10251,8 +10002,8 @@
     "kurszielMittel": 334.0,
     "kurszielHoch": 366.0,
     "kurszielTief": 315.0,
-    "potenzial": 2.5,
-    "potenzialBasisKurs": 326.0,
+    "potenzial": 2.6,
+    "potenzialBasisKurs": 325.5,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -10267,7 +10018,7 @@
      "wachstum": 8.0,
      "bilanz": 86.0,
      "momentum": 31.0,
-     "analysten": 9.0
+     "analysten": 10.0
     },
     "total": 34,
     "src": "CALC",
@@ -10279,12 +10030,22 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-4.3 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Halten» (6 Meinungen, Kursziel-Mittel +2.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Umsatz rückläufig (-4.3 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Halten» (6 Meinungen, Kursziel-Mittel +2.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Bucher Industries-Aktie: Schwaches H2/2016 bei Kuhn - Dividende gesenkt - Aktienanalyse",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaERiNUFtZDFXcXFzSnJpLWRPemtZbDlEVU9CT1lXV1ZIVUV6OEFnNVFrS1h4QUREZnNrVmJuMmtKbW5hM2RqVTVhbjJqa0RlV2NrZ2xkU2c2cklBUy1vLW9SOWNEcm55eUpPcFNNUlBkNV9LT3FnakVfeWY2ZHpHMm1aTDB2OVlyVm5fSlpMNUpXNWJQUHp1SmNsRGhqSTRnQ1l6cjhuR2VuWThWcFA3SS1NdFpRcFJwdkhjbkxDRG51R0hT?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Bucher Industries-Aktie: Stabilisierung bei Kuhn - Aktienanalyse",
@@ -10353,16 +10114,6 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/bucher-industries-notes-demand-stabilising-055337944.html",
       "src": "Y_NW",
       "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Bucher-Aktie tiefer: Umsatz und Auftragseingang leicht rückläufig - Schindler-Manager soll Verwaltungsrat ergänzen",
-      "quelle": "finanzen.ch",
-      "datum": "2026-10-27",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNbXMwYmFxUUpqS0M3SDh5N3NjdmIybmpjZFpnQXFOTm56VGFPSEJ4MUFib2RRM1VpUjlCU1FmdDVBVkVwTVY0UUdodThobXJsTHJHYXVvdllkWDlKV2g2TVVtZWg1M3VFZV9QRXYtVk5kTFRsNUhSX1BWZkltd2VDY0hpR3ZMaTdnRnNfYlg2Zkxzd0R5REptblI0aGk3NFgwRGVkN0hNdVBDczdrNGg2NnlyMDU0b1lpRGZEbFNlUkhhMFU1dldFaWFpNmUzdzRtbm80a3RtWVVjU0VlSVNJd3U0NXNPeTQzQk81UzBSR0pCMXE0WUZTOVJB?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
       "geruecht": false
      }
     ],

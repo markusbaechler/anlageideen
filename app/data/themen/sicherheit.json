@@ -3,7 +3,7 @@
  "id": "sicherheit",
  "name": "Sicherheit & Verteidigung",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:09:39+01:00",
+ "erstellt": "2026-12-07T20:55:49+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,45 +17,45 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 36 internationale und 8 Schweizer Kandidaten (config/themen.json), davon mit Daten: 36 + 8. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
   "signal": "Gesamtsignal (Positiv ≥ 60, Neutral 40–59, Vorsicht < 40) aus dem themenübergreifenden Score: gleich in allen Themen. Die Rolle im Thema (Kategorie) kann je Thema verschieden sein.",
   "reinheit": "Thematische Reinheit: «rein» = Kerngeschäft im Thema, «stark» = bedeutender Themenanteil, «breit» = profitiert, Thema ist nur ein Teil des Geschäfts (redaktionelle Einordnung in config/themen.json)."
  },
- "medianKgvPool": 20.3,
+ "medianKgvPool": 20.4,
  "einschaetzung": {
   "kennzahlen": {
    "kgvMedian": 19.4,
    "umsatzWachstumMedian": 11.1,
    "opMargeMedian": 10.6,
-   "r1jMedian": 1.7,
-   "r1mMedian": 5.2,
-   "potenzialMedian": 17.9,
+   "r1jMedian": 1.6,
+   "r1mMedian": 5.6,
+   "potenzialMedian": 18.1,
    "anteilKaufen": 83,
    "anzahlTitel": 31
   },
@@ -81,10 +81,10 @@
    "website": "https://www.lockheedmartin.com",
    "beschreibungEn": "Lockheed Martin Corporation, an aerospace and defense company, engages in the research, design, development, manufacture, integration, and sustainment of technology systems, products, and services in the United States, Europe, Asia, the Middle East, and internationally. The company operates through four segments: Aeronautics; Missiles and Fire Control (MFC); Rotary and Mission Systems (RMS); and Space. The Aeronautic…",
    "ch": false,
-   "boersenwertChfMrd": 121.61,
-   "boersenwert": 142649966592,
+   "boersenwertChfMrd": 121.66,
+   "boersenwert": 142670774272,
    "kurs": {
-    "preis": 617.5199,
+    "preis": 617.61,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 8.9,
@@ -132,7 +132,7 @@
     "kurszielHoch": 835.0,
     "kurszielTief": 498.0,
     "potenzial": 7.0,
-    "potenzialBasisKurs": 617.5199,
+    "potenzialBasisKurs": 617.61,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -215,14 +215,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 50.0,
+     "bewertung": 48.0,
      "qualitaet": 94.0,
      "wachstum": 52.0,
      "bilanz": 41.0,
      "momentum": 83.0,
      "analysten": 26.0
     },
-    "total": 57,
+    "total": 56,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -231,13 +231,23 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 57,
+    "score": 56,
     "text": "Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +7.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Is Lockheed Martin (LMT) Fairly Valued On Its Latest Space Station Test Update?",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/lockheed-martin-lmt-fairly-valued-190903372.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Scott Galloway Wants SpaceX Nationalized: Musk Controls “Two-Thirds of the Active Satellites”",
@@ -290,10 +300,10 @@
      },
      {
       "typ": "medien",
-      "titel": "Lockheed Martin Aktie News: Lockheed Martin am Nachmittag mit Kurseinbussen",
+      "titel": "Lockheed Martin Aktie News: Lockheed Martin am Abend billiger",
       "quelle": "Finanzen.ch",
       "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNM20xUlVqR2VQNUhwXzNyN3NucHZ4SW11c180d1Y0MC1fcVdvaE1VaGxmUWdpZGNWNkhnVjNoMUphUDE3eXBFZlNyM1Bodmxmak1YU3l5bGRsbWtZNHg0OUEtWHFlQVA2aU5IVHlYVks4bkQ4Z095LW01bVJtUWo3dDhybEg2ZFBqck5KLWxpaWludVA4VWNYQmR2emlQUUJE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeXB4NnZ6cXJTZWQ2SUN2b0pITVBHOXoyYk1PeEx6ZzBzZFlhTjczd0doRk5SWWl3S1JCbDF4SDZWNEJlSHptWFRKZlNvVDQ4dnpram55QV92VkJxaGhXaTJaajIyOHpjZUx0TEgtbXlkeHVTcVBNa054MDFSclBVRHQ3d2I1RlpqRENGRC10SUM1UkhwM2N1dlNjV19OMHc0?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -304,16 +314,6 @@
       "quelle": "Motley Fool",
       "datum": "2026-12-06",
       "url": "https://finance.yahoo.com/markets/stocks/articles/iceye-bids-buy-avio-europe-122702350.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "With ULA and Blue Origin Grounded, Can Europe Save Amazon's LEO Satellite Plans?",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/technology/articles/ula-blue-origin-grounded-europe-102502289.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -404,22 +404,22 @@
    "website": "https://www.gd.com",
    "beschreibungEn": "General Dynamics Corporation operates as an aerospace and defense company worldwide. It operates through four segments: Aerospace, Marine Systems, Combat Systems, and Technologies. The Aerospace segment produces and sells business jets; and offers aircraft maintenance and repair, management, aircraft-on-ground support, customer support and custom completion services, modifications, upgrades, and lifecycle sustainment…",
    "ch": false,
-   "boersenwertChfMrd": 85.81,
-   "boersenwert": 100663730176,
+   "boersenwertChfMrd": 85.95,
+   "boersenwert": 100796145664,
    "kurs": {
-    "preis": 372.52,
+    "preis": 373.01,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.2,
-    "r1j": 10.9,
-    "r5j": 81.8,
+    "r1m": 5.4,
+    "r1j": 11.0,
+    "r5j": 82.0,
     "hoch52": 400.0,
     "tief52": 306.77,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 21.9,
-    "kgvForward": 19.6,
+    "kgv": 22.0,
+    "kgvForward": 19.7,
     "umsatzWachstum": 12.9,
     "umsatzCagr3j": 10.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -454,8 +454,8 @@
     "kurszielMittel": 417.96,
     "kurszielHoch": 480.0,
     "kurszielTief": 320.0,
-    "potenzial": 12.2,
-    "potenzialBasisKurs": 372.52,
+    "potenzial": 12.1,
+    "potenzialBasisKurs": 373.01,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -538,14 +538,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 43.0,
+     "bewertung": 42.0,
      "qualitaet": 42.0,
      "wachstum": 56.0,
      "bilanz": 58.0,
-     "momentum": 55.0,
-     "analysten": 35.0
+     "momentum": 56.0,
+     "analysten": 33.0
     },
-    "total": 46,
+    "total": 45,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -554,8 +554,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 46,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +12.2 % zum Kurs vom 07.12.2026).",
+    "score": 45,
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +12.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -760,15 +760,15 @@
    "website": "https://www.northropgrumman.com",
    "beschreibungEn": "Northrop Grumman Corporation operates as an aerospace and defense technology company in the United States, Asia/Pacific, Europe, and internationally. It operates through four segments: Aeronautics Systems, Defense Systems, Mission Systems and Space Systems. The Aeronautics Systems segment designs, develops, produces, integrates, sustains, and modernizes aircraft systems. This segment also offers unmanned autonomous a…",
    "ch": false,
-   "boersenwertChfMrd": 70.3,
-   "boersenwert": 82469863424,
+   "boersenwertChfMrd": 70.2,
+   "boersenwert": 82327085056,
    "kurs": {
-    "preis": 580.51,
+    "preis": 579.505,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 10.6,
-    "r1j": 4.9,
-    "r5j": 56.4,
+    "r1m": 10.4,
+    "r1j": 4.7,
+    "r5j": 56.2,
     "hoch52": 774.0,
     "tief52": 470.06,
     "src": "Y_CH"
@@ -810,8 +810,8 @@
     "kurszielMittel": 638.24,
     "kurszielHoch": 815.0,
     "kurszielTief": 430.0,
-    "potenzial": 9.9,
-    "potenzialBasisKurs": 580.51,
+    "potenzial": 10.1,
+    "potenzialBasisKurs": 579.505,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -894,12 +894,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 44.0,
+     "bewertung": 43.0,
      "qualitaet": 59.0,
      "wachstum": 37.0,
      "bilanz": 35.0,
      "momentum": 47.0,
-     "analysten": 34.0
+     "analysten": 33.0
     },
     "total": 43,
     "src": "CALC",
@@ -911,7 +911,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 43,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (25 Meinungen, Kursziel-Mittel +9.9 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (25 Meinungen, Kursziel-Mittel +10.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -925,16 +925,6 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/northrop-grumman-raised-quarterly-dividend-181727508.html",
       "src": "Y_NW",
       "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Northrop-Grumman-Chefin: USA müssen sich auf mehrere Konflikte vorbereiten",
-      "quelle": "MarketScreener Schweiz",
-      "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZnZrNmRrNnNrLWdjd1NXdVllU21fMmxfejUyeWY3OXJjVF9hTzhiUVNSaEVtdFRVLWRGd2xBelRGa3NZeEF6MzFON1d5TXBrX1BjbXlxNGhBcFE3Mi0xbVBtN0FmcVJUWnVJNkFXVDV5VGc1cWppNFQ0b2tUalk1eDhkcFlFVGV1aEhObkhHQTcteFRKNkxUOGNHQlA3T3FHWUplNzlmcEFaQjdNYnhtQ2t0Z29SUXN6RmtxYVRicXJfX1JJbkpMbmtGWWNJa3JxbzlET2RUMA?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
       "geruecht": false
      },
      {
@@ -993,6 +983,16 @@
       "quelle": "GlobeNewswire",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/technology/ai/articles/c4isr-global-strategic-business-report-150900861.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Command and Control Systems - Global Strategic Business Report 2026: Secure Share of a US$48.8 Billion Market by 2032 as Lockheed Martin, BAE Systems, Northrop Grumman and Thales Accelerate AI-Led C2",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/technology/ai/articles/command-control-systems-global-strategic-150500410.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1145,7 +1145,7 @@
      "qualitaet": 43.0,
      "wachstum": 42.0,
      "bilanz": 44.0,
-     "momentum": 71.0,
+     "momentum": 72.0,
      "analysten": 29.0
     },
     "total": 41,
@@ -1245,52 +1245,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128486957026050485",
-      "datum": "2026-12-03",
-      "autor": "tayzthecreator",
-      "verifiziert": false,
-      "follower": 1478,
-      "likes": 21,
-      "text": "I mean it wouldn’t surprise me if Reform are courting these defence companies. Reform’s former leader in Wales, Dan Thomas, owns over £38k worth of BAE Systems shares. https://t.co/dtB1YhrSA6 https://t.co/4TDSLyco94",
-      "url": "https://x.com/tayzthecreator/status/2128486957026050485",
-      "src": "X"
-     },
-     {
-      "id": "2128539160671567993",
-      "datum": "2026-12-03",
-      "autor": "JustoneFr",
-      "verifiziert": false,
-      "follower": 4,
-      "likes": 1,
-      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
-      "url": "https://x.com/JustoneFr/status/2128539160671567993",
-      "src": "X"
-     },
-     {
-      "id": "2127938301948551408",
-      "datum": "2026-12-02",
-      "autor": "BacklogAlpha",
-      "verifiziert": false,
-      "follower": 5737,
-      "likes": 9,
-      "text": "😂 WHEN SOMEONE ASKS IF I’M AN ETHICAL INVESTOR…\n\nMeanwhile, the portfolio:\n\n🇺🇸 $NOC — Northrop Grumman\n🇺🇸 $LMT — Lockheed Martin\n🇺🇸 $PLTR — Palantir\n🇬🇧 $BA.L — BAE Systems\n🇩🇪 $RHM.DE — Rheinmetall\n\nDefense spending, military technology, artificial intelligence and national https://t.co/zYrVKtp9e7",
-      "url": "https://x.com/BacklogAlpha/status/2127938301948551408",
-      "src": "X"
-     },
-     {
-      "id": "2127704260603154487",
-      "datum": "2026-12-01",
-      "autor": "StockStreamer25",
-      "verifiziert": false,
-      "follower": 1136,
-      "likes": 6,
-      "text": "BAE Systems ($BA.L) pays its 15p interim dividend tomorrow. That's £15 on 100 shares.\n\nThe business earns revenue from aircraft, submarines and defence electronics. When a company's biggest customers are governments, what do you look for before investing? https://t.co/TMebl7xfIQ",
-      "url": "https://x.com/StockStreamer25/status/2127704260603154487",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -1383,8 +1338,8 @@
      "qualitaet": 45.0,
      "wachstum": 37.0,
      "bilanz": 66.0,
-     "momentum": 60.0,
-     "analysten": 31.0
+     "momentum": 62.0,
+     "analysten": 30.0
     },
     "total": 43,
     "src": "CALC",
@@ -1483,30 +1438,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128472020539043975",
-      "datum": "2026-12-03",
-      "autor": "AmsFinCoach",
-      "verifiziert": false,
-      "follower": 308,
-      "likes": 2,
-      "text": "My stock went UP. My take-profit triggered. I still LOST money.\n\nToday, one of my Thales (https://t.co/0wJFjJQAud) positions closed automatically.\n\nEntry price: €249.90\nExit price: €255.20\nShare price gain: +2.12%\nActual investment return: -5.31%\n\nHow is that possible? https://t.co/nwchfl4bc2",
-      "url": "https://x.com/AmsFinCoach/status/2128472020539043975",
-      "src": "X"
-     },
-     {
-      "id": "2128539160671567993",
-      "datum": "2026-12-03",
-      "autor": "JustoneFr",
-      "verifiziert": false,
-      "follower": 4,
-      "likes": 1,
-      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
-      "url": "https://x.com/JustoneFr/status/2128539160671567993",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -1534,15 +1466,15 @@
    "website": "https://www.l3harris.com",
    "beschreibungEn": "L3Harris Technologies, Inc. provides mission-critical solutions for government and commercial customers worldwide. It operates through three segments: Space & Mission Systems (SMS), Communications & Spectrum Dominance (CSD), and Missile Solutions (MSL). The SMS segment integrates satellite and payload capabilities, including missile warning and defense, with maritime, air special missions, and other global defense an…",
    "ch": false,
-   "boersenwertChfMrd": 42.0,
-   "boersenwert": 49264988160,
+   "boersenwertChfMrd": 42.02,
+   "boersenwert": 49274302464,
    "kurs": {
-    "preis": 264.58,
+    "preis": 264.63,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 1.8,
-    "r1j": -6.1,
-    "r5j": 22.0,
+    "r1j": -6.0,
+    "r5j": 22.1,
     "hoch52": 379.23,
     "tief52": 232.34,
     "src": "Y_CH"
@@ -1585,7 +1517,7 @@
     "kurszielHoch": 402.0,
     "kurszielTief": 252.0,
     "potenzial": 24.9,
-    "potenzialBasisKurs": 264.58,
+    "potenzialBasisKurs": 264.63,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1668,14 +1600,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 44.0,
+     "bewertung": 43.0,
      "qualitaet": 33.0,
      "wachstum": 39.0,
      "bilanz": 34.0,
      "momentum": 35.0,
-     "analysten": 61.0
+     "analysten": 59.0
     },
-    "total": 43,
+    "total": 42,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -1684,7 +1616,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 43,
+    "score": 42,
     "text": "Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel +24.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -1693,82 +1625,52 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Northrop Grumman Raised Its Quarterly Dividend Nearly 7%. Here’s How Much You Need to Generate $15,000 a Year With L3Harris",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/northrop-grumman-raised-quarterly-dividend-181727508.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "L3Harris Technologies nombra a Dave Zack presidente del segmento de Sistemas Espaciales y de Misión",
+      "quelle": "TradingView",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVnE1RzlDYTZMWU50MHU2Y0pJaWM1WDFxT0hxUGVtbTdTWnBwVXpSTUpLVzNDYzNqUUp5OXBFXzkxUDEtNzlYVjE3dmIxNmljZkZLVFVSaTk5ZkRKa2V4Nlc3ckF6QjdhZ2ppSEM2OFVHSm56NUwwRE1mSVM3Q3VzcS1QbDI1UQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "L3Harris Wins Up To $500M US Army Counter-Drone Contract — Here’s What Investors Need To Know",
-      "quelle": "Stocktwits",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/l3harris-wins-500m-us-army-164100842.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "S&P 500-Papier L3Harris Technologies-Aktie: So viel Verlust hätte eine Investition in L3Harris Technologies von vor einem Jahr bedeutet",
+      "quelle": "Finanzen.ch",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPLXZiUzJrX2pmbEpDbWYxX3B0a2NLcjBUMDZLY0MyeTBJQzVPRV83bjh3SjRhdTZibTNabVFGdVVrTTVxWllneVZoa0VLOEtaX0xZZnBPVWZJWC1ueGl0YmJaRDZkZ2Vra3pBVjZNTVhwZEppc0JQSVJBOE1ZQW5oLU90Vi1LM2ZxbU5HMVBGS3FiR2ppZ3Z1QU82dDY0US1xMzA4cjRlNzlheXRyN1JSemxmYnlFSVJDb2NtZlhXY0IzUjBDU2Zoc1dUbDcxT2tTMXA4dl9zbThrazU3aU9kT0lmSGNNZG1lb18xeU9rYUdVZkxrY1NGd212R1JCQkt2bF82TlhVN3dXcXNFUVYxM241UTVHbTN6?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "L3Harris Wins $500 Million US Army Counter-Unmanned Aerial Systems Contract",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/l3harris-wins-500-million-us-152416144.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "Kann L3Harris Technologies (LHX) einen angemessenen Preis auf Basis des Cashflows rechtfertigen?",
+      "quelle": "Simply Wall St",
+      "datum": "2026-11-19",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPSGI5UE15SjZhV2hhcDIyQV9rYlpJcTU3RlI2WnNpVWJLSGQ0cjhLeFZCaW1rT2tRNWlpQ0c3a0kyamNDLS1BWFk0RW9VMTB3N0pEamVYVFBWU3lBN3BjZEt2aTRKcFJKNEgtenB5MEtEbzAzUTZQTDNMLTV5MHFnX25VQjU2YWJpMmwzclZYd3l3a0VHeTlSUUVjbTllYjNzVE5iQVVFQ2pmNXBaQkVOdFhUV2EyaEZmZGZSY0x2c0lJWjdoNmlHc2I5bkRxdmprVGZ0cGtVT0xtQWR00gHiAUFVX3lxTE81U3hxeWJDQkdnM19SRkFWc0pVaXZvTG40TTdTVkFMM1V4a09CaXROcXIzbFhsU3dPMmVFX2lCME43Z0ZjZk9rR2tJNGRDRjFNSy1mMENldk5JZ2FOME9OQm1MX3RKb3RMRzFQLXFaNkpwNWxwcHM5ak81d244bWpnN2JVWThCTXVHS3QzODRHR0RaYWMtcWFLTE83Mi0tVG83THdPSFFWUjZjbUFHbFBuMWF2cjJpTzA2Qmswc3JXcUpXNVF5OGxvWVlrYXhTcGE1TFplRnRoTkJmLWtULW5mWUE?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Can AI-Powered Air Traffic Control Solutions Drive ACHR's Growth?",
-      "quelle": "Zacks",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/ai-powered-air-traffic-control-151900386.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "L3Harris Technologies gerät nach schwerer FAA-Panne unter Druck",
+      "quelle": "Investing.com Deutsch",
+      "datum": "2026-11-16",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeHJ6MktaV1ZRb04xbW9YMWRzbHBaLWRna3hLVjB0aVhmN19GZFBDcWdBMENYdXlQYWg3bVpiUl9XREQ0NDFuMEN5T19ISmdqR0J5Xy0zb2V3NDdLQVY5c2lMRm9xVWx0X1hHOERQUzdXaGZVUjhCTzNCSWVBT1pHM2VNZ0xVRzExQXFEZy1xNE56OVRDRFFSSm5JZmFvYVRqOUE4a1h0T0VyT3dGR28zZXFjTXRSazhfY3pTb3ZhdWI?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "US Army Awards L3Harris $500M IDIQ Counter-UAS Contract",
-      "quelle": "Business Wire",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/articles/us-army-awards-l3harris-500m-150000405.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "L3Harris Technologies Targets $53 Billion Backlog as Radio and Missile Production Expands",
-      "quelle": "MarketBeat",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/l3harris-technologies-targets-53-billion-071210341.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "L3Harris Technologies Plans $3 Billion Expansion as Missile Demand Outstrips Capacity",
-      "quelle": "MarketBeat",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/l3harris-technologies-plans-3-billion-011209586.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "3 Space Stocks To Watch In December 2026",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/3-space-stocks-watch-december-160947277.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "L3Harris Technologies, Inc. : RBC Capital Markets bekräftigt seine neutrale Bewertung",
+      "quelle": "MarketScreener Schweiz",
+      "datum": "2026-10-30",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOaDhQcThMR0NoV0VRZjVQbDZ0dFVxbkZVcXZpNmRpODlXaFNqYUNmeVVvNkhiMFZVZjBVSWQ2RzdtTFJHWW5Zb0ZteUQwOUdTaF9jUmIxTEJIRzBMbEpqWUtfbndFQWtGcUk3TnJRVlJfQ081WWJqbUJrbE94Tk1pd1BNUmkteC0zaWpZTUVxc3ZLd1c4M2hULXhLSEVUOUJLa2NESWZoNzBRbms0Y0tYWlZsa1pTU2xPSkFERDdrN0NXZHVVaXlNNEIwalVmdTNKa2owREJYTmEwUVhUZXpRQzJn?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
@@ -1877,12 +1779,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 4.0,
+     "bewertung": 3.0,
      "qualitaet": 39.0,
      "wachstum": 80.0,
      "bilanz": 75.0,
      "momentum": 85.0,
-     "analysten": 6.0
+     "analysten": 5.0
     },
     "total": 38,
     "src": "CALC",
@@ -1894,7 +1796,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 38,
-    "text": "Stärken: Umsatz wächst stark (+29.5 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 69.1 vs. Median 20.3). Analysten-Konsens laut Yahoo: «Halten» (15 Meinungen, Kursziel-Mittel -4.1 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+29.5 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 69.1 vs. Median 20.4). Analysten-Konsens laut Yahoo: «Halten» (15 Meinungen, Kursziel-Mittel -4.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1981,52 +1883,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129779167642390969",
-      "datum": "2026-12-07",
-      "autor": "Rude__Trader",
-      "verifiziert": false,
-      "follower": 503,
-      "likes": 1,
-      "text": "- Stock+Target\n\n- Kha se aate hain ye loog \n\n- Mujhe bhi sayad ye saab karna aata hota\n\n#Trading #thoughtoftheday https://t.co/YON8mmBfu9",
-      "url": "https://x.com/Rude__Trader/status/2129779167642390969",
-      "src": "X"
-     },
-     {
-      "id": "2129498932950814996",
-      "datum": "2026-12-06",
-      "autor": "harleenKaur2710",
-      "verifiziert": false,
-      "follower": 24,
-      "likes": 43,
-      "text": "He is not leaving Panjab anytime soon.❤️ Shreyas Iyer has found a special home in Panjab, and Panjab loves him just as much. The bond he shares with this team and its fans is something special. Sarpanch Saab is here to stay! 👑@ShreyasIyer15💗🫶🏻 https://t.co/4EiThLqFNA",
-      "url": "https://x.com/harleenKaur2710/status/2129498932950814996",
-      "src": "X"
-     },
-     {
-      "id": "2129290591934849258",
-      "datum": "2026-12-05",
-      "autor": "arblauvelt",
-      "verifiziert": false,
-      "follower": 13259,
-      "likes": 34,
-      "text": "My buddy Ramsey Saab shares his idea for an app he wants to leave behind as a legacy to his kids after going through a spiritual transformation last year \n\nHe’s using the Ramadan Global Buildathon as an excuse to bring it to life\n\nTwo days left, few more spots open. Join now from https://t.co/vAD5ww8sVh https://t.co/T68J2Y8XGg",
-      "url": "https://x.com/arblauvelt/status/2129290591934849258",
-      "src": "X"
-     },
-     {
-      "id": "2127818761378070529",
-      "datum": "2026-12-01",
-      "autor": "IranView24",
-      "verifiziert": false,
-      "follower": 1892,
-      "likes": 6,
-      "text": "Middle East analyst Bilal Y. Saab says Iranian strikes after the US-Israeli attacks exposed Persian Gulf states' vulnerabilities and the limits of relying on US protection.\n\nCalling to move past the US as direct guarantor, he proposes a \"non-aggression pact\" with Iran. https://t.co/wuHrUqE2QN",
-      "url": "https://x.com/IranView24/status/2127818761378070529",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -2106,14 +1963,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 46.0,
+     "bewertung": 45.0,
      "qualitaet": 32.0,
      "wachstum": 66.0,
      "bilanz": 46.0,
-     "momentum": 62.0,
-     "analysten": 55.0
+     "momentum": 63.0,
+     "analysten": 54.0
     },
-    "total": 50,
+    "total": 49,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -2122,7 +1979,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 50,
+    "score": 49,
     "text": "Stärken: Umsatz wächst stark (+18.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel +20.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -2210,41 +2067,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129788911547490432",
-      "datum": "2026-12-07",
-      "autor": "KimY1770",
-      "verifiziert": false,
-      "follower": 226,
-      "likes": 1,
-      "text": "\"The Madonna of the Goldfinch\" is an oil on wood painting by Raphael, from c. 1505–06. It currently hangs in the Uffizi in Florence. \n\nRaphael is considered to be a “master” of the High Renaissance, a title he shares with Michelangelo and Leonardo da Vinci. He was born in 1483 and died in 1520, living a mere thirty-seven years. Despite his relatively short lifespan, his influence was significant. …",
-      "url": "https://x.com/KimY1770/status/2129788911547490432",
-      "src": "X"
-     },
-     {
-      "id": "2129396260117303769",
-      "datum": "2026-12-06",
-      "autor": "Paysferemart",
-      "verifiziert": false,
-      "follower": 635,
-      "likes": 1,
-      "text": "Little Black Classics Box Set\n\nby Various\n\nIn stock December 8\n\nA stunning collection of all 80 exquisite Little Black Classics from Penguin\n\nThis spectacular box set of the 80 books in the Little Black Classics series showcases the many wonderful and varied writers in Penguin Black Classics. From India to Greece, Denmark to Iran, the United States to Britain, this assortment of books will transpo…",
-      "url": "https://x.com/Paysferemart/status/2129396260117303769",
-      "src": "X"
-     },
-     {
-      "id": "2128539160671567993",
-      "datum": "2026-12-03",
-      "autor": "JustoneFr",
-      "verifiziert": false,
-      "follower": 4,
-      "likes": 1,
-      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
-      "url": "https://x.com/JustoneFr/status/2128539160671567993",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -2263,7 +2086,7 @@
    "website": "https://www.kongsberg.com",
    "beschreibungEn": "Kongsberg Gruppen ASA, together with its subsidiaries, provides high-tech systems and solutions primarily to customers in the defense markets. It operates through Kongsberg Defence & Aerospace, Kongsberg Discovery, and Other segments. The Kongsberg Defence & Aerospace segment provides various systems and services to the defence industry. It provides air defence and combat systems, sonars, and navigation for marine ve…",
    "ch": false,
-   "boersenwertChfMrd": 29.64,
+   "boersenwertChfMrd": 29.63,
    "boersenwert": 344018583552,
    "kurs": {
     "preis": 391.2,
@@ -2329,7 +2152,7 @@
      "wachstum": 89.0,
      "bilanz": 76.0,
      "momentum": 93.0,
-     "analysten": 24.0
+     "analysten": 23.0
     },
     "total": 52,
     "src": "CALC",
@@ -2341,7 +2164,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 52,
-    "text": "Stärken: Umsatz wächst stark (+48.4 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+55.5 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 34.2 vs. Median 20.3). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +5.2 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+48.4 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden); starkes Momentum (+55.5 % in 1 Jahr). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 34.2 vs. Median 20.4). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +5.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2508,11 +2331,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 56.0,
+     "bewertung": 55.0,
      "qualitaet": 35.0,
      "wachstum": 88.0,
      "bilanz": 98.0,
-     "momentum": 69.0,
+     "momentum": 70.0,
      "analysten": 28.0
     },
     "total": 56,
@@ -2611,14 +2434,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 10.0,
+     "bewertung": 9.0,
      "qualitaet": 40.0,
      "wachstum": 65.0,
      "bilanz": 22.0,
      "momentum": 79.0,
      "analysten": 21.0
     },
-    "total": 35,
+    "total": 34,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -2627,8 +2450,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 35,
-    "text": "Stärken: Umsatz wächst stark (+17.6 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 35.5 vs. Median 20.3). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +2.4 % zum Kurs vom 07.12.2026).",
+    "score": 34,
+    "text": "Stärken: Umsatz wächst stark (+17.6 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 35.5 vs. Median 20.4). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +2.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2715,19 +2538,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128795497376977092",
-      "datum": "2026-12-04",
-      "autor": "4investors",
-      "verifiziert": false,
-      "follower": 6859,
-      "likes": 2,
-      "text": "Hensoldt Aktie: Große Chance auf den Befreiungsschlag, aber... ... https://t.co/Azkg9VNhVd #hensoldt #aktien #4investors",
-      "url": "https://x.com/4investors/status/2128795497376977092",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -2746,22 +2557,22 @@
    "website": "https://www.heico.com",
    "beschreibungEn": "HEICO Corporation provides aerospace, defense, and electronic related products and services in the United States and internationally. Its Flight Support Group segment offers jet engine and aircraft component replacement parts; thermal insulation blankets and parts; renewable/reusable insulation systems; and specialty components and assemblies. This segment also distributes hydraulic, pneumatic, structural, interconne…",
    "ch": false,
-   "boersenwertChfMrd": 41.93,
-   "boersenwert": 49184825344,
+   "boersenwertChfMrd": 42.02,
+   "boersenwert": 49282654208,
    "kurs": {
-    "preis": 351.93,
+    "preis": 352.63,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.8,
-    "r1j": 11.9,
-    "r5j": 143.2,
+    "r1m": 6.0,
+    "r1j": 12.1,
+    "r5j": 143.7,
     "hoch52": 376.86,
     "tief52": 256.11,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 58.7,
-    "kgvForward": 48.7,
+    "kgv": 58.8,
+    "kgvForward": 48.8,
     "umsatzWachstum": 23.1,
     "umsatzCagr3j": 26.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2776,7 +2587,7 @@
     "divRendite": 0.07,
     "beta": 1.06,
     "evEbitda": 36.8,
-    "kgvBuch": 9.9,
+    "kgvBuch": 10.0,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -2796,8 +2607,8 @@
     "kurszielMittel": 391.1,
     "kurszielHoch": 491.0,
     "kurszielTief": 294.0,
-    "potenzial": 11.1,
-    "potenzialBasisKurs": 351.93,
+    "potenzial": 10.9,
+    "potenzialBasisKurs": 352.63,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2884,8 +2695,8 @@
      "qualitaet": 63.0,
      "wachstum": 74.0,
      "bilanz": 40.0,
-     "momentum": 56.0,
-     "analysten": 34.0
+     "momentum": 57.0,
+     "analysten": 33.0
     },
     "total": 41,
     "src": "CALC",
@@ -2897,7 +2708,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 41,
-    "text": "Stärken: Umsatz wächst stark (+23.1 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 48.7 vs. Median 20.3). Analysten-Konsens laut Yahoo: «Kaufen» (20 Meinungen, Kursziel-Mittel +11.1 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+23.1 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 48.8 vs. Median 20.4). Analysten-Konsens laut Yahoo: «Kaufen» (20 Meinungen, Kursziel-Mittel +10.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3109,11 +2920,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 23.0,
+     "bewertung": 22.0,
      "qualitaet": 20.0,
      "wachstum": 90.0,
      "bilanz": 3.0,
-     "momentum": 40.0
+     "momentum": 41.0
     },
     "total": 34,
     "src": "CALC",
@@ -3131,19 +2942,7 @@
    },
    "geruechte": {
     "medien": [],
-    "x": [
-     {
-      "id": "2127470907119534143",
-      "datum": "2026-11-30",
-      "autor": "Piechocinski",
-      "verifiziert": false,
-      "follower": 222491,
-      "likes": 0,
-      "text": "Listopad 2026 Działalność Izby Polska Azja \n2 listopada \nSpotkania z przedsiębiorcami chińskimi i wietnamskimi w Wólce Kosowskiej \n2–4 lutego \nPTAK WARSAW EXPO Robotics Warsaw!\n3–6 listopada \nPolska–Uzbekistan | Misja Biznesowa 2026 z udziałem członków Izby \n3 listopada \nTrans logistyka 2026 \nUdział w panelu „Od statku do fabryki w świecie niepewnych szlaków handlowych\nTrans logistyka 2026 wystąpi…",
-      "url": "https://x.com/Piechocinski/status/2127470907119534143",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3162,22 +2961,22 @@
    "website": "https://www.mrcy.com",
    "beschreibungEn": "Mercury Systems, Inc., engages in the aerospace and defense electronics industry. The company manufactures and sells components, products, modules, and subsystems for defense prime contractors, original equipment manufacturers, government, and commercial aerospace companies. It offers components, including power amplifiers and limiters, switches, oscillators, filters, equalizers, digital and analog converters, chips,…",
    "ch": false,
-   "boersenwertChfMrd": 4.4,
-   "boersenwert": 5158892032,
+   "boersenwertChfMrd": 4.39,
+   "boersenwert": 5154017792,
    "kurs": {
-    "preis": 84.68,
+    "preis": 84.6,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 15.1,
-    "r1j": 17.7,
-    "r5j": 78.6,
+    "r1m": 15.0,
+    "r1j": 17.6,
+    "r5j": 78.5,
     "hoch52": 128.45,
     "tief52": 64.37,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": null,
-    "kgvForward": 35.5,
+    "kgvForward": 35.4,
     "umsatzWachstum": 12.4,
     "umsatzCagr3j": 0.3,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -3212,8 +3011,8 @@
     "kurszielMittel": 105.92,
     "kurszielHoch": 130.0,
     "kurszielTief": 83.0,
-    "potenzial": 25.1,
-    "potenzialBasisKurs": 84.68,
+    "potenzial": 25.2,
+    "potenzialBasisKurs": 84.6,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3300,8 +3099,8 @@
      "qualitaet": 13.0,
      "wachstum": 56.0,
      "bilanz": 19.0,
-     "momentum": 64.0,
-     "analysten": 61.0
+     "momentum": 66.0,
+     "analysten": 59.0
     },
     "total": 34,
     "src": "CALC",
@@ -3313,7 +3112,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 35.5 vs. Median 20.3); hohe Verschuldung (Nettoschulden/EBITDA 3.0). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +25.1 % zum Kurs vom 07.12.2026).",
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 35.4 vs. Median 20.4); hohe Verschuldung (Nettoschulden/EBITDA 3.0). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +25.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3341,10 +3140,10 @@
      },
      {
       "typ": "medien",
-      "titel": "Mercury Scheduling Kooperation",
-      "quelle": "AktienCheck.de",
-      "datum": "2026-12-06",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBTVGVIMmdhdTl5WFZsckFhUWZTUFNGWlpMN180cUpIU0ZCSXZEVVZTZHBic2tTcUp5NlpWRm5oakQ2SDJsaTVQWHpRUnFkMXJ3N09pY0lDd3AyOEowcS1FdXN3dkhXN0djVjdZQ0RJdjdDSVh3QU83VW9KWUZFQQ?oc=5",
+      "titel": "Mercury Systems-Aktie über 200-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMTl6eUF1MXdrcm9DUXgzUy0zeTlMRW1UUUQwbUdReDlMMEJHci1RNmdNMmRWQkRMRDlxWFhCR09KNGxQckM0VW5ZMFZwZndZU2RkR3VOYnVqUXJhTDY0cHJBbG80bWFBVVJ2YnRwT0ZVT0tkWHdYOGV2TjUzekJOam1NZXIwM0dZenNiWlhn?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -3591,7 +3390,7 @@
      "qualitaet": 13.0,
      "wachstum": 23.0,
      "bilanz": 55.0,
-     "momentum": 69.0
+     "momentum": 70.0
     },
     "total": 46,
     "src": "CALC",
@@ -3603,7 +3402,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.9 vs. Median 20.3). Analysten-Konsens laut Yahoo: «kein Konsens» (12 Meinungen, Kursziel-Mittel +11.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.9 vs. Median 20.4). Analysten-Konsens laut Yahoo: «kein Konsens» (12 Meinungen, Kursziel-Mittel +11.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3709,22 +3508,22 @@
    "website": "https://www.hii.com",
    "beschreibungEn": "Huntington Ingalls Industries, Inc. designs, builds, overhauls, and repairs military ships in the United States. It operates through three segments: Ingalls, Newport News, and Mission Technologies. The company is involved in the design and construction of non-nuclear ships comprising amphibious assault ships, surface combatants, and national security cutters for the U.S. Navy and U.S. Coast Guard. It also provides nu…",
    "ch": false,
-   "boersenwertChfMrd": 10.38,
-   "boersenwert": 12179428352,
+   "boersenwertChfMrd": 10.36,
+   "boersenwert": 12148100096,
    "kurs": {
-    "preis": 309.075,
+    "preis": 308.28,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 7.0,
-    "r1j": -2.2,
-    "r5j": 66.2,
+    "r1m": 6.8,
+    "r1j": -2.4,
+    "r5j": 65.8,
     "hoch52": 460.0,
     "tief52": 255.36,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 16.6,
-    "kgvForward": 15.1,
+    "kgvForward": 15.0,
     "umsatzWachstum": 10.8,
     "umsatzCagr3j": 5.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -3759,8 +3558,8 @@
     "kurszielMittel": 357.67,
     "kurszielHoch": 407.0,
     "kurszielTief": 300.0,
-    "potenzial": 15.7,
-    "potenzialBasisKurs": 309.075,
+    "potenzial": 16.0,
+    "potenzialBasisKurs": 308.28,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3829,7 +3628,7 @@
      "qualitaet": 29.0,
      "wachstum": 51.0,
      "bilanz": 31.0,
-     "momentum": 39.0,
+     "momentum": 40.0,
      "analysten": 41.0
     },
     "total": 46,
@@ -3842,7 +3641,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.1 vs. Median 20.3). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +15.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.0 vs. Median 20.4). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +16.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4022,22 +3821,22 @@
    "website": "https://www.curtisswright.com",
    "beschreibungEn": "Curtiss-Wright Corporation, together with its subsidiaries, provides engineered products, solutions, and services mainly to aerospace and defense, commercial nuclear power, process, and industrial markets worldwide. It operates through three segments: Aerospace & Industrial, Defense Electronics, and Naval & Power. The Aerospace & Industrial segment offers industrial and specialty vehicle products, such as power manag…",
    "ch": false,
-   "boersenwertChfMrd": 14.33,
-   "boersenwert": 16813280256,
+   "boersenwertChfMrd": 14.32,
+   "boersenwert": 16793149440,
    "kurs": {
-    "preis": 463.53,
+    "preis": 462.975,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.0,
-    "r1j": -15.4,
-    "r5j": 246.4,
+    "r1m": -0.1,
+    "r1j": -15.5,
+    "r5j": 245.9,
     "hoch52": 808.16,
     "tief52": 432.7,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 30.9,
-    "kgvForward": 26.5,
+    "kgvForward": 26.4,
     "umsatzWachstum": 9.6,
     "umsatzCagr3j": 11.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4072,8 +3871,8 @@
     "kurszielMittel": 616.25,
     "kurszielHoch": 870.0,
     "kurszielTief": 472.0,
-    "potenzial": 32.9,
-    "potenzialBasisKurs": 463.53,
+    "potenzial": 33.1,
+    "potenzialBasisKurs": 462.975,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4161,7 +3960,7 @@
      "wachstum": 48.0,
      "bilanz": 51.0,
      "momentum": 25.0,
-     "analysten": 68.0
+     "analysten": 67.0
     },
     "total": 46,
     "src": "CALC",
@@ -4173,7 +3972,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 26.5 vs. Median 20.3). Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +32.9 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (8 Meinungen, Kursziel-Mittel +33.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4378,21 +4177,21 @@
    "website": "https://www.textron.com",
    "beschreibungEn": "Textron Inc. operates in the aircraft, defense, industrial, and finance businesses worldwide. It operates in six segments: Textron Aviation, Bell, Textron Systems, Industrial, Textron eAviation, and Finance. The Textron Aviation segment manufactures, sells, and services business jets, turboprop and piston engine aircraft, and military trainer and defense aircraft, as well as offers maintenance, inspection, and repair…",
    "ch": false,
-   "boersenwertChfMrd": 11.69,
-   "boersenwert": 13716317184,
+   "boersenwertChfMrd": 11.68,
+   "boersenwert": 13699037184,
    "kurs": {
-    "preis": 80.97,
+    "preis": 80.868,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -3.1,
-    "r1j": -4.1,
-    "r5j": 7.4,
+    "r1m": -3.2,
+    "r1j": -4.2,
+    "r5j": 7.2,
     "hoch52": 101.57,
     "tief52": 71.87,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 14.6,
+    "kgv": 14.5,
     "kgvForward": 12.3,
     "umsatzWachstum": 4.1,
     "umsatzCagr3j": 4.8,
@@ -4428,8 +4227,8 @@
     "kurszielMittel": 101.4,
     "kurszielHoch": 115.0,
     "kurszielTief": 92.0,
-    "potenzial": 25.2,
-    "potenzialBasisKurs": 80.97,
+    "potenzial": 25.4,
+    "potenzialBasisKurs": 80.868,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4507,10 +4306,10 @@
      "qualitaet": 29.0,
      "wachstum": 28.0,
      "bilanz": 40.0,
-     "momentum": 37.0,
-     "analysten": 58.0
+     "momentum": 38.0,
+     "analysten": 57.0
     },
-    "total": 50,
+    "total": 49,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -4519,8 +4318,8 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
-    "score": 50,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.3 vs. Median 20.3). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +25.2 % zum Kurs vom 07.12.2026).",
+    "score": 49,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.3 vs. Median 20.4). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +25.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4651,15 +4450,15 @@
    "website": "https://www.avinc.com",
    "beschreibungEn": "AeroVironment, Inc., a defense technology provider, designs, develops, produces, delivers, and supports a portfolio of robotic systems and related services for government agencies and businesses in the United States and internationally. The company operates in two segments, Autonomous Systems; and Space, Cyber and Directed Energy. The company provides uncrewed aircraft systems (UAS), which include small and medium UA…",
    "ch": false,
-   "boersenwertChfMrd": 4.33,
-   "boersenwert": 5076480000,
+   "boersenwertChfMrd": 4.34,
+   "boersenwert": 5093418496,
    "kurs": {
-    "preis": 99.89,
+    "preis": 100.2233,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -11.4,
-    "r1j": -64.6,
-    "r5j": 58.4,
+    "r1m": -11.1,
+    "r1j": -64.5,
+    "r5j": 58.9,
     "hoch52": 408.25,
     "tief52": 84.27,
     "src": "Y_CH"
@@ -4701,8 +4500,8 @@
     "kurszielMittel": 210.86,
     "kurszielHoch": 315.0,
     "kurszielTief": 148.57,
-    "potenzial": 111.1,
-    "potenzialBasisKurs": 99.89,
+    "potenzial": 110.4,
+    "potenzialBasisKurs": 100.2233,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4803,7 +4602,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 39,
-    "text": "Schwächen: operativ defizitär (Marge -0.6 %); starker Kursrückgang (-64.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +111.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: operativ defizitär (Marge -0.6 %); starker Kursrückgang (-64.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +110.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5101,7 +4900,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 61.0,
+     "bewertung": 60.0,
      "qualitaet": 27.0,
      "wachstum": 10.0,
      "bilanz": 17.0,
@@ -5224,7 +5023,7 @@
    "website": "https://www.mhi.com",
    "beschreibungEn": "Mitsubishi Heavy Industries, Ltd. engages in the development, manufacture, and sale of energy systems in Japan, the United States, Asia, Europe, Central and South America, Africa, the Middle East, and internationally. It operates through Energy Systems; Plants & Infrastructure Systems; Logistics, Thermal & Drive Systems; and Aircraft, Defense & Space segments. The company offers thermal power generation systems, such…",
    "ch": false,
-   "boersenwertChfMrd": 53.97,
+   "boersenwertChfMrd": 53.99,
    "boersenwert": 10151682637824,
    "kurs": {
     "preis": 3020.0,
@@ -5290,9 +5089,9 @@
      "wachstum": 19.0,
      "bilanz": 87.0,
      "momentum": 14.0,
-     "analysten": 88.0
+     "analysten": 87.0
     },
-    "total": 41,
+    "total": 40,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5302,8 +5101,8 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Neutral",
-    "score": 41,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 32.6 vs. Median 20.3); starker Kursrückgang (-28.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +66.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "score": 40,
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 32.6 vs. Median 20.4); starker Kursrückgang (-28.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +66.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5390,19 +5189,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127804691837030628",
-      "datum": "2026-12-01",
-      "autor": "DTradingAcademy",
-      "verifiziert": false,
-      "follower": 11114,
-      "likes": 1,
-      "text": "Japan’s Nikkei 225 stock market rose +0.47% on Tuesday 12/01 at 60,355.85, up +19.90% in 2026, with the Topix +0.68% at 3,905.01, up +14.55% in 2026. Ibiden +5.50%, Softbank Group +4.73%, Kawasaki Heavy Industries +3.59%, Toyota Motor +1.00% &amp; Mitsubishi Heavy Industries +2.60%.",
-      "url": "https://x.com/DTradingAcademy/status/2127804691837030628",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -5482,14 +5269,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 76.0,
+     "bewertung": 75.0,
      "qualitaet": 38.0,
      "wachstum": 7.0,
      "bilanz": 26.0,
      "momentum": 17.0,
      "analysten": 93.0
     },
-    "total": 51,
+    "total": 50,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5499,8 +5286,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 51,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.5 vs. Median 20.3). Schwächen: Umsatz rückläufig (-6.7 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Stark kaufen» (21 Meinungen, Kursziel-Mittel +82.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "score": 50,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 13.5 vs. Median 20.4). Schwächen: Umsatz rückläufig (-6.7 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Stark kaufen» (21 Meinungen, Kursziel-Mittel +82.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5527,19 +5314,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127470907119534143",
-      "datum": "2026-11-30",
-      "autor": "Piechocinski",
-      "verifiziert": false,
-      "follower": 222491,
-      "likes": 0,
-      "text": "Listopad 2026 Działalność Izby Polska Azja \n2 listopada \nSpotkania z przedsiębiorcami chińskimi i wietnamskimi w Wólce Kosowskiej \n2–4 lutego \nPTAK WARSAW EXPO Robotics Warsaw!\n3–6 listopada \nPolska–Uzbekistan | Misja Biznesowa 2026 z udziałem członków Izby \n3 listopada \nTrans logistyka 2026 \nUdział w panelu „Od statku do fabryki w świecie niepewnych szlaków handlowych\nTrans logistyka 2026 wystąpi…",
-      "url": "https://x.com/Piechocinski/status/2127470907119534143",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -5624,7 +5399,7 @@
      "wachstum": 16.0,
      "bilanz": 91.0,
      "momentum": 2.0,
-     "analysten": 99.0
+     "analysten": 98.0
     },
     "total": 67,
     "src": "CALC",
@@ -5637,7 +5412,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 67,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.6 vs. Median 20.3); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-63.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (19 Meinungen, Kursziel-Mittel +144.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 8.6 vs. Median 20.4); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-63.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (19 Meinungen, Kursziel-Mittel +144.4 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5673,22 +5448,22 @@
    "website": "https://www.kratosdefense.com",
    "beschreibungEn": "Kratos Defense & Security Solutions, Inc., a technology company, provides technology, hardware, products, system, and software for the defense, national security, and commercial markets in the United States, other North America, the Asia Pacific, the Middle East, Europe, and Internationally. The company operates through Kratos Government Solutions and Unmanned Systems segments. It offers virtualized ground systems fo…",
    "ch": false,
-   "boersenwertChfMrd": 4.77,
-   "boersenwert": 5599254016,
+   "boersenwertChfMrd": 4.79,
+   "boersenwert": 5621847040,
    "kurs": {
-    "preis": 29.74,
+    "preis": 29.86,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -15.3,
-    "r1j": -61.4,
-    "r5j": 53.0,
+    "r1m": -14.9,
+    "r1j": -61.2,
+    "r5j": 53.6,
     "hoch52": 134.0,
     "tief52": 26.6,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 247.8,
-    "kgvForward": 26.7,
+    "kgv": 248.8,
+    "kgvForward": 26.8,
     "umsatzWachstum": 35.7,
     "umsatzCagr3j": 14.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -5723,8 +5498,8 @@
     "kurszielMittel": 71.08,
     "kurszielHoch": 120.0,
     "kurszielTief": 46.0,
-    "potenzial": 139.0,
-    "potenzialBasisKurs": 29.74,
+    "potenzial": 138.0,
+    "potenzialBasisKurs": 29.86,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5825,7 +5600,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: Umsatz wächst stark (+35.7 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 26.7 vs. Median 20.3); starker Kursrückgang (-61.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (25 Meinungen, Kursziel-Mittel +139.0 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Umsatz wächst stark (+35.7 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 26.8 vs. Median 20.4); starker Kursrückgang (-61.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Stark kaufen» (25 Meinungen, Kursziel-Mittel +138.0 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6054,7 +5829,7 @@
    "website": "https://www.rheinmetall.com",
    "beschreibungEn": "Rheinmetall AG provides mobility and security technologies in Germany, Rest of Europe, North, Middle, and South America, Asia and the Near East, and internationally. The company operates through the Vehicle Systems, Weapon and Ammunition, and Electronic Solutions segments. Its Vehicle Systems segment offers combat, logistics, support, and special vehicles, including armored tracked vehicles, CBRN protection systems, …",
    "ch": false,
-   "boersenwertChfMrd": 33.66,
+   "boersenwertChfMrd": 33.65,
    "boersenwert": 36312420352,
    "kurs": {
     "preis": 778.1,
@@ -6120,7 +5895,7 @@
      "wachstum": 84.0,
      "bilanz": 48.0,
      "momentum": 6.0,
-     "analysten": 77.0
+     "analysten": 76.0
     },
     "total": 61,
     "src": "CALC",
@@ -6222,17 +5997,6 @@
     ],
     "x": [
      {
-      "id": "2127938301948551408",
-      "datum": "2026-12-02",
-      "autor": "BacklogAlpha",
-      "verifiziert": false,
-      "follower": 5737,
-      "likes": 9,
-      "text": "😂 WHEN SOMEONE ASKS IF I’M AN ETHICAL INVESTOR…\n\nMeanwhile, the portfolio:\n\n🇺🇸 $NOC — Northrop Grumman\n🇺🇸 $LMT — Lockheed Martin\n🇺🇸 $PLTR — Palantir\n🇬🇧 $BA.L — BAE Systems\n🇩🇪 $RHM.DE — Rheinmetall\n\nDefense spending, military technology, artificial intelligence and national https://t.co/zYrVKtp9e7",
-      "url": "https://x.com/BacklogAlpha/status/2127938301948551408",
-      "src": "X"
-     },
-     {
       "id": "2127453655074853279",
       "datum": "2026-11-30",
       "autor": "JC_ResearchEU",
@@ -6332,7 +6096,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 57.0,
+     "bewertung": 56.0,
      "qualitaet": 39.0,
      "wachstum": 55.0,
      "bilanz": 37.0,
@@ -6465,22 +6229,22 @@
    "website": "https://www.axon.com",
    "beschreibungEn": "Axon Enterprise, Inc. provides public safety technology solutions in the United States and internationally. The company operates in two segments, Software and Services, and Connected Devices. The Software and Services segment develops, manufactures, and sells cloud-based software-as-a-service solutions to capture, store, manage, share, and analyze video and other digital evidence. This segment also offers Axon Eviden…",
    "ch": false,
-   "boersenwertChfMrd": 26.28,
-   "boersenwert": 30830833664,
+   "boersenwertChfMrd": 26.41,
+   "boersenwert": 30977003520,
    "kurs": {
-    "preis": 378.605,
+    "preis": 380.4,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 21.0,
-    "r1j": -31.6,
-    "r5j": 167.7,
+    "r1m": 21.5,
+    "r1j": -31.2,
+    "r5j": 168.9,
     "hoch52": 665.07,
     "tief52": 289.69,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 121.7,
-    "kgvForward": 40.1,
+    "kgv": 122.3,
+    "kgvForward": 40.3,
     "umsatzWachstum": 27.9,
     "umsatzCagr3j": 32.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6515,8 +6279,8 @@
     "kurszielMittel": 541.32,
     "kurszielHoch": 700.0,
     "kurszielTief": 380.0,
-    "potenzial": 43.0,
-    "potenzialBasisKurs": 378.605,
+    "potenzial": 42.3,
+    "potenzialBasisKurs": 380.4,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6604,7 +6368,7 @@
      "wachstum": 79.0,
      "bilanz": 2.0,
      "momentum": 12.0,
-     "analysten": 74.0
+     "analysten": 73.0
     },
     "total": 33,
     "src": "CALC",
@@ -6617,7 +6381,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 33,
-    "text": "Stärken: Umsatz wächst stark (+27.9 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 40.1 vs. Median 20.3); hohe Verschuldung (Nettoschulden/EBITDA 7.6); starker Kursrückgang (-31.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel +43.0 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Umsatz wächst stark (+27.9 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 40.3 vs. Median 20.4); hohe Verschuldung (Nettoschulden/EBITDA 7.6); starker Kursrückgang (-31.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel +42.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6830,22 +6594,22 @@
    "website": "https://www.leidos.com",
    "beschreibungEn": "Leidos Holdings, Inc., together with its subsidiaries, provides services and solutions for government and commercial customers in the United States and internationally. The National Security & Digital segment provides national security software; services by using artificial intelligence and machine learning to coordinate sea, ground, air, and space to help warfighters; offensive, defensive, and physical cyber operati…",
    "ch": false,
-   "boersenwertChfMrd": 14.32,
-   "boersenwert": 16803550208,
+   "boersenwertChfMrd": 14.31,
+   "boersenwert": 16776711168,
    "kurs": {
-    "preis": 137.74,
+    "preis": 137.52,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.8,
-    "r1j": -25.8,
-    "r5j": 56.3,
+    "r1m": 3.6,
+    "r1j": -25.9,
+    "r5j": 56.1,
     "hoch52": 205.0,
     "tief52": 98.86,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 12.3,
-    "kgvForward": 11.7,
+    "kgvForward": 11.6,
     "umsatzWachstum": 3.6,
     "umsatzCagr3j": 6.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6880,8 +6644,8 @@
     "kurszielMittel": 153.73,
     "kurszielHoch": 225.0,
     "kurszielTief": 120.0,
-    "potenzial": 11.6,
-    "potenzialBasisKurs": 137.74,
+    "potenzial": 11.8,
+    "potenzialBasisKurs": 137.52,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6968,7 +6732,7 @@
      "qualitaet": 60.0,
      "wachstum": 26.0,
      "bilanz": 25.0,
-     "momentum": 15.0,
+     "momentum": 16.0,
      "analysten": 28.0
     },
     "total": 46,
@@ -6982,7 +6746,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 46,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.7 vs. Median 20.3). Schwächen: starker Kursrückgang (-25.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +11.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.6 vs. Median 20.4). Schwächen: starker Kursrückgang (-25.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +11.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7223,12 +6987,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 49.0,
+     "bewertung": 48.0,
      "qualitaet": 75.0,
      "wachstum": 12.0,
      "bilanz": 54.0,
-     "momentum": 52.0,
-     "analysten": 43.0
+     "momentum": 53.0,
+     "analysten": 42.0
     },
     "total": 48,
     "src": "CALC",
@@ -7346,22 +7110,22 @@
    "website": "https://www.sfs.com/ch/en",
    "beschreibungEn": "SFS Group AG supplies precision components and assemblies, mechanical fastening systems, tools, and procurement solutions in Switzerland and internationally. It operates in three segments: Engineered Components, Fastening Systems, and Distribution & Logistics. The company offers airbag restraint systems; automation; brake systems; building technology; clip nuts; communication technology; components, assemblies, and c…",
    "ch": true,
-   "boersenwertChfMrd": 5.78,
-   "boersenwert": 5784666112,
+   "boersenwertChfMrd": 5.76,
+   "boersenwert": 5761340928,
    "kurs": {
-    "preis": 148.8,
+    "preis": 148.2,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 4.5,
-    "r1j": 40.1,
-    "r5j": 24.6,
+    "datum": "2026-12-07",
+    "r1m": 5.6,
+    "r1j": 40.3,
+    "r5j": 24.1,
     "hoch52": 149.4,
     "tief52": 104.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 22.6,
-    "kgvForward": 19.2,
+    "kgv": 22.5,
+    "kgvForward": 19.1,
     "umsatzWachstum": 1.1,
     "umsatzCagr3j": 3.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -7396,8 +7160,8 @@
     "kurszielMittel": 146.67,
     "kurszielHoch": 152.0,
     "kurszielTief": 140.0,
-    "potenzial": -1.4,
-    "potenzialBasisKurs": 148.8,
+    "potenzial": -1.0,
+    "potenzialBasisKurs": 148.2,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -7407,13 +7171,13 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 46.0,
+     "bewertung": 45.0,
      "qualitaet": 43.0,
      "wachstum": 19.0,
      "bilanz": 58.0,
      "momentum": 87.0
     },
-    "total": 47,
+    "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7422,13 +7186,74 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Neutral",
-    "score": 47,
-    "text": "Stärken: starkes Momentum (+40.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel -1.4 % zum Kurs vom 07.12.2026).",
+    "score": 46,
+    "text": "Stärken: starkes Momentum (+40.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (6 Meinungen, Kursziel-Mittel -1.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
-    "medien": [],
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "SFS Aktie News: SFS verteidigt am Montagvormittag Vortagesniveau",
+      "quelle": "Finanzen.ch",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU3A4T2tCb2Z4bmFLeWFpMHozcnp2dXdocExiNnhFY295MDBtTWhqNWY1ZzlnZVlld3RBMjhVQlBqcnljMTZjeGNTN3pZaXloZVB0MXlfckdxMDNIdkJOa2VLZnJXRmhLQnBLMnY0Rk5IZnNZMDhwYnMtdmZTOHA3bVhEYndZSktXT1NJVEpVTlI?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Aktie News: SFS am Vormittag schwächer",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdlNGXzIzZFc5RlgxeFVlV0I2TkZVbUx2OUM5NGluMk91ZnZPQ29FamVRal9BaTBtc2V4aDk3dElpNWRXQWlUV2hhVzQwU2dxbFhLODZXaWhOQjQtMEJUbVo2TnFPRDA5aVNVOVFxS0tsWHpKQnM1eGFmZVZFcHFRUnU5NjBqX3BxRDJVVWtDSVQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Aktie News: SFS am Donnerstagvormittag im Plus",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY1YxbEE5REt5OFpEc2pWRnhmc3o5NzY0eTVIUllEeFROTi1Qa2RYNEpwMkxIWjhxaUZqOFNHTE1LT3QtNkpWdmNHaGh0TTlic2R4NVZMQmtsVE8wMEdBN1NtdjRKM0xSU3RrZmhzeEoxbUtfV2ZLSzZjZXFKMGkzdG1Wc2pPekg5d3JHUGxZdHc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Group-Aktie über 38-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-11-21",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQU1hINmZLOXhPQ1Eya0hGTWdsdy1LRDZZT2JyNWRMTmhZYUd2YUhYd29YV2pLeHN4ckFUU0xxRUxpYlNwZEhtQ01abDAxUFZZS0g1LVN3Yk1ZclZ4Rmo5MDloUW11X0pja3lWdmNUUDk0OVhER1dpLW9ZV1BGZXZRNFVyM1E?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS Group-Aktie unter 38-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-11-20",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPV0pqUFV5SXpVd1c1bVJUZnpNMkJrVkJaczdaUHl6ZXpySThSZVV4WHc4UElfUmRaRXVfcS1vWFFwdkJSbjlaNVdBbWd2UTNYUmxEM1g3VUxlVkhqWTlFUy1hclVFWjVoWnZnVnoyM1BaZy1XbFJrelI4VWlfTms2YXlLeGs?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "SFS sucht Wachstum jenseits von Europa",
+      "quelle": "Finanz und Wirtschaft",
+      "datum": "2026-10-28",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5KeENPdWpKWjFIYnFJcjdmY3pjUGxFakYwUGdCaUQ0SG5ONnBhQndqLUgtSGdXN0MwVm5ic1pXdm1WWERTYmlpbGVPX1NkZG84UnZsbllmUDV1M0RGbWM5T3NYWHdSc09ISEQ3VW9KUEQxSWZIbVRzR213?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     }
+    ],
     "x": [],
     "insider": [],
     "grossanleger": [],

@@ -3,7 +3,7 @@
  "id": "fintech",
  "name": "Digitale Finanzen & Zahlungsverkehr",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:08:56+01:00",
+ "erstellt": "2026-12-07T20:55:01+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 34 internationale und 10 Schweizer Kandidaten (config/themen.json), davon mit Daten: 34 + 10. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -55,7 +55,7 @@
    "opMargeMedian": 36.5,
    "r1jMedian": 4.0,
    "r1mMedian": -1.3,
-   "potenzialMedian": 15.0,
+   "potenzialMedian": 15.1,
    "anteilKaufen": 72,
    "anzahlTitel": 40
   },
@@ -81,15 +81,15 @@
    "website": "https://corporate.visa.com",
    "beschreibungEn": "Visa Inc. operates as a payments technology company in the United States and internationally. It operates VisaNet, a transaction processing network that enables authorization, clearing, and settlement of payment transactions. The company also offers credit, debit, and prepaid card products; tap to pay, tokenization, and click to pay services; Visa Direct, a platform which facilitates money movement, enabling clients …",
    "ch": false,
-   "boersenwertChfMrd": 689.71,
-   "boersenwert": 809066889216,
+   "boersenwertChfMrd": 690.73,
+   "boersenwert": 810055761920,
    "kurs": {
-    "preis": 433.63,
+    "preis": 434.16,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 2.6,
-    "r1j": 32.7,
-    "r5j": 103.2,
+    "r1m": 2.7,
+    "r1j": 32.8,
+    "r5j": 103.4,
     "hoch52": 442.23,
     "tief52": 293.89,
     "src": "Y_CH"
@@ -111,7 +111,7 @@
     "divRendite": 0.72,
     "beta": 0.77,
     "evEbitda": 25.1,
-    "kgvBuch": 22.6,
+    "kgvBuch": 22.7,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -131,8 +131,8 @@
     "kurszielMittel": 456.24,
     "kurszielHoch": 500.0,
     "kurszielTief": 330.0,
-    "potenzial": 5.2,
-    "potenzialBasisKurs": 433.63,
+    "potenzial": 5.1,
+    "potenzialBasisKurs": 434.16,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -220,7 +220,7 @@
      "wachstum": 57.0,
      "bilanz": 65.0,
      "momentum": 83.0,
-     "analysten": 33.0
+     "analysten": 32.0
     },
     "total": 55,
     "src": "CALC",
@@ -232,7 +232,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 55,
-    "text": "Stärken: hohe operative Marge (66.3 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 25.3 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Stark kaufen» (38 Meinungen, Kursziel-Mittel +5.2 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (66.3 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 25.3 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Stark kaufen» (38 Meinungen, Kursziel-Mittel +5.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -437,22 +437,22 @@
    "website": "https://www.mastercard.com",
    "beschreibungEn": "Mastercard Incorporated, a technology company, provides transaction processing and other payment-related products and services in the United States and internationally. The company offers products and services for account holders, merchants, financial institutions, digital partners, businesses, governments, and other organizations, such as programs that enable issuers to provide consumers with credits to defer paymen…",
    "ch": false,
-   "boersenwertChfMrd": 501.05,
-   "boersenwert": 587756404736,
+   "boersenwertChfMrd": 501.78,
+   "boersenwert": 588457705472,
    "kurs": {
-    "preis": 674.67,
+    "preis": 675.475,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.4,
-    "r1j": 24.8,
-    "r5j": 92.8,
+    "r1m": 3.5,
+    "r1j": 25.0,
+    "r5j": 93.0,
     "hoch52": 682.16,
     "tief52": 464.52,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 35.3,
-    "kgvForward": 29.1,
+    "kgvForward": 29.2,
     "umsatzWachstum": 14.0,
     "umsatzCagr3j": 13.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -467,7 +467,7 @@
     "divRendite": 0.6,
     "beta": 0.75,
     "evEbitda": 25.9,
-    "kgvBuch": 87.1,
+    "kgvBuch": 87.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -491,8 +491,8 @@
     "kurszielMittel": 731.08,
     "kurszielHoch": 800.0,
     "kurszielTief": 550.0,
-    "potenzial": 8.4,
-    "potenzialBasisKurs": 674.67,
+    "potenzial": 8.2,
+    "potenzialBasisKurs": 675.475,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -575,12 +575,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 17.0,
+     "bewertung": 16.0,
      "qualitaet": 98.0,
      "wachstum": 58.0,
      "bilanz": 59.0,
-     "momentum": 74.0,
-     "analysten": 40.0
+     "momentum": 75.0,
+     "analysten": 39.0
     },
     "total": 54,
     "src": "CALC",
@@ -592,7 +592,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 54,
-    "text": "Stärken: hohe operative Marge (60.1 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.1 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Stark kaufen» (40 Meinungen, Kursziel-Mittel +8.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (60.1 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.2 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Stark kaufen» (40 Meinungen, Kursziel-Mittel +8.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -781,15 +781,15 @@
    "website": "https://www.spglobal.com",
    "beschreibungEn": "S&P Global Inc., together with its subsidiaries, provides benchmarks, data, analytics, and workflow solutions in the global capital, energy and commodity, and automotive markets. It operates through four segments: S&P Global Market Intelligence, S&P Global Ratings, S&P Global Energy, and S&P Dow Jones Indices. The S&P Global Market Intelligence segment provides multi-asset-class data and analytics integrated with pur…",
    "ch": false,
-   "boersenwertChfMrd": 117.33,
-   "boersenwert": 137632923648,
+   "boersenwertChfMrd": 117.44,
+   "boersenwert": 137728589824,
    "kurs": {
-    "preis": 474.76,
+    "preis": 475.09,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 1.5,
+    "r1m": 1.6,
     "r1j": 2.0,
-    "r5j": 5.9,
+    "r5j": 6.0,
     "hoch52": 522.47,
     "tief52": 361.03,
     "src": "Y_CH"
@@ -831,8 +831,8 @@
     "kurszielMittel": 530.67,
     "kurszielHoch": 572.0,
     "kurszielTief": 500.0,
-    "potenzial": 11.8,
-    "potenzialBasisKurs": 474.76,
+    "potenzial": 11.7,
+    "potenzialBasisKurs": 475.09,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -919,8 +919,8 @@
      "qualitaet": 83.0,
      "wachstum": 38.0,
      "bilanz": 43.0,
-     "momentum": 44.0,
-     "analysten": 49.0
+     "momentum": 45.0,
+     "analysten": 48.0
     },
     "total": 48,
     "src": "CALC",
@@ -932,7 +932,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 48,
-    "text": "Stärken: hohe operative Marge (44.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (21 Meinungen, Kursziel-Mittel +11.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (44.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (21 Meinungen, Kursziel-Mittel +11.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -966,6 +966,16 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/p-global-ratings-wins-rating-080000226.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "(3⁺) S&P GLOBAL - KI bietet mehr Chancen als Risiken",
+      "quelle": "stock3",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQXVOMUd4cjFNczdELTBRN09vMlFzeDBVeEoyNnNhWmtQaGFkUzhKS3Vnai1QUGN2b3lxRUZNZmNEb1B6WXdmTXByR0EySGlnckxXZ3otSFY1RWtNdzRyaVgya0RlYmRHeXh3TGZrSlJBeW8zLThnVGlQUlg0NVpBTzJtQQ?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -1004,16 +1014,6 @@
       "quelle": "PR Newswire",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/markets/stocks/articles/cheniere-energy-roivant-sciences-set-225900999.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "S&P revises Terex outlook to positive on $1.4 billion aerials unit sale",
-      "quelle": "Investing.com",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-revises-terex-outlook-positive-222411454.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1063,15 +1063,15 @@
    "website": "https://www.cmegroup.com",
    "beschreibungEn": "CME Group Inc., together with its subsidiaries, operates contract markets for the trading of futures and options on futures contracts worldwide. It offers futures and options products based on interest rates, equity indexes, and foreign exchange; and agricultural, energy, and metals commodities, as well as fixed income and foreign currency trading services. The company provides clearing house services, including clea…",
    "ch": false,
-   "boersenwertChfMrd": 97.98,
-   "boersenwert": 114932572160,
+   "boersenwertChfMrd": 97.95,
+   "boersenwert": 114864562176,
    "kurs": {
-    "preis": 321.1,
+    "preis": 320.91,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 5.0,
+    "r1m": 4.9,
     "r1j": 18.7,
-    "r5j": 40.6,
+    "r5j": 40.5,
     "hoch52": 329.16,
     "tief52": 218.31,
     "src": "Y_CH"
@@ -1114,7 +1114,7 @@
     "kurszielHoch": 367.0,
     "kurszielTief": 227.0,
     "potenzial": -0.5,
-    "potenzialBasisKurs": 321.1,
+    "potenzialBasisKurs": 320.91,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1201,7 +1201,7 @@
      "qualitaet": 92.0,
      "wachstum": 57.0,
      "bilanz": 64.0,
-     "momentum": 66.0,
+     "momentum": 68.0,
      "analysten": 12.0
     },
     "total": 49,
@@ -1419,22 +1419,22 @@
    "website": "https://www.ice.com",
    "beschreibungEn": "Intercontinental Exchange, Inc., together with its subsidiaries, provides technology and data to financial institutions, corporations, and government entities in the United States, the United Kingdom, the European Union, Canada, Asia Pacific, and the Middle East. It operates through three segments: Exchanges, Fixed Income and Data Services, and Mortgage Technology. The Exchanges segment operates regulated marketplace…",
    "ch": false,
-   "boersenwertChfMrd": 85.12,
-   "boersenwert": 99845652480,
+   "boersenwertChfMrd": 84.9,
+   "boersenwert": 99560628224,
    "kurs": {
-    "preis": 178.66,
+    "preis": 178.15,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.7,
-    "r1j": 13.8,
-    "r5j": 31.8,
+    "r1m": 3.4,
+    "r1j": 13.4,
+    "r5j": 31.4,
     "hoch52": 181.57,
     "tief52": 121.79,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 24.3,
-    "kgvForward": 20.0,
+    "kgvForward": 19.9,
     "umsatzWachstum": 14.7,
     "umsatzCagr3j": 9.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1469,8 +1469,8 @@
     "kurszielMittel": 194.2,
     "kurszielHoch": 245.0,
     "kurszielTief": 167.0,
-    "potenzial": 8.7,
-    "potenzialBasisKurs": 178.66,
+    "potenzial": 9.0,
+    "potenzialBasisKurs": 178.15,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1557,7 +1557,7 @@
      "qualitaet": 86.0,
      "wachstum": 59.0,
      "bilanz": 15.0,
-     "momentum": 59.0,
+     "momentum": 60.0,
      "analysten": 32.0
     },
     "total": 50,
@@ -1570,7 +1570,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: hohe operative Marge (53.2 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +8.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (53.2 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +9.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1775,10 +1775,10 @@
    "website": "https://www.moodys.com",
    "beschreibungEn": "Moody's Corporation, together with its subsidiaries, operates as an integrated risk assessment firm in the United States, the rest of the Americas, Europe, the Middle East, Africa, Colombia, and the Asia Pacific. It operates through two segments, Moody's Analytics (MA) and Moody's Investors Service (MIS). The MA segment develops a range of products and services that support the risk management activities of instituti…",
    "ch": false,
-   "boersenwertChfMrd": 72.83,
-   "boersenwert": 85437857792,
+   "boersenwertChfMrd": 72.85,
+   "boersenwert": 85439578112,
    "kurs": {
-    "preis": 495.51,
+    "preis": 495.52,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": -2.0,
@@ -1826,7 +1826,7 @@
     "kurszielHoch": 600.0,
     "kurszielTief": 505.0,
     "potenzial": 12.4,
-    "potenzialBasisKurs": 495.51,
+    "potenzialBasisKurs": 495.52,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1913,8 +1913,8 @@
      "qualitaet": 98.0,
      "wachstum": 18.0,
      "bilanz": 41.0,
-     "momentum": 44.0,
-     "analysten": 42.0
+     "momentum": 45.0,
+     "analysten": 41.0
     },
     "total": 44,
     "src": "CALC",
@@ -2184,14 +2184,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 45.0,
+     "bewertung": 44.0,
      "qualitaet": 52.0,
      "wachstum": 37.0,
      "bilanz": 20.0,
      "momentum": 74.0,
-     "analysten": 45.0
+     "analysten": 44.0
     },
-    "total": 46,
+    "total": 45,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -2200,7 +2200,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 46,
+    "score": 45,
     "text": "Stärken: hohe operative Marge (27.0 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +11.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -2288,63 +2288,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128817327663874456",
-      "datum": "2026-12-04",
-      "autor": "kingmahnsss",
-      "verifiziert": false,
-      "follower": 4730,
-      "likes": 60,
-      "text": "Fuck !!!\n\nToday we were introduced to The Bloomberg terminal, the trading view for institutions. \n\nThe main difference is the access to more information, tools for quantitative research and analysis and also highly restricted / limited data sets for much more in depth analysis on any preferred asset ranging from forex, stocks, etfs, crypto etc… \n\nAnother key tool that will be accessible to me is t…",
-      "url": "https://x.com/kingmahnsss/status/2128817327663874456",
-      "src": "X"
-     },
-     {
-      "id": "2128223826873811140",
-      "datum": "2026-12-02",
-      "autor": "azavery",
-      "verifiziert": false,
-      "follower": 3453,
-      "likes": 28,
-      "text": "This month, I’m honored to take on a new role as a Non-Executive Director on the Board of the London Stock Exchange Group (LSEG).\n\nThroughout my career, I’ve been drawn to opportunities where technology can fundamentally change how industries operate. The convergence of AI, trusted data, and global financial markets makes this an especially exciting time to join @LSEGplc.\n\nThere is significant pot…",
-      "url": "https://x.com/azavery/status/2128223826873811140",
-      "src": "X"
-     },
-     {
-      "id": "2128197695080996899",
-      "datum": "2026-12-02",
-      "autor": "odwyerpr",
-      "verifiziert": false,
-      "follower": 14410,
-      "likes": 0,
-      "text": "London Stock Exchange Group chief corporate affairs and marketing officer Steve John is moving to @KPMG International as global chief corporate affairs and marketing officer. John will join KPMG in early 2027  https://t.co/YFiVGVqoE7 https://t.co/CwGovNCuRe",
-      "url": "https://x.com/odwyerpr/status/2128197695080996899",
-      "src": "X"
-     },
-     {
-      "id": "2128123574770618835",
-      "datum": "2026-12-02",
-      "autor": "aimrns",
-      "verifiziert": false,
-      "follower": 10449,
-      "likes": 0,
-      "text": "London Stock Exchange Group (LSEG) - Holding(s) in Company",
-      "url": "https://x.com/aimrns/status/2128123574770618835",
-      "src": "X"
-     },
-     {
-      "id": "2127512860230082924",
-      "datum": "2026-11-30",
-      "autor": "GoldmanSachs",
-      "verifiziert": true,
-      "follower": 1163143,
-      "likes": 98,
-      "text": "David Schwimmer’s career is defined by curiosity and a willingness to take on the next challenge. On Talks at GS with FX de Mallmann of Goldman Sachs Global Banking & Markets, the London Stock Exchange Group (@LSEGplc) CEO and former Goldman Sachs partner reflected on his banking leadership roles that spanned our international offices to his current position as CEO of one of the world’s most influ…",
-      "url": "https://x.com/GoldmanSachs/status/2127512860230082924",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -2372,21 +2316,21 @@
    "website": "https://www.nasdaq.com",
    "beschreibungEn": "Nasdaq, Inc. operates as a technology company that serves capital markets and other industries in the United States and internationally. It operates through three segments: Capital Access Platforms, Financial Technology, and Market Services. The company distributes historical and real-time market data; develops and licenses Nasdaq-branded indices and financial products; provides investor relations intelligence, gover…",
    "ch": false,
-   "boersenwertChfMrd": 53.1,
-   "boersenwert": 62283472896,
+   "boersenwertChfMrd": 53.06,
+   "boersenwert": 62230749184,
    "kurs": {
-    "preis": 112.23,
+    "preis": 112.135,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 4.8,
-    "r1j": 25.0,
-    "r5j": 63.6,
+    "r1m": 4.7,
+    "r1j": 24.9,
+    "r5j": 63.5,
     "hoch52": 113.67,
     "tief52": 76.55,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 30.7,
+    "kgv": 30.6,
     "kgvForward": 23.6,
     "umsatzWachstum": 12.6,
     "umsatzCagr3j": 9.9,
@@ -2422,8 +2366,8 @@
     "kurszielMittel": 115.38,
     "kurszielHoch": 135.0,
     "kurszielTief": 87.0,
-    "potenzial": 2.8,
-    "potenzialBasisKurs": 112.23,
+    "potenzial": 2.9,
+    "potenzialBasisKurs": 112.135,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2510,7 +2454,7 @@
      "qualitaet": 85.0,
      "wachstum": 56.0,
      "bilanz": 24.0,
-     "momentum": 74.0,
+     "momentum": 75.0,
      "analysten": 24.0
     },
     "total": 47,
@@ -2523,7 +2467,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 47,
-    "text": "Stärken: hohe operative Marge (49.0 %). Analysten-Konsens laut Yahoo: «Kaufen» (16 Meinungen, Kursziel-Mittel +2.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (49.0 %). Analysten-Konsens laut Yahoo: «Kaufen» (16 Meinungen, Kursziel-Mittel +2.9 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2541,10 +2485,20 @@
      },
      {
       "typ": "medien",
-      "titel": "Stock Market Today: Dow Falls, Nasdaq Dives; Trump Makes This Call; Retail Stock Tests Entry (Live Coverage)",
+      "titel": "Stock Market Today: Dow Falls, Nasdaq Dives As Value Runs Ahead Of Growth; Best Buy Tests Entry (Live Coverage)",
       "quelle": "Investor's Business Daily",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/m/090cd144-8c47-3db5-9ba5-d9ee03843c8f/stock-market-today%3A-dow.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Nasdaq Drops as Tesla and Nvidia Rout Deepens Tech Selloff",
+      "quelle": "GuruFocus.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-drops-tesla-nvidia-rout-190650740.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -2595,16 +2549,6 @@
       "quelle": "FAZ",
       "datum": "2026-11-05",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVFo3emJsNzZWQ3pGakljT2pDa19wZkh4ckNaX1hMQjVHbmF5cUZmQjYwZUViaDNYZklyOFVQUW9RTEFFNTZ5RnpSMW1xQ0hqMm1wbGx4bDBvMHl1ejVjTHhQODAxeThpSDNUTFJKVkxBd0xYTHJWWDB6bG9ZWW5vallXQVhlOGdvdGlGLUF3RE8yYUFfRVdLQlJQRkUzeEp3Q0p0Y3Zwa1lUVmNKQVdZMg?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Nasdaq 100 bricht um über 4,5 % ein: Warum Tech-Aktien unter massiven Abgabedruck geraten",
-      "quelle": "XTB.com",
-      "datum": "2026-11-05",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQRmhuZG9YVmFUMXJEUkNVa3VVV3I0cW0xMHVTQWxyUWxXQTBxUjhqLWc1TExPOVQ2dEFLMkppVGxxRGZtQmllZXp3bWU3M3BuRWN5aXU4LWhuM3o1ODJ1SVZYcVlDWWkxRVRkSGVIbUZmZkU2b0ZiYUZ4VnpjV3RrYXRIMzNkeGhMQjU0UHRzRkFhMm1uVGx0ZnNRQ0ZsRjQ1bFlseFFNNkI0bllIWm40WDFIWnRjWGswdXh4RWdhVEJPVm5uQ2dESW1XUF9XanI1a0pn?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -2831,20 +2775,20 @@
      },
      {
       "typ": "medien",
-      "titel": "Deutsche Börse verliert trotz positiver DAX-Entwicklung",
-      "quelle": "Nau",
-      "datum": "2026-11-09",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFdVUW14bW42NG9XV0x4TG5xd0VnWXpnRVh0a1hRSWQ0S2twZkdUNFNiYmNHSTFuM2EwbVlsY2wwWDZ1X00zZHdaOEdBZjlMLWJFelJnNVdrZkplY2ZWRUJHb2pObWdnc2hVc3NwTU1zMW9vMW9ZVk9idDViaFFkOElYWngwSjBobHRKdGd5ckdwWTQ0RG1QODlPVno5ZTc5?oc=5",
+      "titel": "DAX 40-Titel Deutsche Börse-Aktie: So viel Gewinn hätte ein Investment in Deutsche Börse von vor einem Jahr eingebracht",
+      "quelle": "finanzen.ch",
+      "datum": "2026-11-12",
+      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQVks5aW45M0FCMlJxdldYRDZ6Q0ZfbmN1QzNIdG1BMzZMeHBSSUlCaE5yR19LLTBVWjVuSzl0emlna2VHSU1KclRma01SV3NHR2l1U1I0b0VRSVVaTjVyTkJzSngtYkZFcjlNbmxuQVE1aE5NMjJyUU1YXzV6WjV0TFFSMHQwaldOYlFmMDN4V2ltZTNyNlVzY2NXb3dsNXFxVEJfUExuaUV3RkQwOTFQVGRZaGhKV2NLWmtDcnlMbFBSNDhIN2lFRXhqTWtWN2s3Wm9NOUtUM3pFNmx0b2I2TzRmaS1fX2dtTEJHRnFjVTlrcVVVMUlCckVvTVhfcGg4Z2REMUxB?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Deutsche Börse-Analyse: UBS AG stuft Aktie mit Neutral ein",
-      "quelle": "Finanzen.ch",
-      "datum": "2026-11-03",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPd2xCMWJ3VnRINU1UcTMzeFR4OVk5VmlCZzZNS3VVSXdQU0l4d1JaNDc4Ym5fLURFVzVzNTlYM0xuRkZ1U21zcDBGbDRkdXBHNUVDVy1lR3hhdXZ6WXMzaFoxWlM0MUUxWlRUblJfQ2I2V3RlS3lJMzF6ei1ITmp6d3ZLeUYxekxOU1BWWHFJcWhSMWZTTU5lT1BiMGJmdlNCRlFaRl8zYW9xeVBzdWVyNHpR?oc=5",
+      "titel": "Deutsche Börse verliert trotz positiver DAX-Entwicklung",
+      "quelle": "Nau",
+      "datum": "2026-11-09",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFdVUW14bW42NG9XV0x4TG5xd0VnWXpnRVh0a1hRSWQ0S2twZkdUNFNiYmNHSTFuM2EwbVlsY2wwWDZ1X00zZHdaOEdBZjlMLWJFelJnNVdrZkplY2ZWRUJHb2pObWdnc2hVc3NwTU1zMW9vMW9ZVk9idDViaFFkOElYWngwSjBobHRKdGd5ckdwWTQ0RG1QODlPVno5ZTc5?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -2880,63 +2824,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129846841428635708",
-      "datum": "2026-12-07",
-      "autor": "MoisesssRomero",
-      "verifiziert": false,
-      "follower": 2438,
-      "likes": 0,
-      "text": "Si Don Quijote levatara la cabeza diría algo así como gracias por acordaros de mí. Una de las grandes quijotas de la Bolsa española (dominada por BME en volumen de operaciones, pero sin apenas relevancia internacional) es el número de dias festivos a nivel nacional que se los pasa por el forro.  Quijotada se utiliza a menudo en tono irónico o despectivo para referirse a un acto imprudente, ingenuo…",
-      "url": "https://x.com/MoisesssRomero/status/2129846841428635708",
-      "src": "X"
-     },
-     {
-      "id": "2128746877277364493",
-      "datum": "2026-12-04",
-      "autor": "StevenInvesting",
-      "verifiziert": false,
-      "follower": 744,
-      "likes": 25,
-      "text": "$DB1.DE\n\nDeutsche Börse is one of the better infrastructure businesses in Europe.\n\nIt runs Eurex (derivatives trading and clearing), Clearstream (settlement and custody for trillions in assets), Xetra, fund services, data, and software. \n\nThe moat is the combination of liquidity network effects, regulated central counterparty and CSD status, and the way each piece feeds the next. \n\nHigh incrementa…",
-      "url": "https://x.com/StevenInvesting/status/2128746877277364493",
-      "src": "X"
-     },
-     {
-      "id": "2128540453649698933",
-      "datum": "2026-12-03",
-      "autor": "JC_ResearchEU",
-      "verifiziert": false,
-      "follower": 11,
-      "likes": 3,
-      "text": "🔔 EUROPA HEUTE: DAX +0,0 %, Bitcoin auf Zweijahrestief, Banken unter Druck. Der Recap:\n\n1. DAX +0,0 % (25.813 Punkte), MDAX +0,4 % (30.436), EuroStoxx 50 +0,2 % (6.221), CAC 40 +0,1 % (8.366), FTSE 100 +0,0 % (10.927), SMI -0,3 % (15.119). Der DAX gab frühe Gewinne ab, weil die Anleger vor dem US-Arbeitsmarktbericht vorsichtig blieben.\n\n2. Der Treiber: Die NSA mahnte eine bessere Verschlüsselung a…",
-      "url": "https://x.com/JC_ResearchEU/status/2128540453649698933",
-      "src": "X"
-     },
-     {
-      "id": "2127661474940133710",
-      "datum": "2026-12-01",
-      "autor": "wotwitt",
-      "verifiziert": false,
-      "follower": 83439,
-      "likes": 5,
-      "text": "🚀 Wachstum geht auch ohne KI!\nhttps://t.co/phzuRxeePl\nWährend Nvidia und andere Tech-Aktien die Schlagzeilen dominieren, liefern einige Unternehmen abseits des KI-Hypes beeindruckende Kursgewinne.\n\nIn der neuen Folge von „Börse, Baby!“ nehmen Krischan Orth und Julian Schick zwei spannende Aktien unter die Lupe:\n\n📈 Deutsche Börse – ein vermeintlich langweiliger DAX-Wert mit rund 45 % Kursplus in di…",
-      "url": "https://x.com/wotwitt/status/2127661474940133710",
-      "src": "X"
-     },
-     {
-      "id": "2127681610111914110",
-      "datum": "2026-12-01",
-      "autor": "SwatiTechy",
-      "verifiziert": false,
-      "follower": 4390,
-      "likes": 5,
-      "text": "🏛️ The world's 10 most valuable stock exchange companies, and India's NSE is No. 4\n\n🇺🇸 CME Group: $113.5B\n🇮🇳 NSE, listed only since September: $61.9B\n\n1. 🇺🇸 CME Group: $113.5B\n2. 🇺🇸 Intercontinental Exchange (NYSE owner): $99.6B\n3. 🇬🇧 London Stock Exchange Group: $65.6B\n4. 🇮🇳 National Stock Exchange of India: $61.9B\n5. 🇩🇪 Deutsche Börse: $61.9B\n6. 🇺🇸 Nasdaq: $60.7B\n7. 🇭🇰 Hong Kong Exchanges & Clea…",
-      "url": "https://x.com/SwatiTechy/status/2127681610111914110",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -2955,7 +2843,7 @@
    "website": "https://www.hkex.com.hk",
    "beschreibungEn": "Hong Kong Exchanges and Clearing Limited, together with its subsidiaries, owns and operates stock and futures exchanges, and related clearing houses in Hong Kong, the United Kingdom, and Mainland China. It operates through Cash, Equity and Financial Derivatives, Commodities, and Data and Connectivity segments. The Cash segment covers various equity products traded on the cash market platforms of the Stock Exchange of…",
    "ch": false,
-   "boersenwertChfMrd": 49.92,
+   "boersenwertChfMrd": 49.93,
    "boersenwert": 458831527936,
    "kurs": {
     "preis": 363.0,
@@ -3021,9 +2909,9 @@
      "wachstum": 18.0,
      "bilanz": 99.0,
      "momentum": 30.0,
-     "analysten": 71.0
+     "analysten": 70.0
     },
-    "total": 57,
+    "total": 56,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -3032,7 +2920,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 57,
+    "score": 56,
     "text": "Stärken: hohe operative Marge (75.1 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +36.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -3120,41 +3008,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129484739069235469",
-      "datum": "2026-12-06",
-      "autor": "theCaspiansea",
-      "verifiziert": false,
-      "follower": 2444,
-      "likes": 3,
-      "text": "🌍The race toward 24-hour stock trading is no longer just an American story.\n\nNasdaq’s new trading model is also influencing other major stock markets around the world.\n\n🇯🇵According to reports, Japan Exchange Group (JPX) is exploring the possibility of extending its stock trading hours.\n\nJPX CEO Hiromi Yamaji said that with US stock markets set to move toward 23-hour daily trading next week, the gr…",
-      "url": "https://x.com/theCaspiansea/status/2129484739069235469",
-      "src": "X"
-     },
-     {
-      "id": "2129429536890888624",
-      "datum": "2026-12-06",
-      "autor": "ed_lewandowski",
-      "verifiziert": false,
-      "follower": 525,
-      "likes": 1,
-      "text": "US Stocks to Trade for 23 Hours: Asian Investors Gain More Than Convenience, but Liquidity Remains a Question Mark\n\nFor decades, Asian investors seeking exposure to US equities have had to adapt to Wall Street's trading hours, rely on alternative trading venues, or make proxy investments through related Asian stocks. That situation is now changing, as major US exchanges move to extend trading hour…",
-      "url": "https://x.com/ed_lewandowski/status/2129429536890888624",
-      "src": "X"
-     },
-     {
-      "id": "2127450633607213476",
-      "datum": "2026-11-30",
-      "autor": "yuda_Nikkei",
-      "verifiziert": false,
-      "follower": 532,
-      "likes": 1,
-      "text": "Malaysia wants bigger IPOs, not simply more of them. Bursa Malaysia is targeting a 40%-45% jump in stock market value by 2030, tapping its Hong Kong Exchanges and Clearing partnership and faster listing approvals to attract larger deals.\n\nhttps://t.co/NxsSqpq5xv via @NikkeiAsia",
-      "url": "https://x.com/yuda_Nikkei/status/2127450633607213476",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3173,7 +3027,7 @@
    "website": "https://www.jpx.co.jp",
    "beschreibungEn": "Japan Exchange Group, Inc. operates as a financial instruments exchange holding company in Japan. The company engages in the operation of financial instruments exchange markets for trading listed securities and derivatives instruments to market users; publication of stock prices and quotations; provides market facilities for trading of commodity derivatives, physical commodities, and commodity index futures; self-reg…",
    "ch": false,
-   "boersenwertChfMrd": 11.97,
+   "boersenwertChfMrd": 11.98,
    "boersenwert": 2252561448960,
    "kurs": {
     "preis": 2232.0,
@@ -3238,7 +3092,7 @@
      "qualitaet": 94.0,
      "wachstum": 86.0,
      "bilanz": 79.0,
-     "momentum": 81.0,
+     "momentum": 82.0,
      "analysten": 29.0
     },
     "total": 56,
@@ -3338,63 +3192,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129484739069235469",
-      "datum": "2026-12-06",
-      "autor": "theCaspiansea",
-      "verifiziert": false,
-      "follower": 2444,
-      "likes": 3,
-      "text": "🌍The race toward 24-hour stock trading is no longer just an American story.\n\nNasdaq’s new trading model is also influencing other major stock markets around the world.\n\n🇯🇵According to reports, Japan Exchange Group (JPX) is exploring the possibility of extending its stock trading hours.\n\nJPX CEO Hiromi Yamaji said that with US stock markets set to move toward 23-hour daily trading next week, the gr…",
-      "url": "https://x.com/theCaspiansea/status/2129484739069235469",
-      "src": "X"
-     },
-     {
-      "id": "2128181592006996448",
-      "datum": "2026-12-02",
-      "autor": "jonycsarker",
-      "verifiziert": false,
-      "follower": 4221,
-      "likes": 9,
-      "text": "Tokenization creates the assets. We at Balcore create the markets around them.\n\nPutting stocks, bonds, and gold onchain can let you buy a fraction of an asset, trade 24/7, and settle in seconds. With a supported asset in a wallet you control, you can move it anywhere, anytime. You can lend it, use it as collateral to borrow digital dollars, and spend those dollars with a linked card. You can also …",
-      "url": "https://x.com/jonycsarker/status/2128181592006996448",
-      "src": "X"
-     },
-     {
-      "id": "2127572850970353669",
-      "datum": "2026-12-01",
-      "autor": "manabu_okumura",
-      "verifiziert": false,
-      "follower": 1258,
-      "likes": 3,
-      "text": "30分延長したけど、投資家にとっては余計な残業時間が増えたって感じしかしない。\nそれよりも腐りかけの上場企業が未だ多いのでマーケットプレイスとしてそういうのは除外して新鮮な市場にして欲しい。\n\nJapan Exchange Group Weighing Extension of Stock Trading Hours https://t.co/tRpQVsWRpV",
-      "url": "https://x.com/manabu_okumura/status/2127572850970353669",
-      "src": "X"
-     },
-     {
-      "id": "2127380714496606627",
-      "datum": "2026-11-30",
-      "autor": "CoinTalk_Daily",
-      "verifiziert": false,
-      "follower": 458602,
-      "likes": 2,
-      "text": "NOW: Japan Exchange Group (JPX) is reportedly considering extending stock market trading hours as global exchanges move toward longer trading sessions. \n\nThe discussions come as US markets prepare to introduce nearly 23-hour-a-day trading. The potential shift could give investors greater flexibility and improve access to international markets. \n\nIt also highlights growing competition among major e…",
-      "url": "https://x.com/CoinTalk_Daily/status/2127380714496606627",
-      "src": "X"
-     },
-     {
-      "id": "2127387419464937814",
-      "datum": "2026-11-30",
-      "autor": "cryp_news",
-      "verifiziert": false,
-      "follower": 2398,
-      "likes": 28,
-      "text": "Japan Exchange Group is exploring extended stock trading hours as US markets prepare to introduce 23-hour-a-day trading. https://t.co/qnzDqD4KQ9",
-      "url": "https://x.com/cryp_news/status/2127387419464937814",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -3413,21 +3211,21 @@
    "website": "https://www.globalpayments.com",
    "beschreibungEn": "Global Payments Inc. provides payment technology and software solutions for card, check, and digital-based payments in the Americas, Europe, and the Asia-Pacific. It offers authorization, settlement and funding, customer support, chargeback resolution, reconciliation and dispute management, terminal rental, sales and deployment, payment security, and consolidated billing and reporting services. The company also provi…",
    "ch": false,
-   "boersenwertChfMrd": 21.35,
-   "boersenwert": 25039841280,
+   "boersenwertChfMrd": 21.31,
+   "boersenwert": 24985589760,
    "kurs": {
-    "preis": 94.62,
+    "preis": 94.415,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -2.9,
-    "r1j": 21.4,
-    "r5j": -24.8,
+    "r1m": -3.1,
+    "r1j": 21.2,
+    "r5j": -24.9,
     "hoch52": 102.91,
     "tief52": 61.16,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 169.0,
+    "kgv": 168.6,
     "kgvForward": 5.8,
     "umsatzWachstum": 63.7,
     "umsatzCagr3j": -5.0,
@@ -3439,7 +3237,7 @@
     "roe": 0.8,
     "nettoschuldenEbitda": 3.67,
     "verschuldungsgrad": 99.0,
-    "fcfRendite": 29.8,
+    "fcfRendite": 29.9,
     "divRendite": 1.06,
     "beta": 0.81,
     "evEbitda": 8.9,
@@ -3463,8 +3261,8 @@
     "kurszielMittel": 109.62,
     "kurszielHoch": 194.0,
     "kurszielTief": 70.0,
-    "potenzial": 15.9,
-    "potenzialBasisKurs": 94.62,
+    "potenzial": 16.1,
+    "potenzialBasisKurs": 94.415,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3551,7 +3349,7 @@
      "qualitaet": 25.0,
      "wachstum": 93.0,
      "bilanz": 12.0,
-     "momentum": 69.0,
+     "momentum": 70.0,
      "analysten": 40.0
     },
     "total": 59,
@@ -3564,7 +3362,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 59,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 5.8 vs. Median 18.7); Umsatz wächst stark (+63.7 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.7). Analysten-Konsens laut Yahoo: «Kaufen» (34 Meinungen, Kursziel-Mittel +15.9 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 5.8 vs. Median 18.7); Umsatz wächst stark (+63.7 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.7). Analysten-Konsens laut Yahoo: «Kaufen» (34 Meinungen, Kursziel-Mittel +16.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3622,6 +3420,16 @@
      },
      {
       "typ": "medien",
+      "titel": "Global-Payments-Aktie steigt dank starker Nachfrage",
+      "quelle": "Traders Union",
+      "datum": "2026-11-24",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQS0FxVmIzZnM1WDRnQnd1MUNEM0hiVzl5cEhuZWctcW9mX2lyRVpOZU5rUmlJeUhzTDAxakx6Rk1FNjc4MGpXeVpIeVR0S2h5Nk9IT3BMYzZjWFkwaVJYVDN2cEJIVWNjdGUyV0lDNGQwc1ZraEliRFVQOXBzTFR5TTRrUzZHejZEQUJTa25WLUFqbUNf?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Are Options Traders Betting on a Big Move in Global Payments Stock?",
       "quelle": "Zacks",
       "datum": "2026-11-23",
@@ -3636,16 +3444,6 @@
       "quelle": "The Fly",
       "datum": "2026-11-23",
       "url": "https://finance.yahoo.com/markets/stocks/articles/apple-upgraded-qualcomm-downgraded-wall-133634577.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "GTCR considers potential takeover of Global Payments",
-      "quelle": "Electronic Payments",
-      "datum": "2026-11-23",
-      "url": "https://finance.yahoo.com/news/gtcr-considers-potential-takeover-global-090254381.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -3703,22 +3501,22 @@
    "website": "https://www.cboe.com",
    "beschreibungEn": "Cboe Global Markets, Inc., through its subsidiaries, operates as a derivatives and securities exchange network that delivers trading, clearing, and investment solutions in the United States and internationally. It operates through five segments: Options, North American Equities, Europe and Asia Pacific, Futures, and Global FX. The Options segment includes options on market indices, stocks of individual corporations, …",
    "ch": false,
-   "boersenwertChfMrd": 34.01,
-   "boersenwert": 39900053504,
+   "boersenwertChfMrd": 33.98,
+   "boersenwert": 39854149632,
    "kurs": {
-    "preis": 382.44,
+    "preis": 382.0,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 8.3,
-    "r1j": 51.0,
-    "r5j": 189.6,
-    "hoch52": 383.65,
+    "r1m": 8.1,
+    "r1j": 50.9,
+    "r5j": 189.3,
+    "hoch52": 383.8,
     "tief52": 227.15,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 27.2,
-    "kgvForward": 24.6,
+    "kgvForward": 24.5,
     "umsatzWachstum": 19.0,
     "umsatzCagr3j": 6.0,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -3753,8 +3551,8 @@
     "kurszielMittel": 360.27,
     "kurszielHoch": 461.0,
     "kurszielTief": 299.0,
-    "potenzial": -5.8,
-    "potenzialBasisKurs": 382.44,
+    "potenzial": -5.7,
+    "potenzialBasisKurs": 382.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3854,12 +3652,22 @@
    "fazit": {
     "signal": "Neutral",
     "score": 52,
-    "text": "Stärken: Umsatz wächst stark (+19.0 % ggü. Vorjahresquartal); hohe operative Marge (36.4 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 24.6 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Halten» (15 Meinungen, Kursziel-Mittel -5.8 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+19.0 % ggü. Vorjahresquartal); hohe operative Marge (36.4 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 24.5 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Halten» (15 Meinungen, Kursziel-Mittel -5.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "How Prediction Markets Could Transform the Way Investors Trade Stocks",
+      "quelle": "Coinage Coop",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/options/articles/prediction-markets-could-transform-way-190400697.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "UBS Adjusts Price Target on Cboe Global Markets to $385 From $335, Keeps Neutral Rating",
@@ -3878,6 +3686,16 @@
       "url": "https://finance.yahoo.com/news/u-stock-trading-now-runs-144500426.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "UBS belässt Cboe Global Markets auf „Neutral“ und hebt das Kursziel von $335 auf $385 an",
+      "quelle": "TradingView",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4tcnpqd1Bma25WTzNDR1ZWMFQ3VFlZX0dmaXk2c05hdTUyWEo4NlR1T0RHSThyUTdVZFlQZ1FxV2RIOXN2ZHdka0tqbVBtY2JoSmFBMjlPMHlMenoxM3gyY3pPdHRQcEtEMkQzTw?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -3916,26 +3734,6 @@
       "quelle": "Simply Wall St.",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-riding-shift-23-151434248.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Sector Update: Financial Stocks Advance Premarket Friday",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-advance-premarket-141832551.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Sector Update: Financial",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-140403407.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -4023,21 +3821,21 @@
    "website": "https://www.msci.com",
    "beschreibungEn": "MSCI Inc., together with its subsidiaries, provides research-based data, analytics, and indexes, supported by advanced technology worldwide. The Index segment provides indexes for use in various areas of the investment process, including indexed financial products, such as ETFs, mutual funds, annuities, futures, options, structured products, and over-the-counter derivatives; performance benchmarking; portfolio constr…",
    "ch": false,
-   "boersenwertChfMrd": 40.31,
-   "boersenwert": 47283662848,
+   "boersenwertChfMrd": 40.28,
+   "boersenwert": 47239335936,
    "kurs": {
-    "preis": 661.31,
+    "preis": 660.69,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.2,
-    "r1j": 23.2,
-    "r5j": 5.3,
+    "r1m": 3.1,
+    "r1j": 23.1,
+    "r5j": 5.2,
     "hoch52": 681.04,
     "tief52": 501.08,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 35.0,
+    "kgv": 34.9,
     "kgvForward": 29.5,
     "umsatzWachstum": 12.4,
     "umsatzCagr3j": 11.7,
@@ -4073,8 +3871,8 @@
     "kurszielMittel": 689.94,
     "kurszielHoch": 760.0,
     "kurszielTief": 585.0,
-    "potenzial": 4.3,
-    "potenzialBasisKurs": 661.31,
+    "potenzial": 4.4,
+    "potenzialBasisKurs": 660.69,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4161,7 +3959,7 @@
      "qualitaet": 97.0,
      "wachstum": 56.0,
      "bilanz": 15.0,
-     "momentum": 72.0,
+     "momentum": 73.0,
      "analysten": 32.0
     },
     "total": 47,
@@ -4174,7 +3972,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 47,
-    "text": "Stärken: hohe operative Marge (55.7 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.5 vs. Median 18.7); hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Stark kaufen» (17 Meinungen, Kursziel-Mittel +4.3 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (55.7 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 29.5 vs. Median 18.7); hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Stark kaufen» (17 Meinungen, Kursziel-Mittel +4.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4365,21 +4163,21 @@
    "website": "https://www.block.xyz",
    "beschreibungEn": "Block, Inc., together with its subsidiaries, builds ecosystems focused on commerce and financial products and services in the United States and internationally. It operates through two segments: Square and Cash App. The Square segment offers managed payment services; software solutions; hardware products, such as registers, terminals, stands, and readers for contactless and chips; banking services consisting of lendi…",
    "ch": false,
-   "boersenwertChfMrd": 40.3,
-   "boersenwert": 47279665152,
+   "boersenwertChfMrd": 40.28,
+   "boersenwert": 47237349376,
    "kurs": {
-    "preis": 78.21,
+    "preis": 78.14,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -8.5,
-    "r1j": 28.1,
+    "r1m": -8.6,
+    "r1j": 28.0,
     "r5j": -56.9,
     "hoch52": 89.39,
     "tief52": 48.21,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 100.3,
+    "kgv": 100.2,
     "kgvForward": 14.5,
     "umsatzWachstum": 9.9,
     "umsatzCagr3j": 11.3,
@@ -4415,8 +4213,8 @@
     "kurszielMittel": 101.16,
     "kurszielHoch": 125.0,
     "kurszielTief": 80.0,
-    "potenzial": 29.3,
-    "potenzialBasisKurs": 78.21,
+    "potenzial": 29.5,
+    "potenzialBasisKurs": 78.14,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4499,14 +4297,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 72.0,
+     "bewertung": 71.0,
      "qualitaet": 14.0,
      "wachstum": 48.0,
      "bilanz": 77.0,
      "momentum": 78.0,
-     "analysten": 66.0
+     "analysten": 65.0
     },
-    "total": 57,
+    "total": 56,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -4515,8 +4313,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 57,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 14.5 vs. Median 18.7); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (45 Meinungen, Kursziel-Mittel +29.3 % zum Kurs vom 07.12.2026).",
+    "score": 56,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 14.5 vs. Median 18.7); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (45 Meinungen, Kursziel-Mittel +29.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4548,6 +4346,16 @@
       "quelle": "Netzwoche",
       "datum": "2026-12-07",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9DRVNqdDVQc0hKQUpUMmFsRmo4T0dYb29VaXJyeEF1czItNG5samtIaFRKMWFacE5aeUJPTXdFQThzdmphTG81eDZIdmRkYkdMS09RQ1YyZFNEdVNiTGUwYkthNWRvbDM4VjJfUVhpZkc0dzdMeDNGMy1R?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Block für Block erweckt dieser Stadtner das Sarganserland digital zum Leben",
+      "quelle": "Sarganserländer",
+      "datum": "2026-12-06",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUUd6d0paX25jNE5lTWJ2VERWS3RxUURaaFNHUUMxLTJZRU1nWjhpMHRYb2h1R1lIUzhJZTczcVZTYV9INXhGbzFaVWM2V1NEZVhXVzNHSGR3d0t5MkNFVjRGeERiMTZWaEdwX3VUQ1NRY1RGd3ZOQ2pyV2RMUEl0T25Renpkcm52T2RvemNHMWlLVWQ3ZWdmZ1NjekdSU1FlM0d3eWZXcEFsdUN5bDhiamJnODdFVGs?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -4588,16 +4396,6 @@
       "quelle": "Simply Wall St.",
       "datum": "2026-12-05",
       "url": "https://finance.yahoo.com/markets/stocks/articles/block-xyz-worth-premium-1-091508734.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Does Block (XYZ) Settlement Of $1.56 Billion Change Its Risk Story?",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/does-block-xyz-settlement-1-041434096.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -4802,14 +4600,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 48.0,
+     "bewertung": 47.0,
      "qualitaet": 85.0,
      "wachstum": 74.0,
      "bilanz": 93.0,
-     "momentum": 50.0,
-     "analysten": 62.0
+     "momentum": 51.0,
+     "analysten": 61.0
     },
-    "total": 67,
+    "total": 66,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -4818,7 +4616,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 67,
+    "score": 66,
     "text": "Stärken: Umsatz wächst stark (+22.7 % ggü. Vorjahresquartal); hohe operative Marge (40.0 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (15 Meinungen, Kursziel-Mittel +25.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -4962,22 +4760,22 @@
    "website": "https://www.affirm.com",
    "beschreibungEn": "Affirm Holdings, Inc. operates payment network in the United States, Canada, and internationally. Its platform offers pay-over-time solutions at checkout for both consumers and merchants. The company's commerce platform, agreements with originating banks, and capital markets partners enables consumers to pay for a purchase over time. It has active merchants covering small businesses, large enterprises, direct-to-cons…",
    "ch": false,
-   "boersenwertChfMrd": 18.05,
-   "boersenwert": 21176506368,
+   "boersenwertChfMrd": 17.99,
+   "boersenwert": 21093447680,
    "kurs": {
-    "preis": 62.465,
+    "preis": 62.22,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -8.3,
-    "r1j": -8.3,
-    "r5j": -45.5,
+    "r1m": -8.6,
+    "r1j": -8.6,
+    "r5j": -45.7,
     "hoch52": 90.44,
     "tief52": 42.09,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 10.8,
-    "kgvForward": 12.8,
+    "kgvForward": 12.7,
     "umsatzWachstum": 35.2,
     "umsatzCagr3j": 39.0,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -4988,7 +4786,7 @@
     "roe": 44.5,
     "nettoschuldenEbitda": 9.43,
     "verschuldungsgrad": 182.0,
-    "fcfRendite": 4.1,
+    "fcfRendite": 4.2,
     "divRendite": 0.0,
     "beta": 3.72,
     "evEbitda": 33.7,
@@ -5012,8 +4810,8 @@
     "kurszielMittel": 95.93,
     "kurszielHoch": 115.0,
     "kurszielTief": 66.0,
-    "potenzial": 53.6,
-    "potenzialBasisKurs": 62.465,
+    "potenzial": 54.2,
+    "potenzialBasisKurs": 62.22,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5113,7 +4911,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 68,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.8 vs. Median 18.7); Umsatz wächst stark (+35.2 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 9.4). Analysten-Konsens laut Yahoo: «Stark kaufen» (33 Meinungen, Kursziel-Mittel +53.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.7 vs. Median 18.7); Umsatz wächst stark (+35.2 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 9.4). Analysten-Konsens laut Yahoo: «Stark kaufen» (33 Meinungen, Kursziel-Mittel +54.2 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5318,22 +5116,22 @@
    "website": "https://www.pos.toasttab.com",
    "beschreibungEn": "Toast, Inc. operates a cloud-based digital technology platform for the restaurant industry in the United States, Ireland, India, and internationally. It offers a platform of software-as-a-service for restaurant operations and point of sale, such as Toast POS; Toast IQ, a conversational artificial intelligence; vendor management; multi-location management; kitchen display system; online ordering and delivery. It offer…",
    "ch": false,
-   "boersenwertChfMrd": 17.41,
-   "boersenwert": 20427960320,
+   "boersenwertChfMrd": 17.28,
+   "boersenwert": 20265281536,
    "kurs": {
-    "preis": 35.16,
+    "preis": 34.88,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 1.4,
-    "r1j": 1.7,
-    "r5j": -5.7,
+    "r1m": 0.6,
+    "r1j": 0.9,
+    "r5j": -6.4,
     "hoch52": 37.43,
     "tief52": 22.26,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 38.6,
-    "kgvForward": 19.8,
+    "kgv": 38.3,
+    "kgvForward": 19.7,
     "umsatzWachstum": 21.3,
     "umsatzCagr3j": 31.1,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -5348,7 +5146,7 @@
     "divRendite": 0.0,
     "beta": 1.66,
     "evEbitda": 32.4,
-    "kgvBuch": 8.9,
+    "kgvBuch": 8.8,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -5368,8 +5166,8 @@
     "kurszielMittel": 38.86,
     "kurszielHoch": 45.0,
     "kurszielTief": 27.0,
-    "potenzial": 10.5,
-    "potenzialBasisKurs": 35.16,
+    "potenzial": 11.4,
+    "potenzialBasisKurs": 34.88,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5457,7 +5255,7 @@
      "wachstum": 71.0,
      "bilanz": 96.0,
      "momentum": 44.0,
-     "analysten": 35.0
+     "analysten": 36.0
     },
     "total": 52,
     "src": "CALC",
@@ -5469,7 +5267,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 52,
-    "text": "Stärken: Umsatz wächst stark (+21.3 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (29 Meinungen, Kursziel-Mittel +10.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Umsatz wächst stark (+21.3 % ggü. Vorjahresquartal); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Kaufen» (29 Meinungen, Kursziel-Mittel +11.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5706,21 +5504,21 @@
    "website": "https://www.factset.com",
    "beschreibungEn": "FactSet Research Systems Inc., together with its subsidiaries, operates as a global data and artificial intelligence solutions provider for the financial markets in the Americas, Europe, the Middle East, Africa, and Asia Pacific. It offers data, products, and analytical applications; and workstations, portfolio analytics, and enterprise data solutions, as well as managed services for supporting data, performance, ris…",
    "ch": false,
-   "boersenwertChfMrd": 9.93,
-   "boersenwert": 11652348928,
+   "boersenwertChfMrd": 9.91,
+   "boersenwert": 11627669504,
    "kurs": {
-    "preis": 330.51,
+    "preis": 329.81,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.8,
-    "r1j": 15.2,
-    "r5j": -29.1,
+    "r1m": 0.6,
+    "r1j": 15.0,
+    "r5j": -29.2,
     "hoch52": 348.0,
     "tief52": 185.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 22.7,
+    "kgv": 22.6,
     "kgvForward": 15.2,
     "umsatzWachstum": 6.3,
     "umsatzCagr3j": 5.9,
@@ -5756,8 +5554,8 @@
     "kurszielMittel": 309.31,
     "kurszielHoch": 382.0,
     "kurszielTief": 212.0,
-    "potenzial": -6.4,
-    "potenzialBasisKurs": 330.51,
+    "potenzial": -6.2,
+    "potenzialBasisKurs": 329.81,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5844,7 +5642,7 @@
      "qualitaet": 78.0,
      "wachstum": 36.0,
      "bilanz": 42.0,
-     "momentum": 61.0,
+     "momentum": 62.0,
      "analysten": 2.0
     },
     "total": 49,
@@ -5857,12 +5655,22 @@
    "fazit": {
     "signal": "Neutral",
     "score": 49,
-    "text": "Stärken: hohe operative Marge (29.1 %). Analysten-Konsens laut Yahoo: «Halten» (16 Meinungen, Kursziel-Mittel -6.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (29.1 %). Analysten-Konsens laut Yahoo: «Halten» (16 Meinungen, Kursziel-Mittel -6.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Analysts Grow Optimistic About S&P 500 Earnings, But It's Mostly Just One Sector",
+      "quelle": "Investor's Business Daily",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/m/811e285e-6420-3bdf-b01a-444efd0aae21/analysts-grow-optimistic.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "UBS Adjusts Price Target on Franco-Nevada to $300 From $280, Keeps Buy Rating",
@@ -5932,16 +5740,6 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "DocuSign's Fiscal Q3 Results Mark Third Straight Quarter of Accelerating Normalized Revenue Growth, Morgan Stanley Says",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/docusign-apos-fiscal-q3-results-155742551.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
      }
     ],
     "x": [],
@@ -5981,9 +5779,9 @@
    "beschreibungEn": "Jack Henry & Associates, Inc. operates as a financial technology company that connects people and financial institutions through technology solutions and payment processing services in the United States. It operates through four segments: Core, Payments, Complementary, and Corporate Services. The Core segment provides core information processing platforms to banks and credit unions, which consists of integrated appli…",
    "ch": false,
    "boersenwertChfMrd": 10.35,
-   "boersenwert": 12146376704,
+   "boersenwert": 12141502464,
    "kurs": {
-    "preis": 174.47,
+    "preis": 174.4,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 0.7,
@@ -6030,8 +5828,8 @@
     "kurszielMittel": 200.68,
     "kurszielHoch": 220.0,
     "kurszielTief": 168.0,
-    "potenzial": 15.0,
-    "potenzialBasisKurs": 174.47,
+    "potenzial": 15.1,
+    "potenzialBasisKurs": 174.4,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6114,12 +5912,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 35.0,
+     "bewertung": 34.0,
      "qualitaet": 73.0,
      "wachstum": 45.0,
      "bilanz": 67.0,
      "momentum": 38.0,
-     "analysten": 47.0
+     "analysten": 46.0
     },
     "total": 50,
     "src": "CALC",
@@ -6131,7 +5929,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 50,
-    "text": "Stärken: hohe operative Marge (25.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel +15.0 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (25.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel +15.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6289,10 +6087,10 @@
    "website": "https://www.coinbase.com",
    "beschreibungEn": "Coinbase Global, Inc. operates platform for crypto assets in the United States and internationally. It provides the primary financial account in the crypto economy for consumers; a brokerage platform with a pool of liquidity across the crypto marketplace for institutions; and a suite of products granting access to build onchain for developers. The company was founded in 2012 and is based in New York, New York.",
    "ch": false,
-   "boersenwertChfMrd": 22.04,
-   "boersenwert": 25854148608,
+   "boersenwertChfMrd": 22.06,
+   "boersenwert": 25872920576,
    "kurs": {
-    "preis": 97.65,
+    "preis": 97.7209,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": -27.5,
@@ -6339,8 +6137,8 @@
     "kurszielMittel": 182.21,
     "kurszielHoch": 280.0,
     "kurszielTief": 85.0,
-    "potenzial": 86.6,
-    "potenzialBasisKurs": 97.65,
+    "potenzial": 86.5,
+    "potenzialBasisKurs": 97.7209,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6428,7 +6226,7 @@
      "wachstum": 1.0,
      "bilanz": 98.0,
      "momentum": 2.0,
-     "analysten": 93.0
+     "analysten": 92.0
     },
     "total": 33,
     "src": "CALC",
@@ -6441,7 +6239,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 33,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 38.6 vs. Median 18.7); Umsatz rückläufig (-34.2 % ggü. Vorjahresquartal); starker Kursrückgang (-64.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (36 Meinungen, Kursziel-Mittel +86.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 38.6 vs. Median 18.7); Umsatz rückläufig (-34.2 % ggü. Vorjahresquartal); starker Kursrückgang (-64.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (36 Meinungen, Kursziel-Mittel +86.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6449,10 +6247,30 @@
     "medien": [
      {
       "typ": "medien",
+      "titel": "Coinbase Global’s Prediction Markets Hit $200 Million Run Rate as It Expands Trading Offerings",
+      "quelle": "MarketBeat",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-global-prediction-markets-hit-191220280.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Cathie Wood Is Selling Cloudflare, Amazon and Shopify and Buying Coinbase",
       "quelle": "24/7 Wall St.",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-selling-cloudflare-amazon-184222718.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "3 Reasons the Crypto Pain Isn’t Over Yet as Bitcoin Price Rises",
+      "quelle": "Barrons.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/m/63ee40fe-570b-3c59-b247-a797dcc27f4f/3-reasons-the-crypto-pain.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -6503,26 +6321,6 @@
       "quelle": "TechCrunch",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/markets/crypto/articles/plummeting-price-bitcoin-put-trump-170003646.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Coinbase vs. Robinhood: Which Crypto Stock Has the Edge Ahead of 2027?",
-      "quelle": "Zacks",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-vs-robinhood-crypto-stock-162900486.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement",
-      "quelle": "Unchained",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/bitmine-adds-8-623-eth-161521542.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -6638,14 +6436,14 @@
    "website": "https://www.fisglobal.com",
    "beschreibungEn": "Fidelity National Information Services, Inc. provides solutions to financial institutions, businesses, and developers worldwide. The company operates through Banking Solutions, Capital Market Solutions, and Corporate and Other segments. It provides core processing and ancillary applications; mobile and online banking; fraud, risk management, and compliance; card and retail payment; electronic funds transfer and netwo…",
    "ch": false,
-   "boersenwertChfMrd": 11.46,
-   "boersenwert": 13438309376,
+   "boersenwertChfMrd": 11.44,
+   "boersenwert": 13420267520,
    "kurs": {
-    "preis": 26.07,
+    "preis": 26.035,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -9.3,
-    "r1j": -60.4,
+    "r1m": -9.4,
+    "r1j": -60.5,
     "r5j": -75.1,
     "hoch52": 68.37,
     "tief52": 25.65,
@@ -6664,7 +6462,7 @@
     "roe": 23.0,
     "nettoschuldenEbitda": 5.43,
     "verschuldungsgrad": 128.0,
-    "fcfRendite": 17.2,
+    "fcfRendite": 17.3,
     "divRendite": 6.67,
     "beta": 0.93,
     "evEbitda": 9.1,
@@ -6688,8 +6486,8 @@
     "kurszielMittel": 34.7,
     "kurszielHoch": 61.0,
     "kurszielTief": 25.0,
-    "potenzial": 33.1,
-    "potenzialBasisKurs": 26.07,
+    "potenzial": 33.3,
+    "potenzialBasisKurs": 26.035,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6777,7 +6575,7 @@
      "wachstum": 77.0,
      "bilanz": 6.0,
      "momentum": 4.0,
-     "analysten": 61.0
+     "analysten": 60.0
     },
     "total": 62,
     "src": "CALC",
@@ -6790,7 +6588,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 62,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.8 vs. Median 18.7); Umsatz wächst stark (+27.1 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.4); starker Kursrückgang (-60.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (23 Meinungen, Kursziel-Mittel +33.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 4.8 vs. Median 18.7); Umsatz wächst stark (+27.1 % ggü. Vorjahresquartal). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 5.4); starker Kursrückgang (-60.5 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (23 Meinungen, Kursziel-Mittel +33.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6944,22 +6742,22 @@
    "website": "https://nubank.com.br",
    "beschreibungEn": "Nu Holdings Ltd. provides digital banking platform in Brazil, Mexico, Colombia, the Cayman Islands, and the United States. The company provides spending solutions comprising Nu credit and prepaid card, a digitally enabled card that acts as a credit and a prepaid card; Nubank+ Tier, an evolution of the Nu experience; Ultraviolet credit and prepaid card, a premium metal credit card; mobile payment solutions for NuAccou…",
    "ch": false,
-   "boersenwertChfMrd": 50.1,
-   "boersenwert": 58764001280,
+   "boersenwertChfMrd": 49.59,
+   "boersenwert": 58158215168,
    "kurs": {
-    "preis": 12.145,
+    "preis": 12.0198,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 1.0,
-    "r1j": -26.9,
-    "r5j": 2.5,
+    "r1m": -0.1,
+    "r1j": -27.7,
+    "r5j": 1.4,
     "hoch52": 18.98,
     "tief52": 11.2,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 15.2,
-    "kgvForward": 11.4,
+    "kgv": 15.0,
+    "kgvForward": 11.2,
     "umsatzWachstum": 34.4,
     "umsatzCagr3j": 52.9,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6994,8 +6792,8 @@
     "kurszielMittel": 17.19,
     "kurszielHoch": 23.0,
     "kurszielTief": 11.0,
-    "potenzial": 41.6,
-    "potenzialBasisKurs": 12.145,
+    "potenzial": 43.0,
+    "potenzialBasisKurs": 12.0198,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7078,7 +6876,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 84.0,
+     "bewertung": 85.0,
      "qualitaet": 92.0,
      "wachstum": 82.0,
      "momentum": 15.0
@@ -7094,7 +6892,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 76,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.4 vs. Median 18.7); Umsatz wächst stark (+34.4 % ggü. Vorjahresquartal); hohe operative Marge (50.9 %). Schwächen: starker Kursrückgang (-26.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (23 Meinungen, Kursziel-Mittel +41.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.2 vs. Median 18.7); Umsatz wächst stark (+34.4 % ggü. Vorjahresquartal); hohe operative Marge (50.9 %). Schwächen: starker Kursrückgang (-27.7 % in 1 Jahr). Analysten-Konsens laut Yahoo: «kein Konsens» (23 Meinungen, Kursziel-Mittel +43.0 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7323,15 +7121,15 @@
    "website": null,
    "beschreibungEn": "",
    "ch": false,
-   "boersenwertChfMrd": 24.86,
-   "boersenwert": 29156214784,
+   "boersenwertChfMrd": 24.9,
+   "boersenwert": 29198778368,
    "kurs": {
-    "preis": 54.8,
+    "preis": 54.88,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -12.8,
-    "r1j": -16.6,
-    "r5j": -46.9,
+    "r1m": -12.7,
+    "r1j": -16.5,
+    "r5j": -46.8,
     "hoch52": 70.41,
     "tief52": 43.87,
     "src": "Y_CH"
@@ -7373,8 +7171,8 @@
     "kurszielMittel": 65.72,
     "kurszielHoch": 106.0,
     "kurszielTief": 43.0,
-    "potenzial": 19.9,
-    "potenzialBasisKurs": 54.8,
+    "potenzial": 19.7,
+    "potenzialBasisKurs": 54.88,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7459,8 +7257,8 @@
     "teil": {
      "bewertung": 96.0,
      "wachstum": 35.0,
-     "momentum": 23.0,
-     "analysten": 37.0
+     "momentum": 24.0,
+     "analysten": 36.0
     },
     "total": 56,
     "src": "CALC",
@@ -7473,7 +7271,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 56,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.9 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Halten» (28 Meinungen, Kursziel-Mittel +19.9 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 6.9 vs. Median 18.7). Analysten-Konsens laut Yahoo: «Halten» (28 Meinungen, Kursziel-Mittel +19.7 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7551,12 +7349,12 @@
      },
      {
       "typ": "medien",
-      "titel": "Ein Neustart bei Fiserv könnte die Aussichten für die Fiserv-Aktie (FISV) grundlegend verändern",
-      "quelle": "Simply Wall St",
-      "datum": "2026-11-30",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRUdVdjVpSFZPRm5VZTcyUmdZNWg1Vm9LNlFaRmpua241Q2Q2UXNXZXZSR2FxNUE1NEZrMERsLWFVWmVfWUZJcHZ0andZbm5EYzE0OWxqQlVFM3FHUks3WFo5ZmltZV9HN19vaDdBQ3pxNndsNmxpSzJkMTBDczk3TC13U2RBUnR2QWg1b1hSOUVPMFlwWGk0OGVKd2praGgtTlkyaU92RnFMY3MydnJ4RmZybmF4VHJlTENEQ1IzSmo2em91NjlDQzVudWkxMmZwcll6NHVoR3FvUdIB3wFBVV95cUxQX252RFBtc24yZlhjeUp6Qnl1Mk12LTZKdlhiak1STWNUTXExUEZ3NElUNk82TndyWnpfVzdYN0l5ZVBaallyTzA1Q3BCd1U4X0gxajhhcWM1V3FGUFczMk1PQ29tcWhHZy1OUWNmSzNWdGVZS0c5bTR2djRoRW9uWXp4RVZzdVctbWYzMGxBdDZRU1dEaWJhUnZpRjlZV2NMUDRENzBtLUJCQmpRUXRuYjgweW45MHU0U1pXWUlaSzNzaXQzT0M1RWZ1SV9oWnpHaHMtNHRfWldNVzB2eldJ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
+      "titel": "Fiserv (FI) Stock Looks Below Fair Value Even After The Rebound",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-28",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/fiserv-fi-stock-looks-below-031059324.html",
+      "src": "Y_NW",
+      "sprache": "en",
       "geruecht": false
      }
     ],
@@ -7671,14 +7469,14 @@
    "website": "https://www.sofi.com",
    "beschreibungEn": "SoFi Technologies, Inc. provides various financial services in the United States, Latin America, Canada, and Hong Kong. The company operates through three segments: Lending, Technology Platform, and Financial Services. It offers lending and financial services and products that allows its members to borrow, save, spend, invest, and protect money; and personal loans, student loans, home loans, and related services. The…",
    "ch": false,
-   "boersenwertChfMrd": 14.04,
-   "boersenwert": 16469724160,
+   "boersenwertChfMrd": 14.03,
+   "boersenwert": 16456616960,
    "kurs": {
-    "preis": 12.6901,
+    "preis": 12.68,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -21.7,
-    "r1j": -54.0,
+    "r1m": -21.8,
+    "r1j": -54.1,
     "r5j": -15.5,
     "hoch52": 29.86,
     "tief52": 11.95,
@@ -7721,8 +7519,8 @@
     "kurszielMittel": 20.51,
     "kurszielHoch": 30.0,
     "kurszielTief": 12.0,
-    "potenzial": 61.7,
-    "potenzialBasisKurs": 12.6901,
+    "potenzial": 61.8,
+    "potenzialBasisKurs": 12.68,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7809,7 +7607,7 @@
      "qualitaet": 40.0,
      "wachstum": 87.0,
      "momentum": 5.0,
-     "analysten": 81.0
+     "analysten": 80.0
     },
     "total": 62,
     "src": "CALC",
@@ -7822,12 +7620,22 @@
    "fazit": {
     "signal": "Positiv",
     "score": 62,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 14.2 vs. Median 18.7); Umsatz wächst stark (+43.9 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-54.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (22 Meinungen, Kursziel-Mittel +61.7 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 14.2 vs. Median 18.7); Umsatz wächst stark (+43.9 % ggü. Vorjahresquartal). Schwächen: starker Kursrückgang (-54.1 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (22 Meinungen, Kursziel-Mittel +61.8 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Bitcoin Rebounded 7.8% After a Three-Day Crash. Is It a Bull Trap?",
+      "quelle": "24/7 Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rebounded-7-8-three-191732222.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "$1,000 in Nvidia Stock vs. $1,000 in AMD: Which Could Be Worth More by 2030?",
@@ -7894,16 +7702,6 @@
       "quelle": "24/7 Wall St.",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/markets/crypto/articles/still-not-believe-bitcoin-worth-142438383.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Cathie Wood Bought $35 Million of Crypto Stocks the Day Before Bitcoin Crashed",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/cathie-wood-bought-35-million-135336809.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -8043,15 +7841,15 @@
    "website": "https://robinhood.com",
    "beschreibungEn": "Robinhood Markets, Inc. operates financial services platform in the United States. The company's platform allows users to invest in stocks, exchange-traded funds (ETFs), and American depository receipts. It offers fractional trading, recurring investments, access to investing on margin, fully-paid securities lending, cash sweep, instant withdrawals, retirement program, around-the-clock trading, joint investing accoun…",
    "ch": false,
-   "boersenwertChfMrd": 52.54,
-   "boersenwert": 61629624320,
+   "boersenwertChfMrd": 52.44,
+   "boersenwert": 61503557632,
    "kurs": {
-    "preis": 68.44,
+    "preis": 68.3,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -15.4,
-    "r1j": -49.8,
-    "r5j": 240.0,
+    "r1m": -15.6,
+    "r1j": -49.9,
+    "r5j": 239.3,
     "hoch52": 139.75,
     "tief52": 61.26,
     "src": "Y_CH"
@@ -8093,8 +7891,8 @@
     "kurszielMittel": 122.68,
     "kurszielHoch": 170.0,
     "kurszielTief": 59.0,
-    "potenzial": 79.3,
-    "potenzialBasisKurs": 68.44,
+    "potenzial": 79.6,
+    "potenzialBasisKurs": 68.3,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -8194,7 +7992,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 60,
-    "text": "Stärken: hohe operative Marge (45.7 %). Schwächen: starker Kursrückgang (-49.8 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (31 Meinungen, Kursziel-Mittel +79.3 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: hohe operative Marge (45.7 %). Schwächen: starker Kursrückgang (-49.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (31 Meinungen, Kursziel-Mittel +79.6 % zum Kurs vom 07.12.2026, Kursziele weit gestreut). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8452,7 +8250,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 47.0,
+     "bewertung": 46.0,
      "qualitaet": 86.0,
      "wachstum": 68.0,
      "bilanz": 98.0,
@@ -8557,52 +8355,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128974615800434945",
-      "datum": "2026-12-04",
-      "autor": "DutchInvestors",
-      "verifiziert": false,
-      "follower": 5453,
-      "likes": 18,
-      "text": "Just a quick reminder: Adyen is trading at its cheapest valuation ever.\n\nIf Adyen manages to grow H2 2026 earnings by 20% (which is quite likely), Adyen trades at 21.5x earnings. \n\nWhether that’s cheap or expensive is up to what kind of earnings growth you expect and for what period.\n\n$ADYEN",
-      "url": "https://x.com/DutchInvestors/status/2128974615800434945",
-      "src": "X"
-     },
-     {
-      "id": "2128539160671567993",
-      "datum": "2026-12-03",
-      "autor": "JustoneFr",
-      "verifiziert": false,
-      "follower": 4,
-      "likes": 1,
-      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
-      "url": "https://x.com/JustoneFr/status/2128539160671567993",
-      "src": "X"
-     },
-     {
-      "id": "2128075790155751477",
-      "datum": "2026-12-02",
-      "autor": "yehoshzl",
-      "verifiziert": false,
-      "follower": 1604,
-      "likes": 41,
-      "text": "Let's talk $ADYEN.\n\nOne of EU's top companies. Amazing growth. Terrible stock performance over the past 5 years.\n\nSo broken stock or weakening company? \n\nAdyen processed volume is up 531% since mid-2020. The stock is down 37%.\n\nThe growth is across the entire line of business units.\n\nQ3 net revenue:\nDigital €387m, +16% (volume +28%)\nUnified Commerce €251m, +29% (volume +22%)\nPlatforms €100m, +46% …",
-      "url": "https://x.com/yehoshzl/status/2128075790155751477",
-      "src": "X"
-     },
-     {
-      "id": "2127390768293638395",
-      "datum": "2026-11-30",
-      "autor": "bobspaysubstack",
-      "verifiziert": false,
-      "follower": 3416,
-      "likes": 14,
-      "text": "My quarterly data review is out. It's a deep dive on fundamental performance and KPIs across payments and fintech.\n\nRelevant tickers $ADYEN $AFRM $AXP $BR $CHYM $CPAY $DLO $FISV $FOUR $GPN $INTU $JKHY $KLAR $MA $PYPL $SHOP $TOST $V $XYZ https://t.co/WTNmOad4uP",
-      "url": "https://x.com/bobspaysubstack/status/2127390768293638395",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -8621,22 +8374,22 @@
    "website": "https://www.mercadolibre.com",
    "beschreibungEn": "MercadoLibre, Inc. operates online commerce platforms in Brazil, Mexico, Argentina, and internationally. The company operates Mercado Libre Marketplace, an online commerce platform that can be accessed through mobile app or website; and Mercado Pago, a financial technology solution platform, which offers comprehensive set of financial technology services to users and other users of its e-commerce platform. It also pr…",
    "ch": false,
-   "boersenwertChfMrd": 63.58,
-   "boersenwert": 74580819968,
+   "boersenwertChfMrd": 63.53,
+   "boersenwert": 74510352384,
    "kurs": {
-    "preis": 1471.115,
+    "preis": 1469.725,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -2.6,
+    "r1m": -2.7,
     "r1j": -29.6,
-    "r5j": 28.5,
+    "r5j": 28.4,
     "hoch52": 2342.0,
     "tief52": 1333.54,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 39.5,
-    "kgvForward": 27.8,
+    "kgv": 39.4,
+    "kgvForward": 27.7,
     "umsatzWachstum": 45.1,
     "umsatzCagr3j": 38.9,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -8647,7 +8400,7 @@
     "roe": 26.2,
     "nettoschuldenEbitda": 2.23,
     "verschuldungsgrad": 197.0,
-    "fcfRendite": -3.4,
+    "fcfRendite": -3.5,
     "divRendite": 0.0,
     "beta": 1.39,
     "evEbitda": 21.3,
@@ -8671,8 +8424,8 @@
     "kurszielMittel": 2148.91,
     "kurszielHoch": 2700.0,
     "kurszielTief": 1600.0,
-    "potenzial": 46.1,
-    "potenzialBasisKurs": 1471.115,
+    "potenzial": 46.2,
+    "potenzialBasisKurs": 1469.725,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -8760,7 +8513,7 @@
      "wachstum": 88.0,
      "bilanz": 29.0,
      "momentum": 13.0,
-     "analysten": 78.0
+     "analysten": 77.0
     },
     "total": 48,
     "src": "CALC",
@@ -8773,7 +8526,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 48,
-    "text": "Stärken: Umsatz wächst stark (+45.1 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 27.8 vs. Median 18.7); starker Kursrückgang (-29.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (26 Meinungen, Kursziel-Mittel +46.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Stärken: Umsatz wächst stark (+45.1 % ggü. Vorjahresquartal). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 27.7 vs. Median 18.7); starker Kursrückgang (-29.6 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (26 Meinungen, Kursziel-Mittel +46.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8927,22 +8680,22 @@
    "website": "https://www.broadridge.com",
    "beschreibungEn": "Broadridge Financial Solutions, Inc. provides investor communications and technology-driven solutions for the financial services industry in the United States and internationally. The company's Investor Communication Solutions segment handles the proxy materials distribution and voting processes for bank, broker-dealer, corporate issuer, and fund clients; provides fund manager; and various other regulatory communicat…",
    "ch": false,
-   "boersenwertChfMrd": 17.9,
-   "boersenwert": 20993648640,
+   "boersenwertChfMrd": 17.94,
+   "boersenwert": 21042849792,
    "kurs": {
-    "preis": 185.61,
+    "preis": 186.045,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -2.5,
-    "r1j": -18.4,
-    "r5j": 4.1,
+    "r1m": -2.3,
+    "r1j": -18.2,
+    "r5j": 4.3,
     "hoch52": 232.89,
     "tief52": 133.83,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 20.6,
-    "kgvForward": 15.9,
+    "kgvForward": 16.0,
     "umsatzWachstum": 5.0,
     "umsatzCagr3j": 7.2,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -8977,8 +8730,8 @@
     "kurszielMittel": 208.44,
     "kurszielHoch": 230.0,
     "kurszielTief": 180.0,
-    "potenzial": 12.3,
-    "potenzialBasisKurs": 185.61,
+    "potenzial": 12.0,
+    "potenzialBasisKurs": 186.045,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -9025,12 +8778,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 64.0,
+     "bewertung": 63.0,
      "qualitaet": 80.0,
      "wachstum": 30.0,
      "bilanz": 35.0,
      "momentum": 21.0,
-     "analysten": 30.0
+     "analysten": 29.0
     },
     "total": 48,
     "src": "CALC",
@@ -9043,7 +8796,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 48,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (9 Meinungen, Kursziel-Mittel +12.3 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (9 Meinungen, Kursziel-Mittel +12.0 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -9091,6 +8844,16 @@
      },
      {
       "typ": "medien",
+      "titel": "Broadridge Financial Solutions, Inc.: 12-Monats-Kursziel auf $213,33 angehoben, Aufwärtspotenzial von 18%",
+      "quelle": "TradingView",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5IaXJWZURzTEdvZmhuWVh3RDVZN3p2T2owZGttVkhnVF9qbmN6Z1YxMmNnVmVmMWNyUUgwRDBuUnhsRy1jd2hRdGtTRFU5aTJXb3VMamlNMTZoM0EwalRvVkkwZ200QVE4bTlHSg?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Broadridge Financial Solutions, Inc. : erhält Kaufen-Rating von BofA Securities",
       "quelle": "MarketScreener Deutschland",
       "datum": "2026-12-07",
@@ -9115,16 +8878,6 @@
       "quelle": "Zacks",
       "datum": "2026-12-03",
       "url": "https://finance.yahoo.com/markets/stocks/articles/why-broadridge-financial-br-down-153010049.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Broadridge Financial Expands Digital Asset Connectivity",
-      "quelle": "MT Newswires",
-      "datum": "2026-12-02",
-      "url": "https://finance.yahoo.com/markets/crypto/articles/broadridge-financial-expands-digital-asset-214604591.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -9234,15 +8987,15 @@
    "website": "https://www.americanexpress.com",
    "beschreibungEn": "American Express Company, together with its subsidiaries, operates as an integrated payments company in the United States, Europe, the Middle East and Africa, the Asia Pacific, Australia, New Zealand, Latin America, Canada, the Caribbean, and internationally. It operates through four segments: U.S. Consumer Services, Commercial Services, International Card Services, and Global Merchant and Network Services. The compa…",
    "ch": false,
-   "boersenwertChfMrd": 176.48,
-   "boersenwert": 207022866432,
+   "boersenwertChfMrd": 176.67,
+   "boersenwert": 207194406912,
    "kurs": {
-    "preis": 308.735,
+    "preis": 308.9908,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -3.8,
-    "r1j": -14.8,
-    "r5j": 84.8,
+    "r1m": -3.7,
+    "r1j": -14.7,
+    "r5j": 85.0,
     "hoch52": 387.49,
     "tief52": 290.97,
     "src": "Y_CH"
@@ -9284,8 +9037,8 @@
     "kurszielMittel": 364.33,
     "kurszielHoch": 425.0,
     "kurszielTief": 329.0,
-    "potenzial": 18.0,
-    "potenzialBasisKurs": 308.735,
+    "potenzial": 17.9,
+    "potenzialBasisKurs": 308.9908,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -9372,7 +9125,7 @@
      "qualitaet": 78.0,
      "wachstum": 52.0,
      "momentum": 26.0,
-     "analysten": 44.0
+     "analysten": 43.0
     },
     "total": 57,
     "src": "CALC",
@@ -9385,7 +9138,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 57,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +18.0 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (24 Meinungen, Kursziel-Mittel +17.9 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -9607,10 +9360,10 @@
      "sell": 2,
      "strongSell": 0
     },
-    "kurszielMittel": 86.82,
-    "kurszielHoch": 108.06,
-    "kurszielTief": 55.98,
-    "potenzial": 10.4,
+    "kurszielMittel": 86.9,
+    "kurszielHoch": 108.15,
+    "kurszielTief": 56.03,
+    "potenzial": 10.5,
     "potenzialBasisKurs": 78.65,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
@@ -9621,11 +9374,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 51.0,
+     "bewertung": 50.0,
      "qualitaet": 87.0,
      "wachstum": 57.0,
      "bilanz": 24.0,
-     "momentum": 46.0
+     "momentum": 47.0
     },
     "total": 57,
     "src": "CALC",
@@ -9637,22 +9390,12 @@
    "fazit": {
     "signal": "Neutral",
     "score": 57,
-    "text": "Stärken: hohe operative Marge (26.4 %). Analysten-Konsens laut Yahoo: «kein Konsens» (15 Meinungen, Kursziel-Mittel +10.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (26.4 %). Analysten-Konsens laut Yahoo: «kein Konsens» (15 Meinungen, Kursziel-Mittel +10.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
-     {
-      "typ": "medien",
-      "titel": "Temenos Aktie News: Temenos legt am Vormittag zu",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYVZxSXJGNmVQSlNKLS1WS0FyQVBkc1BRVWZGODR0aWw1Y01KcjI1Z1hDYmxGWUE4cUZjand0T0lfS2Q0VXV5N19PX1RXMmF0UUJGUk5GTC1taUJsMWI0ZUdTT3EtT0Z0aDdEVUxob2o1cktTNEhJVU15UGFyMUVSZlNPTVQ4NFdGNDJvRmNnRl90dWpRUGc?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
      {
       "typ": "medien",
       "titel": "Aktientipp: Temenos behauptet sich im KI-Zeitalter",
@@ -9722,32 +9465,19 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     }
-    ],
-    "x": [
-     {
-      "id": "2128201285992407516",
-      "datum": "2026-12-02",
-      "autor": "newsinvesting",
-      "verifiziert": false,
-      "follower": 246730,
-      "likes": 6,
-      "text": "JPMorgan named $SAP its top European software and IT pick for 2027, alongside Amadeus, Sage and Temenos, citing AI monetization, recurring revenue and forecast earnings growth.\nhttps://t.co/G34Ivrjn0D",
-      "url": "https://x.com/newsinvesting/status/2128201285992407516",
-      "src": "X"
      },
      {
-      "id": "2127656939622629767",
-      "datum": "2026-12-01",
-      "autor": "TheAsianBanker",
-      "verifiziert": false,
-      "follower": 6574,
-      "likes": 0,
-      "text": "Can banks adopt agentic AI and modernise core systems without increasing risk? Temenos' Cormac Flanagan shares insights on AI governance, core modernisation and operational resilience.\nRead more: https://t.co/Yfu77GOdLH\n#Temenos #AgenticAI #CoreBanking https://t.co/SN6u4pGwAX",
-      "url": "https://x.com/TheAsianBanker/status/2127656939622629767",
-      "src": "X"
+      "typ": "medien",
+      "titel": "Temenos (SWX:TEMN) Q3 Results Sharpen Focus On ARR Growth And Debt",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-10-29",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/temenos-swx-temn-q3-results-161006631.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
      }
     ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -9830,8 +9560,8 @@
      "bewertung": 75.0,
      "qualitaet": 90.0,
      "wachstum": 22.0,
-     "momentum": 12.0,
-     "analysten": 70.0
+     "momentum": 13.0,
+     "analysten": 69.0
     },
     "total": 61,
     "src": "CALC",
@@ -9867,6 +9597,16 @@
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNakJKaUR6ZTFlc01jYnpKZW96YzNwaW9xNGRHLTdvU1R6Wmxwb3JQWUo4bVNiQ2RWb3VwWG1ZdVlIMnN5TDQyV2FmaGNXaUdMT3htVnJneXJtNGxMT2h0eHBOREUtb0x2d1h6RC1wU25UVWUzNlZxSDJOb2pPa2kyUy1XUjlHWlRWQmdMSGtaa3Q?oc=5",
       "src": "G_NW",
       "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "3 Financial Stocks Retail Investors May Watch After Nvidia Stock Fell 10%",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-11-12",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-financial-stocks-retail-investors-161447215.html",
+      "src": "Y_NW",
+      "sprache": "en",
       "geruecht": false
      },
      {
@@ -9958,9 +9698,9 @@
      "qualitaet": 87.0,
      "wachstum": 53.0,
      "bilanz": 96.0,
-     "momentum": 70.0
+     "momentum": 71.0
     },
-    "total": 62,
+    "total": 63,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -9969,7 +9709,7 @@
    "reinheit": "stark",
    "fazit": {
     "signal": "Positiv",
-    "score": 62,
+    "score": 63,
     "text": "Stärken: hohe operative Marge (45.7 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «kein Konsens» (2 Meinungen).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -10127,7 +9867,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 80.0,
+     "bewertung": 79.0,
      "qualitaet": 84.0,
      "wachstum": 11.0,
      "momentum": 30.0,
@@ -10476,8 +10216,8 @@
      "bewertung": 87.0,
      "qualitaet": 65.0,
      "wachstum": 54.0,
-     "momentum": 59.0,
-     "analysten": 44.0
+     "momentum": 60.0,
+     "analysten": 42.0
     },
     "total": 64,
     "src": "CALC",
@@ -10495,6 +10235,16 @@
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Nvidia retains 'buy' rating as UBS cuts price target to $170 after filing delay",
+      "quelle": "Proactive",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-retains-buy-rating-ubs-191500999.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Bank of America Investors Mining for Catalysts, UBS Says",
@@ -10561,16 +10311,6 @@
       "quelle": "Simply Wall St.",
       "datum": "2026-12-06",
       "url": "https://finance.yahoo.com/markets/stocks/articles/csx-csx-heads-ubs-conference-020844717.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "UBS Lowers Near-Term Gold Price Forecasts but Maintains $5,000 Target for End of 2027",
-      "quelle": "InvestorsHub",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/commodities/articles/ubs-lowers-near-term-gold-155312765.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -10709,9 +10449,9 @@
      "qualitaet": 76.0,
      "wachstum": 76.0,
      "momentum": 48.0,
-     "analysten": 52.0
+     "analysten": 51.0
     },
-    "total": 71,
+    "total": 70,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -10720,7 +10460,7 @@
    "reinheit": "breit",
    "fazit": {
     "signal": "Positiv",
-    "score": 71,
+    "score": 70,
     "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.4 vs. Median 18.7); Umsatz wächst stark (+25.7 % ggü. Vorjahresquartal); hohe operative Marge (36.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +22.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -10858,10 +10598,10 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 77.0,
+     "bewertung": 76.0,
      "qualitaet": 70.0,
      "wachstum": 74.0,
-     "momentum": 85.0,
+     "momentum": 86.0,
      "analysten": 2.0
     },
     "total": 59,
@@ -10932,28 +10672,16 @@
      },
      {
       "typ": "medien",
-      "titel": "UBS Aktie: Vontobel-Analyst vermisst die Überraschung",
-      "quelle": "Finanztrends",
-      "datum": "2026-11-08",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbjBwdFl3bUNsajRkdU1VR0tfVEdWUmlBQkNUWHNIMUFTeVp5SXgzWjhMZ2RsNnM3dGVEQVNBWTl2SmhsdU1pWWxHZUpJdER0aDdxbWUteG1sVzhMZEFjRjVJVWF2aGhOVXdzcVp3R1FWeHRFZTJzbkJHOE1zOGtQVkRTYWxOeUxiSVVZ?oc=5",
+      "titel": "Zurich Insurance Aktie: Vontobel hebt Kursziel an",
+      "quelle": "Börse Express",
+      "datum": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQX2dXRDJySXB1dkM5aXE0S2xGd2xNV2FULVVGVm8zem00YUV6UE14azRaYmgwT1FvVmZFRFo2N2VCODFhTlEzSHRuVTFSVXMySVdmY1ZVd3FEcV9KZ2lVZ29HX3lpTVJnQW5QNVJpUW1OdVFaRTdYTHF4bWtWZnZPNFN3Um5fOXlwN2pRQ0pVSTF2amNUS0E0QWZ0WEF3cXMtVGc?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129849564798840867",
-      "datum": "2026-12-07",
-      "autor": "newsinvesting",
-      "verifiziert": false,
-      "follower": 246730,
-      "likes": 0,
-      "text": "Shares of Vontobel fell more than 3% in European premarket trading after Bloomberg reported that Switzerland’s FINMA opened a probe into the wealth manager’s Eastern European client book. $VONN https://t.co/eJVEkCQwBW",
-      "url": "https://x.com/newsinvesting/status/2129849564798840867",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

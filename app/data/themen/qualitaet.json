@@ -3,7 +3,7 @@
  "id": "qualitaet",
  "name": "Solide Titel (Qualität)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:09:58+01:00",
+ "erstellt": "2026-12-07T21:00:45+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,30 +17,30 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56173,
-  "BRL": 0.15009,
-  "CAD": 0.59816,
-  "CNY": 0.1273,
-  "DKK": 0.12403,
-  "EUR": 0.92687,
-  "GBP": 1.10814,
+  "AUD": 0.56137,
+  "BRL": 0.14959,
+  "CAD": 0.59819,
+  "CNY": 0.1274,
+  "DKK": 0.124017,
+  "EUR": 0.92677,
+  "GBP": 1.10809,
   "GBp": 0.011081,
-  "HKD": 0.1088,
+  "HKD": 0.10883,
   "IDR": 4.6e-05,
-  "INR": 0.00914,
-  "JPY": 0.005316,
+  "INR": 0.00915,
+  "JPY": 0.005318,
   "KRW": 0.000644,
-  "NOK": 0.086159,
-  "PLN": 0.20927,
-  "SEK": 0.082617,
-  "SGD": 0.6593,
-  "TWD": 0.02578,
-  "USD": 0.85248
+  "NOK": 0.086127,
+  "PLN": 0.20924,
+  "SEK": 0.082602,
+  "SGD": 0.6594,
+  "TWD": 0.02579,
+  "USD": 0.8527
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
-  "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
-  "leader": "Die 10 grössten Titel nach Börsenwert in CHF, zuerst reine Themenwerte, dann Titel mit starkem Themenbezug, erst danach breite Profiteure; ohne Kursverlierer.",
+  "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+  "leader": "Zuerst die bis zu 6 grössten reinen bzw. stark themenbezogenen Titel ab 5 Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
   "rising": "Unter den übrigen Titeln mit Börsenwert unter 50 Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
   "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
   "pool": "Pool: 51 internationale und 18 Schweizer Kandidaten (config/themen.json), davon mit Daten: 51 + 18. Titel, die nur breit zum Thema passen, erscheinen in höchstens 2 Themen.",
@@ -54,8 +54,8 @@
    "umsatzWachstumMedian": 8.7,
    "opMargeMedian": 25.9,
    "r1jMedian": 3.7,
-   "r1mMedian": 1.0,
-   "potenzialMedian": 8.2,
+   "r1mMedian": 1.2,
+   "potenzialMedian": 8.9,
    "anteilKaufen": 72,
    "anzahlTitel": 40
   },
@@ -81,21 +81,21 @@
    "website": "https://www.apple.com",
    "beschreibungEn": "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories. The company offers iPhone, a line of smartphones; Mac, a line of personal computers; iPad, a line of multi-purpose tablets; and wearables, home, and accessories, including Apple Watch, AirPods, Beats products, Apple Vision Pro, Apple TV 4K, HomePod, and Apple HomeView, as well as Apple branded and third…",
    "ch": false,
-   "boersenwertChfMrd": 4308.5,
-   "boersenwert": 5054074978304,
+   "boersenwertChfMrd": 4315.62,
+   "boersenwert": 5061122981888,
    "kurs": {
-    "preis": 347.785,
+    "preis": 348.27,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 1.6,
-    "r1j": 25.2,
-    "r5j": 93.8,
+    "r1m": 1.7,
+    "r1j": 25.3,
+    "r5j": 94.1,
     "hoch52": 360.83,
     "tief52": 243.42,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 38.7,
+    "kgv": 38.8,
     "kgvForward": 32.9,
     "umsatzWachstum": 11.7,
     "umsatzCagr3j": 7.7,
@@ -111,7 +111,7 @@
     "divRendite": 0.31,
     "beta": 1.07,
     "evEbitda": 29.5,
-    "kgvBuch": 45.1,
+    "kgvBuch": 45.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -131,8 +131,8 @@
     "kurszielMittel": 347.36,
     "kurszielHoch": 425.0,
     "kurszielTief": 250.0,
-    "potenzial": -0.1,
-    "potenzialBasisKurs": 347.785,
+    "potenzial": -0.3,
+    "potenzialBasisKurs": 348.27,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -220,7 +220,7 @@
      "wachstum": 53.0,
      "bilanz": 65.0,
      "momentum": 75.0,
-     "analysten": 16.0
+     "analysten": 15.0
     },
     "total": 48,
     "src": "CALC",
@@ -232,12 +232,42 @@
    "fazit": {
     "signal": "Neutral",
     "score": 48,
-    "text": "Stärken: hohe operative Marge (33.0 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 32.9 vs. Median 23.5). Analysten-Konsens laut Yahoo: «Kaufen» (38 Meinungen, Kursziel-Mittel -0.1 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (33.0 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 32.9 vs. Median 23.5). Analysten-Konsens laut Yahoo: «Kaufen» (38 Meinungen, Kursziel-Mittel -0.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "One of America's biggest billboard buyers has plans to spend $700 million on ads next year",
+      "quelle": "Yahoo Finance",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/article/one-of-americas-biggest-billboard-buyers-has-plans-to-spend-700-million-on-ads-next-year-192757286.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Apple Stocks Rise 1.25% as Evercore ISI Brands It a Super Staple",
+      "quelle": "GuruFocus.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stocks-rise-1-25-191049825.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Apple Stock Rises as Evercore Calls It a Rare Safe Haven in Big Tech",
+      "quelle": "GuruFocus.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-rises-evercore-calls-190556119.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "She’ll Inherit $300,000 of Apple Stock From Her Father in March and Sell It in April. Everyone Says a Sale Within a Year Is Taxed at Short-Term Rates. Inherited Stock Is Always Long-Term, and With the Step-Up She’ll Owe Tax Only on What It Gained Since the Day He Died",
@@ -284,36 +314,6 @@
       "quelle": "MT Newswires",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/technology/ai/articles/ibm-well-positioned-benefit-transition-154748131.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Alphabet, Apple, and Amazon Stocks Are Beating the Tech Slump",
-      "quelle": "Barrons.com",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/m/840932a6-27ef-38bf-a603-d9983093a704/alphabet%2C-apple%2C-and-amazon.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Apple maneuvers in wallet lawsuit",
-      "quelle": "Payments Dive",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/articles/apple-maneuvers-wallet-lawsuit-153900321.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Voice and Speech Recognition Technology Market Forecast to Grow from $14.5 Billion (2024) to $39 Billion by 2030, Profiling Cisco, Apple, Baidu, AppTek & Other Key Players",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-technology-market-153400675.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -421,15 +421,15 @@
    "website": "https://abc.xyz",
    "beschreibungEn": "Alphabet Inc. offers various products and platforms in the United States, Europe, the Middle East, Africa, the Asia-Pacific, Canada, and Latin America. It operates through Google Services, Google Cloud, and Other Bets segments. The Google Services segment provides products and services, including ads, Android, Chrome, devices, Gmail, Google Drive, Google Maps, Google Photos, Google Play, Search, and YouTube. It is al…",
    "ch": false,
-   "boersenwertChfMrd": 3029.25,
-   "boersenwert": 3553457864704,
+   "boersenwertChfMrd": 3026.0,
+   "boersenwert": 3548724330496,
    "kurs": {
-    "preis": 289.04,
+    "preis": 288.655,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 1.5,
-    "r1j": -7.9,
-    "r5j": 95.3,
+    "r1m": 1.4,
+    "r1j": -8.0,
+    "r5j": 95.0,
     "hoch52": 408.61,
     "tief52": 262.73,
     "src": "Y_CH"
@@ -471,8 +471,8 @@
     "kurszielMittel": 394.39,
     "kurszielHoch": 500.0,
     "kurszielTief": 300.0,
-    "potenzial": 36.4,
-    "potenzialBasisKurs": 289.04,
+    "potenzial": 36.6,
+    "potenzialBasisKurs": 288.655,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -555,14 +555,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 47.0,
+     "bewertung": 46.0,
      "qualitaet": 91.0,
      "wachstum": 75.0,
      "bilanz": 81.0,
      "momentum": 32.0,
-     "analysten": 73.0
+     "analysten": 71.0
     },
-    "total": 67,
+    "total": 66,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -571,8 +571,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 67,
-    "text": "Stärken: Umsatz wächst stark (+24.7 % ggü. Vorjahresquartal); hohe operative Marge (33.3 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Stark kaufen» (54 Meinungen, Kursziel-Mittel +36.4 % zum Kurs vom 07.12.2026).",
+    "score": 66,
+    "text": "Stärken: Umsatz wächst stark (+24.7 % ggü. Vorjahresquartal); hohe operative Marge (33.3 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Stark kaufen» (54 Meinungen, Kursziel-Mittel +36.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -580,20 +580,30 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Apple vs. Alphabet: Billionaires Are Buying One and Selling the Other Ahead of 2027",
-      "quelle": "Motley Fool",
+      "titel": "Alphabet Stocks Rise 1.39% as YouTube Cuts Royalties on Fully AI-Made Music",
+      "quelle": "GuruFocus.com",
       "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-vs-alphabet-billionaires-buying-172002852.html",
+      "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-stocks-rise-1-39-185750429.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "ARM Stock Declines 53% in 6 Months: Is This a Buying Opportunity?",
-      "quelle": "Zacks",
+      "titel": "DoorDash’s Expanded Pact With Alphabet’s Wing Challenges Uber Eats in the Skies",
+      "quelle": "Barrons.com",
       "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/arm-stock-declines-53-6-163000234.html",
+      "url": "https://finance.yahoo.com/m/dfc579c3-44b2-3d70-bc40-cd1dff11b703/doordash%E2%80%99s-expanded-pact-with.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Apple vs. Alphabet: Billionaires Are Buying One and Selling the Other Ahead of 2027",
+      "quelle": "Motley Fool",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-vs-alphabet-billionaires-buying-172002852.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -647,31 +657,9 @@
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Google Mutterkonzern: Alphabet-Aktie bricht um mehr als 12 Prozent ein",
-      "quelle": "FAZ",
-      "datum": "2026-10-29",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZWVmdi1kanNNZUx3czBkZXVIVms3X3N5MElqdTI0bF8yZ1h4dVQ2dEhvTFJyakViT1pRbmpCdE1tZnZXRFpBcWpTWVFOYVJqWmVCWEVxckRfY1R4UWV0dmpKVjZHWU5uZ1lZWEFKREg2OW5jUTJVN0NKVzFQaU9wQmNTQTlyQkZHRE53cElicGpxS2JWbW1USmpxUDJmeTI4a3ZxODVGMnlVcDFnUWoyNDZCMDBsUDdGMFpDSWlDRjlubjZydHB1ZEhidDl2Zw?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128459239303647608",
-      "datum": "2026-12-03",
-      "autor": "BacklogAlpha",
-      "verifiziert": false,
-      "follower": 5737,
-      "likes": 5,
-      "text": "🛰️ WHAT IF SOME OF THE WORLD’S MOST VALUABLE INFORMATION COMES FROM PHOTOGRAPHING THE EARTH?\n\nSATELLITE DATA AND GEOSPATIAL INTELLIGENCE.\n\nSatellites can collect information about activity occurring across the planet.\n\nThat information can support:\n\n🌾 Agricultural monitoring.\n\n🚢 Maritime activity tracking.\n\n🏗️ Infrastructure development.\n\n🌍 Environmental analysis.\n\n🛡️ National security application…",
-      "url": "https://x.com/BacklogAlpha/status/2128459239303647608",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -690,22 +678,22 @@
    "website": "https://www.microsoft.com",
    "beschreibungEn": "Microsoft Corporation, a technology company, develops and supports a portfolio of technology solutions for individuals and businesses worldwide. Its products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games; and devices, such as PCs, tablets, gaming and entertainment consoles, other intelligent devices, and…",
    "ch": false,
-   "boersenwertChfMrd": 2862.2,
-   "boersenwert": 3357493952512,
+   "boersenwertChfMrd": 2860.62,
+   "boersenwert": 3354783383552,
    "kurs": {
-    "preis": 452.115,
+    "preis": 451.75,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -14.8,
-    "r1j": -7.9,
-    "r5j": 32.0,
+    "r1m": -14.9,
+    "r1j": -8.0,
+    "r5j": 31.9,
     "hoch52": 559.15,
     "tief52": 349.2,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 23.6,
-    "kgvForward": 18.7,
+    "kgvForward": 18.6,
     "umsatzWachstum": 18.8,
     "umsatzCagr3j": 16.1,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -740,8 +728,8 @@
     "kurszielMittel": 636.18,
     "kurszielHoch": 870.0,
     "kurszielTief": 440.0,
-    "potenzial": 40.7,
-    "potenzialBasisKurs": 452.115,
+    "potenzial": 40.8,
+    "potenzialBasisKurs": 451.75,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -829,7 +817,7 @@
      "wachstum": 67.0,
      "bilanz": 63.0,
      "momentum": 32.0,
-     "analysten": 75.0
+     "analysten": 74.0
     },
     "total": 65,
     "src": "CALC",
@@ -841,12 +829,32 @@
    "fazit": {
     "signal": "Positiv",
     "score": 65,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 18.7 vs. Median 23.5); Umsatz wächst stark (+18.8 % ggü. Vorjahresquartal); hohe operative Marge (47.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (54 Meinungen, Kursziel-Mittel +40.7 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 18.6 vs. Median 23.5); Umsatz wächst stark (+18.8 % ggü. Vorjahresquartal); hohe operative Marge (47.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (54 Meinungen, Kursziel-Mittel +40.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "This Tesla Spread Trade Pays Off If EV Stock Keeps Sliding After Collapsed SpaceX Merger Talks",
+      "quelle": "Investor's Business Daily",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/m/5c4375ce-511b-3aed-93a1-ebc0c3955c90/this-tesla-spread-trade-pays.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Nvidia Shares Plunge as Secret China Deal Surfaces, Board Sued Over Jensen Huang’s Return",
+      "quelle": "decrypt",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-plunge-secret-china-190209269.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Nvidia, OpenAI, Microsoft Reportedly Form New Consortium To Make AI Agents Work Better",
@@ -903,26 +911,6 @@
       "quelle": "GuruFocus.com",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stocks-rise-2-stifel-180557363.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Microsoft Stock Just Had Its Worst Week Since 2020 While the Market Barely Moved. History Says What Usually Comes Next.",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-just-had-worst-180102331.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "$1,000 in Nvidia Stock vs. $1,000 in AMD: Which Could Be Worth More by 2030?",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/1-000-nvidia-stock-vs-173316134.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1038,15 +1026,15 @@
    "website": "https://corporate.visa.com",
    "beschreibungEn": "Visa Inc. operates as a payments technology company in the United States and internationally. It operates VisaNet, a transaction processing network that enables authorization, clearing, and settlement of payment transactions. The company also offers credit, debit, and prepaid card products; tap to pay, tokenization, and click to pay services; Visa Direct, a platform which facilitates money movement, enabling clients …",
    "ch": false,
-   "boersenwertChfMrd": 689.71,
-   "boersenwert": 809066889216,
+   "boersenwertChfMrd": 690.73,
+   "boersenwert": 810055761920,
    "kurs": {
-    "preis": 433.63,
+    "preis": 434.16,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 2.6,
-    "r1j": 32.7,
-    "r5j": 103.2,
+    "r1m": 2.7,
+    "r1j": 32.8,
+    "r5j": 103.4,
     "hoch52": 442.23,
     "tief52": 293.89,
     "src": "Y_CH"
@@ -1068,7 +1056,7 @@
     "divRendite": 0.72,
     "beta": 0.77,
     "evEbitda": 25.1,
-    "kgvBuch": 22.6,
+    "kgvBuch": 22.7,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -1088,8 +1076,8 @@
     "kurszielMittel": 456.24,
     "kurszielHoch": 500.0,
     "kurszielTief": 330.0,
-    "potenzial": 5.2,
-    "potenzialBasisKurs": 433.63,
+    "potenzial": 5.1,
+    "potenzialBasisKurs": 434.16,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1177,7 +1165,7 @@
      "wachstum": 57.0,
      "bilanz": 65.0,
      "momentum": 83.0,
-     "analysten": 33.0
+     "analysten": 32.0
     },
     "total": 55,
     "src": "CALC",
@@ -1189,7 +1177,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 55,
-    "text": "Stärken: hohe operative Marge (66.3 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (38 Meinungen, Kursziel-Mittel +5.2 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (66.3 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (38 Meinungen, Kursziel-Mittel +5.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -1394,22 +1382,22 @@
    "website": "https://www.jnj.com",
    "beschreibungEn": "Johnson & Johnson, together with its subsidiaries, engages in the research and development, manufacture, and sale of a range of products in the healthcare field worldwide. It operates in two segments, Innovative Medicine and MedTech. The Innovative Medicine segment offers products for various therapeutic areas, such as oncology, immunology, neuroscience, pulmonary hypertension, infectious diseases, and cardiovascular…",
    "ch": false,
-   "boersenwertChfMrd": 550.58,
-   "boersenwert": 645857280000,
+   "boersenwertChfMrd": 548.54,
+   "boersenwert": 643293511680,
    "kurs": {
-    "preis": 268.29,
+    "preis": 267.225,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": -2.9,
-    "r1j": 32.9,
-    "r5j": 62.1,
+    "datum": "2026-12-07",
+    "r1m": -3.3,
+    "r1j": 32.5,
+    "r5j": 61.5,
     "hoch52": 290.25,
     "tief52": 199.91,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 40.7,
-    "kgvForward": 23.2,
+    "kgv": 40.6,
+    "kgvForward": 23.1,
     "umsatzWachstum": 5.9,
     "umsatzCagr3j": 5.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1444,8 +1432,8 @@
     "kurszielMittel": 279.94,
     "kurszielHoch": 320.0,
     "kurszielTief": 190.0,
-    "potenzial": 4.3,
-    "potenzialBasisKurs": 268.29,
+    "potenzial": 4.8,
+    "potenzialBasisKurs": 267.225,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1545,12 +1533,72 @@
    "fazit": {
     "signal": "Neutral",
     "score": 45,
-    "text": "Stärken: hohe operative Marge (26.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +4.3 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (26.6 %). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +4.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Why Is Johnson & Johnson (JNJ) Putting OTTAVA Into Its First U.S. Hospital?",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/why-johnson-johnson-jnj-putting-171052277.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "I Bonds Now Pay 5.51%, Raising the Bar for 6 Popular Dividend Stocks",
+      "quelle": "24/7 Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bonds-now-pay-5-51-154707157.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Phase 3 Blood Cancer Data Take Center Stage as ASH 2026 Opens Saturday in New Orleans",
+      "quelle": "CNW Group",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/phase-3-blood-cancer-data-145200037.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Stocks That You Can Keep on Your Radar as Cancer Care Evolves",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/stocks-keep-radar-cancer-care-133700166.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Can J&J's Neuroscience Unit Become a Key Long-Term Growth Driver?",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/j-js-neuroscience-unit-become-131800456.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "J&J launches Monarch robotic surgery platform for urology in US",
+      "quelle": "MedTech Dive",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/j-j-launches-monarch-robotic-101934438.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "4 Healthcare Dividend Stocks for the Week Ahead",
@@ -1567,66 +1615,6 @@
       "quelle": "24/7 Wall St.",
       "datum": "2026-12-06",
       "url": "https://finance.yahoo.com/markets/stocks/articles/5-000-month-dividends-takes-153941109.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "The Best 3 Healthcare Stocks to Buy for 2027",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/healthcare/articles/best-3-healthcare-stocks-buy-152002036.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "10-Year TIPS Now Yield 2.95% Above Inflation, Raising the Bar for Dividend Growth Stocks",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/10-tips-now-yield-2-141732796.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "3 US Defensive Stocks With Strong Balance Sheets for Higher Rates",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/3-us-defensive-stocks-strong-100641111.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "AbbVie Is Up 143% in Five Years. Can It Keep Delivering for Income Investors?",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/abbvie-143-five-years-keep-160409154.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Robotic Surgery Market to Reach USD 63.73 Billion by 2035 as OTTAVA Lands Its First U.S. Hospital and Hugo Wins General Surgery Clearance",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/healthcare/articles/robotic-surgery-market-reach-usd-153000148.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "AbbVie vs. Johnson & Johnson: Which Healthcare Stock Is a Better Buy for 2027?",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/healthcare/articles/abbvie-vs-johnson-johnson-healthcare-150302537.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -1742,22 +1730,22 @@
    "website": "https://www.mastercard.com",
    "beschreibungEn": "Mastercard Incorporated, a technology company, provides transaction processing and other payment-related products and services in the United States and internationally. The company offers products and services for account holders, merchants, financial institutions, digital partners, businesses, governments, and other organizations, such as programs that enable issuers to provide consumers with credits to defer paymen…",
    "ch": false,
-   "boersenwertChfMrd": 501.05,
-   "boersenwert": 587756404736,
+   "boersenwertChfMrd": 501.78,
+   "boersenwert": 588457705472,
    "kurs": {
-    "preis": 674.67,
+    "preis": 675.475,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.4,
-    "r1j": 24.8,
-    "r5j": 92.8,
+    "r1m": 3.5,
+    "r1j": 25.0,
+    "r5j": 93.0,
     "hoch52": 682.16,
     "tief52": 464.52,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 35.3,
-    "kgvForward": 29.1,
+    "kgvForward": 29.2,
     "umsatzWachstum": 14.0,
     "umsatzCagr3j": 13.8,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -1772,7 +1760,7 @@
     "divRendite": 0.6,
     "beta": 0.75,
     "evEbitda": 25.9,
-    "kgvBuch": 87.1,
+    "kgvBuch": 87.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -1796,8 +1784,8 @@
     "kurszielMittel": 731.08,
     "kurszielHoch": 800.0,
     "kurszielTief": 550.0,
-    "potenzial": 8.4,
-    "potenzialBasisKurs": 674.67,
+    "potenzial": 8.2,
+    "potenzialBasisKurs": 675.475,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -1880,12 +1868,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 17.0,
+     "bewertung": 16.0,
      "qualitaet": 98.0,
      "wachstum": 58.0,
      "bilanz": 59.0,
-     "momentum": 74.0,
-     "analysten": 40.0
+     "momentum": 75.0,
+     "analysten": 39.0
     },
     "total": 54,
     "src": "CALC",
@@ -1897,7 +1885,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 54,
-    "text": "Stärken: hohe operative Marge (60.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (40 Meinungen, Kursziel-Mittel +8.4 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (60.1 %). Analysten-Konsens laut Yahoo: «Stark kaufen» (40 Meinungen, Kursziel-Mittel +8.2 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2086,22 +2074,22 @@
    "website": "https://www.asml.com",
    "beschreibungEn": "ASML Holding N.V. provides lithography solutions for the development, production, marketing, sales, upgrading, and servicing of advanced semiconductor equipment systems. The company offers lithography, metrology, and inspection systems. It also provides extreme ultraviolet lithography systems; and deep ultraviolet lithography systems comprising immersion and dry lithography systems solutions to manufacture various ra…",
    "ch": false,
-   "boersenwertChfMrd": 434.8,
-   "boersenwert": 510042537984,
+   "boersenwertChfMrd": 436.9,
+   "boersenwert": 512372408320,
    "kurs": {
-    "preis": 1323.35,
+    "preis": 1329.395,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": -11.6,
-    "r1j": 20.4,
-    "r5j": 69.3,
+    "datum": "2026-12-07",
+    "r1m": -6.7,
+    "r1j": 18.7,
+    "r5j": 70.0,
     "hoch52": 1999.96,
     "tief52": 1010.01,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 32.6,
-    "kgvForward": 20.7,
+    "kgv": 32.7,
+    "kgvForward": 20.8,
     "umsatzWachstum": 55.2,
     "umsatzCagr3j": 15.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2116,7 +2104,7 @@
     "divRendite": 0.7,
     "beta": 1.37,
     "evEbitda": 1740.0,
-    "kgvBuch": 1136.3,
+    "kgvBuch": 1141.5,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "EUR",
@@ -2133,11 +2121,11 @@
      "sell": 1,
      "strongSell": 0
     },
-    "kurszielMittel": 2078.38,
-    "kurszielHoch": 2856.52,
-    "kurszielTief": 840.46,
-    "potenzial": 57.1,
-    "potenzialBasisKurs": 1323.35,
+    "kurszielMittel": 2079.96,
+    "kurszielHoch": 2858.69,
+    "kurszielTief": 841.1,
+    "potenzial": 56.5,
+    "potenzialBasisKurs": 1329.395,
     "potenzialExtrem": true,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2174,7 +2162,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 74,
-    "text": "Stärken: Umsatz wächst stark (+55.2 % ggü. Vorjahresquartal); hohe operative Marge (38.6 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +57.1 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
+    "text": "Stärken: Umsatz wächst stark (+55.2 % ggü. Vorjahresquartal); hohe operative Marge (38.6 %); Nettoliquidität (mehr Cash als Finanzschulden). Analysten-Konsens laut Yahoo: «Stark kaufen» (16 Meinungen, Kursziel-Mittel +56.5 % zum Kurs vom 07.12.2026, Kursziele weit gestreut).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2182,20 +2170,60 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "European shares hold ground as banks counter industrials weakness; GDP data, Fed in focus",
-      "quelle": "Reuters",
+      "titel": "This International ETF Charges 0.04%, or $4 a Year on $10,000. It Owns About 1,000 Developed-Market Stocks",
+      "quelle": "24/7 Wall St.",
       "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/european-shares-edge-lower-tech-082525154.html",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/international-etf-charges-0-04-173320345.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "European Indexes Largely Fall as AI Stocks Weaken",
+      "titel": "European Stocks Fall Monday as EU, Euro Area GDP Growth Slows",
+      "quelle": "MT Newswires",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/economy/articles/european-stocks-fall-monday-eu-170604951.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Dutch trade minister heads to Washington to lobby against U.S. bill targeting ASML",
+      "quelle": "Investing.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/articles/dutch-trade-minister-heads-washington-141512485.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "ASML reports transactions under its current share buyback program",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/asml-reports-transactions-under-current-130000882.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Market Chatter: ASML China Business at Risk as Netherlands Seeks to Block US Match Act",
+      "quelle": "MT Newswires",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/technology/articles/market-chatter-asml-china-business-125440624.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "London’s FTSE 100 Extends Gains, on Pace for Record",
       "quelle": "The Wall Street Journal",
       "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/m/a8c68378-e023-31bd-92ea-c9ad61ece9a9/european-indexes-largely-fall.html",
+      "url": "https://finance.yahoo.com/m/a8c68378-e023-31bd-92ea-c9ad61ece9a9/london%E2%80%99s-ftse-100-extends.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -2212,79 +2240,16 @@
      },
      {
       "typ": "medien",
-      "titel": "Apple vs. ASML: Which Stock Is a Better Buy for 2027?",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-vs-asml-stock-better-191819186.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Over Half of ASML’s Low-NA EUV Orders “Now Come From DRAM,” per SemiAnalysis. That Ties ASML to Memory",
-      "quelle": "TIKR",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/over-half-asml-low-na-163607969.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "This International ETF Has Been Around Since 2007, and It Has Beaten EFA Over 10 Years",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/international-etf-around-since-2007-093350840.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Lam Research Is Down 11% in a Month. TSMC’s CEO Tells Customers “I Don’t Have Any More Wafers to Share”",
-      "quelle": "TIKR",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/lam-research-down-11-month-190632096.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Tesla Says Terafab Will Produce “1 Million Wafers a Month” After 2032. First Comes the Capex Bill",
-      "quelle": "TIKR",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-says-terafab-produce-1-130226764.html",
-      "src": "Y_NW",
-      "sprache": "en",
+      "titel": "Niederländischer Minister will ASML-Beschränkungen verhindern",
+      "quelle": "Nau",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRUhXSGowWTdiZzVjODBGNkxFdTNwY016TFByc0hIenVxMDFscmg5MWdNUlhoZlZkRTlJMnBOLURCNHA4S0p1WkVkVE9UNzBMMWdXaGtMVjhwLWVZWGZqUFM1Uno0X2VjcWRGQUMwZnlTWTNMejBJcUlEQXlnU29Ka01RemtDSE5sbEdFNl92TW5acjdmX1NUa3I0aHYwNC1uZlZfNktpUVo?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128874181295034397",
-      "datum": "2026-12-04",
-      "autor": "TopStockAlerts1",
-      "verifiziert": false,
-      "follower": 125988,
-      "likes": 0,
-      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
-      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
-      "src": "X"
-     },
-     {
-      "id": "2128313697542279304",
-      "datum": "2026-12-03",
-      "autor": "davidhudspeth21",
-      "verifiziert": false,
-      "follower": 3412,
-      "likes": 1,
-      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
-      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -2352,22 +2317,22 @@
    "website": "https://www.costco.com",
    "beschreibungEn": "Costco Wholesale Corporation, together with its subsidiaries, engages in the operation of membership warehouses in the United States, Puerto Rico, Canada, Mexico, Japan, the United Kingdom, Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. It offers merchandise, including sundries, dry groceries, candies, coolers, freezers, liquor, and tobacco; non-food merchandise comprising consumer …",
    "ch": false,
-   "boersenwertChfMrd": 416.26,
-   "boersenwert": 488288681984,
+   "boersenwertChfMrd": 415.87,
+   "boersenwert": 487712587776,
    "kurs": {
-    "preis": 1101.91,
+    "preis": 1100.61,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 4.6,
-    "r1j": 24.2,
-    "r5j": 97.2,
+    "r1m": 4.5,
+    "r1j": 24.0,
+    "r5j": 97.0,
     "hoch52": 1123.67,
     "tief52": 844.06,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 53.1,
-    "kgvForward": 44.0,
+    "kgv": 53.0,
+    "kgvForward": 43.9,
     "umsatzWachstum": 11.1,
     "umsatzCagr3j": 7.8,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -2402,8 +2367,8 @@
     "kurszielMittel": 1101.17,
     "kurszielHoch": 1315.0,
     "kurszielTief": 770.0,
-    "potenzial": -0.1,
-    "potenzialBasisKurs": 1101.91,
+    "potenzial": 0.1,
+    "potenzialBasisKurs": 1100.61,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2490,7 +2455,7 @@
      "qualitaet": 49.0,
      "wachstum": 51.0,
      "bilanz": 83.0,
-     "momentum": 73.0
+     "momentum": 74.0
     },
     "total": 43,
     "src": "CALC",
@@ -2502,7 +2467,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 43,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 44.0 vs. Median 23.5). Analysten-Konsens laut Yahoo: «kein Konsens» (35 Meinungen, Kursziel-Mittel -0.1 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 43.9 vs. Median 23.5). Analysten-Konsens laut Yahoo: «kein Konsens» (35 Meinungen, Kursziel-Mittel +0.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2510,10 +2475,30 @@
     "medien": [
      {
       "typ": "medien",
+      "titel": "Bank of America Spots Major Advantage for Costco Stock",
+      "quelle": "GuruFocus.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-spots-major-advantage-191603564.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Costco Stocks Rise 0.68% Ahead of Thursday's Earnings Test at 53 Times Earnings",
       "quelle": "GuruFocus.com",
       "datum": "2026-12-07",
       "url": "https://finance.yahoo.com/markets/stocks/articles/costco-stocks-rise-0-68-185350550.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Switzerland’s Lindt Would Like to Buy Berkshire’s See’s Candies. Could It Happen?",
+      "quelle": "Barrons.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/m/29472319-df28-384a-9fe6-39122543b9f3/switzerland%E2%80%99s-lindt-would.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
@@ -2567,41 +2552,9 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "U.S. Shoppers Spent a Record $15.6 Billion Online on Cyber Monday",
-      "quelle": "CNW Group",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/articles/u-shoppers-spent-record-15-140500332.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Can Walmart Sustain Its Strong E-commerce Growth in Fiscal 2028?",
-      "quelle": "Zacks",
-      "datum": "2026-12-07",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/walmart-sustain-strong-e-commerce-134600205.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129514675016499307",
-      "datum": "2026-12-06",
-      "autor": "JC_ResearchEU",
-      "verifiziert": false,
-      "follower": 11,
-      "likes": 3,
-      "text": "🗓️ DIE WOCHE VORAUS (KW 50): Fed-Entscheid, US-Inflation, $AVGO. Der Ausblick:\n\n1. Das Wichtigste der Woche: Mi 20:00 Uhr Fed-Zinsentscheid mit neuen Projektionen, Pressekonferenz 20:30 Uhr. Die Spanne liegt bei 3,75 bis 4,00 %. In einer Reuters-Umfrage erwarten alle 93 befragten Ökonomen eine Anhebung um 25 Basispunkte. Do 14:30 Uhr folgt die US-Inflation für November, der erste Preisbericht nach…",
-      "url": "https://x.com/JC_ResearchEU/status/2129514675016499307",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -2692,22 +2645,22 @@
    "website": "https://www.coca-colacompany.com",
    "beschreibungEn": "The Coca-Cola Company, a beverage company, manufactures and sells various nonalcoholic beverages in the United States and internationally. The company provides Trademark Coca-Cola, sparkling soft drinks and flavors; water, sports, coffee, and tea; juice, value-added dairy, and plant-based beverages; and emerging beverages. It also offers beverage concentrates and syrups, as well as fountain syrups to fountain retaile…",
    "ch": false,
-   "boersenwertChfMrd": 352.9,
-   "boersenwert": 413972070400,
+   "boersenwertChfMrd": 353.93,
+   "boersenwert": 415069044736,
    "kurs": {
-    "preis": 96.23,
+    "preis": 96.485,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 0.6,
-    "r1j": 37.0,
-    "r5j": 71.0,
+    "r1m": 0.9,
+    "r1j": 37.3,
+    "r5j": 71.4,
     "hoch52": 100.56,
     "tief52": 67.27,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 28.4,
-    "kgvForward": 27.2,
+    "kgv": 28.5,
+    "kgvForward": 27.3,
     "umsatzWachstum": 7.4,
     "umsatzCagr3j": 3.7,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -2718,7 +2671,7 @@
     "roe": 40.6,
     "nettoschuldenEbitda": 1.48,
     "verschuldungsgrad": 107.0,
-    "fcfRendite": 1.1,
+    "fcfRendite": 1.0,
     "divRendite": 2.21,
     "beta": 0.26,
     "evEbitda": 25.2,
@@ -2742,8 +2695,8 @@
     "kurszielMittel": 99.96,
     "kurszielHoch": 112.0,
     "kurszielTief": 88.0,
-    "potenzial": 3.9,
-    "potenzialBasisKurs": 96.23,
+    "potenzial": 3.6,
+    "potenzialBasisKurs": 96.485,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -2831,9 +2784,9 @@
      "wachstum": 40.0,
      "bilanz": 41.0,
      "momentum": 85.0,
-     "analysten": 27.0
+     "analysten": 26.0
     },
-    "total": 47,
+    "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -2842,8 +2795,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 47,
-    "text": "Stärken: hohe operative Marge (32.2 %). Analysten-Konsens laut Yahoo: «Kaufen» (25 Meinungen, Kursziel-Mittel +3.9 % zum Kurs vom 07.12.2026).",
+    "score": 46,
+    "text": "Stärken: hohe operative Marge (32.2 %). Analysten-Konsens laut Yahoo: «Kaufen» (25 Meinungen, Kursziel-Mittel +3.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -2930,19 +2883,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127425009953968242",
-      "datum": "2026-11-30",
-      "autor": "Finansspanaren",
-      "verifiziert": false,
-      "follower": 3006,
-      "likes": 24,
-      "text": "Hade lite ”ledigt” utrymme i krediten efter förra veckans försäljning i $TIGO 🔄💰\n\nSå den låsta portföljen till 2030 fick 2 st nya aktier i $KO och 1 st ny aktie i Schneider Electric till väskan, trevligt! 😍💰📈\n\nNågon mer som köpt något idag? 🤔👇\n\n#finanstwitter #portföljen2030",
-      "url": "https://x.com/Finansspanaren/status/2127425009953968242",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -3068,21 +3009,21 @@
    "website": "https://www.pginvestor.com",
    "beschreibungEn": "The Procter & Gamble Company provides branded consumer packaged goods worldwide. It operates through five segments: Beauty; Grooming; Health Care; Fabric & Home Care; and Baby, Feminine & Family Care. The company offers conditioners, shampoos, styling aids, and treatments under the Head & Shoulders, Herbal Essences, Pantene, and Rejoice brands; antiperspirants, deodorants, and personal cleansing products under the Na…",
    "ch": false,
-   "boersenwertChfMrd": 349.38,
-   "boersenwert": 409841991680,
+   "boersenwertChfMrd": 349.84,
+   "boersenwert": 410270760960,
    "kurs": {
-    "preis": 176.825,
+    "preis": 177.01,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 6.9,
-    "r1j": 27.8,
-    "r5j": 13.7,
+    "r1m": 7.0,
+    "r1j": 28.0,
+    "r5j": 13.9,
     "hoch52": 178.24,
     "tief52": 137.62,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 26.6,
+    "kgv": 26.7,
     "kgvForward": 23.8,
     "umsatzWachstum": 4.0,
     "umsatzCagr3j": 2.0,
@@ -3118,8 +3059,8 @@
     "kurszielMittel": 177.96,
     "kurszielHoch": 197.0,
     "kurszielTief": 151.0,
-    "potenzial": 0.6,
-    "potenzialBasisKurs": 176.825,
+    "potenzial": 0.5,
+    "potenzialBasisKurs": 177.01,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3202,11 +3143,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 29.0,
+     "bewertung": 28.0,
      "qualitaet": 78.0,
      "wachstum": 27.0,
      "bilanz": 52.0,
-     "momentum": 77.0,
+     "momentum": 78.0,
      "analysten": 18.0
     },
     "total": 43,
@@ -3219,7 +3160,7 @@
    "fazit": {
     "signal": "Neutral",
     "score": 43,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +0.6 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +0.5 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3474,7 +3415,7 @@
      "wachstum": 75.0,
      "bilanz": 53.0,
      "momentum": 80.0,
-     "analysten": 56.0
+     "analysten": 55.0
     },
     "total": 56,
     "src": "CALC",
@@ -3504,20 +3445,20 @@
      },
      {
       "typ": "medien",
-      "titel": "FTSE 100-Wert Diploma-Aktie: So viel hätten Anleger an einem Diploma-Investment von vor einem Jahr verdient",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPaG9LMEdHb0FnbEJ4am1HUXY0OWNjbkJJM1NSaTVablJBUGJ4cVhQbzZWSU9xOUszZEJRNjRXRFZvM0w4UjFuWXJoZkgwUGpyalJJQlFfUUFfNHNlWWlWY0wweVVOMkNxMWtjQk50YVFfQ1g5NF9IYlhTM1hqMVBBSllBdWwwM05WcThOU0tUdmFGd2dTVktzamlWQmpUOXFBSE9GMnBiNThjQ1lYSVJYUzY1UVhMWFFhY2p2MXBDbWZUcU9XdUFGWFZNbmlHS1RnNEQ3TVpJUHo3Y1k0S0lXa0ZSN3RMZENVUXRqSE42bVRiZEk?oc=5",
+      "titel": "Diploma-Aktie über 38-Tage-Linie",
+      "quelle": "boerse.de",
+      "datum": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPV0QxUTRUc1BxWHJzOFBLSkxqbGppYVdpQThvbkRtUm9hd19BRFMyZ0thSEpuSDdTOXdCaXRhTU5yUkxMNjFNOEU2cEhjUXlWSXptbFNNTlVLZ1JOZkFlbFNfVFI1NGRwMXFkcjBXNWRpRkJYSWFpV1J0ZXFwXzNmY053?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Diploma-Aktie über 200-Tage-Linie",
-      "quelle": "boerse.de",
-      "datum": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdWtleTVqTy1HNE45M1JXUUk1aFNrSGxkYm54Y3d4UElaRzNGbnNxbklwUjdnUUtHVVBVZFN3TUVOdEVzU3RoSjVjOHlhOEdlc3h2YkNkUnVZdVVzRWlKZjdKUGw0RE5qeXE3eS0tWEpVamhNVlQ4YVVIYmtsOU9TWUVVTQ?oc=5",
+      "titel": "FTSE 100-Wert Diploma-Aktie: So viel hätten Anleger an einem Diploma-Investment von vor einem Jahr verdient",
+      "quelle": "finanzen.ch",
+      "datum": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPaG9LMEdHb0FnbEJ4am1HUXY0OWNjbkJJM1NSaTVablJBUGJ4cVhQbzZWSU9xOUszZEJRNjRXRFZvM0w4UjFuWXJoZkgwUGpyalJJQlFfUUFfNHNlWWlWY0wweVVOMkNxMWtjQk50YVFfQ1g5NF9IYlhTM1hqMVBBSllBdWwwM05WcThOU0tUdmFGd2dTVktzamlWQmpUOXFBSE9GMnBiNThjQ1lYSVJYUzY1UVhMWFFhY2p2MXBDbWZUcU9XdUFGWFZNbmlHS1RnNEQ3TVpJUHo3Y1k0S0lXa0ZSN3RMZENVUXRqSE42bVRiZEk?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -3573,19 +3514,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129841296160211261",
-      "datum": "2026-12-07",
-      "autor": "DirectorsTalk",
-      "verifiziert": false,
-      "follower": 50653,
-      "likes": 0,
-      "text": "Diploma Plc reports 45% earnings growth as revenue rises 21% https://t.co/jiaGMn5zSu \n\n#DiplomaPlc #FTSE100 #Investing",
-      "url": "https://x.com/DirectorsTalk/status/2129841296160211261",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -3602,6 +3531,326 @@
    }
   },
   {
+   "symbol": "WST",
+   "name": "West Pharmaceutical Services, Inc.",
+   "kurzname": "West Pharmaceutical Services, Inc.",
+   "anzeigename": "West Pharmaceutical Services",
+   "boerse": "NYSE",
+   "land": "United States",
+   "sektor": "Healthcare",
+   "branche": "Medical Instruments & Supplies",
+   "website": "https://www.westpharma.com",
+   "beschreibungEn": "West Pharmaceutical Services, Inc. designs, manufactures, and sells containment and delivery systems for injectable drugs and healthcare products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates in two segments, Proprietary Products and Contract-Manufactured Products. The Proprietary Products segment offers stoppers and seals for injectable packaging systems; syringe and cartridge c…",
+   "ch": false,
+   "boersenwertChfMrd": 22.08,
+   "boersenwert": 25896142848,
+   "kurs": {
+    "preis": 371.745,
+    "waehrung": "USD",
+    "datum": "2026-12-07",
+    "r1m": -7.0,
+    "r1j": 38.2,
+    "r5j": -13.9,
+    "hoch52": 438.27,
+    "tief52": 223.83,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 41.7,
+    "kgvForward": 35.8,
+    "umsatzWachstum": 8.7,
+    "umsatzCagr3j": 2.1,
+    "umsatzCagrPeriode": "GJ 2022–2025",
+    "gewinnWachstum": 57.3,
+    "bruttomarge": 37.6,
+    "opMarge": 22.9,
+    "nettomarge": 18.8,
+    "roe": 21.2,
+    "nettoschuldenEbitda": -0.16,
+    "verschuldungsgrad": 11.0,
+    "fcfRendite": 1.3,
+    "divRendite": 0.28,
+    "beta": 1.16,
+    "evEbitda": 26.4,
+    "kgvBuch": 8.7,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "USD",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "strong_buy",
+    "mittel": 1.38,
+    "anzahl": 15,
+    "verteilung": {
+     "strongBuy": 3,
+     "buy": 12,
+     "hold": 0,
+     "sell": 0,
+     "strongSell": 1
+    },
+    "kurszielMittel": 471.0,
+    "kurszielHoch": 500.0,
+    "kurszielTief": 340.0,
+    "potenzial": 26.7,
+    "potenzialBasisKurs": 371.745,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "USD",
+    "aenderungen": [
+     {
+      "datum": "2026-10-30",
+      "haus": "Citigroup",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 494.0,
+      "kurszielVorher": 412.0
+     },
+     {
+      "datum": "2026-10-30",
+      "haus": "TD Cowen",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 500.0,
+      "kurszielVorher": 420.0
+     },
+     {
+      "datum": "2026-10-30",
+      "haus": "Barclays",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 500.0,
+      "kurszielVorher": 440.0
+     },
+     {
+      "datum": "2026-10-30",
+      "haus": "Evercore ISI Group",
+      "aktion": "main",
+      "von": "Outperform",
+      "zu": "Outperform",
+      "kursziel": 480.0,
+      "kurszielVorher": 440.0
+     },
+     {
+      "datum": "2026-10-13",
+      "haus": "TD Cowen",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 420.0,
+      "kurszielVorher": 410.0
+     },
+     {
+      "datum": "2026-10-07",
+      "haus": "Barclays",
+      "aktion": "main",
+      "von": "Overweight",
+      "zu": "Overweight",
+      "kursziel": 440.0,
+      "kurszielVorher": 400.0
+     },
+     {
+      "datum": "2026-09-22",
+      "haus": "Morgan Stanley",
+      "aktion": "up",
+      "von": "Equal-Weight",
+      "zu": "Overweight",
+      "kursziel": 400.0,
+      "kurszielVorher": 365.0
+     },
+     {
+      "datum": "2026-09-09",
+      "haus": "UBS",
+      "aktion": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kursziel": 415.0,
+      "kurszielVorher": 340.0
+     }
+    ],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 9.0,
+     "qualitaet": 66.0,
+     "wachstum": 45.0,
+     "bilanz": 72.0,
+     "momentum": 86.0,
+     "analysten": 65.0
+    },
+    "total": 51,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "kategorie": "rising",
+   "rang": 2,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 51,
+    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 35.8 vs. Median 23.5). Analysten-Konsens laut Yahoo: «Stark kaufen» (15 Meinungen, Kursziel-Mittel +26.7 % zum Kurs vom 07.12.2026).",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "LivaNova Advances Neuromodulation With Two FDA PMA Submissions",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/livanova-advances-neuromodulation-two-fda-163200105.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Beta Bionics Wins FDA Clearance for Next-Generation Insulin Algorithm",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/beta-bionics-wins-fda-clearance-160700360.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "S&P 500-Titel West Pharmaceutical Services-Aktie: So viel Gewinn hätte eine Investition in West Pharmaceutical Services von vor 10 Jahren abgeworfen",
+      "quelle": "Finanzen.ch",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNeWRHX0ZJT0wzYW5xZVBOZHNLb214aGNiNWFCTmZpemVqYjBrTy0yWW9lYnBvLVZ6NXJQejZEWWUtOXVscW93Q2xFMVp2bV9HUHhsTnhETmtEOUdvR0NiNHRkenZOVFF6R3FJbGtfUGl4dmRUaFNjSlJPcl9zUmphMW4wVHVkOGNpZktBbUVoeXFOTV94djkzX241RFU0djlvTV9KLUI0V2tXOUd6LVZreFNLa2RpRXBkbkE1LXBhZnl5bEpsTVZVNzFrTjJ0N0Rkd1dSd3NjRGFfaGl0Q0JXZVJpeDJXMzYwQkZtVlBod0VHZTg1T0pmQjlqSVFUS0tEaGpLRHBWYURsWjQzeU5Tek13MkI1dFF6ZVEwMHAtUGtWSWZFMUZRSTVn?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "West Pharmaceutical Services (WST) Stock May Be 15% Overvalued On Cash Flow",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-05",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/west-pharmaceutical-services-wst-stock-121312955.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "COO Q4 Earnings & Revenues Surpass Estimates, Stock Gains",
+      "quelle": "Zacks",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/coo-q4-earnings-revenues-surpass-154900023.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Philips Boosts Helium-Free MRI With High-Performance BlueSeal XE Ultra",
+      "quelle": "Zacks",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/healthcare/articles/philips-boosts-helium-free-mri-154800584.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Reasons to Add HealthEquity Stock to Your Portfolio for Now",
+      "quelle": "Zacks",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/reasons-add-healthequity-stock-portfolio-152700280.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Veeva Systems Stock Down Despite Q3 Earnings and Revenues Top Estimates",
+      "quelle": "Zacks",
+      "datum": "2026-12-04",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/veeva-systems-stock-down-despite-152500255.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [
+     {
+      "typ": "insider",
+      "datum": "2026-09-15",
+      "person": "Favorite Annette F",
+      "rolle": "Officer",
+      "text": "Sale at price 345.00 - 365.00 per share.",
+      "art": "verkauf",
+      "aktien": 7524,
+      "wert": 2671260,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "insider",
+      "datum": "2026-09-08",
+      "person": "Favorite Annette F",
+      "rolle": "Officer",
+      "text": "Sale at price 340.81 per share.",
+      "art": "verkauf",
+      "aktien": 8135,
+      "wert": 2772489,
+      "src": "Y_IN"
+     }
+    ],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "FMR, LLC",
+      "anteil": 8.6,
+      "veraenderung": 67.5,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Artisan Partners Limited Partnership",
+      "anteil": 2.88,
+      "veraenderung": -16.8,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Bank Of New York Mellon Corporation",
+      "anteil": 2.5,
+      "veraenderung": -14.9,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "T. Rowe Price Investment Management, Inc.",
+      "anteil": 2.24,
+      "veraenderung": -13.7,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": {
+     "periode": "6m",
+     "kaeufe": 3,
+     "verkaeufe": 2,
+     "nettoAktien": 7149,
+     "src": "Y_IN",
+     "datum": "2026-12-07"
+    },
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "MSCI",
    "name": "MSCI Inc.",
    "kurzname": "MSCI Inc.",
@@ -3613,21 +3862,21 @@
    "website": "https://www.msci.com",
    "beschreibungEn": "MSCI Inc., together with its subsidiaries, provides research-based data, analytics, and indexes, supported by advanced technology worldwide. The Index segment provides indexes for use in various areas of the investment process, including indexed financial products, such as ETFs, mutual funds, annuities, futures, options, structured products, and over-the-counter derivatives; performance benchmarking; portfolio constr…",
    "ch": false,
-   "boersenwertChfMrd": 40.31,
-   "boersenwert": 47283662848,
+   "boersenwertChfMrd": 40.28,
+   "boersenwert": 47239335936,
    "kurs": {
-    "preis": 661.31,
+    "preis": 660.69,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 3.2,
-    "r1j": 23.2,
-    "r5j": 5.3,
+    "r1m": 3.1,
+    "r1j": 23.1,
+    "r5j": 5.2,
     "hoch52": 681.04,
     "tief52": 501.08,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 35.0,
+    "kgv": 34.9,
     "kgvForward": 29.5,
     "umsatzWachstum": 12.4,
     "umsatzCagr3j": 11.7,
@@ -3663,8 +3912,8 @@
     "kurszielMittel": 689.94,
     "kurszielHoch": 760.0,
     "kurszielTief": 585.0,
-    "potenzial": 4.3,
-    "potenzialBasisKurs": 661.31,
+    "potenzial": 4.4,
+    "potenzialBasisKurs": 660.69,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -3751,7 +4000,7 @@
      "qualitaet": 97.0,
      "wachstum": 56.0,
      "bilanz": 15.0,
-     "momentum": 72.0,
+     "momentum": 73.0,
      "analysten": 32.0
     },
     "total": 47,
@@ -3759,12 +4008,12 @@
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
    "kategorie": "rising",
-   "rang": 2,
+   "rang": 3,
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
     "score": 47,
-    "text": "Stärken: hohe operative Marge (55.7 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Stark kaufen» (17 Meinungen, Kursziel-Mittel +4.3 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: hohe operative Marge (55.7 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.3). Analysten-Konsens laut Yahoo: «Stark kaufen» (17 Meinungen, Kursziel-Mittel +4.4 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -3944,326 +4193,6 @@
    }
   },
   {
-   "symbol": "WST",
-   "name": "West Pharmaceutical Services, Inc.",
-   "kurzname": "West Pharmaceutical Services, Inc.",
-   "anzeigename": "West Pharmaceutical Services",
-   "boerse": "NYSE",
-   "land": "United States",
-   "sektor": "Healthcare",
-   "branche": "Medical Instruments & Supplies",
-   "website": "https://www.westpharma.com",
-   "beschreibungEn": "West Pharmaceutical Services, Inc. designs, manufactures, and sells containment and delivery systems for injectable drugs and healthcare products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates in two segments, Proprietary Products and Contract-Manufactured Products. The Proprietary Products segment offers stoppers and seals for injectable packaging systems; syringe and cartridge c…",
-   "ch": false,
-   "boersenwertChfMrd": 21.78,
-   "boersenwert": 25553758208,
-   "kurs": {
-    "preis": 366.83,
-    "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": -10.3,
-    "r1j": 30.9,
-    "r5j": -15.0,
-    "hoch52": 438.27,
-    "tief52": 223.83,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 41.2,
-    "kgvForward": 35.3,
-    "umsatzWachstum": 8.7,
-    "umsatzCagr3j": 2.1,
-    "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": 57.3,
-    "bruttomarge": 37.6,
-    "opMarge": 22.9,
-    "nettomarge": 18.8,
-    "roe": 21.2,
-    "nettoschuldenEbitda": -0.16,
-    "verschuldungsgrad": 11.0,
-    "fcfRendite": 1.4,
-    "divRendite": 0.28,
-    "beta": 1.16,
-    "evEbitda": 26.4,
-    "kgvBuch": 8.6,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "USD",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "strong_buy",
-    "mittel": 1.38,
-    "anzahl": 15,
-    "verteilung": {
-     "strongBuy": 3,
-     "buy": 12,
-     "hold": 0,
-     "sell": 0,
-     "strongSell": 1
-    },
-    "kurszielMittel": 471.0,
-    "kurszielHoch": 500.0,
-    "kurszielTief": 340.0,
-    "potenzial": 28.4,
-    "potenzialBasisKurs": 366.83,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "USD",
-    "aenderungen": [
-     {
-      "datum": "2026-10-30",
-      "haus": "Citigroup",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 494.0,
-      "kurszielVorher": 412.0
-     },
-     {
-      "datum": "2026-10-30",
-      "haus": "TD Cowen",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 500.0,
-      "kurszielVorher": 420.0
-     },
-     {
-      "datum": "2026-10-30",
-      "haus": "Barclays",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 500.0,
-      "kurszielVorher": 440.0
-     },
-     {
-      "datum": "2026-10-30",
-      "haus": "Evercore ISI Group",
-      "aktion": "main",
-      "von": "Outperform",
-      "zu": "Outperform",
-      "kursziel": 480.0,
-      "kurszielVorher": 440.0
-     },
-     {
-      "datum": "2026-10-13",
-      "haus": "TD Cowen",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 420.0,
-      "kurszielVorher": 410.0
-     },
-     {
-      "datum": "2026-10-07",
-      "haus": "Barclays",
-      "aktion": "main",
-      "von": "Overweight",
-      "zu": "Overweight",
-      "kursziel": 440.0,
-      "kurszielVorher": 400.0
-     },
-     {
-      "datum": "2026-09-22",
-      "haus": "Morgan Stanley",
-      "aktion": "up",
-      "von": "Equal-Weight",
-      "zu": "Overweight",
-      "kursziel": 400.0,
-      "kurszielVorher": 365.0
-     },
-     {
-      "datum": "2026-09-09",
-      "haus": "UBS",
-      "aktion": "main",
-      "von": "Buy",
-      "zu": "Buy",
-      "kursziel": 415.0,
-      "kurszielVorher": 340.0
-     }
-    ],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 10.0,
-     "qualitaet": 66.0,
-     "wachstum": 45.0,
-     "bilanz": 72.0,
-     "momentum": 81.0,
-     "analysten": 67.0
-    },
-    "total": 51,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "kategorie": "rising",
-   "rang": 3,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Neutral",
-    "score": 51,
-    "text": "Stärken: Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 35.3 vs. Median 23.5). Analysten-Konsens laut Yahoo: «Stark kaufen» (15 Meinungen, Kursziel-Mittel +28.4 % zum Kurs vom 07.12.2026).",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "West Pharmaceutical Services (WST) Stock May Be 15% Overvalued On Cash Flow",
-      "quelle": "Simply Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/west-pharmaceutical-services-wst-stock-121312955.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "COO Q4 Earnings & Revenues Surpass Estimates, Stock Gains",
-      "quelle": "Zacks",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/coo-q4-earnings-revenues-surpass-154900023.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Philips Boosts Helium-Free MRI With High-Performance BlueSeal XE Ultra",
-      "quelle": "Zacks",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/healthcare/articles/philips-boosts-helium-free-mri-154800584.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Reasons to Add HealthEquity Stock to Your Portfolio for Now",
-      "quelle": "Zacks",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/reasons-add-healthequity-stock-portfolio-152700280.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Veeva Systems Stock Down Despite Q3 Earnings and Revenues Top Estimates",
-      "quelle": "Zacks",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/veeva-systems-stock-down-despite-152500255.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "OPK Stock Climbs 50.8% YTD: What's Driving the Rally in 2026?",
-      "quelle": "Zacks",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/healthcare/articles/opk-stock-climbs-50-8-153900178.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "DexCom's CGM Partnership With Sequel Expands Diabetes Care Options",
-      "quelle": "Zacks",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/healthcare/articles/dexcoms-cgm-partnership-sequel-expands-153900691.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Here's Why You Should Retain iRhythm Stock in Your Portfolio for Now",
-      "quelle": "Zacks",
-      "datum": "2026-12-03",
-      "url": "https://finance.yahoo.com/healthcare/articles/heres-why-retain-irhythm-stock-130800017.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [
-     {
-      "typ": "insider",
-      "datum": "2026-09-15",
-      "person": "Favorite Annette F",
-      "rolle": "Officer",
-      "text": "Sale at price 345.00 - 365.00 per share.",
-      "art": "verkauf",
-      "aktien": 7524,
-      "wert": 2671260,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "insider",
-      "datum": "2026-09-08",
-      "person": "Favorite Annette F",
-      "rolle": "Officer",
-      "text": "Sale at price 340.81 per share.",
-      "art": "verkauf",
-      "aktien": 8135,
-      "wert": 2772489,
-      "src": "Y_IN"
-     }
-    ],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "FMR, LLC",
-      "anteil": 8.6,
-      "veraenderung": 67.5,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Artisan Partners Limited Partnership",
-      "anteil": 2.88,
-      "veraenderung": -16.8,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Bank Of New York Mellon Corporation",
-      "anteil": 2.5,
-      "veraenderung": -14.9,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "T. Rowe Price Investment Management, Inc.",
-      "anteil": 2.24,
-      "veraenderung": -13.7,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": {
-     "periode": "6m",
-     "kaeufe": 3,
-     "verkaeufe": 2,
-     "nettoAktien": 7149,
-     "src": "Y_IN",
-     "datum": "2026-12-07"
-    },
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "ODFL",
    "name": "Old Dominion Freight Line, Inc.",
    "kurzname": "Old Dominion Freight Line, Inc.",
@@ -4275,10 +4204,10 @@
    "website": "https://www.odfl.com",
    "beschreibungEn": "Old Dominion Freight Line, Inc. operates as a less-than-truckload motor carrier in the United States and North America. The company offers regional, inter-regional, and national less-than-truckload services, as well as expedited transportation services. It also provides various value-added services, including container drayage, truckload brokerage, and supply chain consulting. In addition, the company operates fleet …",
    "ch": false,
-   "boersenwertChfMrd": 31.21,
-   "boersenwert": 36610195456,
+   "boersenwertChfMrd": 31.2,
+   "boersenwert": 36595011584,
    "kurs": {
-    "preis": 177.685,
+    "preis": 177.6113,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": 7.7,
@@ -4326,7 +4255,7 @@
     "kurszielHoch": 245.0,
     "kurszielTief": 158.0,
     "potenzial": 19.8,
-    "potenzialBasisKurs": 177.685,
+    "potenzialBasisKurs": 177.6113,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4413,7 +4342,7 @@
      "qualitaet": 75.0,
      "wachstum": 57.0,
      "bilanz": 74.0,
-     "momentum": 64.0,
+     "momentum": 65.0,
      "analysten": 48.0
     },
     "total": 52,
@@ -4595,22 +4524,22 @@
    "website": "https://www.csisoftware.com",
    "beschreibungEn": "Constellation Software Inc., together with its subsidiaries, acquires, builds, and manages vertical market software businesses to develop mission-critical software solutions for public and private sector markets. It is involved in the software licensing; and sale of hardware activities. The company also offers professional services consist of implementation services, custom programming, product training, managed serv…",
    "ch": false,
-   "boersenwertChfMrd": 38.75,
-   "boersenwert": 64789925888,
+   "boersenwertChfMrd": 39.12,
+   "boersenwert": 65401724928,
    "kurs": {
-    "preis": 3057.35,
+    "preis": 3086.22,
     "waehrung": "CAD",
     "datum": "2026-12-07",
-    "r1m": -13.3,
-    "r1j": -8.4,
-    "r5j": 40.1,
+    "r1m": -12.5,
+    "r1j": -7.5,
+    "r5j": 41.4,
     "hoch52": 3565.0,
     "tief52": 2196.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 48.5,
-    "kgvForward": 15.9,
+    "kgv": 48.9,
+    "kgvForward": 16.0,
     "umsatzWachstum": 19.1,
     "umsatzCagr3j": 20.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4621,11 +4550,11 @@
     "roe": 24.2,
     "nettoschuldenEbitda": 1.35,
     "verschuldungsgrad": 113.0,
-    "fcfRendite": 7.0,
+    "fcfRendite": 6.9,
     "divRendite": 0.18,
     "beta": 0.75,
     "evEbitda": 31.3,
-    "kgvBuch": 10.7,
+    "kgvBuch": 10.8,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -4642,11 +4571,11 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 4203.8,
-    "kurszielHoch": 5516.07,
-    "kurszielTief": 3529.66,
-    "potenzial": 37.5,
-    "potenzialBasisKurs": 3057.35,
+    "kurszielMittel": 4206.13,
+    "kurszielHoch": 5519.13,
+    "kurszielTief": 3531.61,
+    "potenzial": 36.3,
+    "potenzialBasisKurs": 3086.22,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CAD",
@@ -4656,12 +4585,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 64.0,
+     "bewertung": 63.0,
      "qualitaet": 60.0,
      "wachstum": 69.0,
      "bilanz": 43.0,
-     "momentum": 32.0,
-     "analysten": 72.0
+     "momentum": 33.0,
+     "analysten": 70.0
     },
     "total": 60,
     "src": "CALC",
@@ -4673,7 +4602,7 @@
    "fazit": {
     "signal": "Positiv",
     "score": 60,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 15.9 vs. Median 23.5); Umsatz wächst stark (+19.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +37.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.0 vs. Median 23.5); Umsatz wächst stark (+19.1 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +36.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -4760,41 +4689,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128972623845441747",
-      "datum": "2026-12-04",
-      "autor": "calvinblissett",
-      "verifiziert": false,
-      "follower": 12238,
-      "likes": 14,
-      "text": "The most honest sentence I've read in a shareholder letter is about temptation.\n\nMark Leonard, Constellation Software, 2017: \"My only significant concern regarding investment discipline, is that we'll be tempted to drop our hurdle rates as our cash balances climb.\"\n\nAt that point Constellation had spent a decade buying small vertical-market software companies at high returns, and the cash kept pil…",
-      "url": "https://x.com/calvinblissett/status/2128972623845441747",
-      "src": "X"
-     },
-     {
-      "id": "2128260994908717553",
-      "datum": "2026-12-02",
-      "autor": "martinhurtadocc",
-      "verifiziert": false,
-      "follower": 1238,
-      "likes": 4,
-      "text": "The beauty of Constellation Software $CSU\n\n0 dilution for acquisitions\n0 Stock based compensation",
-      "url": "https://x.com/martinhurtadocc/status/2128260994908717553",
-      "src": "X"
-     },
-     {
-      "id": "2127747567530520800",
-      "datum": "2026-12-01",
-      "autor": "Ignis_Rex",
-      "verifiziert": false,
-      "follower": 19310,
-      "likes": 1,
-      "text": "SpaceX tapped out voluntarily of Golden Dome due to High Risk to its Operations as it will become a target for China, Russia and N Korea in a war with the US.\n\nAs SpaceX’s greatest asset is its closed, vertically integrated commercial software stack (Starlink/Starshield), which already functions as an orbital sensor and communications backbone.\n- The Intellectual Property Risk: Advancing in the we…",
-      "url": "https://x.com/Ignis_Rex/status/2127747567530520800",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -4870,22 +4765,22 @@
    "website": "https://www.idexx.com",
    "beschreibungEn": "IDEXX Laboratories, Inc. develops, manufactures, and distributes products for the companion animal veterinary, livestock and poultry, dairy, and water testing industries in the United States and internationally. It operates through three segments: Companion Animal Group; Water Quality Products; and Livestock, Poultry and Dairy. The company offers point-of-care diagnostic solutions, blood and urine chemistry, hematolo…",
    "ch": false,
-   "boersenwertChfMrd": 48.43,
-   "boersenwert": 56806473728,
+   "boersenwertChfMrd": 48.16,
+   "boersenwert": 56475570176,
    "kurs": {
-    "preis": 721.02,
+    "preis": 716.82,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": 3.2,
-    "r1j": 1.0,
-    "r5j": 18.6,
+    "datum": "2026-12-07",
+    "r1m": 6.0,
+    "r1j": 1.4,
+    "r5j": 17.9,
     "hoch52": 734.13,
     "tief52": 500.61,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 48.6,
-    "kgvForward": 42.7,
+    "kgv": 48.3,
+    "kgvForward": 42.4,
     "umsatzWachstum": 9.9,
     "umsatzCagr3j": 8.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -4900,7 +4795,7 @@
     "divRendite": 0.0,
     "beta": 1.42,
     "evEbitda": 34.4,
-    "kgvBuch": 30.4,
+    "kgvBuch": 30.2,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "USD",
@@ -4911,17 +4806,17 @@
     "mittel": 2.14,
     "anzahl": 12,
     "verteilung": {
-     "strongBuy": 4,
+     "strongBuy": 3,
      "buy": 5,
-     "hold": 4,
+     "hold": 5,
      "sell": 1,
      "strongSell": 0
     },
-    "kurszielMittel": 717.17,
+    "kurszielMittel": 724.67,
     "kurszielHoch": 810.0,
     "kurszielTief": 470.0,
-    "potenzial": -0.5,
-    "potenzialBasisKurs": 721.02,
+    "potenzial": 1.1,
+    "potenzialBasisKurs": 716.82,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -4986,14 +4881,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 6.0,
+     "bewertung": 7.0,
      "qualitaet": 96.0,
      "wachstum": 48.0,
      "bilanz": 62.0,
-     "momentum": 43.0,
-     "analysten": 15.0
+     "momentum": 45.0,
+     "analysten": 17.0
     },
-    "total": 41,
+    "total": 42,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -5002,8 +4897,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 41,
-    "text": "Stärken: hohe operative Marge (32.5 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 42.7 vs. Median 23.5). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel -0.5 % zum Kurs vom 07.12.2026).",
+    "score": 42,
+    "text": "Stärken: hohe operative Marge (32.5 %). Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 42.4 vs. Median 23.5). Analysten-Konsens laut Yahoo: «Kaufen» (12 Meinungen, Kursziel-Mittel +1.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5194,7 +5089,7 @@
    "website": "https://www.addtech.com",
    "beschreibungEn": "Addtech AB (publ.) provides technical products and solutions for the manufacturing and infrastructure sectors in Sweden, Denmark, Finland, Norway, Germany, the United Kingdom, the rest of Europe, and internationally. The company operates through six segments: Automation, Electrification, Energy, Industry, Process, and Safety. It produces and sells solutions for industrial IT and communications, such as control system…",
    "ch": false,
-   "boersenwertChfMrd": 7.47,
+   "boersenwertChfMrd": 7.46,
    "boersenwert": 90370121728,
    "kurs": {
     "preis": 334.6,
@@ -5259,7 +5154,7 @@
      "qualitaet": 65.0,
      "wachstum": 44.0,
      "bilanz": 39.0,
-     "momentum": 45.0,
+     "momentum": 46.0,
      "analysten": 52.0
     },
     "total": 40,
@@ -5344,9 +5239,9 @@
      "sell": 0,
      "strongSell": 1
     },
-    "kurszielMittel": 3746.68,
-    "kurszielHoch": 4861.41,
-    "kurszielTief": 2506.89,
+    "kurszielMittel": 3747.75,
+    "kurszielHoch": 4862.8,
+    "kurszielTief": 2507.6,
     "potenzial": 15.1,
     "potenzialBasisKurs": 3256.0,
     "potenzialExtrem": false,
@@ -5358,12 +5253,12 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 45.0,
+     "bewertung": 44.0,
      "qualitaet": 78.0,
      "wachstum": 46.0,
      "bilanz": 29.0,
-     "momentum": 41.0,
-     "analysten": 51.0
+     "momentum": 42.0,
+     "analysten": 50.0
     },
     "total": 51,
     "src": "CALC",
@@ -5389,6 +5284,26 @@
       "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-backs-five-european-business-020631711.html",
       "src": "Y_NW",
       "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Moody's bestätigt Ratings von Experian dank starkem Geschäftsprofil und hoher Liquidität",
+      "quelle": "MarketScreener Schweiz",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPNjZTbDJVazUtVklYWEhUTnFtZUNQaEtUNXlSTFlYQ2JhLTlidENYdXZ0alNWelhQSHg5YWJTTEo3TFlmbUMteDVsSUZ6ZWxoV3RtUlNSeHNWSVdqdWpuYzAyUm9NZ1dfVGhqeU85a3JyVGxBaE5JS25OdE1PRlN4Y0lvd2lLQ0twRXNKQnlJQk5BQVZ5T05vcTNTUWpwdVdpNXZJT1ZEQmxERF9rdTVBWE51T1VBSkw4UEZzdzBITlVDVGRuWm1jYzI2OFJ4VlhQbDgzSEl4cFRaaFo3U2k0MFRRak5vYURqWFBVckh3?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "J.P. Morgans Favorit für 2027: Experian bietet 34 % Kurspotenzial bei schwindenden KI-Sorgen",
+      "quelle": "Investing.com Deutsch",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQTZoU1Q2VndtMnNTTkJ1dG44TmlsTjBFa19UVEZ0X0xkcjU0cGZZVHd5WTlNWUJxc1hGMk11aU5QcUFZOFJHQ3diYzQwSkx3SlIzMFNtdFAxLVRKWXJzZW5zUjN3NThzdWkxdUNfeVRkaVJ6amhJX2dQeFgwaGR2eUp3dFB4eE83TkJ1bng4Nk1HT0c1NFp6ZEQySWtaNVZSNDRLLXNvcVBLVTFORDJ2UTBSUVp0NVRYTV9SeDlhN2lZQ1NQbTdr?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
       "geruecht": false
      },
      {
@@ -5433,16 +5348,6 @@
      },
      {
       "typ": "medien",
-      "titel": "Experian plc gibt Ernennungen für Verwaltungsrat und Ausschüsse mit Wirkung zum 4. Januar 2027 bekannt",
-      "quelle": "MarketScreener Deutschland",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQVzE0Y000bE14Y3NkenlIdUN1VVo5V0tQcG01WTFLY1NqNENTRGluZXJjelZ0RzBVVkViMFlydWNqTzFjQTQwR2oxR3k1bU1nVXozcDFvTVBkS0traFBfVWtFcmgzVjVXcmZZZFdwR21WeDB4VjBRQUVBQy1BUzhCSHBEajQ1OEs3UE43eGVHdHNoUjFHbVdoeXpGVURWSDdSaVJDZXZWcWcwYm4xVEhSVjJiWHF5TlFzSVM1ZTFuVF9YcllCenJGWDNHVWtMOUxXVkhhUlRoREczU0w2UnBGWGFSa2VmSkN3OUNyOXM2UjlUazR0YjVxNmJmOA?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Why Credit Bureaus Like Equifax and TransUnion Make Money in Good Times and Bad",
       "quelle": "Motley Fool",
       "datum": "2026-12-01",
@@ -5450,64 +5355,9 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Experian Health Predicts 2027 Will Mark the Great Revenue Cycle Divide",
-      "quelle": "Business Wire",
-      "datum": "2026-11-30",
-      "url": "https://finance.yahoo.com/healthcare/articles/experian-health-predicts-2027-mark-110000790.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2128173720946831666",
-      "datum": "2026-12-02",
-      "autor": "ctillsr07",
-      "verifiziert": false,
-      "follower": 13,
-      "likes": 1,
-      "text": "@Experian Im Plaintiff n FCRA Case # 24-cv-12587 Tillman v Experian Transunion Equifax &amp; Citi IL Federal Judge Cummings 1st litigated against Citi now Owns 250K Citi Stock as presiding Judge against Citi &amp; rules unevenly n my case I filed a Disqualification motion &amp; CFPB failedme https://t.co/ZJNpMsdhnt",
-      "url": "https://x.com/ctillsr07/status/2128173720946831666",
-      "src": "X"
-     },
-     {
-      "id": "2127574678214684861",
-      "datum": "2026-12-01",
-      "autor": "ctillsr07",
-      "verifiziert": false,
-      "follower": 13,
-      "likes": 1,
-      "text": "@FOX29philly Credit Reporting Agencies Experian,Transunion, Equifax &amp; furnisher Citibank need 2B dismantled 4extreme FCRA violations c my FCRA Case Tillman v Experian Transunion Equifax &amp; Citibank Case # 24-cv-12587 IL Fed Judge Cummings Own250K Citi Stock ruling unevenly incase",
-      "url": "https://x.com/ctillsr07/status/2127574678214684861",
-      "src": "X"
-     },
-     {
-      "id": "2127500913413644339",
-      "datum": "2026-11-30",
-      "autor": "ctillsr07",
-      "verifiziert": false,
-      "follower": 13,
-      "likes": 1,
-      "text": "USA Credit Reporting Agencies Experian,Transunion, Equifax &amp; furnisher Citibank need 2B dismantled 4extreme FCRA violations c my FCRA Case Tillman v Experian Transunion Equifax &amp; Citibank Case # 24-cv-12587 IL Fed Judge Cummings Own 250K Citi Stock ruling unevenly inmy case share",
-      "url": "https://x.com/ctillsr07/status/2127500913413644339",
-      "src": "X"
-     },
-     {
-      "id": "2127500147848597695",
-      "datum": "2026-11-30",
-      "autor": "ctillsr07",
-      "verifiziert": false,
-      "follower": 13,
-      "likes": 1,
-      "text": "@LeeCamp USA Credit Reporting Agencies Experian,Transunion, Equifax &amp; furnisher Citibank need 2B dismantled 4extreme FCRA violations c FCRA Case Tillman v Experian Transunion Equifax &amp;FurnisherCiti Case #24-cv-12587 IL Fed Judge Cummings Own250K Citi Stock rulin uneven in my case",
-      "url": "https://x.com/ctillsr07/status/2127500147848597695",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -5543,21 +5393,21 @@
    "website": "https://www.tylertech.com",
    "beschreibungEn": "Tyler Technologies, Inc. provides integrated software and technology management solutions for the public sector in the United States. It operates in two segments, Enterprise Software and Platform Technologies. The company designs, develops, markets, and supports a range of software solutions to serve mission-critical back-office functions. It also offers platform and transformative technology solutions, such as cyber…",
    "ch": false,
-   "boersenwertChfMrd": 14.46,
-   "boersenwert": 16962804736,
+   "boersenwertChfMrd": 14.44,
+   "boersenwert": 16940141568,
    "kurs": {
-    "preis": 426.635,
+    "preis": 426.065,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": 1.4,
-    "r1j": -7.3,
-    "r5j": -17.2,
+    "r1m": 1.3,
+    "r1j": -7.4,
+    "r5j": -17.3,
     "hoch52": 472.0,
     "tief52": 270.71,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 53.3,
+    "kgv": 53.2,
     "kgvForward": 27.4,
     "umsatzWachstum": 8.7,
     "umsatzCagr3j": 8.0,
@@ -5593,8 +5443,8 @@
     "kurszielMittel": 450.0,
     "kurszielHoch": 525.0,
     "kurszielTief": 375.0,
-    "potenzial": 5.5,
-    "potenzialBasisKurs": 426.635,
+    "potenzial": 5.6,
+    "potenzialBasisKurs": 426.065,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -5693,7 +5543,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (22 Meinungen, Kursziel-Mittel +5.5 % zum Kurs vom 07.12.2026).",
+    "text": "Analysten-Konsens laut Yahoo: «kein Konsens» (22 Meinungen, Kursziel-Mittel +5.6 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -5930,22 +5780,22 @@
    "website": "https://www.verisk.com",
    "beschreibungEn": "Verisk Analytics, Inc. engages in the provision of data analytics and technology solutions to the insurance industry in the United States and internationally. The company offers underwriting solutions, including forms, rules, and loss costs services that provides policy language, prospective loss costs, policy writing and rating rules, and underwriting solutions for risk selection and segmentation, pricing, and workf…",
    "ch": false,
-   "boersenwertChfMrd": 22.23,
-   "boersenwert": 26072932352,
+   "boersenwertChfMrd": 22.14,
+   "boersenwert": 25960038400,
    "kurs": {
-    "preis": 203.24,
+    "preis": 202.36,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -0.7,
-    "r1j": -7.2,
-    "r5j": -10.3,
+    "r1m": -1.1,
+    "r1j": -7.6,
+    "r5j": -10.7,
     "hoch52": 226.39,
     "tief52": 155.94,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 30.8,
-    "kgvForward": 23.3,
+    "kgv": 30.7,
+    "kgvForward": 23.2,
     "umsatzWachstum": 5.3,
     "umsatzCagr3j": 7.2,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -5980,8 +5830,8 @@
     "kurszielMittel": 234.25,
     "kurszielHoch": 265.0,
     "kurszielTief": 195.0,
-    "potenzial": 15.3,
-    "potenzialBasisKurs": 203.24,
+    "potenzial": 15.8,
+    "potenzialBasisKurs": 202.36,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6037,13 +5887,13 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 30.0,
+     "bewertung": 31.0,
      "qualitaet": 93.0,
      "wachstum": 31.0,
      "bilanz": 23.0,
      "momentum": 33.0
     },
-    "total": 45,
+    "total": 46,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -6052,8 +5902,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 45,
-    "text": "Stärken: hohe operative Marge (45.0 %). Analysten-Konsens laut Yahoo: «kein Konsens» (18 Meinungen, Kursziel-Mittel +15.3 % zum Kurs vom 07.12.2026).",
+    "score": 46,
+    "text": "Stärken: hohe operative Marge (45.0 %). Analysten-Konsens laut Yahoo: «kein Konsens» (18 Meinungen, Kursziel-Mittel +15.8 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6072,9 +5922,9 @@
      {
       "typ": "medien",
       "titel": "KI-Effizienz und Abo-Preise von Verisk Analytics sollen Wachstum 2027 stützen, so RBC",
-      "quelle": "MarketScreener Deutschland",
+      "quelle": "MarketScreener Schweiz",
       "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZWhjTE02RFp0SmNwczQ4OXZtTXlSNU0zQUc2X0pvVEpYZzhWUUptWTdmaVN5TldZZWxBT3FYMFRGQUhtcE4yejQzLTd3b3BRQ0c3OGFQVklKLXVla01lZTdvTzVMejlSc3U4WjBIS18xLXE1UC0yR21YWnc0MElxaEk3NTJOUkVuQnB2M1N3QXZ1aElHTmxvVjk0ZGczLXlac2NLT09Hd0p2N1QwX3htc3lJdjczZjFDV1c1X0RTZUhHSzc0MGtuTnVBSFRyaVpNeTFFNkNJd3F2VXA5NThFaUNmM0NyZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQSHFEbEEzZFNKV0J5TG5ubmpZaEFQWHp1WW9JUklMRVhqaWcwX0xvbklnVmhzd05UNkNUT0VMenZqcWxzdlkxYnVNSWM1ZmotQ1QxRXdpSjhkdE9zOVEwRkc4NnVNLWVZNnBfUHBWTF9IS0IyZ0UyU3VVWDNsTldOcV95N0NaUWpLMTNmMUs0T3QzT2lQcDRrVFNkYmdsNUlvR1VObkJzNE5Ed3BMcFBJWFJaTElHUzdGVUh0bkx6dGZ2NDhYVW9JWTdaZ3BMRU4xdENjWUtUQWRtWWZXeklmUlpRdHZ1UQ?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -6282,22 +6132,22 @@
    "website": "https://www.rollins.com",
    "beschreibungEn": "Rollins, Inc., through its subsidiaries, provides pest and wildlife control services and protection to residential and commercial customers in the United States and internationally. The company offers pest control services to residential properties protecting from common pests, including rodents, insects, and wildlife. It also provides workplace pest control solutions for customers across various end markets, such as…",
    "ch": false,
-   "boersenwertChfMrd": 15.25,
-   "boersenwert": 17883674624,
+   "boersenwertChfMrd": 15.3,
+   "boersenwert": 17941039104,
    "kurs": {
-    "preis": 37.41,
+    "preis": 37.53,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -1.4,
-    "r1j": -38.2,
-    "r5j": 17.2,
+    "r1m": -1.1,
+    "r1j": -38.0,
+    "r5j": 17.6,
     "hoch52": 66.14,
     "tief52": 29.29,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 34.3,
-    "kgvForward": 30.4,
+    "kgv": 34.4,
+    "kgvForward": 30.5,
     "umsatzWachstum": 6.2,
     "umsatzCagr3j": 11.7,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6332,8 +6182,8 @@
     "kurszielMittel": 39.06,
     "kurszielHoch": 49.0,
     "kurszielTief": 28.0,
-    "potenzial": 4.4,
-    "potenzialBasisKurs": 37.41,
+    "potenzial": 4.1,
+    "potenzialBasisKurs": 37.53,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6421,7 +6271,7 @@
      "wachstum": 35.0,
      "bilanz": 49.0,
      "momentum": 9.0,
-     "analysten": 17.0
+     "analysten": 16.0
     },
     "total": 34,
     "src": "CALC",
@@ -6434,7 +6284,7 @@
    "fazit": {
     "signal": "Vorsicht",
     "score": 34,
-    "text": "Schwächen: starker Kursrückgang (-38.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +4.4 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Schwächen: starker Kursrückgang (-38.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (17 Meinungen, Kursziel-Mittel +4.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6593,146 +6443,6 @@
    }
   },
   {
-   "symbol": "MC.PA",
-   "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
-   "kurzname": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
-   "anzeigename": "Lvmh Moët Hennessy - Louis Vuitton, Société Européenne",
-   "boerse": "Paris",
-   "land": "France",
-   "sektor": "Consumer Cyclical",
-   "branche": "Luxury Goods",
-   "website": "https://www.lvmh.com",
-   "beschreibungEn": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne, together with its subsidiaries, operates as a luxury goods company worldwide. It offers wine and spirit products under the Ao Yun, Ardbeg, Armand de Brignac, Belvedere, Bodega Numanthia, Chandon, Cheval des Andes, Château Cheval Blanc, Château Galoupet, Château d'Yquem, Château d'Esclans, Cloudy Bay, Colgin Cellars, Dom Pérignon, Domaine des Lambrays, Eminente, …",
-   "ch": false,
-   "boersenwertChfMrd": 181.45,
-   "boersenwert": 195761438720,
-   "kurs": {
-    "preis": 399.0,
-    "waehrung": "EUR",
-    "datum": "2026-12-07",
-    "r1m": -2.4,
-    "r1j": -36.2,
-    "r5j": -43.8,
-    "hoch52": 654.3,
-    "tief52": 375.65,
-    "src": "Y_CH"
-   },
-   "fundamental": {
-    "kgv": 18.1,
-    "kgvForward": 16.8,
-    "umsatzWachstum": -2.9,
-    "umsatzCagr3j": 0.7,
-    "umsatzCagrPeriode": "GJ 2022–2025",
-    "gewinnWachstum": 0.8,
-    "bruttomarge": 66.4,
-    "opMarge": 21.8,
-    "nettomarge": 13.7,
-    "roe": 16.6,
-    "nettoschuldenEbitda": 1.24,
-    "verschuldungsgrad": 53.0,
-    "fcfRendite": 5.9,
-    "divRendite": 3.28,
-    "beta": 0.87,
-    "evEbitda": 11.1,
-    "kgvBuch": 2.9,
-    "src": "Y_QS",
-    "datum": "2026-12-07",
-    "berichtswaehrung": "EUR",
-    "verlust": false
-   },
-   "analysten": {
-    "konsens": "buy",
-    "mittel": 2.0,
-    "anzahl": 27,
-    "verteilung": {
-     "strongBuy": 3,
-     "buy": 13,
-     "hold": 10,
-     "sell": 1,
-     "strongSell": 0
-    },
-    "kurszielMittel": 483.47,
-    "kurszielHoch": 590.0,
-    "kurszielTief": 350.0,
-    "potenzial": 21.2,
-    "potenzialBasisKurs": 399.0,
-    "potenzialExtrem": false,
-    "potenzialHinweis": null,
-    "waehrung": "EUR",
-    "aenderungen": [],
-    "src": "Y_AN",
-    "datum": "2026-12-07"
-   },
-   "scores": {
-    "teil": {
-     "bewertung": 59.0,
-     "qualitaet": 57.0,
-     "wachstum": 10.0,
-     "bilanz": 46.0,
-     "momentum": 9.0,
-     "analysten": 54.0
-    },
-    "total": 44,
-    "src": "CALC",
-    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
-   },
-   "looserGruppe": "schwach",
-   "kategorie": "loosers",
-   "rang": 2,
-   "reinheit": "rein",
-   "fazit": {
-    "signal": "Neutral",
-    "score": 44,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.8 vs. Median 23.5). Schwächen: Umsatz rückläufig (-2.9 % ggü. Vorjahresquartal); starker Kursrückgang (-36.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (27 Meinungen, Kursziel-Mittel +21.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
-    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
-    "datum": "2026-12-07"
-   },
-   "geruechte": {
-    "medien": [
-     {
-      "typ": "medien",
-      "titel": "LVMH Moët Hennessy Louis Vuitton, Société Européenne Aktie: Aktienkurs, News & Analyse",
-      "quelle": "AktienCheck.de",
-      "datum": "2026-11-21",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZVNrZjB6TDBJdnZmUTM0T29ZTW9tWC1hamJucFdYdktXSjJRd1JqajM3WGQwR0RXVzd3WE9EY2ZDMXpUdFZhanlFclJhOWlzdnJ6ZmxaMTNJZmpUX0FDdlZNS0xudHZZbGxDSlk4b3Zld2ZKenJaZFNiUktuLUNyQmp1MA?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     }
-    ],
-    "x": [],
-    "insider": [],
-    "grossanleger": [
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Aristotle Capital Management, LLC",
-      "anteil": 0.02,
-      "veraenderung": -7.1,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Gamma Investing LLC",
-      "anteil": 0.0,
-      "veraenderung": -5.0,
-      "src": "Y_IN"
-     },
-     {
-      "typ": "grossanleger",
-      "datum": "2026-09-30",
-      "person": "Paradigm Asset Management Company, LLC",
-      "anteil": 0.0,
-      "veraenderung": 100.0,
-      "src": "Y_IN"
-     }
-    ],
-    "insiderNetto": null,
-    "stand": "2026-12-07"
-   }
-  },
-  {
    "symbol": "ADBE",
    "name": "Adobe Inc.",
    "kurzname": "Adobe Inc.",
@@ -6744,22 +6454,22 @@
    "website": "https://www.adobe.com",
    "beschreibungEn": "Adobe Inc. operates as a technology company worldwide. The Digital Media segment offers products and services that enable individuals, teams, and enterprises to create, publish, and promote content. This segment serves photographers, video editors, graphic and experience designers, game developers, content creators, students, marketers, business owners, knowledge workers, and consumers. The Digital Experience segment…",
    "ch": false,
-   "boersenwertChfMrd": 71.97,
-   "boersenwert": 84425261056,
+   "boersenwertChfMrd": 71.69,
+   "boersenwert": 84071088128,
    "kurs": {
-    "preis": 216.92,
+    "preis": 216.01,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -9.4,
-    "r1j": -36.0,
-    "r5j": -66.9,
+    "r1m": -9.7,
+    "r1j": -36.3,
+    "r5j": -67.0,
     "hoch52": 362.71,
     "tief52": 190.12,
     "src": "Y_CH"
    },
    "fundamental": {
     "kgv": 12.1,
-    "kgvForward": 7.9,
+    "kgvForward": 7.8,
     "umsatzWachstum": 12.9,
     "umsatzCagr3j": 10.5,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -6794,8 +6504,8 @@
     "kurszielMittel": 263.88,
     "kurszielHoch": 373.0,
     "kurszielTief": 140.0,
-    "potenzial": 21.6,
-    "potenzialBasisKurs": 216.92,
+    "potenzial": 22.2,
+    "potenzialBasisKurs": 216.01,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -6882,7 +6592,7 @@
      "qualitaet": 95.0,
      "wachstum": 56.0,
      "bilanz": 68.0,
-     "momentum": 9.0,
+     "momentum": 10.0,
      "analysten": 37.0
     },
     "total": 66,
@@ -6891,12 +6601,12 @@
    },
    "looserGruppe": "schwach",
    "kategorie": "loosers",
-   "rang": 3,
+   "rang": 2,
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
     "score": 66,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 7.9 vs. Median 23.5); hohe operative Marge (36.3 %). Schwächen: starker Kursrückgang (-36.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (33 Meinungen, Kursziel-Mittel +21.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 7.8 vs. Median 23.5); hohe operative Marge (36.3 %). Schwächen: starker Kursrückgang (-36.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (33 Meinungen, Kursziel-Mittel +22.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -6983,19 +6693,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129514675016499307",
-      "datum": "2026-12-06",
-      "autor": "JC_ResearchEU",
-      "verifiziert": false,
-      "follower": 11,
-      "likes": 3,
-      "text": "🗓️ DIE WOCHE VORAUS (KW 50): Fed-Entscheid, US-Inflation, $AVGO. Der Ausblick:\n\n1. Das Wichtigste der Woche: Mi 20:00 Uhr Fed-Zinsentscheid mit neuen Projektionen, Pressekonferenz 20:30 Uhr. Die Spanne liegt bei 3,75 bis 4,00 %. In einer Reuters-Umfrage erwarten alle 93 befragten Ökonomen eine Anhebung um 25 Basispunkte. Do 14:30 Uhr folgt die US-Inflation für November, der erste Preisbericht nach…",
-      "url": "https://x.com/JC_ResearchEU/status/2129514675016499307",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [
      {
       "typ": "insider",
@@ -7050,6 +6748,146 @@
    }
   },
   {
+   "symbol": "MC.PA",
+   "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+   "kurzname": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+   "anzeigename": "Lvmh Moët Hennessy - Louis Vuitton, Société Européenne",
+   "boerse": "Paris",
+   "land": "France",
+   "sektor": "Consumer Cyclical",
+   "branche": "Luxury Goods",
+   "website": "https://www.lvmh.com",
+   "beschreibungEn": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne, together with its subsidiaries, operates as a luxury goods company worldwide. It offers wine and spirit products under the Ao Yun, Ardbeg, Armand de Brignac, Belvedere, Bodega Numanthia, Chandon, Cheval des Andes, Château Cheval Blanc, Château Galoupet, Château d'Yquem, Château d'Esclans, Cloudy Bay, Colgin Cellars, Dom Pérignon, Domaine des Lambrays, Eminente, …",
+   "ch": false,
+   "boersenwertChfMrd": 181.43,
+   "boersenwert": 195761438720,
+   "kurs": {
+    "preis": 399.0,
+    "waehrung": "EUR",
+    "datum": "2026-12-07",
+    "r1m": -2.4,
+    "r1j": -36.2,
+    "r5j": -43.8,
+    "hoch52": 654.3,
+    "tief52": 375.65,
+    "src": "Y_CH"
+   },
+   "fundamental": {
+    "kgv": 18.1,
+    "kgvForward": 16.8,
+    "umsatzWachstum": -2.9,
+    "umsatzCagr3j": 0.7,
+    "umsatzCagrPeriode": "GJ 2022–2025",
+    "gewinnWachstum": 0.8,
+    "bruttomarge": 66.4,
+    "opMarge": 21.8,
+    "nettomarge": 13.7,
+    "roe": 16.6,
+    "nettoschuldenEbitda": 1.24,
+    "verschuldungsgrad": 53.0,
+    "fcfRendite": 5.9,
+    "divRendite": 3.28,
+    "beta": 0.87,
+    "evEbitda": 11.1,
+    "kgvBuch": 2.9,
+    "src": "Y_QS",
+    "datum": "2026-12-07",
+    "berichtswaehrung": "EUR",
+    "verlust": false
+   },
+   "analysten": {
+    "konsens": "buy",
+    "mittel": 2.0,
+    "anzahl": 27,
+    "verteilung": {
+     "strongBuy": 3,
+     "buy": 13,
+     "hold": 10,
+     "sell": 1,
+     "strongSell": 0
+    },
+    "kurszielMittel": 483.47,
+    "kurszielHoch": 590.0,
+    "kurszielTief": 350.0,
+    "potenzial": 21.2,
+    "potenzialBasisKurs": 399.0,
+    "potenzialExtrem": false,
+    "potenzialHinweis": null,
+    "waehrung": "EUR",
+    "aenderungen": [],
+    "src": "Y_AN",
+    "datum": "2026-12-07"
+   },
+   "scores": {
+    "teil": {
+     "bewertung": 59.0,
+     "qualitaet": 57.0,
+     "wachstum": 10.0,
+     "bilanz": 46.0,
+     "momentum": 10.0,
+     "analysten": 54.0
+    },
+    "total": 44,
+    "src": "CALC",
+    "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
+   },
+   "looserGruppe": "schwach",
+   "kategorie": "loosers",
+   "rang": 3,
+   "reinheit": "rein",
+   "fazit": {
+    "signal": "Neutral",
+    "score": 44,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.8 vs. Median 23.5). Schwächen: Umsatz rückläufig (-2.9 % ggü. Vorjahresquartal); starker Kursrückgang (-36.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (27 Meinungen, Kursziel-Mittel +21.2 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
+    "datum": "2026-12-07"
+   },
+   "geruechte": {
+    "medien": [
+     {
+      "typ": "medien",
+      "titel": "LVMH Moët Hennessy Louis Vuitton, Société Européenne Aktie: Aktienkurs, News & Analyse",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-11-21",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZVNrZjB6TDBJdnZmUTM0T29ZTW9tWC1hamJucFdYdktXSjJRd1JqajM3WGQwR0RXVzd3WE9EY2ZDMXpUdFZhanlFclJhOWlzdnJ6ZmxaMTNJZmpUX0FDdlZNS0xudHZZbGxDSlk4b3Zld2ZKenJaZFNiUktuLUNyQmp1MA?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     }
+    ],
+    "x": [],
+    "insider": [],
+    "grossanleger": [
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Aristotle Capital Management, LLC",
+      "anteil": 0.02,
+      "veraenderung": -7.1,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Gamma Investing LLC",
+      "anteil": 0.0,
+      "veraenderung": -5.0,
+      "src": "Y_IN"
+     },
+     {
+      "typ": "grossanleger",
+      "datum": "2026-09-30",
+      "person": "Paradigm Asset Management Company, LLC",
+      "anteil": 0.0,
+      "veraenderung": 100.0,
+      "src": "Y_IN"
+     }
+    ],
+    "insiderNetto": null,
+    "stand": "2026-12-07"
+   }
+  },
+  {
    "symbol": "LIFCO-B.ST",
    "name": "Lifco AB (publ)",
    "kurzname": "Lifco AB ser.B",
@@ -7061,7 +6899,7 @@
    "website": "https://www.lifco.se",
    "beschreibungEn": "Lifco AB (publ) engages in the dental, demolition and tools, and systems solutions businesses in Sweden, Norway, Finland, Germany, rest of Europe, the United Kingdom, Asia, Australia, Italy, North America, and internationally. It is involved in the distribution of dental equipment, such as denture attachments, disinfectants, saliva ejectors, bite registration and dental impression materials, bonding agents, and other…",
    "ch": false,
-   "boersenwertChfMrd": 10.94,
+   "boersenwertChfMrd": 10.93,
    "boersenwert": 132358627328,
    "kurs": {
     "preis": 291.4,
@@ -7122,11 +6960,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 9.0,
+     "bewertung": 8.0,
      "qualitaet": 58.0,
      "wachstum": 43.0,
      "bilanz": 44.0,
-     "momentum": 23.0
+     "momentum": 24.0
     },
     "total": 34,
     "src": "CALC",
@@ -7245,22 +7083,22 @@
    "website": "https://www.novonordisk.com",
    "beschreibungEn": "Novo Nordisk A/S, together with its subsidiaries, engages in the research and development, manufacture, and distribution of pharmaceutical products. It operates through two segments, Obesity and Diabetes Care, and Rare Disease. The Obesity and Diabetes care segment provides products for diabetes, obesity, cardiovascular, and other emerging therapy areas. The Rare Disease segment offers products in the areas of rare b…",
    "ch": false,
-   "boersenwertChfMrd": 154.83,
-   "boersenwert": 181624193024,
+   "boersenwertChfMrd": 153.29,
+   "boersenwert": 179774046208,
    "kurs": {
-    "preis": 41.23,
+    "preis": 40.81,
     "waehrung": "USD",
-    "datum": "2026-12-04",
-    "r1m": -2.3,
-    "r1j": -13.9,
-    "r5j": -27.9,
+    "datum": "2026-12-07",
+    "r1m": 1.2,
+    "r1j": -12.7,
+    "r5j": -28.6,
     "hoch52": 64.16,
     "tief52": 35.12,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 10.4,
-    "kgvForward": 11.7,
+    "kgv": 10.3,
+    "kgvForward": 11.6,
     "umsatzWachstum": 5.6,
     "umsatzCagr3j": 20.4,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -7275,7 +7113,7 @@
     "divRendite": 4.36,
     "beta": 0.34,
     "evEbitda": 1.5,
-    "kgvBuch": 5.6,
+    "kgvBuch": 5.5,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "DKK",
@@ -7292,11 +7130,11 @@
      "sell": 1,
      "strongSell": 1
     },
-    "kurszielMittel": 44.58,
-    "kurszielHoch": 63.15,
-    "kurszielTief": 38.86,
-    "potenzial": 8.1,
-    "potenzialBasisKurs": 41.23,
+    "kurszielMittel": 44.75,
+    "kurszielHoch": 63.38,
+    "kurszielTief": 39.0,
+    "potenzial": 9.7,
+    "potenzialBasisKurs": 40.81,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7329,10 +7167,10 @@
      "qualitaet": 97.0,
      "wachstum": 33.0,
      "bilanz": 61.0,
-     "momentum": 26.0,
-     "analysten": 17.0
+     "momentum": 28.0,
+     "analysten": 19.0
     },
-    "total": 57,
+    "total": 58,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7342,8 +7180,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 57,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.7 vs. Median 23.5); hohe operative Marge (50.8 %). Analysten-Konsens laut Yahoo: «Halten» (13 Meinungen, Kursziel-Mittel +8.1 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
+    "score": 58,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 11.6 vs. Median 23.5); hohe operative Marge (50.8 %). Analysten-Konsens laut Yahoo: «Halten» (13 Meinungen, Kursziel-Mittel +9.7 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7351,109 +7189,86 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "2 Healthcare Stocks That Keep Raising Guidance — and Why Many Investors Keep Ignoring Them",
-      "quelle": "Motley Fool",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/healthcare/articles/2-healthcare-stocks-keep-raising-193502165.html",
+      "titel": "Eli Lilly's new weight-loss drug promises improved results after study",
+      "quelle": "USA TODAY",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/eli-lillys-weight-loss-drug-192612770.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Eli Lilly Is Up 40% in a Year. Guggenheim Still Sees Room to Run to $1,553",
-      "quelle": "TIKR",
-      "datum": "2026-12-06",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-40-guggenheim-still-070246288.html",
+      "titel": "3 ETFs For Novo Nordisk As New Drug Data Nears",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/3-etfs-novo-nordisk-drug-190946171.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Everyone Is Watching Eli Lilly’s Weight-Loss Drugs. Few Are Watching Its Dividend",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/everyone-watching-eli-lilly-weight-151750279.html",
+      "titel": "Eli Lilly Stock Keeps Obesity Drug Rivals In Focus",
+      "quelle": "Simply Wall St.",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/eli-lilly-stock-keeps-obesity-181046541.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Novo Nordisk’s Wegovy Pill Is Changing the Mix of Its Obesity Sales",
-      "quelle": "Insider Monkey",
-      "datum": "2026-12-05",
-      "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-wegovy-pill-changing-125826983.html",
+      "titel": "Global GLP-1 Drug Market Strategic Report and Forecast 2026-2031 | Market to Reach $145.39 Billion as Obesity Demand, Oral Therapies, and Biosimilars Reshape Competition",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/global-glp-1-drug-market-141700320.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "If You Invest $10,000 in Eli Lilly Today, Here’s What It Could Be Worth by 2030",
-      "quelle": "24/7 Wall St.",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/invest-10-000-eli-lilly-170344810.html",
+      "titel": "Novo to present new data on etavopivat in sickle cell disease and denecimig in hemophilia A at the American Society of Hematology 2026 meeting",
+      "quelle": "PR Newswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/novo-present-data-etavopivat-sickle-140100240.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Only “Around 1%” of People With Obesity Have Been Treated. That’s Eli Lilly’s Runway",
-      "quelle": "TIKR",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/healthcare/articles/only-around-1-people-obesity-121156562.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Eli Lilly Stock Trades Above 50- and 200-Day SMAs: Buy, Sell or Hold?",
+      "titel": "NVO Down 19% Year to Date: How Should Investors Approach the Stock?",
       "quelle": "Zacks",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-stock-trades-above-110600421.html",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvo-down-19-date-investors-134300267.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      },
      {
       "typ": "medien",
-      "titel": "Hims & Hers Sinks 33% Since Its Profit Outlook Cut: “Intentionally Pacing Marketing Spend”",
-      "quelle": "TIKR",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/hims-hers-sinks-33-since-061435177.html",
+      "titel": "Novo Nordisk A/S (NVO) is Attracting Investor Attention: Here is What You Should Know",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/novo-nordisk-nvo-attracting-investor-130003082.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Healthcare ETFs to Gain as China GLP-1 Launch Hands Lilly First-Mover Edge",
+      "quelle": "Zacks",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/healthcare-etfs-gain-china-glp-124500576.html",
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2127816370783932602",
-      "datum": "2026-12-01",
-      "autor": "investseekers",
-      "verifiziert": false,
-      "follower": 8484,
-      "likes": 7,
-      "text": "More details on Bank of America's downgrade of $NVO \n\n$BAC  cites uncertain growth prospects as the main reason for its downgrade from Neutral to Underperform.\n\nThe bank highlights several concerns:\n\n• Uncertainty surrounding U.S. obesity medication sales volumes and the pace of international expansion.\n\n• The obesity market has not developed as favorably for Novo Nordisk as many investors had exp…",
-      "url": "https://x.com/investseekers/status/2127816370783932602",
-      "src": "X"
-     },
-     {
-      "id": "2127901621229437426",
-      "datum": "2026-12-01",
-      "autor": "MarcJacksonLA",
-      "verifiziert": false,
-      "follower": 8964,
-      "likes": 0,
-      "text": "$NVO\n-Bank of America downgrades Novo to Underperform from Neutral\n\n-Analyst Sachin Jain notes continued mid-term pricing uncertainty for GLP-1 drugs, competition from AstraZeneca $AZN and Roche $RHHBY, unclear M&A strategy and other factors as reasons for downgrade\n\n-Lowers target to $41.85 from $55.23\nhttps://t.co/2ps6qNVMyr",
-      "url": "https://x.com/MarcJacksonLA/status/2127901621229437426",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -7505,22 +7320,22 @@
    "website": "https://www.fico.com",
    "beschreibungEn": "Fair Isaac Corporation provides analytics software in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates through two segments, Scores and Software. The Scores segment offers business-to-business scoring solutions and services that give clients access to predictive credit and other scores that can be integrated into their transaction streams and decision-making processes, as well as busin…",
    "ch": false,
-   "boersenwertChfMrd": 11.79,
-   "boersenwert": 13830788096,
+   "boersenwertChfMrd": 11.92,
+   "boersenwert": 13975857152,
    "kurs": {
-    "preis": 646.875,
+    "preis": 653.66,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -8.2,
-    "r1j": -63.3,
-    "r5j": 58.7,
+    "r1m": -7.2,
+    "r1j": -62.9,
+    "r5j": 60.4,
     "hoch52": 1858.91,
     "tief52": 586.05,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 17.8,
-    "kgvForward": 12.7,
+    "kgv": 18.0,
+    "kgvForward": 12.8,
     "umsatzWachstum": 27.4,
     "umsatzCagr3j": 18.8,
     "umsatzCagrPeriode": "GJ 2023–2026",
@@ -7531,7 +7346,7 @@
     "roe": null,
     "nettoschuldenEbitda": 3.87,
     "verschuldungsgrad": null,
-    "fcfRendite": 6.1,
+    "fcfRendite": 6.0,
     "divRendite": 0.0,
     "beta": 1.33,
     "evEbitda": 14.5,
@@ -7555,8 +7370,8 @@
     "kurszielMittel": 814.31,
     "kurszielHoch": 1230.97,
     "kurszielTief": 481.0,
-    "potenzial": 25.9,
-    "potenzialBasisKurs": 646.875,
+    "potenzial": 24.6,
+    "potenzialBasisKurs": 653.66,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7639,14 +7454,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 79.0,
+     "bewertung": 78.0,
      "qualitaet": 96.0,
      "wachstum": 78.0,
      "bilanz": 10.0,
      "momentum": 3.0,
-     "analysten": 53.0
+     "analysten": 51.0
     },
-    "total": 63,
+    "total": 62,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7656,8 +7471,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 63,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.7 vs. Median 23.5); Umsatz wächst stark (+27.4 % ggü. Vorjahresquartal); hohe operative Marge (51.0 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.9); starker Kursrückgang (-63.3 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel +25.9 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "score": 62,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 12.8 vs. Median 23.5); Umsatz wächst stark (+27.4 % ggü. Vorjahresquartal); hohe operative Marge (51.0 %). Schwächen: hohe Verschuldung (Nettoschulden/EBITDA 3.9); starker Kursrückgang (-62.9 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (19 Meinungen, Kursziel-Mittel +24.6 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -7823,10 +7638,10 @@
    "website": "https://www.intuit.com",
    "beschreibungEn": "Intuit Inc. provides financial management, payments and capital, compliance, and marketing products and services in the United States. The company operates in two segments: Global Business Solutions and Consumer. Its Global Business Solutions segment provides QuickBooks services, which include financial and business management online services, desktop software, payroll solutions, time tracking, merchant payment proce…",
    "ch": false,
-   "boersenwertChfMrd": 61.64,
-   "boersenwert": 72306532352,
+   "boersenwertChfMrd": 61.65,
+   "boersenwert": 72303894528,
    "kurs": {
-    "preis": 274.44,
+    "preis": 274.43,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": -19.6,
@@ -7874,7 +7689,7 @@
     "kurszielHoch": 670.0,
     "kurszielTief": 270.0,
     "potenzial": 29.8,
-    "potenzialBasisKurs": 274.44,
+    "potenzialBasisKurs": 274.43,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -7962,9 +7777,9 @@
      "wachstum": 55.0,
      "bilanz": 63.0,
      "momentum": 4.0,
-     "analysten": 63.0
+     "analysten": 61.0
     },
-    "total": 65,
+    "total": 64,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -7974,7 +7789,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Positiv",
-    "score": 65,
+    "score": 64,
     "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 10.6 vs. Median 23.5); hohe operative Marge (29.8 %). Schwächen: starker Kursrückgang (-58.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (32 Meinungen, Kursziel-Mittel +29.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -8212,7 +8027,7 @@
    "website": "https://finance.hermes.com",
    "beschreibungEn": "Hermès International Société en commandite par actions engages in the production, wholesale, and retail of various goods. The company offers leather goods and saddlery, such as bags for men and women, travel articles, small leather goods and accessories, saddles, bridles, and various equestrian products and clothing; ready-to-wear garments for men and women; and accessories, including jewelry, belts, hats, gloves, in…",
    "ch": false,
-   "boersenwertChfMrd": 122.99,
+   "boersenwertChfMrd": 122.97,
    "boersenwert": 132688887808,
    "kurs": {
     "preis": 1268.5,
@@ -8278,7 +8093,7 @@
      "wachstum": 20.0,
      "bilanz": 89.0,
      "momentum": 9.0,
-     "analysten": 41.0
+     "analysten": 40.0
     },
     "total": 43,
     "src": "CALC",
@@ -8377,15 +8192,15 @@
    "website": "https://www.copart.com",
    "beschreibungEn": "Copart, Inc. provides online auctions and vehicle remarketing services in the United States, the United Kingdom, Germany, Brazil, Canada, the United Arab Emirates, Spain, Finland, Oman, the Republic of Ireland, and Bahrain. The company provides a range of services to process and sell vehicles over the internet through its virtual bidding third generation internet auction-style sales technology. It offers services, su…",
    "ch": false,
-   "boersenwertChfMrd": 22.69,
-   "boersenwert": 26619471872,
+   "boersenwertChfMrd": 22.75,
+   "boersenwert": 26679685120,
    "kurs": {
-    "preis": 28.735,
+    "preis": 28.8,
     "waehrung": "USD",
     "datum": "2026-12-07",
-    "r1m": -10.1,
-    "r1j": -25.2,
-    "r5j": -23.0,
+    "r1m": -9.9,
+    "r1j": -25.0,
+    "r5j": -22.8,
     "hoch52": 41.79,
     "tief52": 25.72,
     "src": "Y_CH"
@@ -8427,8 +8242,8 @@
     "kurszielMittel": 38.45,
     "kurszielHoch": 55.0,
     "kurszielTief": 23.0,
-    "potenzial": 33.8,
-    "potenzialBasisKurs": 28.735,
+    "potenzial": 33.5,
+    "potenzialBasisKurs": 28.8,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -8511,14 +8326,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 62.0,
+     "bewertung": 61.0,
      "qualitaet": 72.0,
      "wachstum": 30.0,
      "bilanz": 86.0,
      "momentum": 16.0,
-     "analysten": 65.0
+     "analysten": 64.0
     },
-    "total": 58,
+    "total": 57,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -8528,8 +8343,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 58,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.3 vs. Median 23.5); hohe operative Marge (33.6 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-25.2 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +33.8 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
+    "score": 57,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.3 vs. Median 23.5); hohe operative Marge (33.6 %); Nettoliquidität (mehr Cash als Finanzschulden). Schwächen: starker Kursrückgang (-25.0 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Kaufen» (11 Meinungen, Kursziel-Mittel +33.5 % zum Kurs vom 07.12.2026). Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -8547,22 +8362,22 @@
      },
      {
       "typ": "medien",
+      "titel": "Copart Aktie: Nasdaq100 Verlierer der Woche – Gewinnlücke schickt den Auto-Auktionator auf Talfahrt",
+      "quelle": "AktienCheck.de",
+      "datum": "2026-12-05",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaUE5LWNDRVMtcFc2ay1USjdhSUcyVC11TEc1c0hvZy1TaHVZb1czWVJ1RjQ2amhEcEJyc0NOQk5hb3Q4UE0tc054QzQ3NU9lTzE1cHhrV2pub2R3blk0ZGI0RksxU1dsRDVUeW1WckRCTkwwNjRMOXhJaWNVR3FuWWZVSWVKWVdDRDhr?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Musk Says Tesla’s FSD Is “7 Times Safer” Than Human Drivers. That’s a Long-Term Risk for Progressive and Allstate",
       "quelle": "TIKR",
       "datum": "2026-12-04",
       "url": "https://finance.yahoo.com/markets/stocks/articles/musk-says-tesla-fsd-7-172427651.html",
       "src": "Y_NW",
       "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Copart, Inc. (CO6.F) Saisonalitätsdiagramm",
-      "quelle": "Yahoo! Finanzen Deutschland",
-      "datum": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5qdHpOWDIzMy0zcEdtd192ZzQ2aTdPYmNrbVJtQ2w4a0l2cUlBem5fSjhzTDZKSy1OQmxkREJaaHpDVHM4SFNkMExwbGx5Z0FYWVliNktGZWxRbDA4Y1VBcWEtQQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
       "geruecht": false
      },
      {
@@ -8685,15 +8500,15 @@
    "website": "https://www.autozone.com",
    "beschreibungEn": "AutoZone, Inc. operates as a retailer and distributor of automotive replacement parts and accessories in the Americas. The company offers a product line for cars, sport utility vehicles, vans, and light duty trucks, including new and remanufactured automotive hard parts, maintenance items, accessories, and non-automotive products. It also provides failure products, such as A/C compressors, batteries and accessories, …",
    "ch": false,
-   "boersenwertChfMrd": 44.02,
-   "boersenwert": 51641671680,
+   "boersenwertChfMrd": 44.05,
+   "boersenwert": 51663237120,
    "kurs": {
-    "preis": 3208.685,
+    "preis": 3210.025,
     "waehrung": "USD",
     "datum": "2026-12-07",
     "r1m": -0.2,
     "r1j": -14.8,
-    "r5j": 60.2,
+    "r5j": 60.3,
     "hoch52": 3887.03,
     "tief52": 2730.65,
     "src": "Y_CH"
@@ -8736,7 +8551,7 @@
     "kurszielHoch": 4450.0,
     "kurszielTief": 3000.0,
     "potenzial": 14.7,
-    "potenzialBasisKurs": 3208.685,
+    "potenzialBasisKurs": 3210.025,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "USD",
@@ -8819,7 +8634,7 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 60.0,
+     "bewertung": 59.0,
      "qualitaet": 53.0,
      "wachstum": 33.0,
      "bilanz": 20.0,
@@ -8998,22 +8813,22 @@
    "website": "https://www.roche.com",
    "beschreibungEn": "Roche Holding AG engages in the pharmaceuticals and diagnostics businesses in Europe, North America, Latin America, Asia, Africa, Australia, and New Zealand. The company offers pharma solutions in the therapeutic areas of anaemia, blood and solid tumors, dermatology, haematology, infectious diseases, inflammatory and autoimmune, neurological disorders, ophthalmology, respiratory disorders, and transplantation. It als…",
    "ch": true,
-   "boersenwertChfMrd": 326.28,
-   "boersenwert": 326275629056,
+   "boersenwertChfMrd": 323.89,
+   "boersenwert": 323885334528,
    "kurs": {
-    "preis": 409.5,
+    "preis": 406.5,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 3.4,
-    "r1j": 32.1,
-    "r5j": 8.6,
+    "datum": "2026-12-07",
+    "r1m": 4.2,
+    "r1j": 28.0,
+    "r5j": 7.8,
     "hoch52": 415.0,
     "tief52": 291.0,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 26.7,
-    "kgvForward": 18.6,
+    "kgv": 26.5,
+    "kgvForward": 18.5,
     "umsatzWachstum": -1.2,
     "umsatzCagr3j": -1.3,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -9028,7 +8843,7 @@
     "divRendite": 2.39,
     "beta": 0.31,
     "evEbitda": 14.8,
-    "kgvBuch": 10.0,
+    "kgvBuch": 9.9,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "CHF",
@@ -9048,8 +8863,8 @@
     "kurszielMittel": 402.32,
     "kurszielHoch": 500.0,
     "kurszielTief": 250.0,
-    "potenzial": -1.8,
-    "potenzialBasisKurs": 409.5,
+    "potenzial": -1.0,
+    "potenzialBasisKurs": 406.5,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -9059,14 +8874,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 49.0,
+     "bewertung": 48.0,
      "qualitaet": 88.0,
      "wachstum": 13.0,
      "bilanz": 51.0,
-     "momentum": 82.0,
-     "analysten": 12.0
+     "momentum": 78.0,
+     "analysten": 13.0
     },
-    "total": 48,
+    "total": 47,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -9075,13 +8890,43 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 48,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 18.6 vs. Median 23.5); hohe operative Marge (33.1 %). Schwächen: Umsatz rückläufig (-1.2 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel -1.8 % zum Kurs vom 07.12.2026).",
+    "score": 47,
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 18.5 vs. Median 23.5); hohe operative Marge (33.1 %). Schwächen: Umsatz rückläufig (-1.2 % ggü. Vorjahresquartal). Analysten-Konsens laut Yahoo: «Kaufen» (21 Meinungen, Kursziel-Mittel -1.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Roche Stocks Edge Higher After FDA Clears Gazyva for Lupus",
+      "quelle": "GuruFocus.com",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/roche-stocks-edge-higher-fda-185010389.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Roche broadens Gazyva’s horizons in lupus on newfound FDA approval",
+      "quelle": "Pharmaceutical Technology",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/news/roche-broadens-gazyva-horizons-lupus-124337231.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Roche Aktie News: Roche am Vormittag mit Kursverlusten",
+      "quelle": "Finanzen.ch",
+      "datum": "2026-12-07",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOSWFyM1doUmFZclhMVWRWZENueDhJcGgwTHNNckJTSHhVcmNLSzhEZlA0MGxKWHFiLTNXS0kzZ3AwTkgzcVlNY1MyRTRTOUU2LU9pNzJqNXFFOUZoYTBRRHcyaWloU3J4bzlfUEh2QXVZdUkwM2ptZU9hcHZJVXZOdnFNLVdzN1hOY1hNMzBBSGdaMnc?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Paragon Care And 2 Other Australian AI Healthcare Stocks To Watch",
@@ -9131,72 +8976,9 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Global Ribonucleic Acid (RNA) Splicing Modulators Market Report 2026-2030: Roche, Novartis, Biogen and Skyhawk Vie for Share",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/healthcare/articles/global-ribonucleic-acid-rna-splicing-144900680.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Global Pharma 5.0 Market to Reach $376.13 Billion by 2030 as AI, Automation and Precision Medicine Transform the Industry | Pfizer, Roche, AstraZeneca and Novartis Scale AI and Smart Manufacturing",
-      "quelle": "GlobeNewswire",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/healthcare/articles/global-pharma-5-0-market-144400772.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Roche Activates Cybersecurity Response Protocols Following Claims of Potential Data Breach",
-      "quelle": "InvestorsHub",
-      "datum": "2026-12-04",
-      "url": "https://finance.yahoo.com/healthcare/articles/roche-activates-cybersecurity-response-protocols-105711527.html",
-      "src": "Y_NW",
-      "sprache": "en",
-      "geruecht": false
      }
     ],
     "x": [
-     {
-      "id": "2129546294301458724",
-      "datum": "2026-12-06",
-      "autor": "FinanzKroko",
-      "verifiziert": false,
-      "follower": 29026,
-      "likes": 12,
-      "text": "Börsen News\n\nNVIDIA verschiebt Quartalsbericht wegen Schwächen bei internen Kontrollen\n\nRoche erhält US-Zulassung für Gazyva bei Lupus\n\nARK reduziert Positionen in Amazon und Shopify und kauft Beam Therapeutics\n\nBabyboomer-Ruhestand soll Welltower Wachstum bringen\n\nMercedes-Benz sichert deutsche Werke mit Investitionen und Mehrarbeit\n\nOpenAI und Anthropic beschleunigen Umstellung auf Post-Quanten-…",
-      "url": "https://x.com/FinanzKroko/status/2129546294301458724",
-      "src": "X"
-     },
-     {
-      "id": "2128930586995851462",
-      "datum": "2026-12-04",
-      "autor": "FinanzKroko",
-      "verifiziert": false,
-      "follower": 29026,
-      "likes": 27,
-      "text": "Börsen News\n\nAlphabet-Aktie fällt wegen KI-Sorgen und geplanter YouTube-Werbeöffnung\n\nMicrosoft-Aktie unter Druck wegen OpenAI-Umsatzlücke und hoher KI-Ausgaben\n\nBASF und Aether Industries planen HALS-Joint-Venture in Indien\n\nRoche untersucht möglichen Cyberangriff und Datendiebstahl\n\n3M weitet KI-Partnerschaft mit AWS auf 30.000 Beschäftigte aus\n\nJohnson & Johnson meldet Studienerfolg für Blasenk…",
-      "url": "https://x.com/FinanzKroko/status/2128930586995851462",
-      "src": "X"
-     },
-     {
-      "id": "2128509483248685213",
-      "datum": "2026-12-03",
-      "autor": "DailyDarkWeb",
-      "verifiziert": false,
-      "follower": 223135,
-      "likes": 13,
-      "text": "🇨🇭 🚨 INCEPTION EXTORTION GROUP CLAIMS ROCHE DATA, 169 GB\n\nThe Inception data-extortion group has listed F. Hoffmann-La Roche AG (Roche), the Swiss pharmaceutical company, on its leak site. The listing is marked \"warning\" with a Dec 4 deadline.\n\nThe group claims 169 GB across 406,147 files, covering about 3.06M unique individuals, including roughly 2.89M records it classes as patient data.\n\n⚠️ Anal…",
-      "url": "https://x.com/DailyDarkWeb/status/2128509483248685213",
-      "src": "X"
-     },
      {
       "id": "2128410242677453001",
       "datum": "2026-12-03",
@@ -9206,17 +8988,6 @@
       "likes": 61,
       "text": "💊 Top 20 public pharmaceutical companies 📊\n\n1.  🇺🇸 Eli Lilly — US$33.59 B\n2.  🇺🇸 Johnson & Johnson — US$26.20 B\n3.  🇩🇰 Novo Nordisk — US$23.22 B\n4.  🇨🇭 Roche — US$21.43 B\n5.  🇨🇭 Novartis — US$15.52 B\n6.  🇬🇧 AstraZeneca — US$14.33 B\n7.  🇺🇸 Bristol-Myers Squibb — US$11.91 B\n8.  🇺🇸 Amgen — US$10.28 B\n9.  🇺🇸 CVS Health — US$8.88 B\n10.  🇺🇸 AbbVie — US$8.69 B\n11.  🇬🇧 GSK plc — US$7.88 B\n12.  🇺🇸 Merck — …",
       "url": "https://x.com/CataPaul2/status/2128410242677453001",
-      "src": "X"
-     },
-     {
-      "id": "2128032239657115889",
-      "datum": "2026-12-02",
-      "autor": "gabcasla",
-      "verifiziert": false,
-      "follower": 25609,
-      "likes": 155,
-      "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
-      "url": "https://x.com/gabcasla/status/2128032239657115889",
       "src": "X"
      }
     ],
@@ -9247,15 +9018,15 @@
    "website": "https://www.novartis.com",
    "beschreibungEn": "Novartis AG researches, develops, manufactures, distributes, markets, and sells pharmaceutical medicines in Switzerland and internationally. The company offers Entresto, an angiotensin receptorneprilysin inhibitor to treat symptomatic chronic heart failure; Cosentyx to treat plaque psoriasis, pso riatic arthritis, ankylosing spondylitis, and nonradiographic axial spondy loarthritis; Kisqali, a selective oral cyclin d…",
    "ch": true,
-   "boersenwertChfMrd": 251.75,
-   "boersenwert": 251753529344,
+   "boersenwertChfMrd": 252.21,
+   "boersenwert": 252206792704,
    "kurs": {
-    "preis": 133.3,
+    "preis": 133.54,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": -0.7,
-    "r1j": 24.7,
-    "r5j": 88.4,
+    "datum": "2026-12-07",
+    "r1m": 0.3,
+    "r1j": 25.2,
+    "r5j": 88.7,
     "hoch52": 137.0,
     "tief52": 103.14,
     "src": "Y_CH"
@@ -9294,11 +9065,11 @@
      "sell": 3,
      "strongSell": 1
     },
-    "kurszielMittel": 129.96,
-    "kurszielHoch": 157.0,
-    "kurszielTief": 104.13,
-    "potenzial": -2.5,
-    "potenzialBasisKurs": 133.3,
+    "kurszielMittel": 129.9,
+    "kurszielHoch": 156.94,
+    "kurszielTief": 104.09,
+    "potenzial": -2.7,
+    "potenzialBasisKurs": 133.54,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -9308,11 +9079,11 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 63.0,
+     "bewertung": 62.0,
      "qualitaet": 81.0,
      "wachstum": 29.0,
      "bilanz": 38.0,
-     "momentum": 74.0,
+     "momentum": 75.0,
      "analysten": 6.0
     },
     "total": 49,
@@ -9325,12 +9096,22 @@
    "fazit": {
     "signal": "Neutral",
     "score": 49,
-    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.1 vs. Median 23.5); hohe operative Marge (34.0 %). Analysten-Konsens laut Yahoo: «Halten» (22 Meinungen, Kursziel-Mittel -2.5 % zum Kurs vom 07.12.2026).",
+    "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 16.1 vs. Median 23.5); hohe operative Marge (34.0 %). Analysten-Konsens laut Yahoo: «Halten» (22 Meinungen, Kursziel-Mittel -2.7 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
    "geruechte": {
     "medien": [
+     {
+      "typ": "medien",
+      "titel": "Cell and Gene Therapy Market Forecast to Grow from $15.99 Billion (2025) to $43.95 Billion by 2030, Profiling Novartis, Gilead Sciences, Biogen, Alnylam & 22 Other Key Players",
+      "quelle": "GlobeNewswire",
+      "datum": "2026-12-07",
+      "url": "https://finance.yahoo.com/healthcare/articles/cell-gene-therapy-market-forecast-151200835.html",
+      "src": "Y_NW",
+      "sprache": "en",
+      "geruecht": false
+     },
      {
       "typ": "medien",
       "titel": "Late Stage Trial Wins Could Be A Game Changer For Novartis Stock (SWX:NOVN)",
@@ -9400,16 +9181,6 @@
       "src": "Y_NW",
       "sprache": "en",
       "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Novartis-Aktie: Herabstufung durch JP Morgan Chase & Co.",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPU05LcXFyMExLdmZNTHRjX2lwODljbE1fRmxUdkVNWnhiQngyMnl3WDFKbTFWcTZWTEV0b3hDNGhrbEdkb05tbzB6M2U5SDRiekZna0VNNG9nd3h0Yi1YV3lnTVNWUkNhMF8zY3lOLVNxSUQwN1Axek9PWU44SXlpQmtXNE03d19oSjdmU2lCUmZoOFc3U1ljWE9DNUdhdHdpRXZ4Rkg2UUdvQQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
      }
     ],
     "x": [
@@ -9425,28 +9196,6 @@
       "src": "X"
      },
      {
-      "id": "2128118167490728128",
-      "datum": "2026-12-02",
-      "autor": "FinanzKroko",
-      "verifiziert": false,
-      "follower": 29026,
-      "likes": 11,
-      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
-      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
-      "src": "X"
-     },
-     {
-      "id": "2127873199710867711",
-      "datum": "2026-12-01",
-      "autor": "the_franchute",
-      "verifiziert": false,
-      "follower": 379,
-      "likes": 13,
-      "text": "$CGEM at $11.5. Market cap $765M, $313.8M cash at 9/30, EV $450-475M. A positive Ph3, a 1L NDA filed, the first company-sponsored CD19 TCE data in lupus and RA, BCMA renal responses. Stock up only 11% on the year, -50% from the August high\n\nDecember is the CLN-978 multi-dose readout. What matters, and what the headline numbers skip\n\nCLN-978 in one line: picomolar CD19 arm, weaker CD3 arm, albumin …",
-      "url": "https://x.com/the_franchute/status/2127873199710867711",
-      "src": "X"
-     },
-     {
       "id": "2127832366286544924",
       "datum": "2026-12-01",
       "autor": "Recoverys45",
@@ -9458,14 +9207,14 @@
       "src": "X"
      },
      {
-      "id": "2127544398200385707",
+      "id": "2127453655074853279",
       "datum": "2026-11-30",
-      "autor": "Tesla_Optimus_K",
+      "autor": "JC_ResearchEU",
       "verifiziert": false,
-      "follower": 6339,
-      "likes": 2,
-      "text": "Tesla rose, SpaceX slipped on merger talk\n\nWSJ said Tesla and SpaceX are closing in on an all-stock merger that could land by year-end. Monday Tesla ran as much as 4.3% then settled near 1.8%; SpaceX was the name that leaked. Combined they're around $3.4 trillion. Special committees still don't have an exchange ratio. Tesla holders want something like a 20% premium.\n\nThat's the whole trade. A fat …",
-      "url": "https://x.com/Tesla_Optimus_K/status/2127544398200385707",
+      "follower": 11,
+      "likes": 3,
+      "text": "🔔 EUROPA HEUTE: DAX -0,3 %, MTU -5,1 % nach Kapitalmarkttag, Inflation in Deutschland sinkt auf 2,6 %. Der Recap:\n\n1. DAX -0,3 % (25.374 Punkte), MDAX -0,1 % (29.677), SDAX -0,2 % (17.387), EuroStoxx 50 +0,1 % (6.092), CAC 40 -0,1 % (8.150), FTSE 100 -0,0 % (10.695), SMI -0,1 % (14.862).\n\n2. Der Treiber: Die Importpreise lagen im Oktober 12,2 % über dem Vorjahr, erwartet waren 11,7 %. Der Einzelha…",
+      "url": "https://x.com/JC_ResearchEU/status/2127453655074853279",
       "src": "X"
      }
     ],
@@ -9565,14 +9314,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 51.0,
+     "bewertung": 49.0,
      "qualitaet": 63.0,
      "wachstum": 11.0,
      "bilanz": 14.0,
-     "momentum": 57.0,
+     "momentum": 58.0,
      "analysten": 17.0
     },
-    "total": 38,
+    "total": 37,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -9581,7 +9330,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 38,
+    "score": 37,
     "text": "Stärken: Bewertung im Themenvergleich günstig (Forward-KGV 18.4 vs. Median 23.5). Schwächen: Umsatz rückläufig (-2.5 % ggü. Vorjahresquartal); hohe Verschuldung (Nettoschulden/EBITDA 3.5). Analysten-Konsens laut Yahoo: «Kaufen» (22 Meinungen, Kursziel-Mittel +1.3 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -9669,63 +9418,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129108547644313989",
-      "datum": "2026-12-05",
-      "autor": "TradeBrainsGrp",
-      "verifiziert": false,
-      "follower": 59643,
-      "likes": 4,
-      "text": "₹10,000 in Nestlé India in 2005. Then what?\n\nIt would have grown to around ₹4.06 lakh, excluding dividends.\nThe 2015 MAGGI crisis tested holders.\nAt about 60.5x earnings, can investors look away?\n\nRead the full article: https://t.co/Md6ljXgils https://t.co/iVQydkzqrI",
-      "url": "https://x.com/TradeBrainsGrp/status/2129108547644313989",
-      "src": "X"
-     },
-     {
-      "id": "2128582572754292821",
-      "datum": "2026-12-03",
-      "autor": "AktienmitFlow",
-      "verifiziert": false,
-      "follower": 3872,
-      "likes": 5,
-      "text": "Börsennotiertes Unternehmen in Frankfurt gesichtet! 👀📈\n\nAuch unterwegs habe ich als Anleger immer einen Blick für börsennotierte Unternehmen. Heute: Nestlé. 🇨🇭\n\nWie steht ihr zur Nestlé-Aktie $NESN?\n\nKaufkandidat, bereits im Depot oder bewusst kein Investment? https://t.co/ChEDVPBBZr",
-      "url": "https://x.com/AktienmitFlow/status/2128582572754292821",
-      "src": "X"
-     },
-     {
-      "id": "2128118167490728128",
-      "datum": "2026-12-02",
-      "autor": "FinanzKroko",
-      "verifiziert": false,
-      "follower": 29026,
-      "likes": 11,
-      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
-      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
-      "src": "X"
-     },
-     {
-      "id": "2128028215784423923",
-      "datum": "2026-12-02",
-      "autor": "cashInsider",
-      "verifiziert": false,
-      "follower": 14183,
-      "likes": 1,
-      "text": "Dividendenstarke Bankaktie: Londoner Analyst verliert die Geduld! Diese und weitere kursrelevante Informationen zum Schweizer Börsengeschehen, etwa zu #Nestlé, #ABB oder #SwissRe, finden Sie im brandaktuellen Insider Briefing unter: https://t.co/IREhyBoUK0",
-      "url": "https://x.com/cashInsider/status/2128028215784423923",
-      "src": "X"
-     },
-     {
-      "id": "2128072178184638552",
-      "datum": "2026-12-02",
-      "autor": "Apex__Invest",
-      "verifiziert": false,
-      "follower": 2063,
-      "likes": 2,
-      "text": "RESEARCH INSIGHT #3 | NESTLÉ NIGERIA Q3 2026 🇳🇬\n\nNestlé Nigeria's earnings growth is not yet translating into stronger cash generation. Despite a 42.62% increase in net profit, operating cash flow declined 15.22% to ₦210.62bn, while free cash flow fell 17.22% to ₦148.08bn.",
-      "url": "https://x.com/Apex__Invest/status/2128072178184638552",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [
      {
@@ -9808,9 +9501,9 @@
      "sell": 0,
      "strongSell": 0
     },
-    "kurszielMittel": 209.26,
-    "kurszielHoch": 257.54,
-    "kurszielTief": 141.43,
+    "kurszielMittel": 209.23,
+    "kurszielHoch": 257.51,
+    "kurszielTief": 141.41,
     "potenzial": 19.7,
     "potenzialBasisKurs": 174.85,
     "potenzialExtrem": false,
@@ -9826,7 +9519,7 @@
      "qualitaet": 62.0,
      "wachstum": 61.0,
      "bilanz": 78.0,
-     "momentum": 44.0,
+     "momentum": 45.0,
      "analysten": 56.0
     },
     "total": 54,
@@ -9955,14 +9648,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 22.0,
+     "bewertung": 21.0,
      "qualitaet": 49.0,
      "wachstum": 15.0,
      "bilanz": 47.0,
-     "momentum": 15.0,
-     "analysten": 15.0
+     "momentum": 16.0,
+     "analysten": 14.0
     },
-    "total": 27,
+    "total": 26,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -9971,7 +9664,7 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Vorsicht",
-    "score": 27,
+    "score": 26,
     "text": "Schwächen: Umsatz rückläufig (-0.2 % ggü. Vorjahresquartal); starker Kursrückgang (-26.4 % in 1 Jahr). Analysten-Konsens laut Yahoo: «Halten» (16 Meinungen, Kursziel-Mittel +8.0 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
@@ -9997,22 +9690,22 @@
    "website": "https://www.lonza.com",
    "beschreibungEn": "Lonza Group AG, together with its subsidiaries, operates as a contract development and manufacturing organization for pharma and biotech companies in Europe, North and Central America, Latin America, Asia, Australia, New Zealand, and internationally. It operates through Integrated Biologics; Advanced Synthesis; and Specialized Modalities segments. The Integrated Biologics segment offers CDMO biologics services from c…",
    "ch": true,
-   "boersenwertChfMrd": 48.35,
-   "boersenwert": 48346177536,
+   "boersenwertChfMrd": 49.45,
+   "boersenwert": 49449717760,
    "kurs": {
-    "preis": 692.2,
+    "preis": 708.0,
     "waehrung": "CHF",
-    "datum": "2026-12-04",
-    "r1m": 4.6,
-    "r1j": 26.2,
-    "r5j": -8.0,
-    "hoch52": 699.8,
+    "datum": "2026-12-07",
+    "r1m": 6.7,
+    "r1j": 29.1,
+    "r5j": -5.9,
+    "hoch52": 708.8,
     "tief52": 454.6,
     "src": "Y_CH"
    },
    "fundamental": {
-    "kgv": 45.9,
-    "kgvForward": 30.4,
+    "kgv": 46.9,
+    "kgvForward": 31.1,
     "umsatzWachstum": 11.2,
     "umsatzCagr3j": 1.6,
     "umsatzCagrPeriode": "GJ 2022–2025",
@@ -10027,7 +9720,7 @@
     "divRendite": 0.72,
     "beta": 0.78,
     "evEbitda": 21.8,
-    "kgvBuch": 5.9,
+    "kgvBuch": 6.1,
     "src": "Y_QS",
     "datum": "2026-12-07",
     "berichtswaehrung": "CHF",
@@ -10047,8 +9740,8 @@
     "kurszielMittel": 736.78,
     "kurszielHoch": 900.0,
     "kurszielTief": 550.0,
-    "potenzial": 6.4,
-    "potenzialBasisKurs": 692.2,
+    "potenzial": 4.1,
+    "potenzialBasisKurs": 708.0,
     "potenzialExtrem": false,
     "potenzialHinweis": null,
     "waehrung": "CHF",
@@ -10058,14 +9751,14 @@
    },
    "scores": {
     "teil": {
-     "bewertung": 15.0,
+     "bewertung": 14.0,
      "qualitaet": 54.0,
      "wachstum": 52.0,
      "bilanz": 40.0,
-     "momentum": 76.0,
-     "analysten": 34.0
+     "momentum": 79.0,
+     "analysten": 29.0
     },
-    "total": 41,
+    "total": 40,
     "src": "CALC",
     "basis": "Perzentil (0–100) im Gesamtuniversum aller 696 Pool-Titel aller Themen – derselbe Score in jedem Thema; Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"
    },
@@ -10074,8 +9767,8 @@
    "reinheit": "rein",
    "fazit": {
     "signal": "Neutral",
-    "score": 41,
-    "text": "Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +6.4 % zum Kurs vom 07.12.2026).",
+    "score": 40,
+    "text": "Schwächen: Bewertung über dem Themenschnitt (Forward-KGV 31.1 vs. Median 23.5). Analysten-Konsens laut Yahoo: «Kaufen» (23 Meinungen, Kursziel-Mittel +4.1 % zum Kurs vom 07.12.2026).",
     "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf",
     "datum": "2026-12-07"
    },
@@ -10083,10 +9776,10 @@
     "medien": [
      {
       "typ": "medien",
-      "titel": "Lonza-Aktie im Fokus: Hunderte Milliarden schweres Rückkaufprogramm in den Startlöchern",
+      "titel": "Lonza Aktie News: Lonza schiebt sich am Vormittag vor",
       "quelle": "Finanzen.ch",
       "datum": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQVzIzQWdHQ3lXaVMtSXlCRlFzMjJEZXVJbzlLS2FubXhFWk45Y0tkMUFFb3RUeTZEM1NyYTN3VHBOZTBaMjJ4MVVNblptbnhkZW1WeU5LQkpHN3lzWkxQQThZMzlxS1I0OXlWOUNER1AtZ0FldU54VXlMNy1rSXliRWd6QnE5SHFDMWdJb3l5TXprNkNlekRyZWlUdkNrNkZYNUsyZGlaZExqdF9Gb1RGQy1ROFNGbDQ5ZVU1bHUtV3BBVDNDTjFWZGVlTm9NMm1DRkpwaWMtUDBkdw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcWtkSjdiS1RMd0pSOHU2bER4VDFCNG1EelZpOHQ2aG1lRm1BeThRT1FEZVVqeEp0U3huMml5ODh6RWVNd3VxVnFsZGNjQUx4bzYwczg5TmhSdGZFUnRDZWE5Q2RxV3VCR3VrM2Ribnc5NjctZGFOT3NPdF9qckctN0gwZ3pURVllVUFxTE1mZzREd28?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -10113,26 +9806,6 @@
      },
      {
       "typ": "medien",
-      "titel": "Lonza Aktie News: Lonza tendiert am Donnerstagnachmittag auf rotem Terrain",
-      "quelle": "finanzen.ch",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPU25KWFBaYmxyQ3g2eGUzM1hTam5oRjFSbnlBdlJhTEtaZHozS2k5eFA4SFRvalVfR0pkUmppd19ROFNYTzc3a2dtLVJ4Ui1wLW9JeXF3MEx6MnZMMEVuUHRpSXVZYUZsSG5NVVFnMU9WODJNdkZ6bmtpMUlzaEpJV09JYkVYV180RWtNb0lVTTJNbEk?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
-      "titel": "Lonza-Aktie auf höchstem Stand seit 2022 – Rückkauf im Fokus",
-      "quelle": "Cash",
-      "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeGdkMDdRSnVkaFlsS0J4VlpjU0J6RHV6NUZfVTRjbGR1Y0p0cy1IN3pZR0dpWWFYS01fbk1hN0Vycm5vYndObDJ4WlR2X1dxQUtmZnlpU3Y2dzBGZnBhVmQtTnFZLVhJSmxQWjhWSFhFZ3hqbUotNXI5anhRYWFQZ0tHWFE3aHlBcVBHdWZ1NkM3Z01JdzNReE82Rmg5SEo1NEdlYlZRWG8zRHRIVF9oa29SVmo5MzVRY2djR3pEdnYyMUg5dW45LWstdVlPRjFVaUZwTU90NjhHQQ?oc=5",
-      "src": "G_NW",
-      "sprache": "de",
-      "geruecht": false
-     },
-     {
-      "typ": "medien",
       "titel": "Lone Star Funds Completes Acquisition of Capsugel, Lonza Group AG’s Capsules & Health Ingredients Division",
       "quelle": "Business Wire",
       "datum": "2026-12-02",
@@ -10153,10 +9826,30 @@
      },
      {
       "typ": "medien",
+      "titel": "Lonza-Aktie im Plus: Pharmadienstleister startet Aktienrückkauf nach dem Verkauf der CHI-Sparte",
+      "quelle": "Finanzen.ch",
+      "datum": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPRWZrLWFyajd4dWtUOXRseDhwUmZ5Ui16TGYyMEVJb2V6aGg3UUM5Z3YyODRiMnZRYUdZVUVDc01lODRBMlJpVWlUM3BRZzJiU0duS1VaRTZERldyMVdDUW1ac1NDNlVWTTFaUlVPZTNObkpXYWlPNXFmbm5wYlNTV1pzQ2RwWlNKcjk0YkFNdkJFMHo3TmVNZF9nWFBDdVZHRGVpZ2N4VTZxN1FMWWdMQ2hWSlphWnMteU1HdjJ1U3JNN2ZYblo3ZnR5QnI4MzBXckpscmRjTnRwWWppNEpGX1o5aw?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
       "titel": "Lonza-Aktie im Plus: Technologie zur Überwindung der Blut-Hirn-Schranke an CMS lizensiert",
       "quelle": "finanzen.ch",
       "datum": "2026-11-16",
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOal95VWRnN3N6SWhoV2dOU3B3cGxGZU5OUFJ6emFTeDZaZHNmdWNxUkNDZFkyMXR5dDdrbnA4bmJTc1E5UW03Q2phZHBYQXVrQl8yNDUyNC05ZzRmMTNGSERaZHgtdW9hVHk2OTd3dHFEWFFuRDQtWmt3N0lURUlrcXhWcmkyT0FOSjZCejN4TkRaQXVHaloycE1uU0l1aDNxVVRxem45NUJ2bHp3SlA1TXJVYWZkOTlUT3VMNnB5a09kZU5BaklySUhyWGhtT0JqdFVUc1NqYkdNSkE?oc=5",
+      "src": "G_NW",
+      "sprache": "de",
+      "geruecht": false
+     },
+     {
+      "typ": "medien",
+      "titel": "Schweizer Aktien: Givaudan und Lonza mit langfristigem Kurspotenzial",
+      "quelle": "Bilanz",
+      "datum": "2026-11-15",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQU1Z2QUpBWEg3VzdIdTRqcGR4Nk5YQzZUTlBkaXVjX2diN1Y2TDdzQTBlMzFfQVJXYy1kWTRzaGtDQmY1UjVmTl85Z1llbWlKNUhtLWpmNG1UWEhuOGwyTWVROXFLZXd2YmUyR2ZOdHZtV3ZGcmU4Si1rWTVELUktN0xpRlptUFk?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -10430,7 +10123,7 @@
      "qualitaet": 54.0,
      "wachstum": 35.0,
      "bilanz": 89.0,
-     "momentum": 47.0,
+     "momentum": 48.0,
      "analysten": 11.0
     },
     "total": 37,
@@ -10514,7 +10207,7 @@
       "titel": "Schindler Holding: JP Morgan stuft die Aktie von Übergewicht auf neutral zurück.",
       "quelle": "MarketScreener Schweiz",
       "datum": "2026-12-03",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQWWcycnFySWFSeFl2cmxFUDJuakZ2SFYtTmN5Q0tHY1VONWhmMnJRZDNVamZTWGQ4bFNfcldpNUxCSmpxM2xzcFhSSF81d3NPbTZsWW1qWEdMVEw0RGR4MHhLaWh1RUc0MDQ4RWtnNEdYRGNGaGlNSVRQTnhIUGczUlMyT042Qk5lSnBjZzNqbTlhZ1NwaFVyYzFMUTczZHU5X3U5X3lFRWVEcTdWUFNhcmstWEl1OXZvRVNDV25Vazlfa0dwZFNCelp2SElrdVIwVDRsbUZaWTAzRm5fckc0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNTWo4OHFpZHRfaG1samlnaEdTWENYYkl3cHRROHNTaUtsOWFiclpaUWl6LWJteDYySkVVTGhva3VxbGxhbkt1ZHcyeGFVN1FKRHhYb2g5Wjd2ejVMMDFuLThYbWp2VWR1U0Rab1JLVFJCNHREWVV3ajlpazFrejd3bThreDA3M2pfNGRWZWQzc3FXUGIzX0drLUQxOV9TbnVKMy1ET2F2WERHdFQ5S1ZmUllVSlpoVV9zNWJXN1YzVVd5ckRBNUI0NWRXaUhsUmZadWc0S0kxQUpIb0lhU0ow?oc=5",
       "src": "G_NW",
       "sprache": "de",
       "geruecht": false
@@ -10637,7 +10330,7 @@
      "qualitaet": 40.0,
      "wachstum": 41.0,
      "bilanz": 22.0,
-     "momentum": 71.0,
+     "momentum": 73.0,
      "analysten": 28.0
     },
     "total": 37,
@@ -10737,63 +10430,7 @@
       "geruecht": false
      }
     ],
-    "x": [
-     {
-      "id": "2129851991472128402",
-      "datum": "2026-12-07",
-      "autor": "stockkscreener",
-      "verifiziert": false,
-      "follower": 11326,
-      "likes": 6,
-      "text": "🚀 15 AEROSPACE & AVIATION STOCKS TO TRACK IN INDIA!\n\n1. Azad Engineering\n2. Hindustan Aeronautics (HAL)\n3. Unimech Aerospace\n4. Bharat Forge\n5. Aequs\n6. Data Patterns\n7. Dynamatic Technologies\n8. Bharat Electronics (BEL)\n9. MTAR Technologies\n10. Sansera Engineering\n11. Paras Defence\n12. Bharat Dynamics (BDL)\n13. Sika Interplant Systems\n14. Astra Microwave Products\n15. Samvardhana Motherson\n\n📌 A pr…",
-      "url": "https://x.com/stockkscreener/status/2129851991472128402",
-      "src": "X"
-     },
-     {
-      "id": "2129482859132178762",
-      "datum": "2026-12-06",
-      "autor": "11th_April__",
-      "verifiziert": false,
-      "follower": 6605,
-      "likes": 70,
-      "text": "Sika mp3 dede ooo\nYou di3 go and put your 20-30k on same stock next year\nYou go cry pass new born baby 😂😂 https://t.co/IV06z4P7Yj",
-      "url": "https://x.com/11th_April__/status/2129482859132178762",
-      "src": "X"
-     },
-     {
-      "id": "2129565821412467155",
-      "datum": "2026-12-06",
-      "autor": "BREAKOUTSWING",
-      "verifiziert": false,
-      "follower": 502,
-      "likes": 22,
-      "text": "15 AEROSPACE & AVIATION R ELATED STOCKS ✈️\n\n1. HAL\n2. Bharat Forge\n3. MTAR Technologies\n4. Azad Engineering\n5. Data Patterns\n6. Paras Defence\n7. Astra Microwave\n8. Dynamatic Technologies\n9. Unimech Aerospace\n10. Aequs\n11. BEL\n12. BDL\n13. Sika Interplant Systems\n14. Sansera Engineering\n15. Samvardhana Motherson\n\nWhich aerospace stock has the strongest growth potential?\n\n#Aerospace #DefenceStocks #S…",
-      "url": "https://x.com/BREAKOUTSWING/status/2129565821412467155",
-      "src": "X"
-     },
-     {
-      "id": "2129095287197384727",
-      "datum": "2026-12-05",
-      "autor": "utvghana",
-      "verifiziert": false,
-      "follower": 1496337,
-      "likes": 1281,
-      "text": "The moment King Paluta shares the stage with KiDi at the Crazy World Concert for a thrilling performance of their hit song “Sika,” sending fans into excitement.\n\n#UTVGhana https://t.co/2Mh3jIVlnW",
-      "url": "https://x.com/utvghana/status/2129095287197384727",
-      "src": "X"
-     },
-     {
-      "id": "2128695438564061442",
-      "datum": "2026-12-04",
-      "autor": "NiftyBhaskar",
-      "verifiziert": false,
-      "follower": 6174,
-      "likes": 30,
-      "text": "🇮🇳 TOP 15 SMALL & MICRO-CAP DEFENCE STOCKS\n\nIndia's defence manufacturing sector is expanding rapidly. Keep these companies on your radar! 🚀\n\n✅ Paras Defence – ₹11,528 Cr\n✅ Unimech Aerospace – ₹9,722 Cr\n✅ Tonbo Imaging – ₹8,641 Cr\n✅ MIDHANI – ₹7,368 Cr\n✅ Cyient DLM – ₹6,955 Cr\n✅ Centum Electronics – ₹6,333 Cr\n✅ Rossell Techsys – ₹6,295 Cr\n✅ ideaForge – ₹4,399 Cr\n✅ Avantel – ₹4,264 Cr\n✅ Jaykay Ente…",
-      "url": "https://x.com/NiftyBhaskar/status/2128695438564061442",
-      "src": "X"
-     }
-    ],
+    "x": [],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
