@@ -46,7 +46,7 @@ const KAT_RANG = { leader: 0, ch: 1, rising: 2 };
 
 // ctx: { alleTitel, themenEtf: themen-etfs.json -> themen, etfs (Universum), det (etf-details), themenName: (id) => Name }
 // opt: { aktienW (Aktienquote in % des Vermögens), p (Profil), faktoren (Regionen-Faktoren von Markus' Sicht oder null) }
-export function satellitBerechnen(ctx, wahl, { aktienW, p, faktoren = null }) {
+export function satellitBerechnen(ctx, wahl, { aktienW, p, faktoren = null, minPos = MIN_POSITION }) {
   const { alleTitel, themenEtf = {}, etfs, det = {}, themenName = (id) => id } = ctx;
   const ids = Object.keys(wahl.aktiv).filter((id) => wahl.aktiv[id] > 0);
   const S = ids.length ? Math.min(clampAnteil(wahl.anteil), Math.max(0, aktienW)) : 0;
@@ -70,7 +70,7 @@ export function satellitBerechnen(ctx, wahl, { aktienW, p, faktoren = null }) {
       .sort((a, b) => b.fazit.score * f(b) - a.fazit.score * f(a) || (KAT_RANG[a.kategorie] ?? 9) - (KAT_RANG[b.kategorie] ?? 9));
     const pick = [];
     // höchstens 4 Titel, jeder mindestens MIN_POSITION % des Vermögens
-    const n = share < MIN_POSITION ? 0 : Math.max(1, Math.min(4, Math.round(share / 1.5), Math.floor(share / MIN_POSITION + 1e-9)));
+    const n = share < minPos ? 0 : Math.max(1, Math.min(4, Math.round(share / 1.5), Math.floor(share / minPos + 1e-9)));
     for (const t of pool) { if (pick.length >= n) break; if (benutzt.has(t.symbol)) continue; benutzt.add(t.symbol); pick.push(t); }
     return {
       id, name: themenName(id), gewicht: g, share, e, passung: map?.passung || "keiner", hinweis: map?.hinweis || "", kern: !!map?.kern, kandidaten: map?.kandidaten || [],

@@ -55,7 +55,7 @@ with sync_playwright() as p:
             if t not in pg.inner_text("#out-panel"): fehler.append(f"{name}: Grafik «{t}» fehlt")
         pg.screenshot(path=f"{out}/{name}-anlage-out1.png", full_page=True)
         la1 = pg.inner_text(".chart-card:nth-child(3)")
-        pg.click("#markus"); pg.wait_for_timeout(900)
+        pg.click("[data-regpreset=sicht]"); pg.wait_for_timeout(900)
         pg.screenshot(path=f"{out}/{name}-anlage-markus.png", full_page=True)
         box = pg.locator("#sicht-box"); box.wait_for()
         box.screenshot(path=f"{out}/{name}-sicht.png")
@@ -107,7 +107,7 @@ with sync_playwright() as p:
         # Sicht zurücksetzen
         pg.goto(base + "#/anlage"); pg.wait_for_timeout(1200)
         pg.locator("#sicht-name").fill("Testsicht"); pg.locator("#sicht-name").dispatch_event("change"); pg.wait_for_timeout(300)
-        assert "Testsicht" in pg.inner_text("#sicht-switch-name")
+        assert "Testsicht" in pg.inner_text("[data-regpreset=sicht]")
         pg.click("#sicht-reset"); pg.wait_for_timeout(500)
         # Profil neu bestimmen -> Quiz leer, Abbrechen behält Profil
         pg.goto(base + "#/profil"); pg.wait_for_timeout(700)

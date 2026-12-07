@@ -118,9 +118,12 @@ export function etfFuer(etfs, key) {
 export const MIN_POSITION = 1;
 // ausschluss: Symbole, die schon im Themen-Satelliten stehen (kein Titel doppelt)
 // sleeve: Einzeltitel-Anteil in % des Gesamtvermögens (für die Mindestgrösse; ohne Angabe keine Begrenzung)
-export function einzeltitelAuswahl(alleTitel, regW, p, { themaFaktoren = null, ausschluss = null, sleeve = null } = {}) {
+// minPos: Mindestgrösse einer Position in % des Gesamtvermögens (aus der Mindesttranche in CHF; Standard MIN_POSITION)
+export function einzeltitelAuswahl(alleTitel, regW, p, { themaFaktoren = null, ausschluss = null, sleeve = null, minPos = MIN_POSITION } = {}) {
+  const MINP = Math.max(0.01, minPos ?? MIN_POSITION);
   let N = Math.round(8 + (p.risiko / 100) * 12);
-  if (sleeve != null) N = Math.min(N, Math.floor(sleeve / MIN_POSITION + 1e-9));
+  const NSoll = N;
+  if (sleeve != null) N = Math.min(N, Math.floor(sleeve / MINP + 1e-9));
   const okKat = p.risiko >= 55 ? ["leader", "ch", "rising"] : ["leader", "ch"];
   const tf = (t) => {
     const f = themaFaktoren?.[t.themaId];
@@ -139,17 +142,17 @@ export function einzeltitelAuswahl(alleTitel, regW, p, { themaFaktoren = null, a
   // Anzahl je Region proportional zum Regionsgewicht (mindestens 1, wenn Gewicht ≥ 3 % und die Position
   // die Mindestgrösse erreicht)
   const regAnteil = (r) => (sleeve == null ? Infinity : (sleeve * regW[r]) / 100);
-  const regs = N < 1 ? [] : Object.keys(regW).filter((r) => regW[r] >= 3 && proReg[r]?.length && regAnteil(r) >= MIN_POSITION);
+  const regs = N < 1 ? [] : Object.keys(regW).filter((r) => regW[r] >= 3 && proReg[r]?.length && regAnteil(r) >= MINP);
   const tot = regs.reduce((s, r) => s + regW[r], 0);
   const out = []; const ungedeckt = {};
   Object.keys(regW).forEach((r) => { if (!regs.includes(r)) ungedeckt[r] = regW[r]; });
   regs.forEach((r) => {
-    const n = Math.max(1, Math.min(Math.round((N * regW[r]) / tot), Math.floor(regAnteil(r) / MIN_POSITION + 1e-9)));
+    const n = Math.max(1, Math.min(Math.round((N * regW[r]) / tot), Math.floor(regAnteil(r) / MINP + 1e-9)));
     const pick = proReg[r].slice(0, n);
     const sumF = pick.reduce((s, t) => s + tf(t), 0);
     pick.forEach((t) => out.push({ ...t, gewichtImSleeve: regW[r] * (tf(t) / sumF) }));
   });
   out.sort((a, b) => b.gewichtImSleeve - a.gewichtImSleeve || b.fazit.score - a.fazit.score);
   // gewichtImSleeve in % des Einzeltitel-Anteils; nicht gedeckte Regionen bleiben im ETF-Kern
-  return { titel: out, ungedeckt, gedeckt: regs, N, kriterien: okKat, zuKlein: sleeve != null && sleeve > 0 && !regs.length };
+  return { titel: out, ungedeckt, gedeckt: regs, N, NSoll, minPos: MINP, kriterien: okKat, zuKlein: sleeve != null && sleeve > 0 && !regs.length };
 }

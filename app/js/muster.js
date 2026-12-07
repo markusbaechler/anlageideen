@@ -2,7 +2,8 @@
 // Eine einzige Rechenstelle für den Anlagevorschlag (viewAnlage) und den Vergleich in «Mein Portfolio».
 // Reine Funktionen, ohne DOM: in Node testbar.
 import { satellitBerechnen, satellitPositionen, standardWahl } from "./themenmix.js";
-import { anlageklassen, regionsGewichte, etfFuer, einzeltitelAuswahl, REG_NAME, REG_KEYS } from "./genius.js";
+import { anlageklassen, regionsGewichte, etfFuer, einzeltitelAuswahl, REG_NAME, REG_KEYS, MIN_POSITION } from "./genius.js";
+import { mindesttrancheAnwenden, MIN_TRANCHE_STD } from "./tranchen.js";
 
 export const ETF_KLASSE = { gold: "gold", obligationen: "obli", rohstoffe: "andere" };
 export const klasseVonBaustein = (b) => ETF_KLASSE[b] || "aktien";
@@ -10,22 +11,34 @@ export const klasseVonBaustein = (b) => ETF_KLASSE[b] || "aktien";
 // Standard-Einstellungen des Anlagevorschlags (gleiche Schlüssel wie «ergebnisOpt» im localStorage)
 export const musterOptionen = (haus, p, gespeichert = null) => ({ markus: false, betrag: 100000, schweiz: haus.modell.schweizAnteil, out: "1", et: p.etAnteil, ...(gespeichert || {}) });
 
+// «neutral» | «sicht». Ohne neue Einstellung gilt der alte Schalter st.markus.
+export function regionenModus(st) {
+  if (st && (st.regionen === "neutral" || st.regionen === "sicht")) return st.regionen;
+  return st && st.markus ? "sicht" : "neutral";
+}
+
 // ctx: { haus, etfs (uni.etfs), det (etf-details.etfs), alleTitel, themenEtf (themen-etfs.json -> themen), themenName }, p: abgeleitetes Profil,
 // st: Optionen, sicht: persönliche Sicht, wahl: Themen-Auswahl (themenmix.js; ohne Auswahl wie bisher)
 export function musterBerechnen(ctx, p, st, sicht, wahl = standardWahl()) {
   const { haus, etfs, det, alleTitel } = ctx;
   const regs = REG_KEYS;
   const ak = anlageklassen(haus, p);
-  const faktoren = st.markus ? sicht.regionFaktoren : null;
-  const { w, neutral, tilt } = regionsGewichte(haus, { markus: st.markus, schweiz: st.schweiz, faktoren });
+  // Regionengewichtung: eine einzige Steuerung. Die Faktoren der persönlichen Sicht sind immer die Voreinstellung,
+  // ausser die Gewichtung steht auf «neutral» (alle ×1). Früher schaltete «st.markus» die Sicht zu; das entspricht
+  // jetzt regionen = "sicht" (Migration in regionenModus).
+  const modus = regionenModus(st);
+  const faktoren = modus === "neutral" ? null : sicht.regionFaktoren;
+  const { w, neutral, tilt } = regionsGewichte(haus, { markus: modus !== "neutral", schweiz: st.schweiz, faktoren });
   const hausW = regionsGewichte(haus, { markus: false, schweiz: st.schweiz }).w;
   // Themen-Satellit: eigener Block aus dem Aktienteil; der Rest wird wie bisher aufgeteilt (Regionen-Kern plus allgemeine Einzeltitel)
-  const sat = satellitBerechnen(ctx, wahl, { aktienW: ak.aktien, p, faktoren });
-  const et = st.et;
   const B = st.betrag || 0;
+  const minChf = st.minTrancheChf ?? MIN_TRANCHE_STD;
+  const minPos = B > 0 && minChf > 0 ? Math.max(MIN_POSITION, (minChf / B) * 100) : MIN_POSITION;
+  const sat = satellitBerechnen(ctx, wahl, { aktienW: ak.aktien, p, faktoren, minPos });
+  const et = st.et;
   const A1 = ak.aktien - sat.platziert1, A2 = ak.aktien - sat.platziert2; // Aktienteil ohne Satellit (Variante A / Variante B)
   const sleeve = (A1 * et) / 100;
-  const aus = einzeltitelAuswahl(alleTitel, w, p, { ausschluss: sat.symbole, sleeve });
+  const aus = einzeltitelAuswahl(alleTitel, w, p, { ausschluss: sat.symbole, sleeve, minPos });
   const parts = [
     { n: "Aktien", w: ak.aktien, c: "#3554F4" }, { n: "Obligationen CHF", w: ak.obli, c: "#00C2A8" },
     { n: "Gold", w: ak.gold, c: "#FFB020" }, { n: "Liquidität", w: ak.liq, c: "#C5CADB" },
@@ -51,5 +64,8 @@ export function musterBerechnen(ctx, p, st, sicht, wahl = standardWahl()) {
     ...konto,
   ];
   const pos2 = [...etfRows.filter((r) => r.w > 0.05).map((r) => ({ w: r.w, klasse: kl(r.key), typ: "etf", e: r.e, det: dt(r.e) })), ...satellitPositionen(sat, "2"), ...konto];
-  return { ak, w, hausW, neutral, tilt, aus, et, B, parts, etfRows, satRows2, satEtf1, sat, terGes, sleeve, etfKern, sleeveEff, pos1, pos2 };
+  // Mindesttranche auf alle investierten Positionen (Einzeltitel, Regionen-ETFs, Themen-ETFs, Obligationen, Gold)
+  const t1 = mindesttrancheAnwenden(pos1, B, minChf), t2 = mindesttrancheAnwenden(pos2, B, minChf);
+  const tranche = { minChf, minPos, betrag: B, entfernt1: t1.entfernt, entfernt2: t2.entfernt };
+  return { ak, w, hausW, neutral, tilt, aus, et, B, parts, etfRows, satRows2, satEtf1, sat, terGes, sleeve, etfKern, sleeveEff, pos1: t1.pos, pos2: t2.pos, tranche, regionenModus: modus };
 }

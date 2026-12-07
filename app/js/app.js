@@ -4,7 +4,8 @@ import { data, store } from "./data.js";
 import { esc, fmt, fpct, cls, chf, datum, preis, icon, reveal, countUp, lineChart, donut, balken, num, reduced, toast, gauge, ring, konfetti } from "./ui.js";
 import { profilLaden, profilSpeichern, profilLoeschen } from "./profilstore.js";
 import { zusammensetzung, kuerzen, faerben } from "./portfolio.js";
-import { musterBerechnen, musterOptionen } from "./muster.js";
+import { musterBerechnen, musterOptionen, regionenModus } from "./muster.js";
+import { clampTranche, tranchenHinweis, MIN_TRANCHE_STD } from "./tranchen.js";
 import { pfViews } from "./pfviews.js";
 import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_HINT, REG_FARBE, REG_KEYS, MIN_POSITION } from "./genius.js";
 import { wahlLaden, wahlSpeichern, themenVerteilung, clampGewicht, clampAnteil, GEWICHT_MIN, GEWICHT_MAX, GEWICHT_STEP, ANTEIL_MIN, ANTEIL_MAX, ANTEIL_STEP } from "./themenmix.js";
@@ -624,11 +625,21 @@ async function viewAnlage() {
     const zeileTitel = (t, wv, x) => { const live = kurse.werte?.[t.symbol]; return `<div class="st-row reveal"><div><a href="#/anlage/aktie/${t.themaId}/${encodeURIComponent(t.symbol)}" data-detail>${esc(t.anzeigename || t.kurzname)}</a><div style="font-size:12.5px;color:var(--muted)">${esc(REG_NAME[t.reg])} · ${esc(t.themaName)} · ${KAT[t.kategorie]}${x ? ` · Gewicht ×${num(x.gewicht, 1)}` : ""}</div></div><div class="w">${num(wv, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * wv) / 100) : ""}</div></div><div class="meta"><span class="pill ${SIG_CLS[signalText(t.fazit.signal)] || ""}">Signal ${esc(signalText(t.fazit.signal))} · Score ${t.fazit.score}</span><span>${esc(t.symbol)}</span>${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)}</span>` : ""}${(() => { const pk = potenzialKurz(potenzialLive(t.analysten, t.kurs, live), fpct); return `<span title="${esc(pk.title)}">Analysten-Potenzial ${pk.html}</span>`; })()}${t.kurs?.waehrung && t.kurs.waehrung !== "CHF" ? `<span title="Handel in Fremdwährung: Wechselkosten beim Kauf und Verkauf, Währungsrisiko">Handel in ${esc(t.kurs.waehrung === "GBp" ? "GBP" : t.kurs.waehrung)}</span>` : ""}<span class="go-d">Kurs und Details ${icon("pfeil")}</span></div></div>`; };
     const satOut1 = !sat.aktiv ? "" : `
       <h3 style="margin-top:18px">Megathemen-Satellit (${sat.themen.length} ${sat.themen.length === 1 ? "Thema" : "Themen"}, ${num(sat.platziert1, 1)} % des Vermögens)</h3>
-      <p class="src" style="margin:0 0 8px">Titel aus deinen gewählten Megathemen: nur reine Themenwerte (fehlen solche, Titel mit starkem Themenbezug), ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} (je nach Risikoprofil ${p.risiko >= 55 ? "mit" : "ohne"} Rising Stars) mit Signal «Positiv» oder «Neutral», je Thema die höchsten Scores, jede Position mindestens ${MIN_POSITION} % des Vermögens${st.markus ? "; Regionen mit Faktor 0 in «" + esc(sicht.name) + "» sind ausgeschlossen" : ""}. Anteil je Thema nach deinem Gewicht, gleichmässig auf die Titel verteilt.</p>
+      <p class="src" style="margin:0 0 8px">Titel aus deinen gewählten Megathemen: nur reine Themenwerte (fehlen solche, Titel mit starkem Themenbezug), ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} (je nach Risikoprofil ${p.risiko >= 55 ? "mit" : "ohne"} Rising Stars) mit Signal «Positiv» oder «Neutral», je Thema die höchsten Scores, jede Position mindestens ${MIN_POSITION} % des Vermögens${c.regionenModus === "sicht" ? "; Regionen mit Faktor 0 in «" + esc(sicht.name) + "» sind ausgeschlossen" : ""}. Anteil je Thema nach deinem Gewicht, gleichmässig auf die Titel verteilt.</p>
       <div class="tlist">${sat.themen.map((x) => x.out1 === "titel" ? x.titel.map(({ t, w: wv }) => zeileTitel(t, wv, x)).join("") : x.out1 === "etf" ? etfRow({ name: x.name + " · Megathema (kein passender Einzeltitel, ersatzweise ETF)", w: x.share, e: x.e, thema: x }, c.B) : `<div class="etf-row"><div><b style="color:var(--ink)">${esc(x.name)} · Megathema</b><div style="font-size:13px"><span class="nodata">${x.share < MIN_POSITION ? `Anteil ${num(x.share, 1)} % unter der Mindestgrösse von ${MIN_POSITION} %` : "weder passende reine Themenwerte noch Themen-ETF"}: ${num(x.share, 1)} % bleiben im Regionen-Kern</span></div></div></div>`).join("")}</div>`;
+    const trancheHtml = (c, out) => {
+      const tr = c.tranche; if (!tr) return "";
+      if (!(tr.betrag > 0)) return tr.minChf > 0 ? `<p class="src">Mindesttranche ${chf(tr.minChf)}: Anlagebetrag eintragen, damit sie wirkt.</p>` : "";
+      const weg = out === "2" ? tr.entfernt2 : tr.entfernt1;
+      const name = (x) => x.t?.anzeigename || x.t?.name || x.e?.name || x.name || "Position";
+      const nIst = (out === "2" ? c.pos2 : c.pos1).filter((x) => x.typ === "aktie").length;
+      const h = tranchenHinweis({ betrag: tr.betrag, minChf: tr.minChf, sollTitel: c.aus.NSoll || 8, istTitel: nIst, sleevePct: c.sleeve });
+      return `<p class="src" id="tranche-info">Mindesttranche ${chf(tr.minChf)} (= ${num(tr.minPos, 1)} % von ${chf(tr.betrag)}).${weg.length ? ` Entfallen, weil kleiner: ${weg.map((x) => `${esc(name(x))} (${num(x.w, 1)} %)`).join(", ")} – Gewicht proportional auf die übrigen Positionen derselben Anlageklasse verteilt.` : " Keine Position liegt darunter."}</p>
+        ${h && out !== "2" ? `<p class="notice warn">Der Betrag ist für die gewünschte Streuung mit Einzeltiteln klein: Mit einer Mindesttranche von ${chf(tr.minChf)} sind im Einzeltitel-Anteil höchstens ${h.maxTitel} ${h.maxTitel === 1 ? "Position" : "Positionen"} möglich. Für eine breite Streuung eignen sich ETFs (Variante B); alternativ eine kleinere Mindesttranche wählen.</p>` : ""}`;
+    };
     const out1 = `
-      <div class="card white"><h3>Variante A · mit Einzeltiteln</h3>
-      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "neutralem Modell"}), <b>${num(c.et, 0)} % der Aktien</b> sind im Modell für Einzeltitel vorgesehen; davon entfallen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> auf ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.${c.aus.zuKlein ? ` <b>Der Einzeltitel-Anteil (${num(c.sleeve, 1)} % des Vermögens) reicht nicht für Positionen von mindestens ${MIN_POSITION} % – er bleibt im ETF-Kern.</b>` : ""}${sat.aktiv ? ` Zusätzlich bildet der Megathemen-Satellit einen eigenen Block mit <b>${num(sat.platziert1, 1)} % des Vermögens</b> (${nSat} Titel aus deinen gewählten Themen), der vor der Aufteilung aus dem Aktienteil herausgenommen wird.` : ""}</p>
+      <div class="card white"><h3>Variante A · mit Einzeltiteln</h3>${trancheHtml(c, "1")}
+      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${c.regionenModus === "sicht" ? "Regionengewichtung «" + esc(sicht.name) + "»" : "neutralem Modell"}), <b>${num(c.et, 0)} % der Aktien</b> sind im Modell für Einzeltitel vorgesehen; davon entfallen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> auf ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.${c.aus.zuKlein ? ` <b>Der Einzeltitel-Anteil (${num(c.sleeve, 1)} % des Vermögens) reicht nicht für Positionen von mindestens ${MIN_POSITION} % – er bleibt im ETF-Kern.</b>` : ""}${sat.aktiv ? ` Zusätzlich bildet der Megathemen-Satellit einen eigenen Block mit <b>${num(sat.platziert1, 1)} % des Vermögens</b> (${nSat} Titel aus deinen gewählten Themen), der vor der Aufteilung aus dem Aktienteil herausgenommen wird.` : ""}</p>
       <label class="field" style="margin:10px 0 4px"><span class="row"><span>Anteil Einzeltitel an den Aktien</span><b id="etv">${num(c.et, 0)} %</b></span><input type="range" min="0" max="80" step="5" value="${c.et}" id="etr" aria-describedby="etv"></label>
       <p class="src">Auswahl: Kategorien ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} mit Signal «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht, gleichgewichtet innerhalb der Region, jede Position mindestens ${MIN_POSITION} % des Vermögens (sonst bleibt der Anteil im ETF-Kern)${sat.aktiv ? "; Titel des Satelliten sind hier nicht doppelt enthalten" : ""}. Regionen ohne passende Titel (${Object.keys(c.aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
       ${satOut1}
@@ -643,7 +654,7 @@ async function viewAnlage() {
       <div class="tlist">${c.satRows2.map((r) => etfRow(r, c.B)).join("") || `<p class="nodata">Für die gewählten Themen gibt es keinen geeigneten Themen-ETF.</p>`}</div>
       ${sat.ohneEtf.map((x) => `<div class="tx-none"><b>${esc(x.name)}: kein geeigneter Themen-ETF</b><p>${esc(x.hinweis)} Der Anteil von ${num(x.share, 1)} % bleibt im Regionen-Kern (Variante A enthält dafür passende Einzeltitel).</p>${x.kandidaten.length ? `<p class="src">Geprüft, aber nicht verwendet: ${x.kandidaten.map((k) => `${esc(k.ticker || k.name)} (${esc(k.isin)}, ${k.groesseChfMio != null ? "ca. " + num(k.groesseChfMio, 0) + " Mio. CHF" : "keine Grösse"}, TER ${k.ter != null ? num(k.ter, 2) + " %" : "keine Daten"}: ${esc(k.grund)})`).join("; ")}.</p>` : ""}</div>`).join("")}`;
     const out2 = `
-      <div class="card white"><h3>Variante B · nur ETFs</h3>
+      <div class="card white"><h3>Variante B · nur ETFs</h3>${trancheHtml(c, "2")}
       <p style="font-size:14px">Das ganze Vermögen im Modell über ${c.etfRows.filter((r) => r.w > 0.05).length + c.satRows2.length} liquide, günstige ETFs an der SIX. Gewichtete TER: <b>${num(c.terGes, 2)} %</b> pro Jahr.</p>
       <p class="src">Auswahl je Baustein: aktive Linie aus dem ETF-Universum (justETF, abgerufen 06.12.2026, übernommen aus Advisor Bae), Fondsgrösse ≥ 300 Mio. CHF, dann tiefste TER, bei Gleichstand CHF-Handelslinie und grösserer Fonds. Themen-ETFs: SIX-kotiert, Fondsgrösse ≥ 200 Mio. CHF, ISIN, TER und Grösse laut justETF (${esc(thE.stand ? thE.stand.split("-").reverse().join(".") : "")}). Handelbarkeit: ${hb.stand ? `Swissquote laut öffentlicher ETF-Liste vom ${datum(hb.stand)} geprüft; Saxo ist ohne Login nicht prüfbar (SIX-kotierte ETFs sind dort üblich, aber nicht bestätigt)` : "nicht geprüft"}. ETFs ohne CHF-Linie werden in Fremdwährung gekauft: Wechselkosten der Bank beachten.</p></div>
       <div class="tlist" style="margin-top:12px">${c.etfRows.filter((r) => r.w > 0.05).map((r) => etfRow(r, c.B)).join("")}
@@ -657,7 +668,7 @@ async function viewAnlage() {
           <p><b>2. Konsens-Tilt:</b> Mittel der 10-Jahres-Renditeerwartungen von ${[...new Set(Object.values(er).flatMap((x) => x.werte.map((v) => v.haus)))].map(esc).join(", ")}. ${esc(haus.modell.tiltHinweis)} Ergebnis: ${["usa", "europa", "japan", "em"].map((r) => `${REG_NAME[r]} ×${num(c.tilt[r], 2)}`).join(", ")}.</p>
           <p><b>3. Heimmarkt:</b> ${esc(haus.modell.schweizHinweis)}</p>
           <p><b>4. Profil:</b> Risikoprofil aus Ziel (35 %), Reaktion auf Verluste (40 %) und Horizont (25 %); die Erfahrung zählt nicht. ${esc(haus.modell.aktienquote.hinweis)} Horizont-Obergrenze für «${esc(p.hKey)}»: ${haus.modell.horizontKappe[p.hKey]} %. ${esc(haus.modell.gold.hinweis)}</p>
-          ${st.markus ? `<p><b>${esc(sicht.name)}:</b> ${esc(haus.markusSicht.hinweis)} Aktuelle Regionen-Faktoren: ${regs.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r], 1)}`).join(", ")}.</p>` : ""}
+          ${c.regionenModus === "sicht" ? `<p><b>${esc(sicht.name)}:</b> ${esc(haus.markusSicht.hinweis)} Aktuelle Regionen-Faktoren: ${regs.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r], 1)}`).join(", ")}.</p>` : ""}
           ${c.sat.aktiv ? `<p><b>5. Megathemen-Satellit:</b> ${num(c.sat.anteil, 0)} % des Vermögens (höchstens die Aktienquote), verteilt nach deinen Gewichten auf ${c.sat.themen.map((x) => `${esc(x.name)} ×${num(x.gewicht, 1)}`).join(", ")}. Der Rest der Aktien wird wie oben auf Regionen verteilt.</p>` : ""}
           <p class="src">${esc(haus.herkunft)} ${esc(haus.erwarteteRenditen.hinweis)}</p>`;
   };
@@ -688,21 +699,27 @@ async function viewAnlage() {
   };
 
   const htmlSicht = (c) => {
-    if (!st.markus) return "";
     const std = istStandard(sicht, haus, []);
+    const modus = regionenModus(st);
+    const neutralF = regs.every((r) => Math.abs((sicht.regionFaktoren[r] ?? 1) - 1) < 1e-6);
     const slidersReg = regs.map((r) => `<div class="fsrow"><div class="fs-top"><span>${esc(REG_NAME[r])}</span><b id="lab-reg-${r}">${esc(faktorText(sicht.regionFaktoren[r], num))}</b></div>
       ${REG_HINT[r] ? `<div class="fs-sub">${esc(REG_HINT[r])}</div>` : ""}
       <input type="range" min="${FAKTOR_MIN}" max="${FAKTOR_MAX}" step="${FAKTOR_STEP}" value="${sicht.regionFaktoren[r]}" id="fak-reg-${r}" data-reg="${r}" aria-valuetext="${esc(faktorText(sicht.regionFaktoren[r], num))}"></div>`).join("");
     return `<div class="sicht-box" id="sicht-box">
-      <h3 id="sicht-h">${esc(sicht.name)} einstellen</h3>
-      <p class="lead">Faktoren relativ zum neutralen Modell: 0 = ganz raus, 1 = unverändert, bis 3 = dreifach. Die Vorschau und die Varianten darunter aktualisieren sich sofort. Gespeichert auf diesem Gerät.</p>
+      <h3 id="sicht-h">Regionengewichtung des Aktienteils</h3>
+      <p class="lead">Eine Steuerung für die Regionen – für Einzeltitel und Regionen-ETFs, in beiden Varianten. Faktoren relativ zum neutralen Modell: 0 = ganz raus, 1 = unverändert, bis 3 = dreifach. «${esc(sicht.name)}» ist eine Voreinstellung dieser Gewichtung (Standard: Europa stark unter-, Japan übergewichtet). Gespeichert auf diesem Gerät; Grafiken und der Vergleich in «Mein Portfolio» übernehmen sie.</p>
+      <div class="chips" role="group" aria-label="Voreinstellung der Regionengewichtung" style="margin-bottom:12px">
+        <button type="button" class="chip" data-regpreset="neutral" aria-pressed="${modus === "neutral"}">Neutral (Indexgewichte)</button>
+        <button type="button" class="chip" data-regpreset="sicht" aria-pressed="${modus === "sicht"}">${esc(sicht.name)}</button>
+      </div>
+      ${modus === "neutral" && !neutralF ? `<p class="src" id="reg-neutral-hinweis">Die Regler unten zeigen die gespeicherte persönliche Sicht; solange «Neutral» gewählt ist, wirken alle Faktoren ×1.</p>` : ""}
       <label class="field" style="margin-bottom:14px">Name der Sicht (optional)<input type="text" id="sicht-name" maxlength="60" value="${esc(sicht.name)}" placeholder="z. B. Markus' Sicht"></label>
       <div class="sicht-v" id="sicht-vorschau">${htmlVorschau(c)}</div>
       <h3 style="font-size:16px;margin:0 0 8px">Regionen</h3>
       <div class="fsgrid" id="sicht-regionen">${slidersReg}</div>
       <p class="lead" style="margin:6px 0 0">Megathemen wählst und gewichtest du weiter unten im Block «Megathemen im Modellportfolio». Ein Regionen-Faktor von 0 schliesst Titel dieser Region auch dort aus.
         <button type="button" class="btn ghost small" id="to-themen" style="margin-left:6px">Zu den Megathemen</button></p>
-      <div class="sicht-actions"><button type="button" class="btn ghost small" id="sicht-reset" ${std ? "disabled" : ""}>Zurücksetzen auf Standard</button></div>
+      <div class="sicht-actions"><button type="button" class="btn ghost small" id="sicht-reset" ${std ? "disabled" : ""}>Voreinstellung «${esc(standardSicht(haus, []).name)}» wiederherstellen</button></div>
     </div>`;
   };
 
@@ -743,12 +760,13 @@ async function viewAnlage() {
         <h2 id="h-mix" style="font-size:20px">Modell-Allokation für dein Profil</h2>
         <div class="donut-wrap">${donut(c.parts, "Aktien:" + num(c.ak.aktien, 0) + " %")}
           <div class="alloc">${c.parts.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${x.n}</span><b>${num(x.w, 0)} %</b></div>`).join("")}
-          <label class="field" style="margin-top:8px">Anlagebetrag in CHF (optional)<input type="text" inputmode="numeric" id="betrag" value="${st.betrag ? num(st.betrag, 0) : ""}" placeholder="z. B. 100’000"></label></div>
+          <label class="field" style="margin-top:8px">Anlagebetrag in CHF (optional)<input type="text" inputmode="numeric" id="betrag" value="${st.betrag ? num(st.betrag, 0) : ""}" placeholder="z. B. 100’000"></label>
+          <label class="field" style="margin-top:8px">Mindesttranche je Position in CHF<input type="text" inputmode="numeric" id="tranche" value="${num(st.minTrancheChf ?? MIN_TRANCHE_STD, 0)}" placeholder="z. B. 5’000"></label>
+          <p class="src" style="margin:4px 0 0">Positionen unter diesem Betrag entfallen; ihr Gewicht geht proportional an die übrigen Positionen derselben Anlageklasse (Regionen-Kern und Megathemen getrennt). Liquidität zählt nicht als Tranche. Wirkt, sobald ein Anlagebetrag eingetragen ist.</p></div>
         </div>
-        <label class="switch" style="margin-top:14px"><input type="checkbox" id="markus" ${st.markus ? "checked" : ""}><span><b style="color:var(--ink)" id="sicht-switch-name">${esc(sichtName)} zuschalten</b><br><small style="color:var(--muted)">${esc(haus.markusSicht.beschreibung)}</small></span></label>
-        ${htmlSicht(c)}
         <h3 style="font-size:16px;margin-top:18px">Aktien nach Regionen</h3>
         <div class="regbars" id="regbars">${htmlRegbars(c)}</div>
+        ${htmlSicht(c)}
         <label class="field" style="margin-top:12px"><span class="row"><span>Heimmarkt Schweiz (Anteil an den Aktien, vor persönlichem Faktor)</span><b id="chv">${num(st.schweiz, 0)} %</b></span><input type="range" min="0" max="60" step="5" value="${st.schweiz}" id="chr"></label>
         <details class="more"><summary>Wie das neutrale Modell entsteht</summary><div id="sicht-methode" style="font-size:13.5px;margin-top:8px">${htmlMethode(c)}</div></details>
       </section>
@@ -767,10 +785,17 @@ async function viewAnlage() {
     </div>${DISCLAIMER}`, "Modellportfolio");
     const save = () => store.set("ergebnisOpt", st);
     const yKeep = () => window.scrollY;
-    main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; save(); if (st.markus) toastBadges(sichtBuchen(fertig.map((x) => x.id))); const y = yKeep(); render(); window.scrollTo(0, y); toast(st.markus ? `${sicht.name} ist eingeschaltet` : "Neutrales Modell"); const n = main.querySelector("#markus"); if (n) n.focus(); });
+    main.querySelectorAll("[data-regpreset]").forEach((b) => b.addEventListener("click", () => {
+      st.regionen = b.dataset.regpreset; st.markus = st.regionen === "sicht"; save();
+      if (st.regionen === "sicht") toastBadges(sichtBuchen(fertig.map((x) => x.id)));
+      const y = yKeep(); render(); window.scrollTo(0, y);
+      toast(st.regionen === "sicht" ? `Regionengewichtung: ${sicht.name}` : "Regionengewichtung: neutral (Indexgewichte)");
+      const n = main.querySelector(`[data-regpreset="${st.regionen}"]`); if (n) n.focus();
+    }));
     main.querySelector("#chr").addEventListener("input", (e) => { main.querySelector("#chv").textContent = e.target.value + " %"; });
     main.querySelector("#chr").addEventListener("change", (e) => { st.schweiz = +e.target.value; save(); const y = yKeep(); render(); window.scrollTo(0, y); main.querySelector("#chr").focus(); });
     main.querySelector("#betrag").addEventListener("change", (e) => { st.betrag = parseInt(e.target.value.replace(/\D/g, "")) || 0; save(); const y = yKeep(); render(); window.scrollTo(0, y); });
+    main.querySelector("#tranche").addEventListener("change", (e) => { st.minTrancheChf = clampTranche(e.target.value === "" ? MIN_TRANCHE_STD : e.target.value); save(); const y = yKeep(); render(); window.scrollTo(0, y); const n = main.querySelector("#tranche"); if (n) n.focus(); });
     main.querySelectorAll("[data-out]").forEach((b) => b.addEventListener("click", () => { st.out = b.dataset.out; save(); const y = yKeep(); render(); window.scrollTo(0, y); const n = main.querySelector(`[data-out="${st.out}"]`); if (n) n.focus(); }));
     bindOut();
     const nameEl = main.querySelector("#sicht-name");
@@ -780,13 +805,14 @@ async function viewAnlage() {
         e.target.value = sicht.name;
         sichtSpeichern(sicht);
         const sw = main.querySelector("#sicht-switch-name"); if (sw) sw.textContent = sicht.name + " zuschalten";
-        const h = main.querySelector("#sicht-h"); if (h) h.textContent = sicht.name + " einstellen";
+        const pb = main.querySelector("[data-regpreset=sicht]"); if (pb) pb.textContent = sicht.name;
       });
     }
     main.querySelectorAll("[data-reg]").forEach((el) => {
       el.addEventListener("input", (e) => {
         const r = e.target.dataset.reg;
         sicht.regionFaktoren[r] = clampFaktor(e.target.value);
+        if (regionenModus(st) === "neutral") { st.regionen = "sicht"; st.markus = true; store.set("ergebnisOpt", st); main.querySelectorAll("[data-regpreset]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.regpreset === "sicht"))); main.querySelector("#reg-neutral-hinweis")?.remove(); }
         const lab = main.querySelector("#lab-reg-" + r);
         const txt = faktorText(sicht.regionFaktoren[r], num);
         if (lab) lab.textContent = txt;
@@ -795,7 +821,7 @@ async function viewAnlage() {
       });
     });
     const rst = main.querySelector("#sicht-reset");
-    if (rst) rst.addEventListener("click", () => { sicht = sichtZuruecksetzen(haus, []); save(); const y = yKeep(); render(); window.scrollTo(0, y); toast("Standard wiederhergestellt (Europa stark unter, Japan über)"); });
+    if (rst) rst.addEventListener("click", () => { sicht = sichtZuruecksetzen(haus, []); st.regionen = "sicht"; st.markus = true; save(); const y = yKeep(); render(); window.scrollTo(0, y); toast("Standard wiederhergestellt (Europa stark unter, Japan über)"); });
     const toT = main.querySelector("#to-themen"); if (toT) toT.addEventListener("click", () => { const t = main.querySelector("#themen-sec"); if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); });
     bindThemen();
     countUp(main);
@@ -933,7 +959,7 @@ async function viewInfo() {
     <h2 style="font-size:20px;margin-top:24px">Aktualität</h2>
     <p>Kurse: an Börsentagen täglich (letzter Lauf ${datum(kurse.stand)}). Analysen, Kategorien, Kursziele, Medienberichte und X-Posts: wöchentlich am Montag (letzter Lauf ${datum(idx.stand)}${veraltetTage(idx.stand) > 9 ? ", <b>älter als eine Woche</b>" : ""}). Das Analysten-Potenzial rechnet die App bei jeder Anzeige mit dem Tageskurs neu.</p>
     <h2 style="font-size:20px;margin-top:24px">Ebene 1 · Modellportfolio</h2>
-    <p>Neutral hergeleitet: Indexgewichte des MSCI ACWI als Anker, leicht geneigt nach den Langfrist-Renditeerwartungen grosser Häuser (Research Affiliates, Vanguard, J.P. Morgan, BlackRock), plus Heimmarkt Schweiz. Das Risikoprofil (Ziel, Verlust-Reaktion, Horizont – nicht die Erfahrung) bestimmt Aktienquote, Obligationen, Gold und Liquidität. Einzeltitel-Positionen sind mindestens ${MIN_POSITION} % des Vermögens gross. «Markus' Sicht» ist eine zuschaltbare, persönliche Variante (Standard: Europa stark unter-, Japan übergewichtet) und lässt sich pro Region anpassen. Referenzwährung CHF. Das Modellportfolio ist eine schematische Information, keine persönliche Empfehlung.</p>
+    <p>Neutral hergeleitet: Indexgewichte des MSCI ACWI als Anker, leicht geneigt nach den Langfrist-Renditeerwartungen grosser Häuser (Research Affiliates, Vanguard, J.P. Morgan, BlackRock), plus Heimmarkt Schweiz. Das Risikoprofil (Ziel, Verlust-Reaktion, Horizont – nicht die Erfahrung) bestimmt Aktienquote, Obligationen, Gold und Liquidität. Einzeltitel-Positionen sind mindestens ${MIN_POSITION} % des Vermögens gross. Zusätzlich gilt eine einstellbare Mindesttranche in CHF (Standard ${MIN_TRANCHE_STD}): Positionen darunter entfallen, ihr Gewicht geht proportional an die übrigen Positionen derselben Anlageklasse. Die Regionengewichtung des Aktienteils (neutral oder «Markus' Sicht» als Voreinstellung, pro Region anpassbar) gilt für Einzeltitel und ETFs gleichermassen. «Markus' Sicht» ist eine zuschaltbare, persönliche Variante (Standard: Europa stark unter-, Japan übergewichtet) und lässt sich pro Region anpassen. Referenzwährung CHF. Das Modellportfolio ist eine schematische Information, keine persönliche Empfehlung.</p>
     <h2 style="font-size:20px;margin-top:24px">Ebene 2 · Megathemen</h2>
     <p>${idx.themen.length} Megathemen in einer gemeinsamen Liste, pro Thema ein Kandidaten-Pool mit redaktioneller Einordnung der thematischen Reinheit (rein / starker Bezug / breiter Profiteur). Rollen im Thema, wöchentlich nach festen Regeln: <b>Leader</b> = grösster Börsenwert, zuerst reine Themenwerte; <b>Rising Stars</b> = kleinere Titel mit stärkstem Wachstum und Momentum; <b>Kursverlierer</b> = schwächste 1-Jahres-Kursentwicklung, getrennt in «Schwaches Profil» und «Erholungskriterien erfüllt»; <b>Schweizer Titel</b> = SIX-kotiert, nach Reinheit und Börsenwert. Titel, die nur breit passen, erscheinen in höchstens zwei Themen.</p>
     <p><b>Score und Gesamtsignal</b> sind themenübergreifend: Perzentile im Gesamtuniversum aller Pool-Titel (Bewertung, Qualität, Wachstum, Bilanz, Momentum, Analysten). Ein Titel hat deshalb in jedem Thema dasselbe Signal (Positiv ≥ 60, Neutral 40–59, Vorsicht < 40); nur seine Rolle im Thema kann sich unterscheiden. Ausreisser (z. B. Margen über ±100 %) und fehlende Werte stehen als «nicht aussagekräftig» bzw. «keine Daten» und zählen nicht. Analysten-Potenzial erst ab ${MIN_ANALYSTEN} Analysten, Extremwerte sind markiert.</p>

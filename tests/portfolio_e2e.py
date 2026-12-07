@@ -95,7 +95,7 @@ with sync_playwright() as p:
         pg.click("[data-muster='2']"); pg.wait_for_timeout(900)
         s2 = pg.inner_text(".score-hero h2")
         check(pg.locator("#dim-themen.nb").count() == 1, f"{name}: Megathemen bei Output 2 sollte nicht bewertet sein")
-        pg.click("#v-markus", force=True); pg.wait_for_timeout(900)
+        pg.evaluate("(()=>{const o=JSON.parse(localStorage.getItem('anlageideen:ergebnisOpt')||'{}');o.regionen='sicht';localStorage.setItem('anlageideen:ergebnisOpt',JSON.stringify(o))})()"); pg.reload(); pg.wait_for_timeout(1200)
         scrolle(pg); pg.screenshot(path=f"{out}/{name}-pf-vergleich-o2-markus.png", full_page=True)
         # Reload auf der Vergleichsseite
         pg.reload(); pg.wait_for_timeout(1500)

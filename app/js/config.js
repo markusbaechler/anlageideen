@@ -2,7 +2,7 @@
 // und in auth.js einen Anbieter ergänzen (siehe README, Abschnitt «Logins nachrüsten»).
 export const CONFIG = {
   appName: "Anlageideen",
-  version: "1.9.0",
+  version: "1.10.0",
   datenBasis: "data/",
   auth: { modus: "offen" }, // "offen" = wer den Link kennt; später z. B. "token" oder "oidc"
   speicherPrefix: "anlageideen:",

@@ -49,10 +49,10 @@ with sync_playwright() as p:
         check("Megathemen-Satellit" not in pg.inner_text("#ch-ak"), f"{name}: Asset Allocation ohne Auswahl zeigt Satellit")
         # Ohne Satellit: Output 1 hat keinen Satelliten-Abschnitt
         check("Megathemen-Satellit (" not in pg.inner_text("#out-panel"), f"{name}: Satellit ohne Auswahl sichtbar")
-        pg.check("#markus"); pg.wait_for_timeout(500)
+        pg.click("[data-regpreset=sicht]"); pg.wait_for_timeout(500)
         check(pg.locator("[data-th]").count() == 0 and pg.locator("#sicht-themen").count() == 0, f"{name}: alte Themen-Regler in Markus' Sicht sind noch da")
         check(pg.locator("#to-themen").count() == 1, f"{name}: Verweis zu den Megathemen fehlt")
-        pg.uncheck("#markus"); pg.wait_for_timeout(400)
+        pg.click("[data-regpreset=neutral]"); pg.wait_for_timeout(400)
         # --- Themen wählen: Raumfahrt (ETF + Titel), Robotik, Fintech (kein ETF), Schwellenländer (teilweise)
         for t in ["raumfahrt", "robotik", "fintech", "cybersecurity"]:
             pg.click(f"[data-tx='{t}']"); pg.wait_for_timeout(250)

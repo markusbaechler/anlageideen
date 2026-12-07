@@ -7,7 +7,7 @@ import { profilLaden } from "./profilstore.js";
 import { sichtLaden } from "./sicht.js";
 import { wahlLaden } from "./themenmix.js";
 import { musterBerechnen, musterOptionen } from "./muster.js";
-import { REG_NAME } from "./genius.js";
+import { REG_NAME, REG_KEYS as regsV } from "./genius.js";
 import { vergleichen, DIMENSIONEN, SCHWELLEN, stufe } from "./vergleich.js";
 import { kontextBauen, aufloesen, suchEintraege, suchen, eingabeFinden, liveVon } from "./pfmodell.js";
 import { pfLaden, pfSpeichern, pfLoeschen, pfSumme, pfGewichtPct, pfBetragChf, pfModusWechseln, neueId, FREI_ARTEN, normEingabe, istIsin, istTicker, parseZahl } from "./pfstore.js";
@@ -340,7 +340,7 @@ export function pfViews(h) {
             <button class="chip" type="button" data-muster="1" aria-pressed="${muster === "1"}">Variante A · mit Einzeltiteln</button>
             <button class="chip" type="button" data-muster="2" aria-pressed="${muster === "2"}">Variante B · nur ETFs</button></div>
           <p style="font-size:13.5px;margin:2px 0 10px">${o.muster ? "Von dir gewählt." : `Automatisch gewählt: dein Portfolio besteht zu ${num(einzelAnteil, 0)} % aus Einzeltiteln.`} Muster für Typ «${esc(p.persona.name)}»: Aktien ${num(ak.aktien, 0)} %, Obligationen ${num(ak.obli, 0)} %, Gold ${num(ak.gold, 0)} %, Liquidität ${num(ak.liq, 0)} %.</p>
-          <label class="switch"><input type="checkbox" id="v-markus" ${st.markus ? "checked" : ""}><span><b style="color:var(--ink)">${esc(sicht.name || "Markus' Sicht")} im Muster</b><br><small style="color:var(--muted)">${st.markus ? "Das Muster enthält die persönliche Sicht (Regionen), eingestellt im Anlagevorschlag." : "Neutrales Muster ohne persönliche Sicht. Zuschalten verschiebt die Regionen und Megathemen im Muster."}</small></span></label>
+          <p class="src" id="v-regionen">Regionengewichtung wie im <a href="#/anlage">Modellportfolio</a>: ${M.regionenModus === "sicht" ? `«${esc(sicht.name || "Markus' Sicht")}» (${regsV.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r] ?? 1, 1)}`).join(", ")})` : "neutral (Indexgewichte)"}. Ändern im Modellportfolio unter «Aktien nach Regionen».</p>
           <p class="src">Das Muster ist dasselbe wie im <a href="#/anlage">Anlagevorschlag</a> (Schweiz-Anteil ${num(st.schweiz, 0)} %, Einzeltitel-Anteil ${num(st.et, 0)} % der Aktien). ${M.sat.aktiv ? `Es enthält deine Megathemen-Auswahl: ${num(muster === "1" ? M.sat.platziert1 : M.sat.platziert2, 1)} % des Vermögens in ${M.sat.themen.map((x) => esc(x.name)).join(", ")}${muster === "2" && M.sat.ohneEtf.length ? ` (ohne ${M.sat.ohneEtf.map((x) => esc(x.name)).join(", ")}: kein geeigneter ETF)` : ""}.` : `Es enthält keine Megathemen-Auswahl; im Anlagevorschlag lassen sich Megathemen ins Muster aufnehmen.`}</p>
         </section>
         <section class="score-hero reveal" aria-labelledby="h-score">
@@ -363,7 +363,6 @@ export function pfViews(h) {
         <p class="src">Vergleich vom ${datum(new Date().toISOString())}. Datenbasis: Einzeltitel mit Sitzland, Sektor und Handelswährung (Yahoo Finance), ETFs mit Zusammensetzung (justETF) und TER (justETF, ${datum(uni.stand)}). Näherungen sind markiert. Modellrechnung, keine Anlageberatung.</p>
       </div>${DISCLAIMER}`, "Vergleich mit dem Muster");
       main.querySelectorAll("[data-muster]").forEach((b) => b.addEventListener("click", () => { store.set("vergleichOpt", { ...(store.get("vergleichOpt") || {}), muster: b.dataset.muster }); const y = scrollY; render(); window.scrollTo(0, y); }));
-      main.querySelector("#v-markus").addEventListener("change", (e) => { store.set("ergebnisOpt", { ...st, markus: e.target.checked }); const y = scrollY; render(); window.scrollTo(0, y); toast(e.target.checked ? "Muster mit persönlicher Sicht" : "Neutrales Muster"); });
       main.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); const t = main.querySelector("#" + a.dataset.scroll); if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); }));
       reveal(main); countUp(main);
       if (spielAn() && g.score >= 85 && !sessionStorage.getItem("pfKonfetti")) { sessionStorage.setItem("pfKonfetti", "1"); konfetti(); }
