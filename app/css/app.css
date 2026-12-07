@@ -574,3 +574,4 @@ main{min-height:calc(100vh - 160px)}
 main{display:flow-root}
 main{min-height:100vh}
 .topnav a{min-height:44px;display:inline-flex;align-items:center}
+.switch input::before{content:"";position:absolute;inset:-8px 0}

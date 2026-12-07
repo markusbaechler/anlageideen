@@ -1,55 +1,20 @@
 {
  "schema": "anlageideen-x",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:07:51+01:00",
+ "erstellt": "2026-12-07T21:30:10+01:00",
  "quelle": "X (Suche über die X-API v2, öffentliche Posts der letzten 7 Tage)",
  "filter": "ohne Retweets/Antworten; ohne offensichtlichen Spam; mindestens 1 Like oder 2'000 Follower; höchstens 3 Cashtags pro Post; Zuordnung über Cashtag oder – nur bei Posts ohne Cashtag – über den Firmennamen mit Börsen-Kontext",
  "posts": {
-  "NOVN.SW": [
+  "BE": [
    {
-    "id": "2128410242677453001",
-    "datum": "2026-12-03",
-    "autor": "CataPaul2",
-    "verifiziert": false,
-    "follower": 54195,
-    "likes": 61,
-    "text": "💊 Top 20 public pharmaceutical companies 📊\n\n1.  🇺🇸 Eli Lilly — US$33.59 B\n2.  🇺🇸 Johnson & Johnson — US$26.20 B\n3.  🇩🇰 Novo Nordisk — US$23.22 B\n4.  🇨🇭 Roche — US$21.43 B\n5.  🇨🇭 Novartis — US$15.52 B\n6.  🇬🇧 AstraZeneca — US$14.33 B\n7.  🇺🇸 Bristol-Myers Squibb — US$11.91 B\n8.  🇺🇸 Amgen — US$10.28 B\n9.  🇺🇸 CVS Health — US$8.88 B\n10.  🇺🇸 AbbVie — US$8.69 B\n11.  🇬🇧 GSK plc — US$7.88 B\n12.  🇺🇸 Merck — …",
-    "url": "https://x.com/CataPaul2/status/2128410242677453001",
-    "src": "X"
-   },
-   {
-    "id": "2127832366286544924",
+    "id": "2127584063116427403",
     "datum": "2026-12-01",
-    "autor": "Recoverys45",
+    "autor": "quantaipicks",
     "verifiziert": false,
-    "follower": 43,
-    "likes": 11,
-    "text": "$ALLR  – Is Jensen Preparing for a $SPRB-Style Breakout or a $NOVN-Style Bankruptcy?\n\nSome investors are comparing Allarity to Novan, which filed for bankruptcy while awaiting FDA approval in 2023. However, the financial fundamentals tell a different story.\n\n1. Operating Expenses & Cash Burn\n\n- NOVN annual operating expenses: $57.91M.\n- ALLR annualized operating expenses: $14.53M.\n- NOVN monthly o…",
-    "url": "https://x.com/Recoverys45/status/2127832366286544924",
-    "src": "X"
-   },
-   {
-    "id": "2127453655074853279",
-    "datum": "2026-11-30",
-    "autor": "JC_ResearchEU",
-    "verifiziert": false,
-    "follower": 11,
-    "likes": 3,
-    "text": "🔔 EUROPA HEUTE: DAX -0,3 %, MTU -5,1 % nach Kapitalmarkttag, Inflation in Deutschland sinkt auf 2,6 %. Der Recap:\n\n1. DAX -0,3 % (25.374 Punkte), MDAX -0,1 % (29.677), SDAX -0,2 % (17.387), EuroStoxx 50 +0,1 % (6.092), CAC 40 -0,1 % (8.150), FTSE 100 -0,0 % (10.695), SMI -0,1 % (14.862).\n\n2. Der Treiber: Die Importpreise lagen im Oktober 12,2 % über dem Vorjahr, erwartet waren 11,7 %. Der Einzelha…",
-    "url": "https://x.com/JC_ResearchEU/status/2127453655074853279",
-    "src": "X"
-   }
-  ],
-  "ROP.SW": [
-   {
-    "id": "2128410242677453001",
-    "datum": "2026-12-03",
-    "autor": "CataPaul2",
-    "verifiziert": false,
-    "follower": 54195,
-    "likes": 61,
-    "text": "💊 Top 20 public pharmaceutical companies 📊\n\n1.  🇺🇸 Eli Lilly — US$33.59 B\n2.  🇺🇸 Johnson & Johnson — US$26.20 B\n3.  🇩🇰 Novo Nordisk — US$23.22 B\n4.  🇨🇭 Roche — US$21.43 B\n5.  🇨🇭 Novartis — US$15.52 B\n6.  🇬🇧 AstraZeneca — US$14.33 B\n7.  🇺🇸 Bristol-Myers Squibb — US$11.91 B\n8.  🇺🇸 Amgen — US$10.28 B\n9.  🇺🇸 CVS Health — US$8.88 B\n10.  🇺🇸 AbbVie — US$8.69 B\n11.  🇬🇧 GSK plc — US$7.88 B\n12.  🇺🇸 Merck — …",
-    "url": "https://x.com/CataPaul2/status/2128410242677453001",
+    "follower": 17,
+    "likes": 1,
+    "text": "$BE (Bloom Energy): a B grade, yet only a Hold in our quant model. One thing holds it back.\n\nhttps://t.co/dXNHYHi9Gc\n\nContinue reading for the detailed report 👇\n\nWhy Hold with a B grade? Its score alone would be a Buy, but our model does not take the score at face value: a valuation grade of F- caps the rating at Hold. One weak spot can hold a rating back.\n\nBloom Energy (BE) makes fuel cell power …",
+    "url": "https://x.com/quantaipicks/status/2127584063116427403",
     "src": "X"
    }
   ],
@@ -63,216 +28,6 @@
     "likes": 4,
     "text": "Die Aktie von Siemens Energy hat sich in den vergangenen Tagen wieder klar von ihren jüngsten Tiefs lösen können. Am Montag ging das Papier mit einem Plus von 1,9 Prozent als drittstärkster Wert des Tages im DAX aus dem Handel. Nur Infineon und Hochtief konnten noch etwas stärker zulegen. Dabei gab es auch positive News. Das Unternehmen hat einen milliardenschweren Rahmenvertrag für das saudische …",
     "url": "https://x.com/aktionaer/status/2127665302641033525",
-    "src": "X"
-   },
-   {
-    "id": "2127453655074853279",
-    "datum": "2026-11-30",
-    "autor": "JC_ResearchEU",
-    "verifiziert": false,
-    "follower": 11,
-    "likes": 3,
-    "text": "🔔 EUROPA HEUTE: DAX -0,3 %, MTU -5,1 % nach Kapitalmarkttag, Inflation in Deutschland sinkt auf 2,6 %. Der Recap:\n\n1. DAX -0,3 % (25.374 Punkte), MDAX -0,1 % (29.677), SDAX -0,2 % (17.387), EuroStoxx 50 +0,1 % (6.092), CAC 40 -0,1 % (8.150), FTSE 100 -0,0 % (10.695), SMI -0,1 % (14.862).\n\n2. Der Treiber: Die Importpreise lagen im Oktober 12,2 % über dem Vorjahr, erwartet waren 11,7 %. Der Einzelha…",
-    "url": "https://x.com/JC_ResearchEU/status/2127453655074853279",
-    "src": "X"
-   }
-  ],
-  "SIE.DE": [
-   {
-    "id": "2128058758462926980",
-    "datum": "2026-12-02",
-    "autor": "newsinvesting",
-    "verifiziert": false,
-    "follower": 246709,
-    "likes": 2,
-    "text": "Citi upgraded Siemens Energy to Buy from Neutral and cut its price target to €162 from €185, saying gas-demand and margin risks are already reflected in the shares; the stock rose 2.3%. https://t.co/iKkdD5ymab",
-    "url": "https://x.com/newsinvesting/status/2128058758462926980",
-    "src": "X"
-   },
-   {
-    "id": "2127665302641033525",
-    "datum": "2026-12-01",
-    "autor": "aktionaer",
-    "verifiziert": false,
-    "follower": 83339,
-    "likes": 4,
-    "text": "Die Aktie von Siemens Energy hat sich in den vergangenen Tagen wieder klar von ihren jüngsten Tiefs lösen können. Am Montag ging das Papier mit einem Plus von 1,9 Prozent als drittstärkster Wert des Tages im DAX aus dem Handel. Nur Infineon und Hochtief konnten noch etwas stärker zulegen. Dabei gab es auch positive News. Das Unternehmen hat einen milliardenschweren Rahmenvertrag für das saudische …",
-    "url": "https://x.com/aktionaer/status/2127665302641033525",
-    "src": "X"
-   },
-   {
-    "id": "2127269131493707957",
-    "datum": "2026-11-30",
-    "autor": "business_today",
-    "verifiziert": false,
-    "follower": 1157215,
-    "likes": 0,
-    "text": "#MarketToday |  Siemens Energy India shares surges 8% as MOFSL retains Buy; check target price https://t.co/GPI5XxNWes",
-    "url": "https://x.com/business_today/status/2127269131493707957",
-    "src": "X"
-   },
-   {
-    "id": "2127293186611822798",
-    "datum": "2026-11-30",
-    "autor": "CNBCTV18News",
-    "verifiziert": false,
-    "follower": 1143774,
-    "likes": 2,
-    "text": "📈 Siemens Energy India shares jump 8% after JPMorgan upgrades the stock to 'Overweight'.\n\n🔍 Strong results, export demand and a ₹3,700 price target. What's driving the bullish outlook?\n\n✍️ @vinnii_motiwala and @ShlokaBadkar report.\n\nhttps://t.co/YdI0B3z0QL\n\n#SiemensEnergy #JPMorgan #StockMarket #PowerSector #CNBCTV18",
-    "url": "https://x.com/CNBCTV18News/status/2127293186611822798",
-    "src": "X"
-   },
-   {
-    "id": "2127285245439619396",
-    "datum": "2026-11-30",
-    "autor": "ETMarkets",
-    "verifiziert": false,
-    "follower": 653490,
-    "likes": 13,
-    "text": "Siemens Energy India shares rise over 5% after Q4 results beat estimates; Jefferies, Nuvama cut target prices\n\nhttps://t.co/mab5WBMP9M",
-    "url": "https://x.com/ETMarkets/status/2127285245439619396",
-    "src": "X"
-   }
-  ],
-  "RHM.DE": [
-   {
-    "id": "2127453655074853279",
-    "datum": "2026-11-30",
-    "autor": "JC_ResearchEU",
-    "verifiziert": false,
-    "follower": 11,
-    "likes": 3,
-    "text": "🔔 EUROPA HEUTE: DAX -0,3 %, MTU -5,1 % nach Kapitalmarkttag, Inflation in Deutschland sinkt auf 2,6 %. Der Recap:\n\n1. DAX -0,3 % (25.374 Punkte), MDAX -0,1 % (29.677), SDAX -0,2 % (17.387), EuroStoxx 50 +0,1 % (6.092), CAC 40 -0,1 % (8.150), FTSE 100 -0,0 % (10.695), SMI -0,1 % (14.862).\n\n2. Der Treiber: Die Importpreise lagen im Oktober 12,2 % über dem Vorjahr, erwartet waren 11,7 %. Der Einzelha…",
-    "url": "https://x.com/JC_ResearchEU/status/2127453655074853279",
-    "src": "X"
-   }
-  ],
-  "ALSN.SW": [
-   {
-    "id": "2128917297901527173",
-    "datum": "2026-12-04",
-    "autor": "Alfred3o3",
-    "verifiziert": false,
-    "follower": 381,
-    "likes": 2,
-    "text": "#RIOT — RIOT PLATFORMS, INC.\n#AlfredsOpen — December fourth, 2026\n\nTHE READ\nRIOT's data-center contracts change the investment case, but they do not remove the financing and delivery risk. At the frozen $19.105 quote, down 6.39%, I favor a speculative long only after price recovers and holds a decision level. I would not treat today's decline as sufficient evidence for an immediate purchase. The s…",
-    "url": "https://x.com/Alfred3o3/status/2128917297901527173",
-    "src": "X"
-   },
-   {
-    "id": "2128889862447394897",
-    "datum": "2026-12-04",
-    "autor": "trustinstrpt",
-    "verifiziert": false,
-    "follower": 194,
-    "likes": 1,
-    "text": "Nvidia opened down 7.7% this morning — not on earnings, but on a filing.\n\n- The shares opened at $140.05, down from a $150.57 close, after a report that Nvidia would delay its quarterly Form 10-Q\n- AMD fell 7%, Micron 5% and Broadcom 5% in the same live update, against a 1.1% decline in the S&P 500 and 2.3% in the Nasdaq Composite\n- The filing at issue covers the quarter ended October 25, 2026, an…",
-    "url": "https://x.com/trustinstrpt/status/2128889862447394897",
-    "src": "X"
-   },
-   {
-    "id": "2128149692748071387",
-    "datum": "2026-12-02",
-    "autor": "thegreygold",
-    "verifiziert": false,
-    "follower": 5126,
-    "likes": 1,
-    "text": "Tesla and SpaceX could be heading towards a historic $3.4 trillion merger, potentially as soon as this month, according to the WSJ.\n\nHere's what investors need to watch:\n\n- Reportedly an all-stock merger, with Tesla shareholders receiving shares in the combined entity.\n\n- Tesla investors would need to vote in favour, with more than 50% approval required.\n\n- The deal would face scrutiny from regula…",
-    "url": "https://x.com/thegreygold/status/2128149692748071387",
-    "src": "X"
-   },
-   {
-    "id": "2128240549027262539",
-    "datum": "2026-12-02",
-    "autor": "OptionKing666",
-    "verifiziert": false,
-    "follower": 3263,
-    "likes": 1,
-    "text": "Keyence's operating profit could rise 41% YoY to ¥838.9bn in FY2026, J.P. Morgan estimates, as the factory automation supplier captures AI-related investment across a broad range of supply chains. The forecast is up from a previous ¥782.3bn. Sales are also increasing in sectors",
-    "url": "https://x.com/OptionKing666/status/2128240549027262539",
-    "src": "X"
-   },
-   {
-    "id": "2127445878021726277",
-    "datum": "2026-11-30",
-    "autor": "OptionKing666",
-    "verifiziert": false,
-    "follower": 3263,
-    "likes": 3,
-    "text": "HD Hyundai Electric and Hyosung Heavy are discussing transformer deliveries for 2030–32, a sign of how far ahead utilities are planning. Power transformer lead times are still around 2.5–4 years. Utility orders and firm pricing are supporting margins, especially on higher-spec equipment. A Nov. 27 seminar recap flagged power availability as a constraint driving grid investment. The delivery dates …",
-    "url": "https://x.com/OptionKing666/status/2127445878021726277",
-    "src": "X"
-   }
-  ],
-  "6501.T": [
-   {
-    "id": "2129455540078047674",
-    "datum": "2026-12-06",
-    "autor": "iamajaybki",
-    "verifiziert": false,
-    "follower": 1444,
-    "likes": 2,
-    "text": "📊 INDIAN STOCKS TO TRACK – SECTOR-WISE WATCHLIST 🇮🇳\n\nA curated list of companies across emerging industries, high-growth sectors and India's next potential investment themes.\n\n🔹 1. OPTICAL FIBRE\nSterlite Technologies | HFCL\n\n🔹 2. AI, GPUs & SUPERCOMPUTERS\nESDS | E2E Networks | Netweb Technologies\n\n🔹 3. CAPITAL MARKETS\nMCX | BSE | NSE | CDSL\n\n🔹 4. PHARMA & CDMO\nLaurus Labs | Acutaas | Shilpa Medica…",
-    "url": "https://x.com/iamajaybki/status/2129455540078047674",
-    "src": "X"
-   },
-   {
-    "id": "2128328553200800086",
-    "datum": "2026-12-03",
-    "autor": "sandhujaspal50",
-    "verifiziert": false,
-    "follower": 1571,
-    "likes": 56,
-    "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
-    "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
-    "src": "X"
-   }
-  ],
-  "ETERNAL.NS": [
-   {
-    "id": "2129455540078047674",
-    "datum": "2026-12-06",
-    "autor": "iamajaybki",
-    "verifiziert": false,
-    "follower": 1444,
-    "likes": 2,
-    "text": "📊 INDIAN STOCKS TO TRACK – SECTOR-WISE WATCHLIST 🇮🇳\n\nA curated list of companies across emerging industries, high-growth sectors and India's next potential investment themes.\n\n🔹 1. OPTICAL FIBRE\nSterlite Technologies | HFCL\n\n🔹 2. AI, GPUs & SUPERCOMPUTERS\nESDS | E2E Networks | Netweb Technologies\n\n🔹 3. CAPITAL MARKETS\nMCX | BSE | NSE | CDSL\n\n🔹 4. PHARMA & CDMO\nLaurus Labs | Acutaas | Shilpa Medica…",
-    "url": "https://x.com/iamajaybki/status/2129455540078047674",
-    "src": "X"
-   },
-   {
-    "id": "2128328553200800086",
-    "datum": "2026-12-03",
-    "autor": "sandhujaspal50",
-    "verifiziert": false,
-    "follower": 1571,
-    "likes": 56,
-    "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
-    "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
-    "src": "X"
-   }
-  ],
-  "TITAN.NS": [
-   {
-    "id": "2129455540078047674",
-    "datum": "2026-12-06",
-    "autor": "iamajaybki",
-    "verifiziert": false,
-    "follower": 1444,
-    "likes": 2,
-    "text": "📊 INDIAN STOCKS TO TRACK – SECTOR-WISE WATCHLIST 🇮🇳\n\nA curated list of companies across emerging industries, high-growth sectors and India's next potential investment themes.\n\n🔹 1. OPTICAL FIBRE\nSterlite Technologies | HFCL\n\n🔹 2. AI, GPUs & SUPERCOMPUTERS\nESDS | E2E Networks | Netweb Technologies\n\n🔹 3. CAPITAL MARKETS\nMCX | BSE | NSE | CDSL\n\n🔹 4. PHARMA & CDMO\nLaurus Labs | Acutaas | Shilpa Medica…",
-    "url": "https://x.com/iamajaybki/status/2129455540078047674",
-    "src": "X"
-   },
-   {
-    "id": "2128328553200800086",
-    "datum": "2026-12-03",
-    "autor": "sandhujaspal50",
-    "verifiziert": false,
-    "follower": 1571,
-    "likes": 56,
-    "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
-    "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
     "src": "X"
    }
   ],
@@ -363,67 +118,6 @@
     "src": "X"
    }
   ],
-  "HEXA-B.ST": [
-   {
-    "id": "2127630870005567725",
-    "datum": "2026-12-01",
-    "autor": "StockTickerZone",
-    "verifiziert": false,
-    "follower": 5501,
-    "likes": 0,
-    "text": "$AB Hexagon AB (publ) (https://t.co/ts2culMLVb) stock price, news, quote and history - Yahoo Finance Singapore #stocks #news https://t.co/jH7Bqom5x8",
-    "url": "https://x.com/StockTickerZone/status/2127630870005567725",
-    "src": "X"
-   }
-  ],
-  "SCHP.SW": [
-   {
-    "id": "2127779760839299472",
-    "datum": "2026-12-01",
-    "autor": "TheManufacturer",
-    "verifiziert": false,
-    "follower": 37732,
-    "likes": 0,
-    "text": "From a bold deal with Schindler to global success, CEDES shows how innovation can scale.\n\nGrisons’ Economic Development and Tourism Agency shares what makes the region attractive to high-tech manufacturers.\n\nRead more on The Manufacturer: https://t.co/hXBfHfnMUE https://t.co/C36LTYC21r",
-    "url": "https://x.com/TheManufacturer/status/2127779760839299472",
-    "src": "X"
-   },
-   {
-    "id": "2127606187764093078",
-    "datum": "2026-12-01",
-    "autor": "theCaspiansea",
-    "verifiziert": false,
-    "follower": 2413,
-    "likes": 3,
-    "text": "Alphabet SVP and Chief Business Officer Philipp Schindler completed a stock transaction on 11/25/2026. He disposed of 4,013 shares, including 1,997 Class C Google Stock Units and 2,016 shares withheld at $276.58 to cover exercise price or tax liability, totaling approximately",
-    "url": "https://x.com/theCaspiansea/status/2127606187764093078",
-    "src": "X"
-   }
-  ],
-  "SCHN.SW": [
-   {
-    "id": "2127779760839299472",
-    "datum": "2026-12-01",
-    "autor": "TheManufacturer",
-    "verifiziert": false,
-    "follower": 37732,
-    "likes": 0,
-    "text": "From a bold deal with Schindler to global success, CEDES shows how innovation can scale.\n\nGrisons’ Economic Development and Tourism Agency shares what makes the region attractive to high-tech manufacturers.\n\nRead more on The Manufacturer: https://t.co/hXBfHfnMUE https://t.co/C36LTYC21r",
-    "url": "https://x.com/TheManufacturer/status/2127779760839299472",
-    "src": "X"
-   },
-   {
-    "id": "2127606187764093078",
-    "datum": "2026-12-01",
-    "autor": "theCaspiansea",
-    "verifiziert": false,
-    "follower": 2413,
-    "likes": 3,
-    "text": "Alphabet SVP and Chief Business Officer Philipp Schindler completed a stock transaction on 11/25/2026. He disposed of 4,013 shares, including 1,997 Class C Google Stock Units and 2,016 shares withheld at $276.58 to cover exercise price or tax liability, totaling approximately",
-    "url": "https://x.com/theCaspiansea/status/2127606187764093078",
-    "src": "X"
-   }
-  ],
   "9880.HK": [
    {
     "id": "2128125578423177522",
@@ -447,6 +141,32 @@
     "likes": 0,
     "text": "Is YASKAWA Electric (TSE:6506) Trading Above Fair Value on Earnings? - Yahoo Finance https://t.co/6Yx0NiS9x2",
     "url": "https://x.com/trading_alerts_/status/2127254362573385764",
+    "src": "X"
+   }
+  ],
+  "SCHN.SW": [
+   {
+    "id": "2127779760839299472",
+    "datum": "2026-12-01",
+    "autor": "TheManufacturer",
+    "verifiziert": false,
+    "follower": 37732,
+    "likes": 0,
+    "text": "From a bold deal with Schindler to global success, CEDES shows how innovation can scale.\n\nGrisons’ Economic Development and Tourism Agency shares what makes the region attractive to high-tech manufacturers.\n\nRead more on The Manufacturer: https://t.co/hXBfHfnMUE https://t.co/C36LTYC21r",
+    "url": "https://x.com/TheManufacturer/status/2127779760839299472",
+    "src": "X"
+   }
+  ],
+  "SCHP.SW": [
+   {
+    "id": "2127779760839299472",
+    "datum": "2026-12-01",
+    "autor": "TheManufacturer",
+    "verifiziert": false,
+    "follower": 37732,
+    "likes": 0,
+    "text": "From a bold deal with Schindler to global success, CEDES shows how innovation can scale.\n\nGrisons’ Economic Development and Tourism Agency shares what makes the region attractive to high-tech manufacturers.\n\nRead more on The Manufacturer: https://t.co/hXBfHfnMUE https://t.co/C36LTYC21r",
+    "url": "https://x.com/TheManufacturer/status/2127779760839299472",
     "src": "X"
    }
   ]

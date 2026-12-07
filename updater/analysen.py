@@ -46,13 +46,15 @@ SRC = {
 }
 # Nur echte Gerüchte/Spekulation: unbestätigte Berichte, «Kreise», Gespräche, Erwägungen. Gemeldete,
 # abgeschlossene Übernahmen oder Fusionen sind keine Gerüchte.
+# Sport-Spielberichte u. ä.: keine Unternehmensnachrichten (z. B. NHL «SEA»)
+SPORT_RE = re.compile(r"(spielbericht|game recap|\bnhl\b|\bnba\b|\bnfl\b|\bmlb\b|match report|box score|\bf/ot\b|spieltag)", re.I)
 GERUECHT_RE = re.compile(r"(gerücht|gerüchte|rumou?r|reportedly|sources say|people familiar|according to (people|sources)|"
                          r"in (early |advanced )?talks|held talks|explor(es|ing) (a )?(sale|options|bid|deal|merger)|"
                          r"weighs? (a )?(sale|bid|offer|deal|merger)|considering (a )?(sale|bid|offer|deal|merger|takeover)|"
                          r"takeover (interest|approach|speculation|target)|approach(ed)? .{0,30}(takeover|bid)|"
                          r"spekulation|spekuliert|insidern zufolge|kreisen zufolge|aus (informierten )?kreisen|"
                          r"erwägt (einen |den )?(verkauf|übernahme|fusion|abspaltung)|prüft (einen |den )?verkauf|"
-                         r"in gesprächen|übernahmefantasie|übernahmespekulation|bericht: )", re.I)
+                         r"in gesprächen|übernahmefantasie|übernahmespekulation|(?<![a-zäöü])bericht: )", re.I)
 
 
 # ---------------------------------------------------------------- Abruf
@@ -601,7 +603,10 @@ def geruechte(y: Yahoo, r: dict, xposts: dict, use_cache: bool) -> dict:
             continue
         seen.add(key)
         news.append(n)
+    news = [n for n in news if not SPORT_RE.search(n.get("titel") or "")]
+    # Gerüchte zuerst, dann nach Datum
     news.sort(key=lambda x: x.get("datum") or "", reverse=True)
+    news.sort(key=lambda x: not bool(GERUECHT_RE.search(x.get("titel") or "")))
     news = news[:8]
     for n in news:
         n["geruecht"] = bool(GERUECHT_RE.search(n.get("titel") or ""))

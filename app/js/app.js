@@ -577,7 +577,7 @@ async function viewAnlage() {
     const rows = regs.map((r) => {
       const d = c.w[r] - c.hausW[r];
       const clsD = d > 0.05 ? "up" : d < -0.05 ? "down" : "";
-      return `<div class="arow" style="--c:${REG_FARBE[r]}"><i></i><span>${REG_NAME[r]}</span><b>${num(c.w[r], 1)} % <small class="delta ${clsD}" title="Prozentpunkte gegenüber dem neutralen Modell">${d === 0 ? "±0" : (d > 0 ? "+" : "") + num(d, 1)} Pp.</small></b></div>`;
+      return `<div class="arow" style="--c:${REG_FARBE[r]}"><i></i><span>${REG_NAME[r]}</span><b>${num(c.w[r], 1)} % <small class="delta ${clsD}" title="Prozentpunkte gegenüber dem neutralen Modell">${d === 0 ? "±0" : (d > 0 ? "+" : "") + num(d, 1)} Prozentpunkte</small></b></div>`;
     }).join("");
     const tv1 = themenVerteilung(c.pos1);
     const thLine = tv1.liste.slice(0, 6).map((x) => `${esc(themenName(x.id))} ${num(x.w, 1)} %`).join(" · ") || "keine passenden Titel";
@@ -585,7 +585,7 @@ async function viewAnlage() {
     return `<h4>Live-Vorschau der Allokation</h4>
       <p style="font-size:13px;margin:0 0 8px">Veränderung in Prozentpunkten gegenüber dem neutralen Modell (gleiche Schweiz-Quote, ohne persönliche Faktoren). Einzeltitel und ETFs unten werden mitgeführt.</p>
       <div class="alloc">${rows}</div>
-      <p class="src" style="margin-top:10px"><b>Variante A (mit Einzeltiteln):</b> ${c.aus.titel.length + c.sat.themen.filter((x) => x.out1 === "titel").reduce((n, x) => n + x.titel.length, 0)} Einzeltitel, ${num(c.sleeveEff + c.sat.platziert1, 1)} % des Vermögens · Megathemen: ${thLine}.<br><b>Variante B (nur ETFs):</b> ${etfN + c.satRows2.length} ETFs (gewichtete TER ${num(c.terGes, 2)} %), davon ${c.satRows2.length} Themen-ETFs. Megathemen wählst du im Block «Megathemen im Modellportfolio». Pp. = Prozentpunkte.</p>`;
+      <p class="src" style="margin-top:10px"><b>Variante A (mit Einzeltiteln):</b> ${c.aus.titel.length + c.sat.themen.filter((x) => x.out1 === "titel").reduce((n, x) => n + x.titel.length, 0)} Einzeltitel, ${num(c.sleeveEff + c.sat.platziert1, 1)} % des Vermögens · Megathemen: ${thLine}.<br><b>Variante B (nur ETFs):</b> ${etfN + c.satRows2.length} ETFs (gewichtete TER ${num(c.terGes, 2)} %), davon ${c.satRows2.length} Themen-ETFs. Megathemen wählst du im Block «Megathemen im Modellportfolio».</p>`;
   };
 
   const legende = (l, B) => `<div class="alloc">${l.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${esc(x.n)}</span><b>${num(x.w, 1)} %${B ? `<small class="amt">${chf((B * x.w) / 100)}</small>` : ""}</b></div>`).join("")}</div>`;
