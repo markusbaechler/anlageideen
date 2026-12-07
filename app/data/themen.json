@@ -516,7 +516,7 @@
    "id": "alterung",
    "name": "Alternde Gesellschaft & Langlebigkeit",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "sanduhr",
    "farbe": "#FF6B4A",
    "reihe": 7,
@@ -530,13 +530,77 @@
     "Preisdruck durch Krankenkassen und Staaten",
     "Personalmangel in der Pflege",
     "Zinsen und Börsenschwankungen treffen Vermögensverwalter"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 17.6,
+     "umsatzWachstumMedian": 8.1,
+     "opMargeMedian": 19.5,
+     "r1jMedian": 6.8,
+     "r1mMedian": -2.5,
+     "potenzialMedian": 10.4,
+     "anteilKaufen": 70,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "moderat",
+    "wachstum": "solide",
+    "attraktivitaet": 3.3,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "LLY",
+     "name": "Eli Lilly and Company",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "UNH",
+     "name": "UnitedHealth Group Incorporated",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "DEMANT.CO",
+     "name": "Demant A/S",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "VTR",
+     "name": "Ventas, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "BX",
+     "name": "Blackstone Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "NVO",
+     "name": "Novo Nordisk A/S",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ZURN.SW",
+     "name": "Zurich Insurance Group AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "ALC.SW",
+     "name": "Alcon Inc.",
+     "kategorie": "ch"
+    }
    ]
   },
   {
    "id": "amr",
    "name": "Antibiotika-Resistenzen (AMR)",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "kapsel",
    "farbe": "#D61F69",
    "reihe": 8,
@@ -550,13 +614,77 @@
     "Neue Antibiotika sind wirtschaftlich oft unattraktiv",
     "Kleine Entwickler mit hohem Finanzierungsbedarf",
     "Thema wird über breite Pharma- und Diagnostikfirmen abgebildet"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 18.6,
+     "umsatzWachstumMedian": 4.7,
+     "opMargeMedian": 19.1,
+     "r1jMedian": 21.9,
+     "r1mMedian": 1.3,
+     "potenzialMedian": 6.7,
+     "anteilKaufen": 62,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "moderat",
+    "wachstum": "moderat",
+    "attraktivitaet": 3.1,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "ABBV",
+     "name": "AbbVie Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "MRK",
+     "name": "Merck & Company, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "6869.T",
+     "name": "Sysmex Corporation",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "4507.T",
+     "name": "Shionogi & Co., Ltd.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "QDEL",
+     "name": "QuidelOrtho Corporation",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "SPRO",
+     "name": "Spero Therapeutics, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ROP.SW",
+     "name": "Roche Holding AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "NOVN.SW",
+     "name": "Novartis AG",
+     "kategorie": "ch"
+    }
    ]
   },
   {
    "id": "nahrung",
    "name": "Nahrung (Boden, Dünger, Mechanisierung)",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "aehre",
    "farbe": "#16A34A",
    "reihe": 9,
@@ -570,13 +698,77 @@
     "Dünger- und Agrarpreise schwanken stark",
     "Wetter, Ernten und Handelskonflikte",
     "Hohe Zinsen bremsen Maschinenkäufe der Bauern"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 13.4,
+     "umsatzWachstumMedian": 0.9,
+     "opMargeMedian": 9.2,
+     "r1jMedian": 3.2,
+     "r1mMedian": -1.9,
+     "potenzialMedian": 15.2,
+     "anteilKaufen": 47,
+     "anzahlTitel": 38
+    },
+    "bewertungsniveau": "günstig",
+    "momentum": "verhalten",
+    "analystenpotenzial": "solide",
+    "wachstum": "moderat",
+    "attraktivitaet": 3.2,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 38,
+   "top": [
+    {
+     "symbol": "DE",
+     "name": "Deere & Company",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "BAYN.DE",
+     "name": "Bayer Aktiengesellschaft",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "DAR",
+     "name": "Darling Ingredients Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "TTC",
+     "name": "Toro Company (The)",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "BIOX",
+     "name": "Bioceres Crop Solutions Corp.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "AVD",
+     "name": "American Vanguard Corporation",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "NESN.SW",
+     "name": "Nestlé S.A.",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "LISN.SW",
+     "name": "Chocoladefabriken Lindt & Sprüngli AG",
+     "kategorie": "ch"
+    }
    ]
   },
   {
    "id": "wasser",
    "name": "Wasser (Aufbereitung, Reinstwasser)",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "tropfen",
    "farbe": "#0EA5E9",
    "reihe": 10,
@@ -590,6 +782,70 @@
     "Regulierte Versorger mit begrenztem Wachstum",
     "Hohe Bewertungen bei Technologie-Anbietern",
     "Abhängigkeit von öffentlichen Budgets"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 20.1,
+     "umsatzWachstumMedian": 7.6,
+     "opMargeMedian": 18.6,
+     "r1jMedian": 14.3,
+     "r1mMedian": 3.5,
+     "potenzialMedian": 7.0,
+     "anteilKaufen": 61,
+     "anzahlTitel": 36
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "moderat",
+    "wachstum": "solide",
+    "attraktivitaet": 3.1,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 36,
+   "top": [
+    {
+     "symbol": "DHR",
+     "name": "Danaher Corporation",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "ECL",
+     "name": "Ecolab Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "WTS",
+     "name": "Watts Water Technologies, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "ANDR.VI",
+     "name": "Andritz AG",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "ERII",
+     "name": "Energy Recovery, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "PNR",
+     "name": "Pentair plc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "SIKA.SW",
+     "name": "Sika AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "SGSN.SW",
+     "name": "SGS SA",
+     "kategorie": "ch"
+    }
    ]
   },
   {
@@ -681,7 +937,7 @@
    "id": "energie",
    "name": "Energie (Kernbrennstoff & Gasinfrastruktur)",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "atom",
    "farbe": "#FF8A1F",
    "reihe": 12,
@@ -695,6 +951,70 @@
     "Politische Kehrtwenden und lange Bewilligungen",
     "Uranpreis schwankt stark",
     "Kleine Reaktoren (SMR) noch ohne kommerziellen Betrieb"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 15.8,
+     "umsatzWachstumMedian": 21.0,
+     "opMargeMedian": 13.9,
+     "r1jMedian": 4.8,
+     "r1mMedian": 3.9,
+     "potenzialMedian": 24.6,
+     "anteilKaufen": 72,
+     "anzahlTitel": 36
+    },
+    "bewertungsniveau": "günstig",
+    "momentum": "verhalten",
+    "analystenpotenzial": "hoch",
+    "wachstum": "hoch",
+    "attraktivitaet": 4.5,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 36,
+   "top": [
+    {
+     "symbol": "TTE.PA",
+     "name": "TotalEnergies SE",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "RR.L",
+     "name": "Rolls-Royce Holdings plc",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "TLN",
+     "name": "Talen Energy Corporation",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "ORSTED.CO",
+     "name": "Ørsted A/S",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "SMR",
+     "name": "NuScale Power Corporation",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "OKLO",
+     "name": "Oklo Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "BKW.SW",
+     "name": "BKW AG",
+     "kategorie": "ch"
+    }
    ]
   },
   {
