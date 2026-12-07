@@ -2,7 +2,7 @@
 // auf die übrigen Positionen derselben Anlageklasse verteilt (damit die Aufteilung Aktien/Obligationen/Gold gleich bleibt).
 // Reine Funktionen, ohne DOM: in Node testbar.
 
-export const MIN_TRANCHE_STD = 1000; // CHF, Standard
+export const MIN_TRANCHE_STD = 5000; // CHF, Standard
 export const MIN_TRANCHE_MAX = 1000000;
 
 export function clampTranche(v) {

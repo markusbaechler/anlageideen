@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { musterBerechnen, musterOptionen, regionenModus } from "../app/js/muster.js";
 import { profil } from "../app/js/genius.js";
 import { standardSicht } from "../app/js/sicht.js";
-import { mindesttrancheAnwenden, clampTranche } from "../app/js/tranchen.js";
+import { mindesttrancheAnwenden, clampTranche, MIN_TRANCHE_STD } from "../app/js/tranchen.js";
 
 const J = (p) => JSON.parse(readFileSync(new URL("../app/data/" + p, import.meta.url)));
 const haus = J("hausmeinung.json"), uni = J("etf-universum.json"), det = J("etf-details.json").etfs, ix = J("titel-index.json"), thE = J("themen-etfs.json");
@@ -40,7 +40,7 @@ assert.equal(r.entfernt.length, 1);
 assert.ok(Math.abs(r.pos.reduce((s, x) => s + x.w, 0) - 100) < 1e-9);
 assert.ok(Math.abs(r.pos.filter((x) => x.klasse === "aktien").reduce((s, x) => s + x.w, 0) - 50.5) < 1e-9, "Aktienanteil bleibt");
 assert.equal(mindesttrancheAnwenden(pos, 0, 1000).pos, pos, "ohne Betrag keine Wirkung");
-assert.equal(clampTranche("5’000"), 5000); assert.equal(clampTranche(""), 1000);
+assert.equal(clampTranche("5’000"), 5000); assert.equal(clampTranche(""), 5000);
 
 // Im Modell: kleiner Betrag, grosse Tranche -> weniger Einzeltitel, Hinweis
 const gross = musterBerechnen(mc, p, { ...basis, betrag: 500000, minTrancheChf: 1000, et: 40 }, sicht);
@@ -57,3 +57,12 @@ console.log("regionen_tranche.test: ok", { einzeltitelGross: nA(gross), einzelti
 // Kleine Tranche, grosser Betrag: keine Entfernung; Satellit-Gewicht bleibt
 const fein = musterBerechnen(mc, p, { ...basis, betrag: 1000000, minTrancheChf: 500 }, sicht);
 assert.equal(fein.tranche.entfernt1.length, 0);
+
+// Standard der Mindesttranche: CHF 5'000; gespeicherte Nutzereinstellung bleibt erhalten
+assert.equal(MIN_TRANCHE_STD, 5000);
+assert.equal(clampTranche(""), 5000);
+const stStd = musterOptionen(haus, p, { betrag: 100000 });
+assert.equal(musterBerechnen(mc, p, stStd, sicht).tranche.minChf, 5000);
+const stUser = musterOptionen(haus, p, { betrag: 100000, minTrancheChf: 1000 });
+assert.equal(musterBerechnen(mc, p, stUser, sicht).tranche.minChf, 1000, "gespeicherte Einstellung nicht überschreiben");
+console.log("standard 5000: ok");

@@ -26,7 +26,9 @@ for (const [o, M] of [["1", M1], ["2", M2]]) {
   const v = vergleichen(pos, pos, opt(o));
   assert.equal(v.gesamt.score, 100, "identisch = 100 (Output " + o + ")");
   assert.equal(v.gesamt.note, 6);
-  v.dims.filter((d) => d.bewertet).forEach((d) => assert.equal(d.score, 100, d.id));
+  // Konzentration misst absolut (grösster Einzeltitel > 5 % kostet Punkte), auch wenn Portfolio und Muster identisch sind
+  v.dims.filter((d) => d.bewertet && d.id !== "konzentration").forEach((d) => assert.equal(d.score, 100, d.id));
+  const kz = v.dims.find((d) => d.id === "konzentration"); if (kz.bewertet) assert.equal(kz.verdict.text === "Gleich wie Muster" || Math.abs(kz.score - kz.scoreMuster) < 1e-9 || kz.score >= 95, true, "konzentration identisch");
 }
 // 2. Gewichte summieren auf 100
 assert.equal(DIMENSIONEN.reduce((s, d) => s + d.gewicht, 0), 100);

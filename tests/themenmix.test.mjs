@@ -52,13 +52,16 @@ for (const a of [{ ziel: 1, horizont: 1, reaktion: 1, erfahrung: 1, einzeltitel:
     assert.ok(Math.abs(ra.share / ro.share - 3) < 1e-9, "Gewicht 3:1");
     // Output 2: Themen-ETFs für Raumfahrt/Robotik, kein ETF für Fintech/AMR -> Anteil im Kern
     const t2 = M.pos2.filter((x) => x.themen);
-    assert.deepEqual(t2.map((x) => x.e.ticker).sort(), ["JEDI", "RBOT"]);
+    // Mindesttranche (Standard CHF 5'000 = 5 % von 100'000): der kleinere Themen-ETF Robotik (3.3 %) entfällt, sein Gewicht bleibt im Satelliten (Raumfahrt)
+    assert.deepEqual(t2.map((x) => x.e.ticker).sort(), ["JEDI"]);
+    assert.ok(M.tranche.entfernt2.some((x) => x.e?.ticker === "RBOT"));
     assert.ok(Math.abs(M.sat.platziert2 - (ra.share + ro.share)) < 1e-9);
     assert.ok(Math.abs(M.etfRows.slice(0, 5).reduce((s, r) => s + r.w, 0) - (M.ak.aktien - M.sat.platziert2)) < 1e-9, "Kern = Aktien minus platzierter Satellit");
     assert.deepEqual(M.sat.ohneEtf.map((x) => x.id).sort(), ["amr", "fintech"]);
     // Output 1: Titel aus den Themen, keine Doppelten, nur erlaubte Kategorien
     const sat1 = M.pos1.filter((x) => x.themen && x.typ === "aktie");
-    assert.ok(sat1.length >= 4);
+    assert.ok(sat1.length >= 1, "Satellit mit Titeln");
+    sat1.forEach((x) => assert.ok(x.w >= M.tranche.minPos - 1e-6, "Satellit-Titel unter Mindesttranche"));
     sat1.forEach((x) => { assert.equal(x.t.themaId, x.themen[0]); assert.ok(["Positiv", "Neutral"].includes(x.t.fazit.signal)); assert.ok(a.ziel < 3 ? x.t.kategorie !== "rising" : true); });
     const syms = M.pos1.filter((x) => x.typ === "aktie").map((x) => x.t.symbol);
     assert.equal(new Set(syms).size, syms.length, "kein Titel doppelt");
