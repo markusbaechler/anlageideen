@@ -1,0 +1,77 @@
+# Anlageideen · bbz st.gallen ag
+
+Web-App mit zwei Ebenen, im Erscheinungsbild der bbz st.gallen ag (Bankenberatungszentrum). Statisch, ohne Build-Schritt, mobil zuerst. Eigenständige App, unabhängig von Advisor Bae (`markusbaechler/anlage-app`), dessen Themenliste, ETF-Universum und Hausmeinungs-Quellen als Ausgangspunkt dienten. **Keine Anlageberatung.**
+
+- **Live:** https://markusbaechler.github.io/anlageideen/
+- **Repository:** https://github.com/markusbaechler/anlageideen
+
+## Inhalt
+
+**Ebene 1 · Strategischer Investment Genius.** Fünf Quiz-Karten (Ziel, Horizont, Reaktion auf −20 %, Erfahrung, Einzeltitel-Aufwand; tippen oder wischen) ergeben ein Risikoprofil 0–100 und einen Typ (Bewahrer … Pionier). Daraus folgt die Hausmeinung:
+
+1. Neutraler Anker: MSCI-ACWI-Marktgewichte (30.11.2026).
+2. Konsens-Tilt: Mittel der 10-Jahres-Renditeerwartungen von Research Affiliates, Vanguard, J.P. Morgan und BlackRock; Gewicht × exp(0.12 × Abweichung), begrenzt auf 0.6×–1.5×.
+3. Heimmarkt Schweiz 20 % der Aktien (Annahme, im Ergebnis per Schieberegler änderbar).
+4. Profil → Aktienquote 15–95 %, gedeckelt durch den Horizont; Gold 5 %; Liquidität je Horizont; Rest Obligationen CHF.
+5. Zuschaltbar **«Markus' Sicht»**: Europa auf 10 % des Hausgewichts, Japan verdoppelt.
+
+Output 1 (Einzeltitel): Kern-Satellit. Der Einzeltitel-Anteil der Aktien (aus dem Quiz, änderbar) geht in 8–20 Titel aus den ausgearbeiteten Megathemen (Leader und CH-Aktien, ab Risikoprofil 55 auch Rising Stars; nur Fazit «Positiv»/«Neutral»), je Region nach Score, Anzahl proportional zum Regionsgewicht. Der Rest bleibt im ETF-Kern. Output 2 (ETFs): ganzes Vermögen über SIX-ETFs (Ticker, ISIN, TER, Handels- und Fondswährung), je Baustein Fondsgrösse ≥ 300 Mio. CHF und tiefste TER. Referenzwährung CHF. Datei: `app/data/hausmeinung.json`, Modell: `app/js/genius.js`.
+
+**Ebene 2 · Megathemen.** 18 Themen: 11 aus Advisor Bae, 7 neu ergänzte «blinde Flecken». In Version 1 vollständig: **Gesundheit & Medizin, Stromnetze & Elektrifizierung, Robotik & Automatisierung** (je 4 × 10 Titel). Die übrigen sind sichtbar als «Folgt bald» markiert. Pro Thema: Einschätzung (Bewertungsniveau, Momentum, Wachstum, Analystenpotenzial, Attraktivität 1–5, Treiber, Risiken). Pro Titel: Fundamentalanalyse, Kurs (Chart 1M/1J/5J), Analysten (Konsens, Verteilung, Kursziele, Änderungen), Gerüchte (Medien, X, Insider, Grossanleger, je mit Quelle und Datum), regelbasiertes Gesamtfazit mit Score.
+
+### Kategorie-Regeln (wöchentlich, `updater/analysen.py`)
+
+| Kategorie | Regel |
+| --- | --- |
+| Loosers | Die 10 Pool-Titel (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. **Erholungskandidat**, wenn Umsatz nicht rückläufig, operative Marge > 0, Analysten-Kursziel ≥ 10 % über Kurs und Konsens-Mittel ≤ 2.6; sonst **Meiden/Verkaufen**. |
+| Leader | Die 10 grössten übrigen Titel nach Börsenwert in CHF. |
+| Rising Stars | Übrige Titel mit Börsenwert < 50 Mrd. CHF und positivem Umsatzwachstum, Top 10 nach Mittel aus Wachstums- und Momentum-Perzentil. |
+| CH-Aktien | Die 10 grössten SIX-Titel des Themas nach Börsenwert. |
+
+Score 0–100: Perzentile im Themen-Pool, Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. Signal: ≥ 60 Positiv, 40–59 Neutral, < 40 Vorsicht. Kandidaten-Pools pflegen in `config/themen.json` (dort auch Status `vollstaendig`/`folgt`).
+
+### Keine erfundenen Zahlen
+
+Jede Kennzahl trägt Quelle und Datum. Fehlt ein Wert, zeigt die App «keine Daten». Abbruchregeln: Liefert Yahoo für weniger als 60 % eines Pools Daten (bzw. fehlen bei den Kursen mehr als 50 %), bricht das Skript ab und lässt die bestehenden Dateien unverändert.
+
+## Daten-Updates
+
+| Was | Wie oft | Skript | Schreibt |
+| --- | --- | --- | --- |
+| Kurse und Charts | täglich (Mo–Fr) | `python3 updater/kurse.py [--push]` | `app/data/kurse.json`, `app/data/charts/*.json` |
+| X-Posts zuordnen | wöchentlich, vor den Analysen | `python3 updater/x_import.py updater/x-raw/*.json` | `app/data/x-posts.json` |
+| Analysen, Kategorien, Medien, Insider, Fazit | wöchentlich | `python3 updater/analysen.py [--push] [--thema id] [--ohne-cache]` | `app/data/themen/*.json`, `app/data/themen.json`, danach Kurse |
+
+`--push` committet nur `app/data/` und pusht; GitHub Pages veröffentlicht danach automatisch. Rohantworten werden pro Tag in `updater/cache/` gespeichert (nicht im Repo).
+
+**Täglich automatisch:** Der Workflow `.github/workflows/pages.yml` läuft Mo–Fr um 22:15 UTC (23:15 Zürich), führt `updater/kurse.py` aus, committet und veröffentlicht. Manuell: Actions → «Run workflow» (optional mit Analysen). Fällt Yahoo für GitHub-Server aus, kann dieselbe Aufgabe eine Routine auf dem Computer übernehmen: `python3 updater/kurse.py --push`.
+
+**Wöchentlich (Routine auf dem Computer, z. B. Sonntag):**
+
+1. `python3 updater/x_import.py --abfragen` zeigt die X-Suchabfragen (US-Titel per Cashtag, übrige per Firmenname, letzte 7 Tage).
+2. Die Routine führt jede Abfrage mit dem X-Werkzeug aus (Suche `search_posts_all`, Felder `created_at, public_metrics, author_id, entities`, Erweiterung `author_id`, `user.fields` `username, verified, public_metrics`) und speichert jede rohe JSON-Antwort als Datei in `updater/x-raw/`.
+3. `python3 updater/x_import.py updater/x-raw/*.json` – ordnet zu, filtert Spam (ohne Retweets/Antworten, ≥ 1 Like oder ≥ 2'000 Follower, ≤ 5 Cashtags).
+4. `python3 updater/analysen.py --ohne-cache --push`.
+
+Quellen: Yahoo Finance (inoffizielle API: quoteSummary, Chart, Fundamentals-Zeitreihe, News-Suche, insiderTransactions, institutionOwnership), Google News RSS (deutsch, Schweiz), X-API v2. ETF-Universum: justETF (06.12.2026) via Advisor Bae. Hausmeinung: MSCI, Research Affiliates, Vanguard, J.P. Morgan, BlackRock (siehe `hausmeinung.json`).
+
+Ein neues Thema ausarbeiten: in `config/themen.json` `pool` (international, ≥ 30 Titel) und `poolCH` (≥ 10 SIX-Titel), `treiber`, `risiken` ergänzen, `status` auf `vollstaendig`, dann `python3 updater/analysen.py --thema <id>`.
+
+## Logins nachrüsten
+
+Version 1 ist offen (wer den Link kennt; `noindex`). Alle Datenzugriffe laufen über `app/js/data.js`, das `auth.authHeaders()` anhängt; `app/js/auth.js` kapselt den Anbieter, `app/js/config.js` setzt `auth.modus`. Für persönliche Logins:
+
+- **Schnellste Variante ohne Code:** die App hinter Cloudflare Access oder Netlify (Passwort/Identity) betreiben; GitHub Pages selbst kann keinen Zugriffsschutz.
+- **Mit Benutzerkonten:** einen Anbieter (z. B. Supabase Auth, Auth0) in `auth.js` als neuen Modus ergänzen (`ensureSession` = Login-Weiterleitung/Token, `authHeaders` = Bearer-Token) und die Daten auf einen geschützten Speicher legen. Das Anlegerprofil liegt heute im `localStorage` (`store` in `data.js`) und kann dann pro Benutzer serverseitig gespeichert werden.
+
+## Lokal testen
+
+```bash
+cd app && python3 -m http.server 18555        # http://localhost:18555
+node tests/genius.test.mjs                    # Rechentest Ebene 1
+python3 tests/smoke.py http://localhost:18555/ shots   # Playwright, 390 px und Desktop
+```
+
+Barrierefreiheit: Tastaturbedienung (Tabs mit Pfeiltasten, Quiz als Radiogruppe), sichtbarer Fokus, Kontraste ≥ 4.5:1 für Text, `prefers-reduced-motion` schaltet Animationen ab, Diagramme mit Textalternative.
+
+Schriften: Poppins und Space Grotesk (SIL Open Font License), lokal eingebettet. Logo: bbz st.gallen ag.

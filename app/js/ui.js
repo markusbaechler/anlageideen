@@ -1,0 +1,130 @@
+// Hilfsfunktionen: Formatierung (Schweizer Schreibweise), Symbole, Diagramme, Animationen.
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export function num(v, nd = 1) {
+  if (v === null || v === undefined || Number.isNaN(v)) return null;
+  const s = Math.abs(v).toFixed(nd).split(".");
+  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, "’");
+  return (v < 0 ? "−" : "") + s.join(".");
+}
+export const fmt = (v, nd = 1, suf = "") => (num(v, nd) === null ? `<span class="nodata">keine Daten</span>` : num(v, nd) + suf);
+export const fpct = (v, nd = 1) => (v === null || v === undefined ? `<span class="nodata">keine Daten</span>` : (v > 0 ? "+" : "") + num(v, nd) + " %");
+export const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
+export const chf = (v) => "CHF " + num(Math.round(v), 0);
+export function datum(iso) {
+  if (!iso) return "–";
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${d}.${m}.${y}`;
+}
+export function preis(v, cur) {
+  if (v === null || v === undefined) return `<span class="nodata">keine Daten</span>`;
+  const nd = v >= 1000 ? 0 : v >= 10 ? 2 : 3;
+  return `${num(v, nd)} <small>${esc(cur || "")}</small>`;
+}
+
+const P = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  genius: '<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20h5M10 17v3M14 17v3"/>',
+  themen: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  pfeil: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  zurueck: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  herz: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  blitz: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  roboter: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+  atom: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>',
+  quant: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  aehre: '<path d="M12 21V9M12 9c-3 0-4-2-4-5 3 0 4 2 4 5zM12 9c3 0 4-2 4-5-3 0-4 2-4 5zM12 14c-3 0-4-2-4-5 3 0 4 2 4 5zM12 14c3 0 4-2 4-5-3 0-4 2-4 5z"/>',
+  tropfen: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  schild: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  kapsel: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.2l5 7.6"/>',
+  sanduhr: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+  wuerfel: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  schloss: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  rakete: '<path d="M12 3c3 2 5 6 5 10l-2 3H9l-2-3c0-4 2-8 5-10z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4M15 16l2 4"/>',
+  bruecke: '<path d="M3 17h18M5 17V9M19 17V9M3 9h18M5 9c2 4 12 4 14 0M9 12v5M15 12v5"/>',
+  karte: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',
+  globus: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  ziel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  uhr: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  welle: '<path d="M3 15c3 0 3-6 6-6s3 9 6 9 3-6 6-6"/>',
+  buch: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  puzzle: '<path d="M9 4h4v3a2 2 0 1 0 4 0V4h3v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4V4z"/>',
+  stern: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  kompass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+};
+export const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.stern}</svg>`;
+
+// Einblenden beim Scrollen
+let io;
+export function reveal(root = document) {
+  const els = root.querySelectorAll(".reveal:not(.in)");
+  if (reduced() || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+  io = io || new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  els.forEach((e, i) => { e.style.transitionDelay = Math.min(i % 8, 7) * 45 + "ms"; io.observe(e); });
+}
+
+// Zähler-Animation für Zahlen
+export function countUp(root = document) {
+  root.querySelectorAll("[data-count]").forEach((el) => {
+    const end = parseFloat(el.dataset.count), nd = parseInt(el.dataset.nd || "0"), suf = el.dataset.suf || "";
+    if (reduced()) { el.textContent = num(end, nd) + suf; return; }
+    const t0 = performance.now(), dur = 900;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = num(end * e, nd) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+// Liniendiagramm (SVG) mit Touch-/Maus-Tooltip
+export function lineChart(box, pts, cur) {
+  if (!pts || pts.length < 2) { box.innerHTML = `<p class="nodata">keine Kursdaten</p>`; return; }
+  const W = 640, H = 300, pl = 8, pr = 52, pt = 30, pb = 24;
+  const ys = pts.map((p) => p[1]);
+  let mn = Math.min(...ys), mx = Math.max(...ys);
+  const pad = (mx - mn) * 0.08 || mx * 0.05; mn -= pad; mx += pad;
+  const x = (i) => pl + (i / (pts.length - 1)) * (W - pl - pr);
+  const y = (v) => pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb);
+  const d = pts.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+  const up = ys[ys.length - 1] >= ys[0];
+  const col = up ? "#0b7a3e" : "#b3261e";
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => { const v = mn + f * (mx - mn); return `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${W - pr + 6}" y="${y(v) + 3}">${num(v, v >= 100 ? 0 : 2)}</text>`; }).join("");
+  const lbls = [0, Math.floor(pts.length / 2), pts.length - 1].map((i, k) => `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="${k === 0 ? "start" : k === 2 ? "end" : "middle"}">${datum(pts[i][0])}</text>`).join("");
+  const gid = "g" + Math.random().toString(36).slice(2, 7);
+  box.innerHTML = `<div class="tip" aria-hidden="true"></div>
+  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Kursverlauf von ${datum(pts[0][0])} bis ${datum(pts[pts.length - 1][0])}, von ${num(ys[0], 2)} auf ${num(ys[ys.length - 1], 2)} ${esc(cur || "")}">
+    <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".18"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    ${grid}${lbls}
+    <path class="area" d="${d}L${x(pts.length - 1)} ${H - pb}L${x(0)} ${H - pb}Z" fill="url(#${gid})"/>
+    <path class="line draw" d="${d}" style="stroke:${col}"/>
+    <line class="cur" x1="0" x2="0" y1="${pt}" y2="${H - pb}" stroke="#333" stroke-width="1" opacity="0"/>
+    <circle class="dot" r="4.5" fill="${col}" stroke="#fff" stroke-width="2" opacity="0"/>
+  </svg>`;
+  const svg = box.querySelector("svg"), line = svg.querySelector(".line"), tip = box.querySelector(".tip");
+  try { line.style.setProperty("--len", Math.ceil(line.getTotalLength())); } catch {}
+  const cl = svg.querySelector(".cur"), dot = svg.querySelector(".dot");
+  const show = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const cx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round(((cx - pl) / (W - pl - pr)) * (pts.length - 1))));
+    cl.setAttribute("x1", x(i)); cl.setAttribute("x2", x(i)); cl.setAttribute("opacity", ".35");
+    dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(pts[i][1])); dot.setAttribute("opacity", "1");
+    tip.innerHTML = `<b>${num(pts[i][1], 2)} ${esc(cur || "")}</b> · ${datum(pts[i][0])}`;
+  };
+  const hide = () => { cl.setAttribute("opacity", "0"); dot.setAttribute("opacity", "0"); tip.innerHTML = ""; };
+  svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show); svg.addEventListener("pointerleave", hide);
+}
+
+// Ringdiagramm
+export function donut(parts, label) {
+  const R = 80, C = 2 * Math.PI * R; let off = 0;
+  const segs = parts.filter((p) => p.w > 0.05).map((p) => { const len = (p.w / 100) * C; const s = `<circle r="${R}" cx="110" cy="110" stroke="${p.c}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 110 110)"><title>${esc(p.n)}: ${num(p.w, 1)} %</title></circle>`; off += len; return s; }).join("");
+  return `<svg class="donut" viewBox="0 0 220 220" role="img" aria-label="${esc(label)}">${segs}<text x="110" y="104" text-anchor="middle" font-size="15" fill="#6b6b6b">${esc(label.split(":")[0])}</text><text x="110" y="130" text-anchor="middle" font-size="26" font-weight="600" fill="#141414">${esc(label.split(":")[1] || "")}</text></svg>`;
+}
+
+export function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}

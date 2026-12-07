@@ -1,0 +1,6 @@
+updater/cache/
+__pycache__/
+*.pyc
+shots/
+node_modules/
+updater/x-raw/

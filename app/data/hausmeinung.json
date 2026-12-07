@@ -1,0 +1,242 @@
+{
+ "schema": "anlageideen-hausmeinung",
+ "version": 1,
+ "stand": "06.12.2026",
+ "titel": "Hausmeinung: neutral hergeleitet aus Marktgewichten und Langfrist-Konsens grosser Häuser",
+ "disclaimer": "Modellrechnung, keine Prognose und keine Anlageberatung.",
+ "herkunft": "Zahlen übernommen aus Advisor Bae (bl-annahmen-2026-12.json und fundament-2026-12.json, Stand 06.12.2026) mit den dort genannten Primärquellen.",
+ "marktGewichte": {
+  "gewichte": {
+   "usa": 64.66,
+   "europa": 16.96,
+   "schweiz": 2.1,
+   "japan": 5.03,
+   "em": 11.25
+  },
+  "quelle": "MSCI ACWI Index Factsheet, 30.11.2026, sowie MSCI World Index Factsheet, 30.11.2026",
+  "stand": "30.11.2026",
+  "url": "https://www.msci.com/documents/10199/a71b65b5-d0ea-4b5c-a709-24b1213bc3c5",
+  "hinweis": "Block «Europa & übrige Industrieländer» = UK, Kanada und übrige Industrieländer ausser USA, Japan, Schweiz (Aggregation wie Advisor Bae). Umgesetzt mit einem MSCI-Europe-ETF; Kanada/Pazifik sind damit vereinfacht."
+ },
+ "erwarteteRenditen": {
+  "einheit": "% p.a., USD nominal, 10 Jahre",
+  "regionen": {
+   "usa": {
+    "werte": [
+     {
+      "haus": "Research Affiliates",
+      "wert": 3.8,
+      "reihe": "US Large",
+      "stellvertreter": false,
+      "stand": "30.11.2026",
+      "quelle": "Research Affiliates, wiedergegeben bei Portfolio Lab (Global CAPE Valuations), Stand 30.11.2026",
+      "url": "https://www.portfoliolab.app/tools/global-cape-valuations"
+     },
+     {
+      "haus": "Vanguard Capital Markets Model",
+      "wert": 5.8,
+      "reihe": "U.S. equities (MSCI US Broad Market)",
+      "stellvertreter": false,
+      "stand": "30.09.2026",
+      "quelle": "Vanguard, «Vanguard Capital Markets Model forecasts», aktualisiert 21.10.2026, Modelllauf 30.09.2026",
+      "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html"
+     },
+     {
+      "haus": "J.P. Morgan Long-Term Capital Market Assumptions 2026",
+      "wert": 6.7,
+      "reihe": "U.S. large cap equities",
+      "stellvertreter": false,
+      "stand": "2026-Ausgabe",
+      "quelle": "J.P. Morgan Asset Management, Pressemitteilung «J.P. Morgan Releases 2026 Long-Term Capital Market Assumptions», 20.10.2025",
+      "url": "https://am.jpmorgan.com/us/en/asset-management/adv/about-us/media/press-releases/jp-morgan-releases-2026-long-term-capital-market-assumptions/"
+     },
+     {
+      "haus": "BlackRock Capital Market Assumptions",
+      "wert": 9.0,
+      "reihe": "US equities (MSCI USA), 10y Starting point",
+      "stellvertreter": false,
+      "stand": "30.06.2026",
+      "quelle": "Portfolio Lab, «BlackRock Capital Market Assumptions 2026», 10-Jahres-Starting-point-Spalte des August-2026-Workbooks, Daten per 30.06.2026 (Seite aktualisiert 24.11.2026)",
+      "url": "https://www.portfoliolab.app/capital-market-assumptions/blackrock"
+     }
+    ],
+    "mittel": 6.33
+   },
+   "europa": {
+    "werte": [
+     {
+      "haus": "Research Affiliates",
+      "wert": 7.87,
+      "reihe": "europaRest",
+      "stellvertreter": false,
+      "stand": "30.11.2026",
+      "quelle": "Research Affiliates, wiedergegeben bei Portfolio Lab (Global CAPE Valuations), Stand 30.11.2026",
+      "url": "https://www.portfoliolab.app/tools/global-cape-valuations"
+     },
+     {
+      "haus": "Vanguard Capital Markets Model",
+      "wert": 6.3,
+      "reihe": "Developed markets ex-U.S. equities, unhedged",
+      "stellvertreter": true,
+      "stand": "30.09.2026",
+      "quelle": "Vanguard, «Vanguard Capital Markets Model forecasts», aktualisiert 21.10.2026, Modelllauf 30.09.2026",
+      "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html"
+     },
+     {
+      "haus": "BlackRock Capital Market Assumptions",
+      "wert": 7.8,
+      "reihe": "International developed equities",
+      "stellvertreter": true,
+      "stand": "30.06.2026",
+      "quelle": "Portfolio Lab, «BlackRock Capital Market Assumptions 2026», 10-Jahres-Starting-point-Spalte des August-2026-Workbooks, Daten per 30.06.2026 (Seite aktualisiert 24.11.2026)",
+      "url": "https://www.portfoliolab.app/capital-market-assumptions/blackrock"
+     }
+    ],
+    "mittel": 7.32
+   },
+   "japan": {
+    "werte": [
+     {
+      "haus": "Research Affiliates",
+      "wert": 6.94,
+      "reihe": "Japan",
+      "stellvertreter": false,
+      "stand": "30.11.2026",
+      "quelle": "Research Affiliates, wiedergegeben bei Portfolio Lab (Global CAPE Valuations), Stand 30.11.2026",
+      "url": "https://www.portfoliolab.app/tools/global-cape-valuations"
+     },
+     {
+      "haus": "Vanguard Capital Markets Model",
+      "wert": 6.3,
+      "reihe": "Developed markets ex-U.S. equities, unhedged",
+      "stellvertreter": true,
+      "stand": "30.09.2026",
+      "quelle": "Vanguard, «Vanguard Capital Markets Model forecasts», aktualisiert 21.10.2026, Modelllauf 30.09.2026",
+      "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html"
+     },
+     {
+      "haus": "BlackRock Capital Market Assumptions",
+      "wert": 7.8,
+      "reihe": "International developed equities",
+      "stellvertreter": true,
+      "stand": "30.06.2026",
+      "quelle": "Portfolio Lab, «BlackRock Capital Market Assumptions 2026», 10-Jahres-Starting-point-Spalte des August-2026-Workbooks, Daten per 30.06.2026 (Seite aktualisiert 24.11.2026)",
+      "url": "https://www.portfoliolab.app/capital-market-assumptions/blackrock"
+     }
+    ],
+    "mittel": 7.01
+   },
+   "em": {
+    "werte": [
+     {
+      "haus": "Research Affiliates",
+      "wert": 7.32,
+      "reihe": "Emerging Markets",
+      "stellvertreter": false,
+      "stand": "30.11.2026",
+      "quelle": "Research Affiliates, wiedergegeben bei Portfolio Lab (Global CAPE Valuations), Stand 30.11.2026",
+      "url": "https://www.portfoliolab.app/tools/global-cape-valuations"
+     },
+     {
+      "haus": "Vanguard Capital Markets Model",
+      "wert": 4.7,
+      "reihe": "Emerging markets equities, unhedged",
+      "stellvertreter": false,
+      "stand": "30.09.2026",
+      "quelle": "Vanguard, «Vanguard Capital Markets Model forecasts», aktualisiert 21.10.2026, Modelllauf 30.09.2026",
+      "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html"
+     },
+     {
+      "haus": "J.P. Morgan Long-Term Capital Market Assumptions 2026",
+      "wert": 7.8,
+      "reihe": "Emerging markets equities (USD)",
+      "stellvertreter": false,
+      "stand": "2026-Ausgabe",
+      "quelle": "J.P. Morgan Asset Management, Pressemitteilung «J.P. Morgan Releases 2026 Long-Term Capital Market Assumptions», 20.10.2025",
+      "url": "https://am.jpmorgan.com/us/en/asset-management/adv/about-us/media/press-releases/jp-morgan-releases-2026-long-term-capital-market-assumptions/"
+     },
+     {
+      "haus": "BlackRock Capital Market Assumptions",
+      "wert": 8.8,
+      "reihe": "Emerging-market equities",
+      "stellvertreter": false,
+      "stand": "30.06.2026",
+      "quelle": "Portfolio Lab, «BlackRock Capital Market Assumptions 2026», 10-Jahres-Starting-point-Spalte des August-2026-Workbooks, Daten per 30.06.2026 (Seite aktualisiert 24.11.2026)",
+      "url": "https://www.portfoliolab.app/capital-market-assumptions/blackrock"
+     }
+    ],
+    "mittel": 7.16
+   },
+   "schweiz": {
+    "werte": [
+     {
+      "haus": "Research Affiliates",
+      "wert": 7.16,
+      "reihe": "schweiz",
+      "stellvertreter": false,
+      "stand": "30.11.2026",
+      "quelle": "Research Affiliates, wiedergegeben bei Portfolio Lab (Global CAPE Valuations), Stand 30.11.2026",
+      "url": "https://www.portfoliolab.app/tools/global-cape-valuations"
+     },
+     {
+      "haus": "Vanguard Capital Markets Model",
+      "wert": 6.3,
+      "reihe": "Developed markets ex-U.S. equities, unhedged",
+      "stellvertreter": true,
+      "stand": "30.09.2026",
+      "quelle": "Vanguard, «Vanguard Capital Markets Model forecasts», aktualisiert 21.10.2026, Modelllauf 30.09.2026",
+      "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html"
+     },
+     {
+      "haus": "BlackRock Capital Market Assumptions",
+      "wert": 7.8,
+      "reihe": "International developed equities",
+      "stellvertreter": true,
+      "stand": "30.06.2026",
+      "quelle": "Portfolio Lab, «BlackRock Capital Market Assumptions 2026», 10-Jahres-Starting-point-Spalte des August-2026-Workbooks, Daten per 30.06.2026 (Seite aktualisiert 24.11.2026)",
+      "url": "https://www.portfoliolab.app/capital-market-assumptions/blackrock"
+     }
+    ],
+    "mittel": 7.09
+   }
+  },
+  "hinweis": "Mittelwert der vorliegenden Häuser-Werte (Punkt oder Mitte der Spanne). Wo ein Haus keine eigene Zahl für die Region publiziert, dient «Developed ex US» als Stellvertreter (markiert). Schweiz bei Research Affiliates ist eine Interpolation (Annäherung)."
+ },
+ "modell": {
+  "tiltProPp": 0.12,
+  "tiltMin": 0.6,
+  "tiltMax": 1.5,
+  "tiltHinweis": "Annahme: Gewicht = Marktgewicht × exp(0.12 × (erwartete Rendite − Durchschnitt)), begrenzt auf 0.6× bis 1.5×, danach auf 100 % normiert.",
+  "schweizAnteil": 20,
+  "schweizHinweis": "Annahme: Heimmarkt-Anteil für Anleger mit Referenzwährung CHF (senkt das Währungsrisiko). Richtwert wie Advisor Bae, im Ergebnis änderbar.",
+  "gold": {
+   "anteil": 5,
+   "hinweis": "Annahme: 5 % Gold als Krisenschutz (Standard Advisor Bae). J.P. Morgan LTCMA 2026 erwartet für Gold 5.5 % p.a. (USD).",
+   "quelle": "J.P. Morgan Asset Management, LTCMA 2026, 20.10.2025"
+  },
+  "aktienquote": {
+   "min": 15,
+   "max": 95,
+   "hinweis": "Annahme: Aktienquote linear aus dem Risikoprofil (0–100) zwischen 15 % und 95 %, begrenzt durch den Anlagehorizont."
+  },
+  "horizontKappe": {
+   "kurz": 30,
+   "mittel": 60,
+   "lang": 85,
+   "sehrLang": 95
+  },
+  "liquiditaet": {
+   "kurz": 15,
+   "mittel": 5,
+   "lang": 3,
+   "sehrLang": 2
+  }
+ },
+ "markusSicht": {
+  "titel": "Markus' Sicht",
+  "beschreibung": "Europa stark untergewichten (bis nahezu raus), Japan übergewichten.",
+  "europaFaktor": 0.1,
+  "japanFaktor": 2.0,
+  "hinweis": "Persönliche Marktsicht von Markus Bächler, zuschaltbar. Europa auf 10 % des Hausgewichts, Japan verdoppelt, Rest proportional angepasst."
+ }
+}

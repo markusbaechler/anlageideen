@@ -1,0 +1,399 @@
+{
+ "schema": "anlageideen-index",
+ "stand": "2026-12-07",
+ "themen": [
+  {
+   "id": "gesundheit",
+   "name": "Gesundheit & Medizin",
+   "quelle": "advisor-bae",
+   "status": "vollstaendig",
+   "icon": "herz",
+   "farbe": "#c45b6c",
+   "kurz": "Pharma, Biotech, Medtech und Zulieferer – getragen von Alterung, neuen Therapien (GLP-1, Zelltherapien) und Plattform-Technologien.",
+   "treiber": [
+    "Alternde Bevölkerung und steigende Gesundheitsausgaben",
+    "Neue Therapieklassen (Abnehmspritzen, Onkologie, Gentherapie)",
+    "Auslagerung an Auftragshersteller (CDMO)"
+   ],
+   "risiken": [
+    "Preisdruck auf Medikamente (USA: Preisverhandlungen, Zölle)",
+    "Patentabläufe und Studienrisiken",
+    "Hohe Erwartungen bei GLP-1-Titeln"
+   ],
+   "etf": "hc-xtrackers",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 18.6,
+     "umsatzWachstumMedian": 10.1,
+     "opMargeMedian": 20.1,
+     "r1jMedian": 23.9,
+     "r1mMedian": 0.3,
+     "potenzialMedian": 10.0,
+     "anteilKaufen": 80,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "moderat",
+    "wachstum": "solide",
+    "attraktivitaet": 3.6,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "LLY",
+     "name": "Eli Lilly and Company",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "JNJ",
+     "name": "Johnson & Johnson",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "ROIV",
+     "name": "Roivant Sciences Ltd.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "GH",
+     "name": "Guardant Health, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "HIMS",
+     "name": "Hims & Hers Health, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ZTS",
+     "name": "Zoetis Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ROP.SW",
+     "name": "Roche Holding AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "NOVN.SW",
+     "name": "Novartis AG",
+     "kategorie": "ch"
+    }
+   ]
+  },
+  {
+   "id": "stromnetze",
+   "name": "Stromnetze & Elektrifizierung",
+   "quelle": "advisor-bae",
+   "status": "vollstaendig",
+   "icon": "blitz",
+   "farbe": "#e0a800",
+   "kurz": "Netzausbau, Transformatoren, Kabel, Schaltanlagen und Rechenzentrums-Strom – der Engpass der Energiewende und der KI.",
+   "treiber": [
+    "Strombedarf von Rechenzentren und Elektrifizierung",
+    "Veraltete Netze, Investitionsstau bei Übertragung",
+    "Lieferengpässe bei Transformatoren und Kabeln (Preissetzungsmacht)"
+   ],
+   "risiken": [
+    "Teils hohe Bewertungen nach starkem Lauf",
+    "Abhängigkeit vom KI-Investitionszyklus",
+    "Zinsen und Regulierung bei Versorgern"
+   ],
+   "etf": "infra-ishares",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 19.3,
+     "umsatzWachstumMedian": 17.6,
+     "opMargeMedian": 11.3,
+     "r1jMedian": 7.1,
+     "r1mMedian": 2.1,
+     "potenzialMedian": 32.6,
+     "anteilKaufen": 65,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "hoch",
+    "attraktivitaet": 4.3,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "SIE.DE",
+     "name": "Siemens Aktiengesellschaft",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "GEV",
+     "name": "GE Vernova Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "010120.KS",
+     "name": "LS ELECTRIC Co., Ltd.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "POWL",
+     "name": "Powell Industries, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "FLNC",
+     "name": "Fluence Energy, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "PLUG",
+     "name": "Plug Power, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "BEAN.SW",
+     "name": "BELIMO Holding AG",
+     "kategorie": "ch"
+    }
+   ]
+  },
+  {
+   "id": "robotik",
+   "name": "Robotik & Automatisierung",
+   "quelle": "advisor-bae",
+   "status": "vollstaendig",
+   "icon": "roboter",
+   "farbe": "#3a7bd5",
+   "kurz": "Industrieroboter, Antriebe, Sensorik, Lagerautomation, Chirurgie-Roboter und humanoide Robotik.",
+   "treiber": [
+    "Fachkräftemangel und Reshoring",
+    "KI macht Roboter flexibler (Physical AI)",
+    "Lager- und Logistik-Automation"
+   ],
+   "risiken": [
+    "Zyklische Industrienachfrage (China, Auto)",
+    "Hype um humanoide Roboter",
+    "Hohe Bewertungen bei Einzeltiteln"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 22.0,
+     "umsatzWachstumMedian": 14.6,
+     "opMargeMedian": 13.1,
+     "r1jMedian": 11.7,
+     "r1mMedian": -0.6,
+     "potenzialMedian": 34.0,
+     "anteilKaufen": 72,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "erhöht",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "hoch",
+    "attraktivitaet": 4.2,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "TSLA",
+     "name": "Tesla, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "SIE.DE",
+     "name": "Siemens Aktiengesellschaft",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "AUTO.OL",
+     "name": "AutoStore Holdings Ltd.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "OUST",
+     "name": "Ouster, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "RR",
+     "name": "Richtech Robotics Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "SERV",
+     "name": "Serve Robotics Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "SCHN.SW",
+     "name": "Schindler Holding AG",
+     "kategorie": "ch"
+    }
+   ]
+  },
+  {
+   "id": "energie",
+   "name": "Energie (Kernbrennstoff & Gasinfrastruktur)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "atom",
+   "farbe": "#d9772c",
+   "kurz": "Uran, Anreicherung, Reaktorbau und Gasinfrastruktur – Grundlast für den steigenden Strombedarf."
+  },
+  {
+   "id": "quantencomputing",
+   "name": "Quantencomputing",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "quant",
+   "farbe": "#7b4bd1",
+   "kurz": "Hardware, Software und Zulieferer für Quantenrechner – frühes Stadium, sehr hohe Schwankung."
+  },
+  {
+   "id": "nahrung",
+   "name": "Nahrung (Boden, Dünger, Mechanisierung)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "aehre",
+   "farbe": "#6a9a3a",
+   "kurz": "Dünger, Saatgut, Landtechnik und Bewässerung – mehr Ertrag auf weniger Fläche."
+  },
+  {
+   "id": "wasser",
+   "name": "Wasser (Aufbereitung, Reinstwasser)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "tropfen",
+   "farbe": "#1f9bd1",
+   "kurz": "Aufbereitung, Messtechnik, Leitungen und Reinstwasser für Chipfabriken."
+  },
+  {
+   "id": "qualitaet",
+   "name": "Solide Titel (Qualität)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "schild",
+   "farbe": "#00427a",
+   "kurz": "Unternehmen mit hoher Rendite auf das Kapital, stabiler Marge und wenig Schulden – das ruhige Fundament."
+  },
+  {
+   "id": "amr",
+   "name": "Antibiotika-Resistenzen (AMR)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "kapsel",
+   "farbe": "#b0476b",
+   "kurz": "Neue Antibiotika, Diagnostik und Hygiene gegen resistente Keime."
+  },
+  {
+   "id": "alterung",
+   "name": "Alternde Gesellschaft & Langlebigkeit",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "sanduhr",
+   "farbe": "#a06a3c",
+   "kurz": "Pflege, Hörgeräte, Implantate, Vorsorge und Vermögensverwaltung für eine älter werdende Bevölkerung."
+  },
+  {
+   "id": "kupfer",
+   "name": "Kritische Metalle (Kupfer)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "wuerfel",
+   "farbe": "#b86b3a",
+   "kurz": "Kupfer, Lithium und weitere Metalle für Netze, Elektroautos und Rechenzentren."
+  },
+  {
+   "id": "ki-halbleiter",
+   "name": "KI & Halbleiter",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "chip",
+   "farbe": "#0a8be0",
+   "kurz": "Chips, Chip-Ausrüster, Rechenzentren und KI-Software – der grösste Investitionszyklus der Gegenwart.",
+   "warumNeu": "Fehlte bei Advisor Bae als eigenes Thema, obwohl es Stromnetze, Robotik und Quantencomputing antreibt und die Indizes dominiert (Klumpenrisiko sichtbar machen)."
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersicherheit",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "schloss",
+   "farbe": "#2b5876",
+   "kurz": "Schutz von Netzwerken, Identitäten und Cloud – wiederkehrende Umsätze, wachsender Bedarf.",
+   "warumNeu": "Strukturelles Wachstum mit hohem Abo-Anteil; bisher nicht abgedeckt."
+  },
+  {
+   "id": "raumfahrt",
+   "name": "Raumfahrt & Satelliten",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "rakete",
+   "farbe": "#4b4b8f",
+   "kurz": "Satelliten-Internet, Erdbeobachtung und Startdienste – kommerzielle Raumfahrt statt staatlicher Programme.",
+   "warumNeu": "Neuer Markt mit wenigen kotierten Reinformen; hohe Schwankung, aber eigenständiger Treiber."
+  },
+  {
+   "id": "infrastruktur",
+   "name": "Infrastruktur & Reshoring",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "bruecke",
+   "farbe": "#5f6b7a",
+   "kurz": "Bau, Baustoffe, Logistik und Industrie-Rückverlagerung nach Nordamerika und Europa.",
+   "warumNeu": "Profitiert von Konjunkturprogrammen und Lieferketten-Umbau, unabhängig vom Technologie-Zyklus."
+  },
+  {
+   "id": "fintech",
+   "name": "Digitale Finanzen & Zahlungsverkehr",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "karte",
+   "farbe": "#0f7b6c",
+   "kurz": "Zahlungsnetzwerke, Börsen, Finanzsoftware und tokenisierte Vermögenswerte.",
+   "warumNeu": "Für ein Bankenberatungszentrum naheliegend; Zahlungsnetzwerke sind Qualitätstitel mit Wachstum."
+  },
+  {
+   "id": "sicherheit",
+   "name": "Sicherheit & Verteidigung",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "radar",
+   "farbe": "#545454",
+   "kurz": "Verteidigungsbudgets steigen in Europa und Asien – nur zur Einordnung und Beobachtung.",
+   "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste."
+  },
+  {
+   "id": "schwellenlaender",
+   "name": "Indien & Konsum in Schwellenländern",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "globus",
+   "farbe": "#c27c0e",
+   "kurz": "Wachsende Mittelschicht, Digitalisierung und Finanzdienstleistungen in Indien und Südostasien.",
+   "warumNeu": "Die Megathemen waren bisher auf Industrieländer konzentriert; Indien ist die am schnellsten wachsende grosse Volkswirtschaft."
+  }
+ ]
+}

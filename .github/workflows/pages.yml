@@ -1,0 +1,62 @@
+name: Kurse aktualisieren und GitHub Pages veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Täglich Montag bis Freitag, 22:15 UTC (23:15 Zürich, nach US-Börsenschluss)
+    - cron: "15 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      analysen:
+        description: "Auch wöchentliche Analysen neu rechnen (ohne X-Import)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  daten:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analysen (nur bei manueller Auswahl)
+        if: github.event_name == 'workflow_dispatch' && inputs.analysen
+        run: python3 updater/analysen.py --ohne-cache --ohne-kurse
+      - name: Kurse
+        run: python3 updater/kurse.py
+      - name: Daten committen
+        run: |
+          git config user.name "anlageideen-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/data
+          git diff --cached --quiet || (git commit -m "Daten: Kurse $(date -u +%F)" && git push)
+
+  deploy:
+    needs: [daten]
+    if: always() && (needs.daten.result == 'success' || needs.daten.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      - id: deployment
+        uses: actions/deploy-pages@v4
