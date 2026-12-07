@@ -117,9 +117,15 @@ with sync_playwright() as p:
             {"id": "t3", "typ": "frei", "ref": "ZZZZNOPE", "eingabe": "ZZZZNOPE", "art": "etf-obli", "wert": 20}], "erstellt": "2026-12-07T10:00:00Z", "geaendert": "2026-12-07T10:00:00Z"}
         pg.evaluate("(p) => localStorage.setItem('anlageideen:portfolio', JSON.stringify(p))", pf)
         pg.goto(base + "#/portfolio"); pg.wait_for_timeout(1000)
+        ix = pg.evaluate("fetch('data/titel-index.json').then(r=>r.json())")
+        syms = {t["s"] for t in ix["titel"]}
         erwartet_extra = "ORCL" in (extra.get("titel") or {})
+        # ORCL ist bekannt, wenn ein Megathema den Titel enthält oder die Wunschliste ihn nachführt; ISIN nur über extra.json
+        bekannt_orcl = "ORCL" in syms or erwartet_extra
+        bekannt_aapl = "US0378331005" in (extra.get("zuordnung") or {})
+        erwartet_folgt = 1 + (0 if bekannt_orcl else 1) + (0 if bekannt_aapl else 1)
         folgt = pg.locator(".pf-row.folgt").count()
-        check(folgt == (1 if erwartet_extra else 3), f"{name}: Wunschliste: {folgt} Einträge ohne Daten (extra.json hat ORCL: {erwartet_extra})")
+        check(folgt == erwartet_folgt, f"{name}: Wunschliste: {folgt} Einträge ohne Daten, erwartet {erwartet_folgt}")
         if erwartet_extra:
             pg.locator(".pf-row a.pf-name").first.click(); pg.wait_for_timeout(1500)
             check("/portfolio/extra/" in pg.url and pg.locator("#chart svg").count() == 1, f"{name}: Detail eines Wunschlisten-Titels {pg.url}")
