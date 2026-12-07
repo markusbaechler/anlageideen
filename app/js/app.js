@@ -628,7 +628,7 @@ async function viewAnlage() {
       <div class="tlist">${sat.themen.map((x) => x.out1 === "titel" ? x.titel.map(({ t, w: wv }) => zeileTitel(t, wv, x)).join("") : x.out1 === "etf" ? etfRow({ name: x.name + " · Megathema (kein passender Einzeltitel, ersatzweise ETF)", w: x.share, e: x.e, thema: x }, c.B) : `<div class="etf-row"><div><b style="color:var(--ink)">${esc(x.name)} · Megathema</b><div style="font-size:13px"><span class="nodata">${x.share < MIN_POSITION ? `Anteil ${num(x.share, 1)} % unter der Mindestgrösse von ${MIN_POSITION} %` : "weder passende reine Themenwerte noch Themen-ETF"}: ${num(x.share, 1)} % bleiben im Regionen-Kern</span></div></div></div>`).join("")}</div>`;
     const out1 = `
       <div class="card white"><h3>Variante A · mit Einzeltiteln</h3>
-      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "Hausmeinung"}), <b>${num(c.et, 0)} % der Aktien</b> sind im Modell für Einzeltitel vorgesehen; davon entfallen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> auf ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.${c.aus.zuKlein ? ` <b>Der Einzeltitel-Anteil (${num(c.sleeve, 1)} % des Vermögens) reicht nicht für Positionen von mindestens ${MIN_POSITION} % – er bleibt im ETF-Kern.</b>` : ""}${sat.aktiv ? ` Zusätzlich bildet der Megathemen-Satellit einen eigenen Block mit <b>${num(sat.platziert1, 1)} % des Vermögens</b> (${nSat} Titel aus deinen gewählten Themen), der vor der Aufteilung aus dem Aktienteil herausgenommen wird.` : ""}</p>
+      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "neutralem Modell"}), <b>${num(c.et, 0)} % der Aktien</b> sind im Modell für Einzeltitel vorgesehen; davon entfallen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> auf ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.${c.aus.zuKlein ? ` <b>Der Einzeltitel-Anteil (${num(c.sleeve, 1)} % des Vermögens) reicht nicht für Positionen von mindestens ${MIN_POSITION} % – er bleibt im ETF-Kern.</b>` : ""}${sat.aktiv ? ` Zusätzlich bildet der Megathemen-Satellit einen eigenen Block mit <b>${num(sat.platziert1, 1)} % des Vermögens</b> (${nSat} Titel aus deinen gewählten Themen), der vor der Aufteilung aus dem Aktienteil herausgenommen wird.` : ""}</p>
       <label class="field" style="margin:10px 0 4px"><span class="row"><span>Anteil Einzeltitel an den Aktien</span><b id="etv">${num(c.et, 0)} %</b></span><input type="range" min="0" max="80" step="5" value="${c.et}" id="etr" aria-describedby="etv"></label>
       <p class="src">Auswahl: Kategorien ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} mit Signal «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht, gleichgewichtet innerhalb der Region, jede Position mindestens ${MIN_POSITION} % des Vermögens (sonst bleibt der Anteil im ETF-Kern)${sat.aktiv ? "; Titel des Satelliten sind hier nicht doppelt enthalten" : ""}. Regionen ohne passende Titel (${Object.keys(c.aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
       ${satOut1}
@@ -695,7 +695,7 @@ async function viewAnlage() {
       <input type="range" min="${FAKTOR_MIN}" max="${FAKTOR_MAX}" step="${FAKTOR_STEP}" value="${sicht.regionFaktoren[r]}" id="fak-reg-${r}" data-reg="${r}" aria-valuetext="${esc(faktorText(sicht.regionFaktoren[r], num))}"></div>`).join("");
     return `<div class="sicht-box" id="sicht-box">
       <h3 id="sicht-h">${esc(sicht.name)} einstellen</h3>
-      <p class="lead">Faktoren relativ zur Hausmeinung: 0 = ganz raus, 1 = unverändert, bis 3 = dreifach. Die Vorschau und die Outputs darunter aktualisieren sich sofort. Gespeichert auf diesem Gerät.</p>
+      <p class="lead">Faktoren relativ zum neutralen Modell: 0 = ganz raus, 1 = unverändert, bis 3 = dreifach. Die Vorschau und die Varianten darunter aktualisieren sich sofort. Gespeichert auf diesem Gerät.</p>
       <label class="field" style="margin-bottom:14px">Name der Sicht (optional)<input type="text" id="sicht-name" maxlength="60" value="${esc(sicht.name)}" placeholder="z. B. Markus' Sicht"></label>
       <div class="sicht-v" id="sicht-vorschau">${htmlVorschau(c)}</div>
       <h3 style="font-size:16px;margin:0 0 8px">Regionen</h3>
@@ -750,7 +750,7 @@ async function viewAnlage() {
         <h3 style="font-size:16px;margin-top:18px">Aktien nach Regionen</h3>
         <div class="regbars" id="regbars">${htmlRegbars(c)}</div>
         <label class="field" style="margin-top:12px"><span class="row"><span>Heimmarkt Schweiz (Anteil an den Aktien, vor persönlichem Faktor)</span><b id="chv">${num(st.schweiz, 0)} %</b></span><input type="range" min="0" max="60" step="5" value="${st.schweiz}" id="chr"></label>
-        <details class="more"><summary>Wie die Hausmeinung entsteht</summary><div id="sicht-methode" style="font-size:13.5px;margin-top:8px">${htmlMethode(c)}</div></details>
+        <details class="more"><summary>Wie das neutrale Modell entsteht</summary><div id="sicht-methode" style="font-size:13.5px;margin-top:8px">${htmlMethode(c)}</div></details>
       </section>
       <section class="card white reveal" id="themen-sec" aria-labelledby="h-thx" style="margin-top:18px">
         <h2 id="h-thx" style="font-size:20px">Megathemen im Modellportfolio</h2>
@@ -767,7 +767,7 @@ async function viewAnlage() {
     </div>${DISCLAIMER}`, "Modellportfolio");
     const save = () => store.set("ergebnisOpt", st);
     const yKeep = () => window.scrollY;
-    main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; save(); if (st.markus) toastBadges(sichtBuchen(fertig.map((x) => x.id))); const y = yKeep(); render(); window.scrollTo(0, y); toast(st.markus ? `${sicht.name} ist eingeschaltet` : "Neutrale Hausmeinung"); const n = main.querySelector("#markus"); if (n) n.focus(); });
+    main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; save(); if (st.markus) toastBadges(sichtBuchen(fertig.map((x) => x.id))); const y = yKeep(); render(); window.scrollTo(0, y); toast(st.markus ? `${sicht.name} ist eingeschaltet` : "Neutrales Modell"); const n = main.querySelector("#markus"); if (n) n.focus(); });
     main.querySelector("#chr").addEventListener("input", (e) => { main.querySelector("#chv").textContent = e.target.value + " %"; });
     main.querySelector("#chr").addEventListener("change", (e) => { st.schweiz = +e.target.value; save(); const y = yKeep(); render(); window.scrollTo(0, y); main.querySelector("#chr").focus(); });
     main.querySelector("#betrag").addEventListener("change", (e) => { st.betrag = parseInt(e.target.value.replace(/\D/g, "")) || 0; save(); const y = yKeep(); render(); window.scrollTo(0, y); });
