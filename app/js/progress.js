@@ -170,3 +170,7 @@ export function titelGesehen(tid) {
 export function fortschrittLoeschen() { store.del(KEY); }
 
 export { BADGES, LEVELS };
+
+// Spielerische Elemente (Stufen, Serie, Abzeichen) – abschaltbar unter Info.
+export function spielAn() { return store.get("spiel", { an: true })?.an !== false; }
+export function spielSetzen(an) { store.set("spiel", { an: !!an }); }

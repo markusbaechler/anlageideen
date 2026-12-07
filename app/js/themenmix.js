@@ -1,9 +1,9 @@
 // Themen-Satellit im Anlagevorschlag: Auswahl, Gewichtung und Berechnung.
 // Ein Block, eine Bedienung: Markus wählt Megathemen und gewichtet sie; daraus entstehen
-//   Output 1: Einzeltitel aus den gewählten Themen (Leader/Rising Stars je nach Risikoprofil)
-//   Output 2: ein Themen-ETF je Thema (echte SIX-Produkte, themen-etfs.json); fehlt einer, bleibt der Anteil im Regionen-Kern und es steht «kein ETF».
+//   Variante A (früher Output 1): Einzeltitel aus den gewählten Themen (Leader/Rising Stars je nach Risikoprofil)
+//   Variante B (früher Output 2): ein Themen-ETF je Thema (echte SIX-Produkte, themen-etfs.json); fehlt einer, bleibt der Anteil im Regionen-Kern und es steht «kein ETF».
 // Reine Funktionen ohne DOM (in Node testbar). Gespeichert wird nur die Auswahl («themenwahl» im localStorage).
-import { region } from "./genius.js";
+import { region, MIN_POSITION } from "./genius.js";
 
 export const WAHL_KEY = "themenwahl";
 export const GEWICHT_MIN = 0.5, GEWICHT_MAX = 3, GEWICHT_STEP = 0.5;
@@ -60,13 +60,17 @@ export function satellitBerechnen(ctx, wahl, { aktienW, p, faktoren = null }) {
     const share = (S * g) / sumG;
     const map = themenEtf[id] || null;
     const e = map?.etf ? etfs.find((x) => x.id === map.etf) || null : null;
-    const pool = alleTitel
-      .filter((t) => t.themaId === id && okKat.includes(t.kategorie) && t.fazit && ["Positiv", "Neutral"].includes(t.fazit.signal) && t.fazit.score !== null)
+    // Nur thematisch reine Titel («rein», sonst «stark»); breite Profiteure gehören nicht in einen Themen-Satelliten
+    const basis = alleTitel
+      .filter((t) => t.themaId === id && okKat.includes(t.kategorie) && t.fazit && ["Positiv", "Neutral"].includes(t.fazit.signal) && t.fazit.score != null)
       .map((t) => ({ ...t, reg: region(t) }))
-      .filter((t) => f(t) > 0)
+      .filter((t) => f(t) > 0);
+    const rein = basis.filter((t) => (t.reinheit || "rein") === "rein");
+    const pool = (rein.length >= 2 ? rein : basis.filter((t) => (t.reinheit || "rein") !== "breit"))
       .sort((a, b) => b.fazit.score * f(b) - a.fazit.score * f(a) || (KAT_RANG[a.kategorie] ?? 9) - (KAT_RANG[b.kategorie] ?? 9));
     const pick = [];
-    const n = Math.max(1, Math.min(4, Math.round(share / 1.5)));
+    // höchstens 4 Titel, jeder mindestens MIN_POSITION % des Vermögens
+    const n = share < MIN_POSITION ? 0 : Math.max(1, Math.min(4, Math.round(share / 1.5), Math.floor(share / MIN_POSITION + 1e-9)));
     for (const t of pool) { if (pick.length >= n) break; if (benutzt.has(t.symbol)) continue; benutzt.add(t.symbol); pick.push(t); }
     return {
       id, name: themenName(id), gewicht: g, share, e, passung: map?.passung || "keiner", hinweis: map?.hinweis || "", kern: !!map?.kern, kandidaten: map?.kandidaten || [],

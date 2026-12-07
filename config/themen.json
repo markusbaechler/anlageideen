@@ -86,7 +86,66 @@
     "ABBN.SW",
     "ALSN.SW"
    ],
-   "etf": "tech-ishares"
+   "etf": "tech-ishares",
+   "reinheit": {
+    "rein": [
+     "NVDA",
+     "AVGO",
+     "TSM",
+     "AMD",
+     "ASML",
+     "MU",
+     "QCOM",
+     "INTC",
+     "AMAT",
+     "LRCX",
+     "KLAC",
+     "ARM",
+     "MRVL",
+     "ADI",
+     "TXN",
+     "NXPI",
+     "8035.T",
+     "6857.T",
+     "000660.KS",
+     "005930.KS",
+     "IFX.DE",
+     "STMPA.PA",
+     "ASM.AS",
+     "BESI.AS",
+     "MPWR",
+     "ON",
+     "SNPS",
+     "CDNS",
+     "ALAB",
+     "CRDO",
+     "LSCC",
+     "6920.T",
+     "RMBS",
+     "SITM",
+     "ONTO",
+     "ENTG",
+     "MTSI",
+     "CAMT",
+     "NVMI",
+     "AIXA.DE",
+     "TSEM",
+     "6146.T",
+     "COTN.SW",
+     "VACN.SW",
+     "IFCN.SW",
+     "AMS.SW"
+    ],
+    "stark": [
+     "SMCI",
+     "ANET",
+     "COHR",
+     "VRT",
+     "4063.T",
+     "ORCL",
+     "SENS.SW"
+    ]
+   }
   },
   {
    "id": "quantencomputing",
@@ -151,7 +210,27 @@
     "COTN.SW",
     "AMS.SW",
     "HUBN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "IONQ",
+     "RGTI",
+     "QBTS",
+     "QUBT",
+     "ARQQ",
+     "LAES",
+     "INFQ",
+     "XNDU",
+     "BTQ"
+    ],
+    "stark": [
+     "IBM",
+     "GOOGL",
+     "HON",
+     "MSFT",
+     "WIHN.SW"
+    ]
+   }
   },
   {
    "id": "robotik",
@@ -229,7 +308,53 @@
     "STGN.SW"
    ],
    "etf": null,
-   "reihe": 3
+   "reihe": 3,
+   "reinheit": {
+    "rein": [
+     "ISRG",
+     "ROK",
+     "6954.T",
+     "6273.T",
+     "6383.T",
+     "6506.T",
+     "6861.T",
+     "6324.T",
+     "SYM",
+     "CGNX",
+     "SERV",
+     "PRCT",
+     "IRBT",
+     "9880.HK",
+     "RR",
+     "PDYN",
+     "AUTO.OL",
+     "KARN.SW",
+     "INRN.SW",
+     "KOMN.SW"
+    ],
+    "stark": [
+     "TER",
+     "6268.T",
+     "6481.T",
+     "6645.T",
+     "ZBRA",
+     "KGX.DE",
+     "HEXA-B.ST",
+     "HSAI",
+     "OUST",
+     "PATH",
+     "EMR",
+     "SIE.DE",
+     "DUE.DE",
+     "ALNT",
+     "ABBN.SW",
+     "BYS.SW",
+     "TECN.SW",
+     "MIKN.SW",
+     "STGN.SW",
+     "TSLA"
+    ]
+   }
   },
   {
    "id": "cybersecurity",
@@ -293,7 +418,40 @@
     "TEMN.SW",
     "ASCN.SW"
    ],
-   "etf": "tech-ishares"
+   "etf": "tech-ishares",
+   "reinheit": {
+    "rein": [
+     "CRWD",
+     "PANW",
+     "FTNT",
+     "ZS",
+     "OKTA",
+     "CHKP",
+     "S",
+     "TENB",
+     "QLYS",
+     "RPD",
+     "VRNS",
+     "GEN",
+     "RBRK",
+     "SAIL",
+     "OSPN",
+     "ATEN",
+     "NTSK",
+     "4704.T",
+     "WIHN.SW",
+     "KUD.SW"
+    ],
+    "stark": [
+     "NET",
+     "CVLT",
+     "BB",
+     "AKAM",
+     "CSCO",
+     "FFIV",
+     "NTCT"
+    ]
+   }
   },
   {
    "id": "raumfahrt",
@@ -362,7 +520,37 @@
     "COTN.SW",
     "VACN.SW",
     "LEHN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "RKLB",
+     "ASTS",
+     "PL",
+     "IRDM",
+     "GSAT",
+     "LUNR",
+     "RDW",
+     "BKSY",
+     "SPIR",
+     "FLY",
+     "OHB.DE",
+     "SESG.PA",
+     "ETL.PA",
+     "AVIO.MI",
+     "9412.T",
+     "186A.T",
+     "MDA.TO"
+    ],
+    "stark": [
+     "VSAT",
+     "GILT",
+     "KRMN",
+     "LMT",
+     "NOC",
+     "LHX",
+     "AIR.PA"
+    ]
+   }
   },
   {
    "id": "gesundheit",
@@ -458,7 +646,10 @@
     "BSLN.SW"
    ],
    "etf": "hc-xtrackers",
-   "reihe": 6
+   "reihe": 6,
+   "reinheit": {
+    "alle": "rein"
+   }
   },
   {
    "id": "alterung",
@@ -532,7 +723,47 @@
     "VONN.SW",
     "EFGN.SW",
     "MOVE.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "DEMANT.CO",
+     "GN.CO",
+     "ZBH",
+     "EW",
+     "WELL",
+     "OHI",
+     "ENSG",
+     "AMP.MI",
+     "SN.L",
+     "SOON.SW",
+     "MOVE.SW"
+    ],
+    "stark": [
+     "COLO-B.CO",
+     "SYK",
+     "ISRG",
+     "MDT",
+     "BSX",
+     "DXCM",
+     "PODD",
+     "RMD",
+     "VTR",
+     "TROW",
+     "AMP",
+     "MET",
+     "PRU",
+     "AFL",
+     "4543.T",
+     "7733.T",
+     "EL.PA",
+     "SHL.DE",
+     "FRE.DE",
+     "STMN.SW",
+     "YPSN.SW",
+     "ALC.SW",
+     "SLHN.SW"
+    ]
+   }
   },
   {
    "id": "amr",
@@ -596,7 +827,30 @@
     "SFZN.SW",
     "BANB.SW",
     "DESN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "INVA",
+     "SPRO",
+     "BIM.PA",
+     "STE",
+     "4507.T",
+     "BSLN.SW"
+    ],
+    "stark": [
+     "PFE",
+     "MRK",
+     "GSK.L",
+     "BDX",
+     "DHR",
+     "QGEN",
+     "ECL",
+     "DIA.MI",
+     "GETI-B.ST",
+     "QDEL",
+     "SDZ.SW"
+    ]
+   }
   },
   {
    "id": "nahrung",
@@ -667,7 +921,50 @@
     "BELL.SW",
     "ORON.SW",
     "LISN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "NTR",
+     "CF",
+     "MOS",
+     "YAR.OL",
+     "SDF.DE",
+     "IPI",
+     "CTVA",
+     "FMC",
+     "DE",
+     "AGCO",
+     "CNH",
+     "6326.T",
+     "LNN",
+     "ADM",
+     "BG",
+     "ANDE",
+     "TITN",
+     "AFN.TO",
+     "NUF.AX",
+     "AVD",
+     "BIOX",
+     "CALM",
+     "KWS.DE"
+    ],
+    "stark": [
+     "ICL",
+     "BAYN.DE",
+     "VMI",
+     "NSIS-B.CO",
+     "DSFIR.AS",
+     "ALG",
+     "DAR",
+     "INGR",
+     "ELAN",
+     "VITL",
+     "LW",
+     "SMG",
+     "BUCN.SW",
+     "BARN.SW"
+    ]
+   }
   },
   {
    "id": "wasser",
@@ -735,7 +1032,47 @@
     "SGSN.SW",
     "SIKA.SW",
     "BEAN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "XYL",
+     "AWK",
+     "WTRG",
+     "PNR",
+     "WTS",
+     "FELE",
+     "BMI",
+     "MWA",
+     "WMS",
+     "SVT.L",
+     "UU.L",
+     "PNN.L",
+     "6370.T",
+     "6368.T",
+     "9551.T",
+     "CWT",
+     "AWR",
+     "MSEX",
+     "ZWS",
+     "ERII",
+     "CNM",
+     "SBS",
+     "GEBN.SW"
+    ],
+    "stark": [
+     "ECL",
+     "VLTO",
+     "VIE.PA",
+     "6361.T",
+     "ITRI",
+     "ALFA.ST",
+     "AOS",
+     "FERG",
+     "ROR.L",
+     "GF.SW",
+     "SUN.SW"
+    ]
+   }
   },
   {
    "id": "stromnetze",
@@ -820,7 +1157,54 @@
     "GF.SW"
    ],
    "etf": "infra-ishares",
-   "reihe": 11
+   "reihe": 11,
+   "reinheit": {
+    "rein": [
+     "PWR",
+     "HUBB",
+     "PRY.MI",
+     "NEX.PA",
+     "NG.L",
+     "6508.T",
+     "6622.T",
+     "010120.KS",
+     "267260.KS",
+     "POWL",
+     "NVT",
+     "MYRG",
+     "NKT.CO",
+     "ELI.BR",
+     "TRN.MI",
+     "AMSC",
+     "PLPC",
+     "FLNC",
+     "LAND.SW"
+    ],
+    "stark": [
+     "GEV",
+     "ETN",
+     "SU.PA",
+     "6501.T",
+     "VRT",
+     "ENR.DE",
+     "IBE.MC",
+     "5802.T",
+     "5801.T",
+     "6504.T",
+     "298040.KS",
+     "EME",
+     "LR.PA",
+     "SPIE.PA",
+     "ITRI",
+     "BE",
+     "EIX",
+     "ABBN.SW",
+     "BKW.SW",
+     "LEHN.SW",
+     "BRKN.SW",
+     "REHN.SW"
+    ]
+   }
   },
   {
    "id": "energie",
@@ -888,7 +1272,46 @@
     "ACLN.SW",
     "ABBN.SW",
     "SUN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "CCJ",
+     "NXE",
+     "UEC",
+     "DNN",
+     "UUUU",
+     "LEU",
+     "BWXT",
+     "SMR",
+     "OKLO",
+     "NNE",
+     "KAP.IL",
+     "PDN.AX",
+     "BOE.AX",
+     "YCA.L",
+     "KMI",
+     "WMB",
+     "OKE",
+     "TRGP",
+     "LNG",
+     "EQT",
+     "SRG.MI",
+     "ENG.MC",
+     "ET",
+     "BCHN.SW"
+    ],
+    "stark": [
+     "CEG",
+     "VST",
+     "TLN",
+     "TTE.PA",
+     "7011.T",
+     "034020.KS",
+     "RR.L",
+     "CW",
+     "BKW.SW"
+    ]
+   }
   },
   {
    "id": "kupfer",
@@ -955,7 +1378,44 @@
     "AERO.SW",
     "LEHN.SW"
    ],
-   "etf": "rohstoffe-wisdomtree"
+   "etf": "rohstoffe-wisdomtree",
+   "reinheit": {
+    "rein": [
+     "FCX",
+     "SCCO",
+     "ANTO.L",
+     "FM.TO",
+     "LUN.TO",
+     "IVN.TO",
+     "HBM",
+     "CS.TO",
+     "KGH.WA",
+     "NDA.DE",
+     "ALB",
+     "SQM",
+     "PLS.AX",
+     "LAC",
+     "ERO",
+     "MP",
+     "LYC.AX",
+     "SFR.AX",
+     "1208.HK"
+    ],
+    "stark": [
+     "TECK",
+     "BHP",
+     "RIO",
+     "GLEN.L",
+     "AAL.L",
+     "5713.T",
+     "5711.T",
+     "5706.T",
+     "2899.HK",
+     "BOL.ST",
+     "MIN.AX",
+     "3993.HK"
+    ]
+   }
   },
   {
    "id": "infrastruktur",
@@ -1030,7 +1490,59 @@
     "SFSN.SW",
     "INRN.SW"
    ],
-   "etf": "infra-ishares"
+   "etf": "infra-ishares",
+   "reinheit": {
+    "rein": [
+     "VMC",
+     "MLM",
+     "CRH",
+     "URI",
+     "FIX",
+     "ACM",
+     "FLR",
+     "STRL",
+     "GVA",
+     "PRIM",
+     "MTZ",
+     "EXP",
+     "HEI.DE",
+     "DG.PA",
+     "FER",
+     "SKA-B.ST",
+     "STR.VI",
+     "ACS.MC",
+     "HOT.DE",
+     "1801.T",
+     "1812.T",
+     "DY",
+     "ROAD",
+     "WSP.TO",
+     "STN",
+     "HOLN.SW",
+     "AMRZ.SW",
+     "SIKA.SW",
+     "IMPN.SW",
+     "ARBN.SW"
+    ],
+    "stark": [
+     "PWR",
+     "EME",
+     "J",
+     "CAT",
+     "NUE",
+     "STLD",
+     "ODFL",
+     "UNP",
+     "CSX",
+     "PLD",
+     "GXO",
+     "ROK",
+     "GEBN.SW",
+     "SCHP.SW",
+     "KNIN.SW",
+     "SFSN.SW"
+    ]
+   }
   },
   {
    "id": "fintech",
@@ -1099,7 +1611,52 @@
     "VONN.SW",
     "EFGN.SW",
     "WIHN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "V",
+     "MA",
+     "PYPL",
+     "FISV",
+     "FIS",
+     "GPN",
+     "ADYEN.AS",
+     "XYZ",
+     "COIN",
+     "HOOD",
+     "SOFI",
+     "NU",
+     "AFRM",
+     "ICE",
+     "CME",
+     "NDAQ",
+     "CBOE",
+     "LSEG.L",
+     "DB1.DE",
+     "ENX.PA",
+     "8697.T",
+     "0388.HK",
+     "SPGI",
+     "MCO",
+     "MSCI",
+     "FDS",
+     "BR",
+     "SSNC",
+     "JKHY",
+     "WISE.L",
+     "TEMN.SW",
+     "SQN.SW"
+    ],
+    "stark": [
+     "AXP",
+     "TOST",
+     "MELI",
+     "KSPI",
+     "LEON.SW",
+     "CMBN.SW",
+     "VZN.SW"
+    ]
+   }
   },
   {
    "id": "schwellenlaender",
@@ -1168,7 +1725,45 @@
     "GIVN.SW",
     "BARN.SW"
    ],
-   "etf": "em-ishares-imi"
+   "etf": "em-ishares-imi",
+   "reinheit": {
+    "rein": [
+     "RELIANCE.NS",
+     "HDFCBANK.NS",
+     "ICICIBANK.NS",
+     "INFY.NS",
+     "TCS.NS",
+     "BHARTIARTL.NS",
+     "ITC.NS",
+     "HINDUNILVR.NS",
+     "LT.NS",
+     "SBIN.NS",
+     "KOTAKBANK.NS",
+     "AXISBANK.NS",
+     "BAJFINANCE.NS",
+     "MARUTI.NS",
+     "TITAN.NS",
+     "ASIANPAINT.NS",
+     "M&M.NS",
+     "SUNPHARMA.NS",
+     "ETERNAL.NS",
+     "PAYTM.NS",
+     "NYKAA.NS",
+     "DMART.NS",
+     "SE",
+     "GRAB",
+     "BBCA.JK",
+     "TLKM.JK",
+     "BBRI.JK",
+     "D05.SI",
+     "MMYT",
+     "INDIGO.NS",
+     "TRENT.NS"
+    ],
+    "stark": [
+     "DKSH.SW"
+    ]
+   }
   },
   {
    "id": "sicherheit",
@@ -1237,7 +1832,50 @@
     "COTN.SW",
     "DOKA.SW",
     "WIHN.SW"
-   ]
+   ],
+   "reinheit": {
+    "rein": [
+     "LMT",
+     "NOC",
+     "GD",
+     "HII",
+     "KTOS",
+     "AVAV",
+     "LHX",
+     "MRCY",
+     "RHM.DE",
+     "HAG.DE",
+     "R3NK.DE",
+     "BA.L",
+     "QQ.L",
+     "HO.PA",
+     "AM.PA",
+     "LDO.MI",
+     "FCT.MI",
+     "SAAB-B.ST",
+     "KOG.OL",
+     "012450.KS",
+     "047810.KS"
+    ],
+    "stark": [
+     "RTX",
+     "LDOS",
+     "BAH",
+     "BA",
+     "PLTR",
+     "AXON",
+     "TXT",
+     "HEI",
+     "TDG",
+     "CW",
+     "RR.L",
+     "AIR.PA",
+     "SAF.PA",
+     "7011.T",
+     "064350.KS",
+     "DOKA.SW"
+    ]
+   }
   },
   {
    "id": "qualitaet",
@@ -1331,7 +1969,11 @@
     "VACN.SW",
     "CFR.SW"
    ],
-   "etf": "qual-ishares"
+   "etf": "qual-ishares",
+   "reinheit": {
+    "alle": "rein"
+   }
   }
- ]
+ ],
+ "reinheitHinweis": "Redaktionelle Einordnung je Thema: «rein» = Kerngeschäft im Thema, «stark» = bedeutender Themenanteil, übrige = «breit» (profitiert, Thema nur ein Teil des Geschäfts). Steuert Leader-Reihenfolge, Satellit und Doppelungen."
 }

@@ -25,12 +25,12 @@
    "etf": "tech-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.5,
+     "kgvMedian": 18.5,
      "umsatzWachstumMedian": 43.5,
      "opMargeMedian": 22.2,
-     "r1jMedian": 21.2,
-     "r1mMedian": -3.3,
-     "potenzialMedian": 51.5,
+     "r1jMedian": 20.6,
+     "r1mMedian": -3.2,
+     "potenzialMedian": 55.0,
      "anteilKaufen": 82,
      "anzahlTitel": 40
     },
@@ -62,8 +62,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "ALAB",
-     "name": "Astera Labs, Inc.",
+     "symbol": "AIXA.DE",
+     "name": "AIXTRON SE",
      "kategorie": "rising"
     },
     {
@@ -77,13 +77,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ABBN.SW",
-     "name": "ABB Ltd",
+     "symbol": "VACN.SW",
+     "name": "VAT Group AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "VACN.SW",
-     "name": "VAT Group AG",
+     "symbol": "IFCN.SW",
+     "name": "INFICON Holding AG",
      "kategorie": "ch"
     }
    ]
@@ -109,26 +109,26 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.1,
-     "umsatzWachstumMedian": 16.4,
-     "opMargeMedian": 13.2,
-     "r1jMedian": 10.9,
-     "r1mMedian": 2.0,
-     "potenzialMedian": 39.4,
-     "anteilKaufen": 68,
-     "anzahlTitel": 36
+     "kgvMedian": 19.4,
+     "umsatzWachstumMedian": 13.4,
+     "opMargeMedian": 16.4,
+     "r1jMedian": 13.4,
+     "r1mMedian": 1.8,
+     "potenzialMedian": 35.8,
+     "anteilKaufen": 69,
+     "anzahlTitel": 37
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.4,
+    "attraktivitaet": 4.2,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 36,
+   "anzahl": 37,
    "top": [
     {
      "symbol": "MSFT",
@@ -136,8 +136,8 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "AMZN",
-     "name": "Amazon.com, Inc.",
+     "symbol": "HON",
+     "name": "Honeywell International Inc.",
      "kategorie": "leader"
     },
     {
@@ -146,8 +146,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "FORM",
-     "name": "FormFactor, Inc.",
+     "symbol": "KEYS",
+     "name": "Keysight Technologies Inc.",
      "kategorie": "rising"
     },
     {
@@ -156,18 +156,18 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "RGTI",
-     "name": "Rigetti Computing, Inc.",
+     "symbol": "BTQ",
+     "name": "BTQ Technologies Corp.",
      "kategorie": "loosers"
+    },
+    {
+     "symbol": "WIHN.SW",
+     "name": "WISeKey International Holding Ltd",
+     "kategorie": "ch"
     },
     {
      "symbol": "SCMN.SW",
      "name": "Swisscom AG",
-     "kategorie": "ch"
-    },
-    {
-     "symbol": "VACN.SW",
-     "name": "VAT Group AG",
      "kategorie": "ch"
     }
    ]
@@ -193,45 +193,45 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 22.0,
-     "umsatzWachstumMedian": 14.6,
-     "opMargeMedian": 13.1,
-     "r1jMedian": 11.7,
-     "r1mMedian": -0.6,
-     "potenzialMedian": 34.0,
-     "anteilKaufen": 72,
-     "anzahlTitel": 40
+     "kgvMedian": 20.4,
+     "umsatzWachstumMedian": 13.8,
+     "opMargeMedian": 11.4,
+     "r1jMedian": -1.1,
+     "r1mMedian": -0.5,
+     "potenzialMedian": 35.1,
+     "anteilKaufen": 68,
+     "anzahlTitel": 37
     },
-    "bewertungsniveau": "erhöht",
-    "momentum": "positiv",
+    "bewertungsniveau": "fair",
+    "momentum": "verhalten",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.2,
+    "attraktivitaet": 4.0,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 40,
+   "anzahl": 37,
    "top": [
     {
-     "symbol": "TSLA",
-     "name": "Tesla, Inc.",
+     "symbol": "6861.T",
+     "name": "Keyence Corporation",
      "kategorie": "leader"
     },
     {
-     "symbol": "SIE.DE",
-     "name": "Siemens Aktiengesellschaft",
+     "symbol": "ROK",
+     "name": "Rockwell Automation, Inc.",
      "kategorie": "leader"
-    },
-    {
-     "symbol": "AUTO.OL",
-     "name": "AutoStore Holdings Ltd.",
-     "kategorie": "rising"
     },
     {
      "symbol": "OUST",
      "name": "Ouster, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "TER",
+     "name": "Teradyne, Inc.",
      "kategorie": "rising"
     },
     {
@@ -245,13 +245,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ABBN.SW",
-     "name": "ABB Ltd",
+     "symbol": "KARN.SW",
+     "name": "Kardex Holding AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "SCHN.SW",
-     "name": "Schindler Holding AG",
+     "symbol": "INRN.SW",
+     "name": "Interroll Holding AG",
      "kategorie": "ch"
     }
    ]
@@ -279,35 +279,35 @@
    "etf": "tech-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 23.0,
+     "kgvMedian": 22.1,
      "umsatzWachstumMedian": 13.1,
-     "opMargeMedian": 10.3,
-     "r1jMedian": 41.3,
-     "r1mMedian": 16.1,
-     "potenzialMedian": -1.4,
+     "opMargeMedian": 10.4,
+     "r1jMedian": 27.0,
+     "r1mMedian": 19.4,
+     "potenzialMedian": -1.9,
      "anteilKaufen": 58,
-     "anzahlTitel": 37
+     "anzahlTitel": 34
     },
     "bewertungsniveau": "erhöht",
     "momentum": "stark",
     "analystenpotenzial": "gering",
     "wachstum": "hoch",
-    "attraktivitaet": 3.4,
+    "attraktivitaet": 3.3,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 37,
+   "anzahl": 34,
    "top": [
-    {
-     "symbol": "CSCO",
-     "name": "Cisco Systems, Inc.",
-     "kategorie": "leader"
-    },
     {
      "symbol": "PANW",
      "name": "Palo Alto Networks, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "CRWD",
+     "name": "CrowdStrike Holdings, Inc.",
      "kategorie": "leader"
     },
     {
@@ -316,14 +316,9 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "S",
-     "name": "SentinelOne, Inc.",
+     "symbol": "ATEN",
+     "name": "A10 Networks, Inc.",
      "kategorie": "rising"
-    },
-    {
-     "symbol": "LDOS",
-     "name": "Leidos Holdings, Inc.",
-     "kategorie": "loosers"
     },
     {
      "symbol": "CHKP",
@@ -331,13 +326,18 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "SCMN.SW",
-     "name": "Swisscom AG",
+     "symbol": "RPD",
+     "name": "Rapid7, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "KUD.SW",
+     "name": "Kudelski SA",
      "kategorie": "ch"
     },
     {
-     "symbol": "TEMN.SW",
-     "name": "Temenos AG",
+     "symbol": "WIHN.SW",
+     "name": "WISeKey International Holding Ltd",
      "kategorie": "ch"
     }
    ]
@@ -364,45 +364,45 @@
    "warumNeu": "Neuer Markt mit wenigen kotierten Reinformen; hohe Schwankung, aber eigenständiger Treiber.",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 24.0,
-     "umsatzWachstumMedian": 8.3,
-     "opMargeMedian": 9.9,
-     "r1jMedian": 11.7,
-     "r1mMedian": 4.0,
-     "potenzialMedian": 33.0,
-     "anteilKaufen": 76,
-     "anzahlTitel": 38
+     "kgvMedian": 24.2,
+     "umsatzWachstumMedian": 8.9,
+     "opMargeMedian": 7.0,
+     "r1jMedian": -3.6,
+     "r1mMedian": 1.4,
+     "potenzialMedian": 44.8,
+     "anteilKaufen": 64,
+     "anzahlTitel": 33
     },
     "bewertungsniveau": "erhöht",
-    "momentum": "positiv",
+    "momentum": "verhalten",
     "analystenpotenzial": "hoch",
     "wachstum": "solide",
-    "attraktivitaet": 3.7,
+    "attraktivitaet": 3.5,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 38,
+   "anzahl": 33,
    "top": [
     {
-     "symbol": "RTX",
-     "name": "RTX Corporation",
+     "symbol": "RKLB",
+     "name": "Rocket Lab Corporation",
      "kategorie": "leader"
     },
     {
-     "symbol": "AIR.PA",
-     "name": "Airbus SE",
+     "symbol": "GSAT",
+     "name": "Globalstar, Inc.",
      "kategorie": "leader"
     },
     {
-     "symbol": "MDA.TO",
-     "name": "MDA Space Ltd.",
+     "symbol": "GRMN",
+     "name": "Garmin Ltd.",
      "kategorie": "rising"
     },
     {
-     "symbol": "IRDM",
-     "name": "Iridium Communications Inc",
+     "symbol": "HEI",
+     "name": "Heico Corporation",
      "kategorie": "rising"
     },
     {
@@ -416,13 +416,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "VACN.SW",
-     "name": "VAT Group AG",
+     "symbol": "SFSN.SW",
+     "name": "SFS Group AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "SFSN.SW",
-     "name": "SFS Group AG",
+     "symbol": "COTN.SW",
+     "name": "Comet Holding AG",
      "kategorie": "ch"
     }
    ]
@@ -450,11 +450,11 @@
    "einschaetzung": {
     "kennzahlen": {
      "kgvMedian": 18.6,
-     "umsatzWachstumMedian": 10.1,
-     "opMargeMedian": 20.1,
-     "r1jMedian": 23.9,
-     "r1mMedian": 0.3,
-     "potenzialMedian": 10.0,
+     "umsatzWachstumMedian": 9.9,
+     "opMargeMedian": 21.8,
+     "r1jMedian": 22.8,
+     "r1mMedian": 0.2,
+     "potenzialMedian": 10.1,
      "anteilKaufen": 80,
      "anzahlTitel": 40
     },
@@ -481,13 +481,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "ROIV",
-     "name": "Roivant Sciences Ltd.",
+     "symbol": "GH",
+     "name": "Guardant Health, Inc.",
      "kategorie": "rising"
     },
     {
-     "symbol": "GH",
-     "name": "Guardant Health, Inc.",
+     "symbol": "4503.T",
+     "name": "Astellas Pharma Inc.",
      "kategorie": "rising"
     },
     {
@@ -533,45 +533,45 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 17.6,
-     "umsatzWachstumMedian": 8.1,
-     "opMargeMedian": 19.5,
-     "r1jMedian": 6.8,
-     "r1mMedian": -2.5,
-     "potenzialMedian": 10.4,
-     "anteilKaufen": 70,
-     "anzahlTitel": 40
+     "kgvMedian": 18.0,
+     "umsatzWachstumMedian": 6.8,
+     "opMargeMedian": 18.9,
+     "r1jMedian": 3.5,
+     "r1mMedian": 0.2,
+     "potenzialMedian": 9.2,
+     "anteilKaufen": 66,
+     "anzahlTitel": 38
     },
     "bewertungsniveau": "fair",
-    "momentum": "positiv",
+    "momentum": "verhalten",
     "analystenpotenzial": "moderat",
     "wachstum": "solide",
-    "attraktivitaet": 3.3,
+    "attraktivitaet": 3.2,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 40,
+   "anzahl": 38,
    "top": [
     {
-     "symbol": "LLY",
-     "name": "Eli Lilly and Company",
+     "symbol": "WELL",
+     "name": "Welltower Inc.",
      "kategorie": "leader"
     },
     {
-     "symbol": "UNH",
-     "name": "UnitedHealth Group Incorporated",
+     "symbol": "EW",
+     "name": "Edwards Lifesciences Corporation",
      "kategorie": "leader"
-    },
-    {
-     "symbol": "DEMANT.CO",
-     "name": "Demant A/S",
-     "kategorie": "rising"
     },
     {
      "symbol": "VTR",
      "name": "Ventas, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "4543.T",
+     "name": "Terumo Corporation",
      "kategorie": "rising"
     },
     {
@@ -585,13 +585,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ZURN.SW",
-     "name": "Zurich Insurance Group AG",
+     "symbol": "SOON.SW",
+     "name": "Sonova Holding AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "ALC.SW",
-     "name": "Alcon Inc.",
+     "symbol": "MOVE.SW",
+     "name": "Medacta Group SA",
      "kategorie": "ch"
     }
    ]
@@ -617,14 +617,14 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 18.6,
+     "kgvMedian": 19.0,
      "umsatzWachstumMedian": 4.7,
      "opMargeMedian": 19.1,
-     "r1jMedian": 21.9,
-     "r1mMedian": 1.3,
-     "potenzialMedian": 6.7,
+     "r1jMedian": 23.2,
+     "r1mMedian": 1.7,
+     "potenzialMedian": 6.5,
      "anteilKaufen": 62,
-     "anzahlTitel": 40
+     "anzahlTitel": 39
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
@@ -636,11 +636,11 @@
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 40,
+   "anzahl": 39,
    "top": [
     {
-     "symbol": "ABBV",
-     "name": "AbbVie Inc.",
+     "symbol": "4507.T",
+     "name": "Shionogi & Co., Ltd.",
      "kategorie": "leader"
     },
     {
@@ -654,8 +654,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "4507.T",
-     "name": "Shionogi & Co., Ltd.",
+     "symbol": "CLX",
+     "name": "Clorox Company (The)",
      "kategorie": "rising"
     },
     {
@@ -669,13 +669,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ROP.SW",
-     "name": "Roche Holding AG",
+     "symbol": "BSLN.SW",
+     "name": "Basilea Pharmaceutica AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "NOVN.SW",
-     "name": "Novartis AG",
+     "symbol": "SDZ.SW",
+     "name": "Sandoz Group AG",
      "kategorie": "ch"
     }
    ]
@@ -701,26 +701,26 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 13.4,
-     "umsatzWachstumMedian": 0.9,
-     "opMargeMedian": 9.2,
-     "r1jMedian": 3.2,
-     "r1mMedian": -1.9,
-     "potenzialMedian": 15.2,
-     "anteilKaufen": 47,
-     "anzahlTitel": 38
+     "kgvMedian": 13.8,
+     "umsatzWachstumMedian": 0.4,
+     "opMargeMedian": 7.7,
+     "r1jMedian": -1.2,
+     "r1mMedian": -2.9,
+     "potenzialMedian": 17.8,
+     "anteilKaufen": 46,
+     "anzahlTitel": 37
     },
     "bewertungsniveau": "günstig",
     "momentum": "verhalten",
     "analystenpotenzial": "solide",
     "wachstum": "moderat",
-    "attraktivitaet": 3.2,
+    "attraktivitaet": 3.3,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 38,
+   "anzahl": 37,
    "top": [
     {
      "symbol": "DE",
@@ -728,8 +728,8 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "BAYN.DE",
-     "name": "Bayer Aktiengesellschaft",
+     "symbol": "NTR",
+     "name": "Nutrien Ltd.",
      "kategorie": "leader"
     },
     {
@@ -738,8 +738,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "TTC",
-     "name": "Toro Company (The)",
+     "symbol": "ELAN",
+     "name": "Elanco Animal Health Incorporated",
      "kategorie": "rising"
     },
     {
@@ -753,13 +753,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "NESN.SW",
-     "name": "Nestlé S.A.",
+     "symbol": "BARN.SW",
+     "name": "Barry Callebaut AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "LISN.SW",
-     "name": "Chocoladefabriken Lindt & Sprüngli AG",
+     "symbol": "BUCN.SW",
+     "name": "Bucher Industries AG",
      "kategorie": "ch"
     }
    ]
@@ -785,14 +785,14 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 20.1,
-     "umsatzWachstumMedian": 7.6,
-     "opMargeMedian": 18.6,
-     "r1jMedian": 14.3,
-     "r1mMedian": 3.5,
-     "potenzialMedian": 7.0,
-     "anteilKaufen": 61,
-     "anzahlTitel": 36
+     "kgvMedian": 19.8,
+     "umsatzWachstumMedian": 7.1,
+     "opMargeMedian": 19.3,
+     "r1jMedian": 6.3,
+     "r1mMedian": 2.7,
+     "potenzialMedian": 8.1,
+     "anteilKaufen": 53,
+     "anzahlTitel": 34
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
@@ -804,26 +804,26 @@
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 36,
+   "anzahl": 34,
    "top": [
     {
-     "symbol": "DHR",
-     "name": "Danaher Corporation",
+     "symbol": "AWK",
+     "name": "American Water Works Company, Inc.",
      "kategorie": "leader"
     },
     {
-     "symbol": "ECL",
-     "name": "Ecolab Inc.",
+     "symbol": "SBS",
+     "name": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP",
      "kategorie": "leader"
     },
     {
-     "symbol": "WTS",
-     "name": "Watts Water Technologies, Inc.",
+     "symbol": "9551.T",
+     "name": "METAWATER Co., Ltd.",
      "kategorie": "rising"
     },
     {
-     "symbol": "ANDR.VI",
-     "name": "Andritz AG",
+     "symbol": "MSEX",
+     "name": "Middlesex Water Company",
      "kategorie": "rising"
     },
     {
@@ -832,18 +832,18 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "PNR",
-     "name": "Pentair plc.",
+     "symbol": "6368.T",
+     "name": "Organo Corporation",
      "kategorie": "loosers"
     },
     {
-     "symbol": "SIKA.SW",
-     "name": "Sika AG",
+     "symbol": "GEBN.SW",
+     "name": "Geberit AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "SGSN.SW",
-     "name": "SGS SA",
+     "symbol": "SUN.SW",
+     "name": "Sulzer AG",
      "kategorie": "ch"
     }
    ]
@@ -870,20 +870,20 @@
    "etf": "infra-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.2,
-     "umsatzWachstumMedian": 17.3,
-     "opMargeMedian": 11.3,
-     "r1jMedian": 7.7,
-     "r1mMedian": 2.1,
+     "kgvMedian": 17.9,
+     "umsatzWachstumMedian": 17.5,
+     "opMargeMedian": 10.3,
+     "r1jMedian": 6.7,
+     "r1mMedian": 2.2,
      "potenzialMedian": 30.1,
-     "anteilKaufen": 65,
+     "anteilKaufen": 62,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.3,
+    "attraktivitaet": 4.4,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
@@ -892,23 +892,23 @@
    "anzahl": 40,
    "top": [
     {
-     "symbol": "SIE.DE",
-     "name": "Siemens Aktiengesellschaft",
+     "symbol": "PWR",
+     "name": "Quanta Services, Inc.",
      "kategorie": "leader"
     },
     {
-     "symbol": "GEV",
-     "name": "GE Vernova Inc.",
+     "symbol": "NG.L",
+     "name": "National Grid plc",
      "kategorie": "leader"
     },
     {
-     "symbol": "010120.KS",
-     "name": "LS ELECTRIC Co., Ltd.",
+     "symbol": "5801.T",
+     "name": "Furukawa Electric Co., Ltd.",
      "kategorie": "rising"
     },
     {
-     "symbol": "POWL",
-     "name": "Powell Industries, Inc.",
+     "symbol": "MYRG",
+     "name": "MYR Group, Inc.",
      "kategorie": "rising"
     },
     {
@@ -922,13 +922,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ABBN.SW",
-     "name": "ABB Ltd",
+     "symbol": "LAND.SW",
+     "name": "Landis+Gyr Group AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "BEAN.SW",
-     "name": "BELIMO Holding AG",
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
      "kategorie": "ch"
     }
    ]
@@ -954,35 +954,35 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 15.8,
-     "umsatzWachstumMedian": 21.0,
-     "opMargeMedian": 13.9,
-     "r1jMedian": 4.8,
-     "r1mMedian": 3.9,
-     "potenzialMedian": 24.6,
-     "anteilKaufen": 72,
-     "anzahlTitel": 36
+     "kgvMedian": 16.7,
+     "umsatzWachstumMedian": 12.3,
+     "opMargeMedian": 13.7,
+     "r1jMedian": -16.5,
+     "r1mMedian": 0.2,
+     "potenzialMedian": 32.9,
+     "anteilKaufen": 69,
+     "anzahlTitel": 32
     },
-    "bewertungsniveau": "günstig",
-    "momentum": "verhalten",
+    "bewertungsniveau": "fair",
+    "momentum": "schwach",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.5,
+    "attraktivitaet": 3.9,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 36,
+   "anzahl": 32,
    "top": [
     {
-     "symbol": "TTE.PA",
-     "name": "TotalEnergies SE",
+     "symbol": "WMB",
+     "name": "The Williams Companies, Inc.",
      "kategorie": "leader"
     },
     {
-     "symbol": "RR.L",
-     "name": "Rolls-Royce Holdings plc",
+     "symbol": "KMI",
+     "name": "Kinder Morgan, Inc.",
      "kategorie": "leader"
     },
     {
@@ -991,8 +991,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "ORSTED.CO",
-     "name": "Ørsted A/S",
+     "symbol": "BOE.AX",
+     "name": "Boss Energy Limited",
      "kategorie": "rising"
     },
     {
@@ -1006,8 +1006,8 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ABBN.SW",
-     "name": "ABB Ltd",
+     "symbol": "BCHN.SW",
+     "name": "Burckhardt Compression Holding AG",
      "kategorie": "ch"
     },
     {
@@ -1040,44 +1040,44 @@
    "einschaetzung": {
     "kennzahlen": {
      "kgvMedian": 12.1,
-     "umsatzWachstumMedian": 25.6,
-     "opMargeMedian": 19.1,
-     "r1jMedian": 6.2,
-     "r1mMedian": -9.1,
-     "potenzialMedian": 42.8,
-     "anteilKaufen": 61,
-     "anzahlTitel": 36
+     "umsatzWachstumMedian": 39.1,
+     "opMargeMedian": 20.5,
+     "r1jMedian": -5.4,
+     "r1mMedian": -10.4,
+     "potenzialMedian": 51.7,
+     "anteilKaufen": 62,
+     "anzahlTitel": 32
     },
     "bewertungsniveau": "günstig",
-    "momentum": "positiv",
+    "momentum": "verhalten",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.6,
+    "attraktivitaet": 4.4,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 36,
+   "anzahl": 32,
    "top": [
     {
-     "symbol": "BHP",
-     "name": "BHP Group Limited",
+     "symbol": "SCCO",
+     "name": "Southern Copper Corporation",
      "kategorie": "leader"
     },
     {
-     "symbol": "RIO",
-     "name": "Rio Tinto Plc",
+     "symbol": "FCX",
+     "name": "Freeport-McMoRan, Inc.",
      "kategorie": "leader"
-    },
-    {
-     "symbol": "HBM",
-     "name": "Hudbay Minerals Inc.",
-     "kategorie": "rising"
     },
     {
      "symbol": "5711.T",
      "name": "Mitsubishi Materials Corporation",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "TECK",
+     "name": "Teck Resources Ltd",
      "kategorie": "rising"
     },
     {
@@ -1091,13 +1091,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ABBN.SW",
-     "name": "ABB Ltd",
+     "symbol": "DAE.SW",
+     "name": "Dätwyler Holding AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "HUBN.SW",
-     "name": "Huber+Suhner AG",
+     "symbol": "AERO.SW",
+     "name": "Montana Aerospace AG",
      "kategorie": "ch"
     }
    ]
@@ -1125,20 +1125,20 @@
    "etf": "infra-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 17.6,
-     "umsatzWachstumMedian": 10.3,
-     "opMargeMedian": 11.7,
-     "r1jMedian": 0.8,
-     "r1mMedian": 3.0,
-     "potenzialMedian": 13.6,
-     "anteilKaufen": 62,
+     "kgvMedian": 17.1,
+     "umsatzWachstumMedian": 9.6,
+     "opMargeMedian": 11.1,
+     "r1jMedian": -1.3,
+     "r1mMedian": 3.9,
+     "potenzialMedian": 17.0,
+     "anteilKaufen": 56,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
     "momentum": "verhalten",
     "analystenpotenzial": "solide",
     "wachstum": "solide",
-    "attraktivitaet": 3.5,
+    "attraktivitaet": 3.6,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
@@ -1147,13 +1147,13 @@
    "anzahl": 40,
    "top": [
     {
-     "symbol": "CAT",
-     "name": "Caterpillar, Inc.",
+     "symbol": "DG.PA",
+     "name": "Vinci SA",
      "kategorie": "leader"
     },
     {
-     "symbol": "UNP",
-     "name": "Union Pacific Corporation",
+     "symbol": "URI",
+     "name": "United Rentals, Inc.",
      "kategorie": "leader"
     },
     {
@@ -1162,8 +1162,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "FIX",
-     "name": "Comfort Systems USA, Inc.",
+     "symbol": "J",
+     "name": "Jacobs Solutions Inc.",
      "kategorie": "rising"
     },
     {
@@ -1172,8 +1172,8 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "1812.T",
-     "name": "Kajima Corporation",
+     "symbol": "MTZ",
+     "name": "MasTec, Inc.",
      "kategorie": "loosers"
     },
     {
@@ -1182,8 +1182,8 @@
      "kategorie": "ch"
     },
     {
-     "symbol": "SCHP.SW",
-     "name": "Schindler Holding AG",
+     "symbol": "SIKA.SW",
+     "name": "Sika AG",
      "kategorie": "ch"
     }
    ]
@@ -1210,11 +1210,11 @@
    "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste.",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 18.7,
+     "kgvMedian": 18.9,
      "umsatzWachstumMedian": 13.0,
-     "opMargeMedian": 36.4,
-     "r1jMedian": 3.0,
-     "r1mMedian": -2.6,
+     "opMargeMedian": 36.5,
+     "r1jMedian": 4.0,
+     "r1mMedian": -1.3,
      "potenzialMedian": 15.0,
      "anteilKaufen": 72,
      "anzahlTitel": 40
@@ -1247,8 +1247,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "CBOE",
-     "name": "Cboe Global Markets, Inc.",
+     "symbol": "GPN",
+     "name": "Global Payments Inc.",
      "kategorie": "rising"
     },
     {
@@ -1262,13 +1262,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "UBSG.SW",
-     "name": "UBS Group AG",
+     "symbol": "TEMN.SW",
+     "name": "Temenos AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "BAER.SW",
-     "name": "Julius Bär Gruppe AG",
+     "symbol": "SQN.SW",
+     "name": "Swissquote Group Holding SA",
      "kategorie": "ch"
     }
    ]
@@ -1296,16 +1296,16 @@
    "etf": "em-ishares-imi",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 22.8,
+     "kgvMedian": 21.8,
      "umsatzWachstumMedian": 15.7,
-     "opMargeMedian": 15.7,
-     "r1jMedian": 5.0,
-     "r1mMedian": 3.3,
-     "potenzialMedian": 8.4,
-     "anteilKaufen": 74,
+     "opMargeMedian": 15.5,
+     "r1jMedian": 5.1,
+     "r1mMedian": 6.4,
+     "potenzialMedian": 8.3,
+     "anteilKaufen": 77,
      "anzahlTitel": 39
     },
-    "bewertungsniveau": "erhöht",
+    "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "moderat",
     "wachstum": "hoch",
@@ -1348,13 +1348,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "NESN.SW",
-     "name": "Nestlé S.A.",
+     "symbol": "DKSH.SW",
+     "name": "DKSH Holding AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "ABBN.SW",
-     "name": "ABB Ltd",
+     "symbol": "NESN.SW",
+     "name": "Nestlé S.A.",
      "kategorie": "ch"
     }
    ]
@@ -1381,45 +1381,45 @@
    "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste.",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 20.8,
-     "umsatzWachstumMedian": 11.3,
-     "opMargeMedian": 10.2,
-     "r1jMedian": 6.9,
-     "r1mMedian": 4.3,
-     "potenzialMedian": 20.0,
-     "anteilKaufen": 84,
-     "anzahlTitel": 38
+     "kgvMedian": 19.4,
+     "umsatzWachstumMedian": 11.1,
+     "opMargeMedian": 10.6,
+     "r1jMedian": 1.7,
+     "r1mMedian": 5.2,
+     "potenzialMedian": 17.9,
+     "anteilKaufen": 83,
+     "anzahlTitel": 31
     },
     "bewertungsniveau": "fair",
-    "momentum": "positiv",
-    "analystenpotenzial": "hoch",
+    "momentum": "verhalten",
+    "analystenpotenzial": "solide",
     "wachstum": "solide",
-    "attraktivitaet": 3.8,
+    "attraktivitaet": 3.7,
     "src": "CALC",
     "datum": "2026-12-07",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
    "stand": "2026-12-07",
-   "anzahl": 38,
+   "anzahl": 31,
    "top": [
     {
-     "symbol": "PLTR",
-     "name": "Palantir Technologies Inc.",
+     "symbol": "LMT",
+     "name": "Lockheed Martin Corporation",
      "kategorie": "leader"
     },
     {
-     "symbol": "RTX",
-     "name": "RTX Corporation",
+     "symbol": "GD",
+     "name": "General Dynamics Corporation",
      "kategorie": "leader"
     },
     {
-     "symbol": "KOG.OL",
-     "name": "Kongsberg Gruppen ASA",
+     "symbol": "HAG.DE",
+     "name": "Hensoldt AG",
      "kategorie": "rising"
     },
     {
-     "symbol": "SAAB-B.ST",
-     "name": "SAAB AB ser. B",
+     "symbol": "HEI",
+     "name": "Heico Corporation",
      "kategorie": "rising"
     },
     {
@@ -1433,13 +1433,13 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "SFSN.SW",
-     "name": "SFS Group AG",
+     "symbol": "DOKA.SW",
+     "name": "dormakaba Holding AG",
      "kategorie": "ch"
     },
     {
-     "symbol": "HUBN.SW",
-     "name": "Huber+Suhner AG",
+     "symbol": "SFSN.SW",
+     "name": "SFS Group AG",
      "kategorie": "ch"
     }
    ]
@@ -1469,9 +1469,9 @@
      "kgvMedian": 23.6,
      "umsatzWachstumMedian": 8.7,
      "opMargeMedian": 25.9,
-     "r1jMedian": 3.9,
-     "r1mMedian": -0.8,
-     "potenzialMedian": 8.7,
+     "r1jMedian": 3.7,
+     "r1mMedian": 1.0,
+     "potenzialMedian": 8.2,
      "anteilKaufen": 72,
      "anzahlTitel": 40
     },
@@ -1503,8 +1503,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "WST",
-     "name": "West Pharmaceutical Services, Inc.",
+     "symbol": "MSCI",
+     "name": "MSCI Inc.",
      "kategorie": "rising"
     },
     {
@@ -1513,8 +1513,8 @@
      "kategorie": "loosers"
     },
     {
-     "symbol": "ADBE",
-     "name": "Adobe Inc.",
+     "symbol": "MC.PA",
+     "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
      "kategorie": "loosers"
     },
     {

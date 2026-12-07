@@ -10,7 +10,7 @@
 import { zusammensetzung, KEINE_DATEN, UEBRIGE } from "./portfolio.js";
 
 // Gewichte (Summe 100) und «Toleranz» Dmax: ab dieser Abweichung (in Prozentpunkten, Summe der halben absoluten
-// Differenzen) gibt es 0 Punkte. Beispiel Asset Allocation: 20 Pp Abweichung bei Dmax 40 = 50 Punkte.
+// Differenzen) gibt es 0 Punkte. Beispiel Asset Allocation: 20 Prozentpunkte Abweichung bei Dmax 40 = 50 Punkte.
 export const DIMENSIONEN = [
   { id: "asset", titel: "Asset Allocation", kurz: "Anlageklassen", gewicht: 25, dmax: 40, art: "struktur" },
   { id: "waehrung", titel: "Währungen", kurz: "Währungen", gewicht: 10, dmax: 50, art: "struktur", naeherung: true },
@@ -28,7 +28,7 @@ const ASSET_ORDER = ["aktien", "obli", "gold", "liq", "andere"];
 
 const r1 = (v) => Math.round(v * 10) / 10;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const pp = (v) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(r1(v)).toFixed(1) + " Pp";
+const pp = (v) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(r1(v)).toFixed(1) + " Prozentpunkte";
 const de = (v, nd = 1) => (Math.round(v * 10 ** nd) / 10 ** nd).toFixed(nd);
 
 export const noteVon = (score) => Math.round((1 + (5 * score) / 100) * 10) / 10;
@@ -144,8 +144,8 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
     const da = E.klassen.aktien - M.klassen.aktien;
     const hinweise = [];
     let warum = `Aktienanteil ${de(E.klassen.aktien, 0)} % (Muster ${de(M.klassen.aktien, 0)} %). `;
-    if (da > 5) { warum += `Das Portfolio ist riskanter als das Muster für den Typ «${persona}».`; hinweise.push(`Aktienanteil um etwa ${de(da, 0)} Pp senken${chf(da)}, zum Beispiel zugunsten von Obligationen CHF oder Liquidität.`); }
-    else if (da < -5) { warum += `Das Portfolio ist defensiver als das Muster: weniger Schwankung, aber auch weniger Renditechance.`; hinweise.push(`Aktienanteil um etwa ${de(-da, 0)} Pp erhöhen${chf(da)}, falls dein Horizont und deine Risikobereitschaft zum Profil passen.`); }
+    if (da > 5) { warum += `Das Portfolio ist riskanter als das Muster für den Typ «${persona}».`; hinweise.push(`Der Aktienanteil liegt rund ${de(da, 0)} Prozentpunkte${chf(da)} über dem Muster; im Muster ist dieser Teil in Obligationen CHF oder Liquidität.`); }
+    else if (da < -5) { warum += `Das Portfolio ist defensiver als das Muster: weniger Schwankung, aber auch weniger Renditechance.`; hinweise.push(`Der Aktienanteil liegt rund ${de(-da, 0)} Prozentpunkte${chf(da)} unter dem Muster. Das Muster setzt voraus, dass Horizont und Risikobereitschaft zum Profil passen.`); }
     else warum += "Das Risiko liegt in der Nähe des Musters. ";
     const o = abweichText(rows.filter((r) => r.k !== "aktien"), (r) => r.n, 4);
     if (o) warum += " " + o;
@@ -157,8 +157,11 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
   const verteil = (d, listeE, listeM, deckung, mindestAktien) => {
     const g = gegenueber(listeE, listeM);
     const nb = (grund) => ({ ...d, score: null, bewertet: false, grund, rows: g.rows, D: g.D, verdict: { ton: "", text: "Nicht bewertet" }, warum: grund, hinweise: [], einheit: d.id === "waehrung" ? "Anteil am Gesamtportfolio" : "Anteil am Aktienteil" });
-    if (mindestAktien && E.z.aktienW < 5) return nb("Kein nennenswerter Aktienteil im Portfolio.");
-    if (deckung != null && deckung < SCHWELLEN.deckungMin) return nb(`Für ${de(100 - deckung, 0)} % des Bereichs liegen keine Daten vor (unter ${SCHWELLEN.deckungMin} % Abdeckung): keine Bewertung.`);
+    if (mindestAktien && E.z.aktienW < 5) {
+      if (M.z.aktienW >= 5) return { ...nb("Kein nennenswerter Aktienteil im Portfolio, das Muster hat einen: keine Streuung über Länder und Branchen, daher 0 Punkte."), score: 0, bewertet: true, verdict: verdictStruktur(0) };
+      return nb("Kein nennenswerter Aktienteil im Portfolio.");
+    }
+    if (deckung != null && deckung < SCHWELLEN.deckungMin) return { ...nb(`Für ${de(100 - deckung, 0)} % des Bereichs liegen keine Daten vor (unter ${SCHWELLEN.deckungMin} % Abdeckung): Datenlücke, zählt in der Gesamtnote mit höchstens 50 Punkten.`), luecke: true };
     if (!g.hatEigen || !g.hatMuster) return nb("Keine vergleichbaren Daten.");
     const score = scoreStruktur(g.D, d.dmax);
     return { ...d, score, bewertet: true, D: g.D, rows: g.rows, deckung, verdict: verdictStruktur(score), einheit: d.id === "waehrung" ? "Anteil am Gesamtportfolio" : "Anteil am Aktienteil", warum: "", hinweise: [] };
@@ -167,9 +170,9 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
   if (wd.bewertet) {
     wd.warum = abweichText(wd.rows, (r) => r.k, 4) || "Die Währungsverteilung liegt nahe am Muster.";
     const top = wd.rows.filter((r) => r.delta > 8 && r.k !== "CHF" && !r.rest).sort((a, b) => b.delta - a.delta)[0];
-    if (top) wd.hinweise.push(`${top.k} macht ${de(top.own, 0)} % aus (Muster ${de(top.muster, 0)} %). CHF-abgesicherte ETFs oder mehr Titel in CHF und EUR senken das Währungsrisiko.`);
+    if (top) wd.hinweise.push(`${top.k} macht ${de(top.own, 0)} % aus (Muster ${de(top.muster, 0)} %). Das Muster hat hier weniger Fremdwährungsrisiko (z. B. über CHF-abgesicherte ETFs oder Titel in CHF).`);
     const ch = wd.rows.find((r) => r.k === "CHF");
-    if (ch && ch.delta < -8) wd.hinweise.push(`Nur ${de(ch.own, 0)} % in CHF (Muster ${de(ch.muster, 0)} %): Franken-Anteil über Schweizer Titel, Obligationen CHF oder Liquidität erhöhen.`);
+    if (ch && ch.delta < -8) wd.hinweise.push(`Nur ${de(ch.own, 0)} % in CHF (Muster ${de(ch.muster, 0)} %): Das Muster hält den Franken-Anteil über Schweizer Titel, Obligationen CHF und Liquidität.`);
   }
   dims.push(wd);
   const ld = verteil(DIMENSIONEN[2], E.z.laender, M.z.laender, E.deckungLaender, true);
@@ -184,7 +187,7 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
   if (bd.bewertet) {
     bd.warum = abweichText(bd.rows, (r) => r.n, 4) || "Die Branchenverteilung des Aktienteils liegt nahe am Muster.";
     const top = bd.rows.filter((r) => r.delta > 7 && !r.rest).sort((a, b) => b.delta - a.delta)[0];
-    if (top) bd.hinweise.push(`${top.n} hat ${de(top.own, 0)} % Anteil (Muster ${de(top.muster, 0)} %). Breiter streuen (z. B. Gesundheit, Basiskonsum, Versorger) senkt die Abhängigkeit von einer Branche.`);
+    if (top) bd.hinweise.push(`${top.n} hat ${de(top.own, 0)} % Anteil (Muster ${de(top.muster, 0)} %). Eine breitere Branchenstreuung verringert die Abhängigkeit von einer Branche.`);
   }
   dims.push(bd);
 
@@ -206,8 +209,8 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
       const hinweise = [];
       const dm = E.mitThema - M.mitThema;
       let warum = `Megathemen (Einzeltitel und Themen-ETFs): ${de(E.mitThema, 0)} % deines Portfolios (Muster ${de(M.mitThema, 0)} %). `;
-      if (dm > 15) { warum += "Das Portfolio ist thematischer als das Muster: höhere Chancen, aber auch höhere Schwankung."; hinweise.push(`Der Anteil in Megathemen (Einzeltitel und Themen-ETFs) liegt ${de(dm, 0)} Pp über dem Muster. Ein breiter ETF-Kern als Basis begrenzt das Risiko.`); }
-      else if (dm < -10) { warum += "Das Muster setzt stärker auf Megathemen."; hinweise.push(`Das Muster hält ${de(M.mitThema, 0)} % in Megathemen (gestreut über mehrere Themen). Bei Interesse unter «Megathemen» Leader und Rising Stars prüfen.`); }
+      if (dm > 15) { warum += "Das Portfolio ist thematischer als das Muster: höhere Chancen, aber auch höhere Schwankung."; hinweise.push(`Der Anteil in Megathemen (Einzeltitel und Themen-ETFs) liegt ${de(dm, 0)} Prozentpunkte über dem Muster. Im Muster begrenzt ein breiter ETF-Kern das Risiko.`); }
+      else if (dm < -10) { warum += "Das Muster setzt stärker auf Megathemen."; hinweise.push(`Das Muster hält ${de(M.mitThema, 0)} % in Megathemen (gestreut über mehrere Themen); Informationen dazu unter «Megathemen».`); }
       const o = abweichText(rows.filter((r) => r.k !== "ohne"), (r) => r.n, 3);
       if (o) warum += o;
       dims.push({ ...d, score, bewertet: true, D, rows: alle, verdict: verdictStruktur(score), warum: warum.trim(), hinweise, einheit: "Anteil am Gesamtportfolio" });
@@ -217,22 +220,33 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
   // 6 Kosten
   {
     const d = DIMENSIONEN[5];
-    const rows = [{ k: "ter", n: "Laufende Kosten (TER) pro Jahr", own: E.ter, muster: M.ter, delta: E.ter - M.ter, einheitText: "%" }];
-    if (E.etfW > 0 && E.terBekanntAnteil < SCHWELLEN.deckungMin) {
-      dims.push({ ...d, score: null, bewertet: false, grund: `Für ${de(100 - E.terBekanntAnteil, 0)} % der ETF-Positionen ist keine TER bekannt: keine Bewertung.`, rows, verdict: { ton: "", text: "Nicht bewertet" }, warum: "Ohne TER-Angabe lassen sich die Kosten nicht beurteilen.", hinweise: [], einheit: "Prozent pro Jahr" });
+    // TER bezogen auf den ETF-Teil (gewichteter Durchschnitt): Liquidität und Einzeltitel senken die Kennzahl nicht künstlich.
+    const terEtf = (m) => (m.etfW - m.etfOhneTer > 0 ? (m.ter * 100) / (m.etfW - m.etfOhneTer) : null);
+    const tE = terEtf(E), tM = terEtf(M);
+    const rows = [
+      { k: "teretf", n: "Durchschnittliche TER der ETFs", own: tE ?? 0, muster: tM ?? 0, delta: (tE ?? 0) - (tM ?? 0), einheitText: "%" },
+      { k: "ter", n: "Laufende Produktkosten auf das ganze Portfolio", own: E.ter, muster: M.ter, delta: E.ter - M.ter, einheitText: "%" },
+    ];
+    const nbK = (grund, extra = {}) => ({ ...d, score: null, bewertet: false, grund, rows, verdict: { ton: "", text: "Nicht bewertet" }, warum: grund, hinweise: [], einheit: "Prozent pro Jahr", ...extra });
+    if (E.nGesamt === 0) {
+      dims.push({ ...nbK("Keine investierten Positionen (nur Liquidität): keine Produktkosten, aber auch keine Anlage – 0 Punkte."), score: 0, bewertet: true, verdict: VERDICT_REL.schlechter });
+    } else if (E.etfW > 0 && E.terBekanntAnteil < SCHWELLEN.deckungMin) {
+      dims.push(nbK(`Für ${de(100 - E.terBekanntAnteil, 0)} % der ETF-Positionen ist keine TER bekannt: Datenlücke, zählt in der Gesamtnote mit höchstens 50 Punkten.`, { luecke: true }));
+    } else if (tE == null || tM == null) {
+      dims.push(nbK(E.etfW > 0 ? "Das Muster enthält keine ETFs mit bekannter TER: kein Kostenvergleich." : "Nur Einzeltitel: Aktien haben keine TER. Kosten entstehen beim Kauf und Verkauf (Courtage, Spread, Stempelsteuer, allenfalls Wechselkurszuschlag) – diese sind nicht erfasst, deshalb keine Bewertung."));
     } else {
-      const diff = E.ter - M.ter;
+      const diff = tE - tM;
       const score = Math.round(clamp(100 - Math.max(0, diff) * SCHWELLEN.kosten.punkteProPp, 0, 100));
       const v = diff <= -SCHWELLEN.kosten.gleich ? "besser" : diff <= SCHWELLEN.kosten.gleich ? "gleich" : "schlechter";
       const hinweise = [];
-      let warum = `Laufende Produktkosten ${de(E.ter, 2)} % pro Jahr (Muster ${de(M.ter, 2)} %)${betrag > 0 ? `, das sind rund CHF ${fr(Math.round((betrag * E.ter) / 100))} bei CHF ${fr(betrag)}` : ""}. `;
+      let warum = `Durchschnittliche TER der ETFs ${de(tE, 2)} % pro Jahr (Muster ${de(tM, 2)} %); aufs ganze Portfolio ${de(E.ter, 2)} %${betrag > 0 ? `, rund CHF ${fr(Math.round((betrag * E.ter) / 100))} bei CHF ${fr(betrag)}` : ""}. `;
       warum += v === "besser" ? "Das ist günstiger als das Muster." : v === "gleich" ? "Das entspricht etwa dem Muster." : "Das ist teurer als das Muster.";
-      warum += " Einzeltitel und Liquidität zählen ohne Produktkosten; Courtagen, Depotgebühren und Spreads sind nicht enthalten.";
+      warum += " Bewertet wird die TER des ETF-Teils. Einzeltitel haben keine TER, verursachen aber Transaktionskosten; Courtagen, Depotgebühren, Spreads und Wechselkurszuschläge sind nicht enthalten.";
       if (diff > SCHWELLEN.kosten.gleich) {
         const teuer = E.pos.filter((p) => p.typ === "etf" && p.e?.ter != null).map((p) => ({ p, k: (p.w * p.e.ter) / 100 })).sort((a, b) => b.k - a.k)[0];
         if (teuer) {
           const alt = alternative(teuer.p.e);
-          hinweise.push(`${teuer.p.e.name || teuer.p.name} (TER ${de(teuer.p.e.ter, 2)} %) verursacht den grössten Teil der Kosten${alt && alt.ter < teuer.p.e.ter ? `; günstiger bei gleichem Baustein: ${alt.name} (TER ${de(alt.ter, 2)} %)` : "; ein ETF mit tieferer TER auf denselben Index spart Kosten"}.`);
+          hinweise.push(`${teuer.p.e.name || teuer.p.name} (TER ${de(teuer.p.e.ter, 2)} %) verursacht den grössten Teil der Kosten${alt && alt.ter < teuer.p.e.ter ? `; im Muster für denselben Baustein: ${alt.name} (TER ${de(alt.ter, 2)} %)` : "; ETFs auf denselben Index gibt es teils mit tieferer TER"}.`);
         }
       }
       dims.push({ ...d, score, bewertet: true, rows, verdict: VERDICT_REL[v], warum, hinweise, einheit: "Prozent pro Jahr", terBekannt: E.terBekanntAnteil });
@@ -253,9 +267,10 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
     const hinweise = [];
     let warum = E.nEinzel ? `Grösster Einzeltitel: ${E.maxEinzelName} mit ${de(E.maxEinzel, 1)} % (Muster ${de(M.maxEinzel, 1)} %); die drei grössten machen ${de(E.top3, 1)} % aus (Muster ${de(M.top3, 1)} %). ` : "Keine Einzeltitel im Portfolio: kein Klumpenrisiko durch einzelne Aktien. ";
     warum += v === "besser" ? "Das ist breiter gestreut als das Muster." : v === "gleich" ? "Das entspricht etwa dem Muster." : "Das ist konzentrierter als das Muster.";
-    if (E.maxEinzel > S.einzelOk) hinweise.push(`${E.maxEinzelName} hat ${de(E.maxEinzel, 0)} % Gewicht. Als Faustregel sollte ein einzelner Titel nicht über ${S.einzelOk}–10 % des Portfolios liegen; ${de(E.maxEinzel - 8, 0)} Pp auf andere Titel oder breite ETFs verteilen${chf(E.maxEinzel - 8)}.`);
-    else if (E.top3 > S.top3Ok + 10) hinweise.push(`Die drei grössten Einzeltitel (${E.top3Namen.join(", ")}) machen ${de(E.top3, 0)} % aus. Mehr Titel oder ETFs entschärfen den Klumpen.`);
-    dims.push({ ...d, score: clamp(sE, 0, 100), scoreMuster: sM, bewertet: true, rows, verdict: VERDICT_REL[v], warum, hinweise, einheit: "Prozent des Gesamtportfolios" });
+    if (E.maxEinzel > S.einzelOk) hinweise.push(`${E.maxEinzelName} hat ${de(E.maxEinzel, 0)} % Gewicht. Eine verbreitete Faustregel sieht einzelne Titel bei höchstens ${S.einzelOk}–10 % des Portfolios; die Position liegt ${de(E.maxEinzel - 8, 0)} Prozentpunkte${chf(E.maxEinzel - 8)} darüber.`);
+    else if (E.top3 > S.top3Ok + 10) hinweise.push(`Die drei grössten Einzeltitel (${E.top3Namen.join(", ")}) machen ${de(E.top3, 0)} % aus: ein Klumpenrisiko.`);
+    if (E.nGesamt === 0) dims.push({ ...d, score: 0, scoreMuster: sM, bewertet: true, rows, verdict: VERDICT_REL.schlechter, warum: "Keine investierten Positionen (nur Liquidität): nicht als Streuung gewertet, 0 Punkte.", hinweise: [], einheit: "Prozent des Gesamtportfolios" });
+    else dims.push({ ...d, score: clamp(sE, 0, 100), scoreMuster: sM, bewertet: true, rows, verdict: VERDICT_REL[v], warum, hinweise, einheit: "Prozent des Gesamtportfolios" });
   }
 
   // 8 Anzahl Titel
@@ -275,20 +290,25 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
     let warum = `${E.nGesamt} ${E.nGesamt === 1 ? "Position" : "Positionen"} (${E.nEinzel} ${E.nEinzel === 1 ? "Einzeltitel" : "Einzeltitel"}, ${E.nEtf} ${E.nEtf === 1 ? "ETF" : "ETFs"}), effektiv wie ${de(E.neff, 1)} gleich grosse Positionen; das Muster kommt auf ${de(M.neff, 1)}. `;
     warum += viele ? `Mit mehr als ${SCHWELLEN.viele} Positionen wird es unübersichtlich.` : v === "besser" ? "Das ist breiter aufgestellt als das Muster." : v === "gleich" ? "Das entspricht etwa dem Muster." : "Das ist weniger breit aufgestellt als das Muster.";
     warum += " Ein ETF enthält selbst viele Titel: wenige ETFs sind kein Klumpenrisiko, siehe Länder und Branchen.";
-    if (viele) hinweise.push(`Mit ${E.nGesamt} Positionen ist die Übersicht schwer. Kleine Positionen zusammenlegen oder durch einen breiten ETF ersetzen.`);
-    else if (ratio < 0.85) hinweise.push(`Nur ${E.nGesamt} ${E.nGesamt === 1 ? "Position" : "Positionen"}: ein bis zwei breite ETFs oder weitere Titel aus verschiedenen Regionen und Branchen erhöhen die Streuung.`);
+    if (viele) hinweise.push(`Mit ${E.nGesamt} Positionen ist die Übersicht schwer; viele kleine Positionen bringen kaum zusätzliche Streuung.`);
+    else if (ratio < 0.85) hinweise.push(`Nur ${E.nGesamt} ${E.nGesamt === 1 ? "Position" : "Positionen"}: die Streuung ist geringer als im Muster.`);
     dims.push({ ...d, score, bewertet: true, rows, verdict: VERDICT_REL[v], warum, hinweise, einheit: "Anzahl" });
   }
 
   // Gesamt
-  const bew = dims.filter((x) => x.bewertet);
+  // Datenlücken werden nicht belohnt: Bereiche, die nur wegen fehlender Daten unbewertet sind, zählen mit
+  // höchstens 50 Punkten (bzw. dem tieferen Schnitt der bewerteten Bereiche) in die Gesamtnote.
+  const echt = dims.filter((x) => x.bewertet);
+  const schnitt = echt.length ? echt.reduce((s, x) => s + x.score * x.gewicht, 0) / (echt.reduce((s, x) => s + x.gewicht, 0) || 1) : 0;
+  dims.filter((x) => !x.bewertet && x.luecke).forEach((x) => { x.scoreLuecke = Math.round(Math.min(50, schnitt)); });
+  const bew = [...echt, ...dims.filter((x) => x.scoreLuecke != null).map((x) => ({ ...x, score: x.scoreLuecke }))];
   const gsum = bew.reduce((s, x) => s + x.gewicht, 0) || 1;
   const gesamt = Math.round(bew.reduce((s, x) => s + x.score * x.gewicht, 0) / gsum);
   const stufeG = stufe(gesamt);
-  const verlust = bew.map((x) => ({ x, v: (x.gewicht * (100 - x.score)) / gsum })).sort((a, b) => b.v - a.v);
+  const verlust = bew.filter((x) => x.bewertet).map((x) => ({ x, v: (x.gewicht * (100 - x.score)) / gsum })).sort((a, b) => b.v - a.v);
   const staerken = [...bew].sort((a, b) => b.score - a.score).filter((x) => x.score >= 80).slice(0, 2);
   const schwaechen = verlust.filter((o) => o.x.score < 80).slice(0, 2).map((o) => o.x);
   const prio = verlust.filter((o) => o.x.score < 85 && o.x.hinweise.length).slice(0, 4).map((o) => ({ dim: o.x.id, titel: o.x.titel, text: o.x.hinweise[0], punkte: Math.round(o.v) }));
-  const summe = `${stufeG.text} ${staerken.length ? "Stärken: " + staerken.map((x) => x.kurz).join(", ") + ". " : ""}${schwaechen.length ? "Verbesserungspotenzial: " + schwaechen.map((x) => x.kurz).join(", ") + "." : "Keine grösseren Schwächen gegenüber dem Muster."}`;
-  return { E, M, dims, gesamt: { score: gesamt, note: noteVon(gesamt), stufe: stufeG, summe, bewertetGewicht: gsum, nichtBewertet: dims.filter((x) => !x.bewertet).map((x) => x.titel) }, prio };
+  const summe = `${stufeG.text} ${staerken.length ? "Stärken: " + staerken.map((x) => x.kurz).join(", ") + ". " : ""}${schwaechen.length ? "Grösste Abweichungen: " + schwaechen.map((x) => x.kurz).join(", ") + "." : "Keine grösseren Schwächen gegenüber dem Muster."}`;
+  return { E, M, dims, gesamt: { score: gesamt, note: noteVon(gesamt), stufe: stufeG, summe, bewertetGewicht: gsum, nichtBewertet: dims.filter((x) => !x.bewertet).map((x) => x.titel), luecken: dims.filter((x) => x.scoreLuecke != null).map((x) => x.titel) }, prio };
 }

@@ -7,6 +7,8 @@
 <meta name="description" content="Anlageideen von mb: Hausmeinung nach Anlegerprofil, Einzeltitel- und ETF-Allokation, Megathemen mit Leadern, Rising Stars, Loosers und CH-Aktien.">
 <meta name="theme-color" content="#3554F4">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -19,9 +21,9 @@
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="#/" aria-label="Anlageideen, Startseite">
+    <a class="brand" href="#/">
       <img class="mark" src="img/logo-mb-mark.svg" alt="" width="36" height="36">
-      <span>Anlageideen<small>mb</small></span>
+      <span>Anlageideen<small>mb</small></span><span class="sr-only">, Startseite</span>
     </a>
     <nav class="topnav" aria-label="Hauptnavigation">
       <a href="#/" data-nav="start">Start</a>
@@ -36,7 +38,8 @@
   <div class="wrap">
     <img class="wm" src="img/logo-mb-weiss.svg" alt="mb" width="73" height="48">
     <p style="margin:0">Anlageideen · mb</p>
-    <p style="margin:6px 0 0;opacity:.85">Keine Anlageberatung. Daten aus öffentlichen Quellen mit Datum. <a href="#/info">Methodik & Quellen</a></p>
+    <p style="margin:6px 0 0;opacity:.85">Information, keine Anlageberatung. Daten aus öffentlichen Quellen mit Datum.</p>
+    <p class="foot-links"><a href="#/info">Methodik & Quellen</a> <a href="#/datenschutz">Datenschutz</a> <a href="#/impressum">Impressum</a></p>
   </div>
 </footer>
 <nav class="botnav" aria-label="Navigation unten">

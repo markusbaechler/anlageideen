@@ -13,6 +13,8 @@ Aufruf:  python3 updater/analysen.py [--thema gesundheit] [--push] [--ohne-cache
 """
 from __future__ import annotations
 
+import copy
+import html
 import re
 import statistics
 import sys
@@ -42,9 +44,15 @@ SRC = {
     "X": "Posts auf X (Suche nach Cashtag/Firmenname)",
     "CALC": "Eigene Rechnung aus den genannten Daten",
 }
-GERUECHT_RE = re.compile(r"(gerücht|rumou?r|takeover|übernahme|übernahmeangebot|bid for|in talks|gespräche|"
-                         r"reportedly|sources say|insider|activist|aktivist|merger|fusion|spin-?off|abspaltung|"
-                         r"bloomberg reports|reuters reports|considering|erwägt|prüft verkauf|sale of)", re.I)
+# Nur echte Gerüchte/Spekulation: unbestätigte Berichte, «Kreise», Gespräche, Erwägungen. Gemeldete,
+# abgeschlossene Übernahmen oder Fusionen sind keine Gerüchte.
+GERUECHT_RE = re.compile(r"(gerücht|gerüchte|rumou?r|reportedly|sources say|people familiar|according to (people|sources)|"
+                         r"in (early |advanced )?talks|held talks|explor(es|ing) (a )?(sale|options|bid|deal|merger)|"
+                         r"weighs? (a )?(sale|bid|offer|deal|merger)|considering (a )?(sale|bid|offer|deal|merger|takeover)|"
+                         r"takeover (interest|approach|speculation|target)|approach(ed)? .{0,30}(takeover|bid)|"
+                         r"spekulation|spekuliert|insidern zufolge|kreisen zufolge|aus (informierten )?kreisen|"
+                         r"erwägt (einen |den )?(verkauf|übernahme|fusion|abspaltung)|prüft (einen |den )?verkauf|"
+                         r"in gesprächen|übernahmefantasie|übernahmespekulation|bericht: )", re.I)
 
 
 # ---------------------------------------------------------------- Abruf
@@ -107,7 +115,7 @@ def g_news(query: str, n: int = 5) -> list[dict]:
             d = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
         except Exception:
             d = None
-        out.append({"typ": "medien", "titel": title.strip(), "quelle": srcname or "Google News",
+        out.append({"typ": "medien", "titel": html.unescape(title.strip()), "quelle": srcname or "Google News",
                     "datum": d, "url": it.findtext("link"), "src": "G_NW", "sprache": "de"})
         if len(out) >= n:
             break
@@ -186,6 +194,22 @@ def build_record(sym: str, r: dict, fx: dict, ist_ch: bool) -> dict:
         fpe_note = "nicht aussagekräftig"
     else:
         fpe_note = None
+    ausreisser = {}
+
+    def marge(key: str, out: str, grenze: float = 100.0):
+        """Yahoo liefert für fehlende Margen oft 0 – das ist «keine Daten», nicht 0 %.
+        Werte jenseits ±grenze % (z. B. operative Marge 9099.5 % bei winzigem Umsatz) sind Artefakte."""
+        v = raw(f, key)
+        if v is None or not isinstance(v, (int, float)) or v == 0:
+            return None
+        v = round(v * 100, 1)
+        if abs(v) > grenze:
+            ausreisser[out] = v
+            return None
+        return v
+    if isinstance(pe, (int, float)) and (pe <= 0 or pe > 500):
+        ausreisser["kgv"] = round(pe, 1)
+        pe = None
     divy = raw(s, "dividendYield")
     if divy is not None and divy > 1:  # neuere Yahoo-Antworten liefern Prozent
         divy = divy / 100
@@ -195,10 +219,10 @@ def build_record(sym: str, r: dict, fx: dict, ist_ch: bool) -> dict:
         "umsatzWachstum": pct(raw(f, "revenueGrowth")),
         "umsatzCagr3j": cagr, "umsatzCagrPeriode": cagr_period,
         "gewinnWachstum": pct(raw(f, "earningsGrowth")),
-        "bruttomarge": pct(raw(f, "grossMargins")),
-        "opMarge": pct(raw(f, "operatingMargins")),
-        "nettomarge": pct(raw(f, "profitMargins")),
-        "roe": pct(raw(f, "returnOnEquity")),
+        "bruttomarge": marge("grossMargins", "bruttomarge"),
+        "opMarge": marge("operatingMargins", "opMarge"),
+        "nettomarge": marge("profitMargins", "nettomarge"),
+        "roe": marge("returnOnEquity", "roe", 200.0),
         "nettoschuldenEbitda": nd_ebitda,
         "verschuldungsgrad": rnd(raw(f, "debtToEquity"), 0),
         "fcfRendite": fcf_yield,
@@ -208,14 +232,31 @@ def build_record(sym: str, r: dict, fx: dict, ist_ch: bool) -> dict:
         "kgvBuch": rnd(raw(k, "priceToBook"), 1),
         "src": "Y_QS", "datum": asof, "berichtswaehrung": fincur,
     }
+    ug = fund["umsatzWachstum"]
+    if ug is not None and ug > 500:
+        ausreisser["umsatzWachstum"] = ug
+        fund["umsatzWachstum"] = None
+    if ausreisser:
+        fund["ausreisser"] = ausreisser
+        fund["ausreisserHinweis"] = ("Wert(e) ausserhalb des plausiblen Bereichs (Marge über ±100 %, ROE über ±200 %, "
+                                     "KGV ≤ 0 oder über 500, Umsatzwachstum über 500 %) – meist sehr kleiner Umsatz oder "
+                                     "Sondereffekt. Nicht im Score verwendet.")
+    # Verlust trotz fehlender Nettomarge erkennen (für Score/Fazit): negatives Ergebnis je Aktie
+    eps = raw(k, "trailingEps")
+    fund["verlust"] = bool((isinstance(eps, (int, float)) and eps < 0) or (fund["nettomarge"] is not None and fund["nettomarge"] < 0)
+                           or ausreisser.get("nettomarge", 0) < 0)
     # Analysten
     tmean = raw(f, "targetMeanPrice")
+    n_an = raw(f, "numberOfAnalystOpinions")
     upside = None
-    if tmean and price:
-        # Kursziel in Handelswährung (Yahoo), bei GBp/GBP-Mischformen grob prüfen
+    extrem = False
+    if tmean and price and n_an and n_an >= MIN_ANALYSTEN:
+        # Kursziel in Handelswährung (Yahoo). Die App rechnet das Potenzial live mit dem aktuellen Kurs neu.
         upside = round((tmean / price - 1) * 100, 1)
+        hi, lo = raw(f, "targetHighPrice"), raw(f, "targetLowPrice")
         if abs(upside) > 400:
             upside = None
+        extrem = bool(upside is not None and (abs(upside) >= POT_EXTREM or (hi and lo and lo > 0 and hi / lo >= 3)))
     trend = ((qs.get("recommendationTrend") or {}).get("trend") or [])
     dist = None
     for t in trend:
@@ -236,7 +277,6 @@ def build_record(sym: str, r: dict, fx: dict, ist_ch: bool) -> dict:
                         "kurszielVorher": rnd(h.get("priorPriceTarget"), 2) or None})
         if len(changes) >= 8:
             break
-    n_an = raw(f, "numberOfAnalystOpinions")
     an = {
         "konsens": f.get("recommendationKey") if n_an else None,
         "mittel": rnd(raw(f, "recommendationMean"), 2) if n_an else None,
@@ -245,7 +285,12 @@ def build_record(sym: str, r: dict, fx: dict, ist_ch: bool) -> dict:
         "kurszielMittel": rnd(tmean, 2) if n_an else None,
         "kurszielHoch": rnd(raw(f, "targetHighPrice"), 2) if n_an else None,
         "kurszielTief": rnd(raw(f, "targetLowPrice"), 2) if n_an else None,
-        "potenzial": upside if n_an else None,
+        "potenzial": upside,
+        "potenzialBasisKurs": rnd(price, 4) if upside is not None else None,
+        "potenzialExtrem": extrem,
+        "potenzialHinweis": (None if upside is not None else
+                             ("weniger als 3 Analysten" if n_an and n_an < MIN_ANALYSTEN else ("kein Kursziel" if n_an else None))),
+        "waehrung": cur,
         "aenderungen": changes,
         "src": "Y_AN", "datum": asof,
     }
@@ -257,14 +302,21 @@ def build_record(sym: str, r: dict, fx: dict, ist_ch: bool) -> dict:
         if not d or d < cut_ins:
             continue
         txt = (t.get("transactionText") or "").strip()
+        # Nur echte Käufe/Verkäufe am Markt (Form 4 «Purchase»/«Sale»); Zuteilungen, Schenkungen,
+        # Optionsausübungen und Umwandlungen sind keine Meinungsäusserung des Insiders.
+        m_art = re.match(r"^(Purchase|Sale)\b", txt, re.I)
+        if not m_art:
+            continue
         ins.append({"typ": "insider", "datum": d, "person": (t.get("filerName") or "").title(),
-                    "rolle": t.get("filerRelation"), "text": txt or None,
+                    "rolle": t.get("filerRelation"), "text": txt,
+                    "art": "kauf" if m_art.group(1).lower() == "purchase" else "verkauf",
                     "aktien": raw(t, "shares"), "wert": raw(t, "value"), "src": "Y_IN"})
     ins = ins[:6]
     gross = []
     for o in ((qs.get("institutionOwnership") or {}).get("ownershipList") or [])[:10]:
         ch = raw(o, "pctChange")
-        if ch is None or abs(ch) < 0.05:
+        rd = ts_date(raw(o, "reportDate"))
+        if ch is None or abs(ch) < 0.05 or not rd or rd < cut_ins:
             continue
         gross.append({"typ": "grossanleger", "datum": ts_date(raw(o, "reportDate")), "person": o.get("organization"),
                       "anteil": pct(raw(o, "pctHeld"), 2), "veraenderung": pct(ch, 1), "src": "Y_IN"})
@@ -309,6 +361,12 @@ def pctl(values: list[float], v: float, higher_better: bool = True) -> float:
 
 
 RISING_MAX_MRD = 50  # Börsenwert-Obergrenze für Rising Stars in Mrd. CHF
+MIN_ANALYSTEN = 3  # Kursziel-Potenzial erst ab so vielen Analysten
+POT_EXTREM = 50  # ab diesem Potenzial (±, in %) oder Kursziel-Spanne hoch/tief ≥ 3 als «extrem» markiert
+MAX_THEMEN_BREIT = 2
+LEADER_MIN_MRD = 5     # Mrd. CHF: reine/stark themenbezogene Titel ab dieser Grösse sind immer Leader
+LEADER_RESERVE = 6  # ein nur «breit» zum Thema passender Titel erscheint in höchstens so vielen Themen
+REINHEIT_RANG = {"rein": 0, "stark": 1, "breit": 2}
 GEWICHTE = {"bewertung": 25, "qualitaet": 20, "wachstum": 15, "bilanz": 10, "momentum": 10, "analysten": 20}
 
 
@@ -338,7 +396,7 @@ def scores(recs: list[dict]) -> None:
         pe = fv(r)
         if pe:
             sc["bewertung"] = pctl(pes, pe, False)
-        elif r["fundamental"]["nettomarge"] is not None and r["fundamental"]["nettomarge"] < 0:
+        elif r["fundamental"].get("verlust"):
             sc["bewertung"] = 5.0  # Verlust: kein KGV
         if qual(r) is not None:
             sc["qualitaet"] = pctl(quals, qual(r))
@@ -359,15 +417,41 @@ def scores(recs: list[dict]) -> None:
         else:
             total = None
         r["scores"] = {"teil": sc, "total": total, "src": "CALC",
-                       "basis": "Perzentil im Themen-Pool (0–100); Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20"}
+                       "basis": f"Perzentil (0–100) im Gesamtuniversum aller {len(recs)} Pool-Titel aller Themen – derselbe Score in jedem Thema; "
+                                "Gewichte Bewertung 25, Qualität 20, Wachstum 15, Bilanz 10, Momentum 10, Analysten 20. "
+                                "Ausreisser und fehlende Werte zählen nicht; unter 4 Bausteinen kein Score"}
 
 
 # ---------------------------------------------------------------- Kategorien
 
-def classify(recs: list[dict], recs_ch: list[dict]) -> dict[str, list[dict]]:
-    ok = [r for r in recs if r["kurs"]["r1j"] is not None and r["boersenwertChfMrd"]]
-    used = set()
-    losers = sorted(ok, key=lambda r: r["kurs"]["r1j"])[:10]
+def reinheit_von(th: dict, sym: str) -> str:
+    """Thematische Reinheit laut config/themen.json: «rein» = Kerngeschäft im Thema, «stark» = bedeutender
+    Themenanteil (diversifiziert), sonst «breit» = profitiert, aber Thema ist nur ein Teil des Geschäfts."""
+    r = th.get("reinheit") or {}
+    if r.get("alle"):
+        return r["alle"]
+    if sym in (r.get("rein") or []):
+        return "rein"
+    if sym in (r.get("stark") or []):
+        return "stark"
+    return "breit"
+
+
+def classify(th: dict, recs: list[dict], recs_ch: list[dict], breit_zaehler: dict[str, int]) -> dict[str, list[dict]]:
+    """Kategorien je Thema. Leader nach thematischer Reinheit, dann Börsenwert. Nur «breit» passende Titel
+    erscheinen in höchstens MAX_THEMEN_BREIT Themen (Doppelungen reduzieren)."""
+    rh = {r["symbol"]: reinheit_von(th, r["symbol"]) for r in recs + recs_ch}
+
+    def frei(r):
+        return rh[r["symbol"]] != "breit" or breit_zaehler.get(r["symbol"], 0) < MAX_THEMEN_BREIT
+
+    ok = [r for r in recs if r["kurs"]["r1j"] is not None and r["boersenwertChfMrd"] and frei(r)]
+    # Zuerst die grössten reinen bzw. stark themenbezogenen Titel als Leader reservieren (auch wenn sie
+    # schwach gelaufen sind), damit ein Thema nicht nur von breiten Profiteuren angeführt wird.
+    kern = sorted([r for r in ok if rh[r["symbol"]] != "breit" and r["boersenwertChfMrd"] >= LEADER_MIN_MRD],
+                  key=lambda r: (REINHEIT_RANG[rh[r["symbol"]]], -r["boersenwertChfMrd"]))[:LEADER_RESERVE]
+    used = {r["symbol"] for r in kern}
+    losers = sorted([r for r in ok if r["symbol"] not in used], key=lambda r: r["kurs"]["r1j"])[:10]
     for r in losers:
         used.add(r["symbol"])
         f, a = r["fundamental"], r["analysten"]
@@ -375,15 +459,25 @@ def classify(recs: list[dict], recs_ch: list[dict]) -> dict[str, list[dict]]:
                     (f["opMarge"] is not None and f["opMarge"] > 0) and
                     (a["potenzial"] is not None and a["potenzial"] >= 10) and
                     (a["mittel"] is not None and a["mittel"] <= 2.6))
-        r["looserGruppe"] = "erholung" if erholung else "meiden"
+        r["looserGruppe"] = "erholung" if erholung else "schwach"
     rest = [r for r in ok if r["symbol"] not in used]
-    leaders = sorted(rest, key=lambda r: -r["boersenwertChfMrd"])[:10]
+    leaders = sorted(kern + sorted(rest, key=lambda r: (REINHEIT_RANG[rh[r["symbol"]]], -r["boersenwertChfMrd"]))[:10 - len(kern)],
+                     key=lambda r: (REINHEIT_RANG[rh[r["symbol"]]], -r["boersenwertChfMrd"]))
     used |= {r["symbol"] for r in leaders}
     rest = [r for r in rest if r["symbol"] not in used and r["boersenwertChfMrd"] < RISING_MAX_MRD
             and r["fundamental"]["umsatzWachstum"] is not None and r["fundamental"]["umsatzWachstum"] > 0]
+    nicht_breit = [r for r in rest if rh[r["symbol"]] != "breit"]
+    if len(nicht_breit) >= 5:
+        rest = nicht_breit
     rising = sorted(rest, key=lambda r: -((r["scores"]["teil"].get("wachstum") or 0) + (r["scores"]["teil"].get("momentum") or 0)))[:10]
-    ch = sorted([r for r in recs_ch if r["boersenwertChfMrd"]], key=lambda r: -r["boersenwertChfMrd"])[:10]
-    return {"leader": leaders, "rising": rising, "loosers": sorted(losers, key=lambda r: (r["looserGruppe"] != "meiden", r["kurs"]["r1j"])), "ch": ch}
+    ch = sorted([r for r in recs_ch if r["boersenwertChfMrd"] and frei(r)],
+                key=lambda r: (REINHEIT_RANG[rh[r["symbol"]]], -r["boersenwertChfMrd"]))[:10]
+    out = {"leader": leaders, "rising": rising, "loosers": sorted(losers, key=lambda r: (r["looserGruppe"] != "schwach", r["kurs"]["r1j"])), "ch": ch}
+    for k in out.values():
+        for r in k:
+            if rh[r["symbol"]] == "breit":
+                breit_zaehler[r["symbol"]] = breit_zaehler.get(r["symbol"], 0) + 1
+    return out, rh
 
 
 # ---------------------------------------------------------------- Fazit
@@ -406,8 +500,8 @@ def fazit(r: dict, kat: str, med: dict) -> dict:
             staerken.append(f"Bewertung im Themenvergleich günstig ({lbl} {pe:.1f} vs. Median {med['pe']:.1f})")
         elif pe > med["pe"] * 1.3:
             schwaechen.append(f"Bewertung über dem Themenschnitt ({lbl} {pe:.1f} vs. Median {med['pe']:.1f})")
-    elif not pe and f["nettomarge"] is not None and f["nettomarge"] < 0:
-        schwaechen.append(f"schreibt Verluste (Nettomarge {f['nettomarge']:.1f} %)")
+    elif not pe and f.get("verlust"):
+        schwaechen.append(f"schreibt Verluste (Nettomarge {f['nettomarge']:.1f} %)" if f["nettomarge"] is not None else "schreibt Verluste")
     if f["umsatzWachstum"] is not None:
         if f["umsatzWachstum"] >= 150:
             staerken.append(f"Umsatz ggü. Vorjahresquartal ausserordentlich gestiegen ({f['umsatzWachstum']:+.0f} %, vermutlich Basis- oder Sondereffekt – Quartalsbericht prüfen)")
@@ -433,14 +527,16 @@ def fazit(r: dict, kat: str, med: dict) -> dict:
     an_txt = None
     if a["anzahl"]:
         kd = KONSENS_DE.get(a["konsens"] or "none") or "kein Konsens"
-        an_txt = f"Analysten: {kd} ({a['anzahl']} Meinungen"
+        an_txt = f"Analysten-Konsens laut Yahoo: «{kd}» ({a['anzahl']} Meinungen"
         if a["potenzial"] is not None:
-            an_txt += f", Kursziel-Mittel {a['potenzial']:+.1f} % zum Kurs"
+            an_txt += f", Kursziel-Mittel {a['potenzial']:+.1f} % zum Kurs vom {date.fromisoformat(a['datum']).strftime('%d.%m.%Y')}"
+            if a.get("potenzialExtrem"):
+                an_txt += ", Kursziele weit gestreut"
         an_txt += ")"
     total = sc.get("total")
-    if kat == "loosers":
-        signal = "Erholungskandidat" if r.get("looserGruppe") == "erholung" else "Meiden"
-    elif total is None:
+    # Gesamtsignal: nur aus dem themenübergreifenden Score – derselbe Titel hat in jedem Thema dasselbe Signal.
+    # Die Rolle im Thema (Leader, Rising Star, Kursverlierer, CH-Titel) ist davon getrennt.
+    if total is None:
         signal = "Zu wenige Daten"
     elif total >= 60:
         signal = "Positiv"
@@ -457,11 +553,11 @@ def fazit(r: dict, kat: str, med: dict) -> dict:
         teile.append(an_txt + ".")
     if kat == "loosers":
         if r.get("looserGruppe") == "erholung":
-            teile.append("Regel Erholungskandidat erfüllt: Umsatz nicht rückläufig, operativ profitabel, Analysten sehen mindestens 10 % Potenzial bei positivem Konsens.")
+            teile.append("Rolle im Thema: Kursverlierer mit erfüllten Erholungskriterien (Umsatz nicht rückläufig, operativ profitabel, Analysten-Kursziel mindestens 10 % über dem Kurs bei positivem Konsens).")
         else:
-            teile.append("Regel Erholungskandidat nicht erfüllt (Umsatz, Marge oder Analystensicht ungenügend) – daher «Meiden/Verkaufen».")
+            teile.append("Rolle im Thema: Kursverlierer mit schwachem Profil – die Erholungskriterien (Umsatz, Marge oder Analystensicht) sind nicht erfüllt.")
     return {"signal": signal, "score": total, "text": " ".join(teile) or "Keine ausreichenden Daten für ein Fazit.",
-            "art": "Regelbasiert aus den Daten, keine Empfehlung", "datum": today()}
+            "art": "Regelbasierte Datenauswertung, keine Empfehlung zum Kauf oder Verkauf", "datum": today()}
 
 
 # ---------------------------------------------------------------- Gerüchte
@@ -481,21 +577,27 @@ def geruechte(y: Yahoo, r: dict, xposts: dict, use_cache: bool) -> dict:
     raw_news = cached("news_" + sym, lambda: y.news(q, 15), use_cache) or []
     news = []
     seen = set()
+    kern = [w for w in q.split(" ") if len(w) >= 3][:2] or [q]
+    def passt(title: str) -> bool:
+        tl = title.lower()
+        if len(kern[0]) >= 5 or len(kern) == 1:
+            return re.search(r"\b" + re.escape(kern[0].lower()) + r"\b", tl) is not None
+        return " ".join(kern).lower() in tl
     for n in raw_news:
         rel = set(n.get("relatedTickers") or [])
         title = n.get("title") or ""
-        if not (sym in rel or base in rel or q.split(" ")[0].lower() in title.lower()):
+        if not (sym in rel or base in rel or passt(title)):
             continue
         key = title.lower()[:60]
         if key in seen:
             continue
         seen.add(key)
-        news.append({"typ": "medien", "titel": title, "quelle": n.get("publisher"), "datum": ts_date(n.get("providerPublishTime")),
+        news.append({"typ": "medien", "titel": html.unescape(title), "quelle": n.get("publisher"), "datum": ts_date(n.get("providerPublishTime")),
                      "url": n.get("link"), "src": "Y_NW", "sprache": "en"})
     gq = f"\"{q}\" Aktie" if r["ch"] else f"\"{q}\""
     for n in cached("gnews_" + sym, lambda: g_news(gq, 6), use_cache) or []:
         key = (n["titel"] or "").lower()[:60]
-        if key in seen:
+        if key in seen or not passt(n["titel"] or ""):
             continue
         seen.add(key)
         news.append(n)
@@ -552,44 +654,61 @@ def einschaetzung(alle: list[dict]) -> dict:
             "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."}
 
 
-def run_thema(y: Yahoo, th: dict, fx_cache: dict, xposts: dict, use_cache: bool) -> dict:
-    print(f"== Thema {th['id']}", flush=True)
-    raws = {}
-    for sym in th["pool"] + th["poolCH"]:
-        rr = fetch_raw(y, sym, use_cache)
-        if not rr:
-            time.sleep(3)
+def lade_rohdaten(y: Yahoo, themen: list[dict], use_cache: bool) -> dict[str, dict]:
+    """Rohdaten aller Pool-Titel aller Themen (jedes Symbol einmal)."""
+    raws: dict[str, dict] = {}
+    fehl: list[str] = []
+    syms = list(dict.fromkeys(s for th in themen for s in th["pool"] + th["poolCH"]))
+    for i, sym in enumerate(syms, 1):
+        rr = None
+        for versuch in range(3):
+            try:
+                rr = fetch_raw(y, sym, use_cache)
+            except Exception as e:  # Netzwerk- oder Formatfehler: nochmals versuchen
+                print("   Fehler", sym, e, flush=True)
+                rr = None
+            if rr:
+                break
+            time.sleep(3 * (versuch + 1))
             y.ensure_crumb(force=True)
-            rr = fetch_raw(y, sym, use_cache)
         if rr:
             raws[sym] = rr
         else:
-            print("   keine Daten:", sym, flush=True)
+            fehl.append(sym)
+        if i % 50 == 0:
+            print(f"   {i}/{len(syms)} Titel geladen", flush=True)
+    print(f"Rohdaten: {len(raws)} von {len(syms)} Titeln, ohne Daten: {', '.join(fehl) or '–'}", flush=True)
+    if len(raws) < 0.6 * len(syms):
+        raise SystemExit(f"Abbruch: nur {len(raws)} von {len(syms)} Titeln mit Daten – bestehende Dateien bleiben unverändert.")
+    return raws
+
+
+def run_thema(y: Yahoo, th: dict, recs_alle: dict[str, dict], fx_cache: dict, xposts: dict, use_cache: bool,
+              breit_zaehler: dict[str, int], g_memo: dict[str, dict], schreiben: bool = True) -> dict:
+    print(f"== Thema {th['id']}", flush=True)
     total = len(th["pool"]) + len(th["poolCH"])
-    if len(raws) < 0.6 * total:
-        raise SystemExit(f"Abbruch: nur {len(raws)} von {total} Titeln mit Daten für {th['id']} – bestehende Datei bleibt unverändert.")
-    curs = set()
-    for rr in raws.values():
-        p = rr["qs"].get("price") or {}
-        f = rr["qs"].get("financialData") or {}
-        curs.add(p.get("currency")); curs.add(f.get("financialCurrency"))
-    missing = {c for c in curs if c and c not in fx_cache}
-    if missing:
-        fx_cache.update(fx_table(y, missing))
-    recs = [build_record(s, raws[s], fx_cache, False) for s in th["pool"] if s in raws]
-    recs_ch = [build_record(s, raws[s], fx_cache, True) for s in th["poolCH"] if s in raws]
-    scores(recs + recs_ch)
-    kats = classify(recs, recs_ch)
+    recs = [recs_alle[s] for s in th["pool"] if s in recs_alle]
+    recs_ch = [recs_alle[s] for s in th["poolCH"] if s in recs_alle]
+    if len(recs) + len(recs_ch) < 0.6 * total:
+        raise RuntimeError(f"nur {len(recs) + len(recs_ch)} von {total} Titeln mit Daten für {th['id']}")
+    kats, rh = classify(th, recs, recs_ch, breit_zaehler)
     alle = [r for k in ("leader", "rising", "loosers", "ch") for r in kats[k]]
     m = {"pe": med([(r["fundamental"]["kgvForward"] or r["fundamental"]["kgv"]) for r in recs + recs_ch])}
     titel = []
     for kat in ("leader", "rising", "loosers", "ch"):
-        for rang, r in enumerate(kats[kat], 1):
-            r = dict(r)
+        for rang, r0 in enumerate(kats[kat], 1):
+            r = copy.deepcopy(r0)
             r["kategorie"] = kat
             r["rang"] = rang
+            r["reinheit"] = rh[r["symbol"]]
+            if kat != "loosers":
+                r.pop("looserGruppe", None)
             r["fazit"] = fazit(r, kat, m)
-            r["geruechte"] = geruechte(y, r, xposts, use_cache)
+            if r["symbol"] not in g_memo:
+                g_memo[r["symbol"]] = geruechte(y, r, xposts, use_cache)
+            for k2 in ("insider", "grossanleger", "insiderNetto"):
+                r.pop(k2, None)
+            r["geruechte"] = g_memo[r["symbol"]]
             titel.append(r)
     ein = einschaetzung(alle)
     out = {
@@ -597,17 +716,20 @@ def run_thema(y: Yahoo, th: dict, fx_cache: dict, xposts: dict, use_cache: bool)
         "quellen": SRC, "fx": {k2: round(v, 6) for k2, v in fx_cache.items() if k2},
         "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
         "regeln": {
-            "loosers": "Die 10 Titel des Pools (ohne CH-Liste) mit der schwächsten 1-Jahres-Kursentwicklung. Erholungskandidat, wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst Meiden/Verkaufen.",
-            "leader": "Die 10 grössten Titel nach Börsenwert in CHF, nach Abzug der Loosers.",
-            "rising": f"Unter den übrigen Titeln mit Börsenwert unter {RISING_MAX_MRD} Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil.",
-            "ch": "Die 10 grössten an der SIX kotierten Schweizer Titel des Themas nach Börsenwert.",
-            "pool": f"Pool: {len(th['pool'])} internationale und {len(th['poolCH'])} Schweizer Kandidaten (config/themen.json), davon mit Daten: {len(recs)} + {len(recs_ch)}.",
+            "loosers": "Die 10 Titel des Pools (ohne CH-Liste und ohne die reservierten Leader) mit der schwächsten 1-Jahres-Kursentwicklung. «Erholungskriterien erfüllt», wenn Umsatz nicht rückläufig, operative Marge positiv, Analysten-Kursziel ≥ 10 % über dem Kurs und Konsens mindestens «Kaufen/Halten» (Mittel ≤ 2.6); sonst «Schwaches Profil». Das ist eine Einordnung, keine Handlungsanweisung.",
+            "leader": f"Zuerst die bis zu {LEADER_RESERVE} grössten reinen bzw. stark themenbezogenen Titel ab {LEADER_MIN_MRD} Mrd. CHF Börsenwert (unabhängig vom Kursverlauf), dann bis 10 weitere nach Reinheit und Börsenwert; breite Profiteure zuletzt.",
+            "rising": f"Unter den übrigen Titeln mit Börsenwert unter {RISING_MAX_MRD} Mrd. CHF und positivem Umsatzwachstum die 10 mit dem höchsten Mittel aus Wachstums- und Momentum-Perzentil (reine und starke Themenwerte bevorzugt).",
+            "ch": "Die grössten an der SIX kotierten Schweizer Titel des Themas, zuerst nach thematischer Reinheit, dann nach Börsenwert (höchstens 10).",
+            "pool": f"Pool: {len(th['pool'])} internationale und {len(th['poolCH'])} Schweizer Kandidaten (config/themen.json), davon mit Daten: {len(recs)} + {len(recs_ch)}. Titel, die nur breit zum Thema passen, erscheinen in höchstens {MAX_THEMEN_BREIT} Themen.",
+            "signal": "Gesamtsignal (Positiv ≥ 60, Neutral 40–59, Vorsicht < 40) aus dem themenübergreifenden Score: gleich in allen Themen. Die Rolle im Thema (Kategorie) kann je Thema verschieden sein.",
+            "reinheit": "Thematische Reinheit: «rein» = Kerngeschäft im Thema, «stark» = bedeutender Themenanteil, «breit» = profitiert, Thema ist nur ein Teil des Geschäfts (redaktionelle Einordnung in config/themen.json).",
         },
         "medianKgvPool": m["pe"],
         "einschaetzung": ein,
         "titel": titel,
     }
-    write_json(APP_DATA / "themen" / f"{th['id']}.json", out)
+    if schreiben:
+        write_json(APP_DATA / "themen" / f"{th['id']}.json", out)
     print(f"   geschrieben: {len(titel)} Titel", flush=True)
     return out
 
@@ -639,19 +761,44 @@ def main():
     xfile = load_json(APP_DATA / "x-posts.json", {}) or {}
     xposts = xfile.get("posts") or {}
     y = Yahoo(pause=0.2)
-    fx_cache: dict[str, float] = {}
-    done = {}
-    for th in cfg["themen"]:
-        if th.get("status") != "vollstaendig" or (only and th["id"] != only):
-            continue
-        done[th["id"]] = run_thema(y, th, fx_cache, xposts, use_cache)
+    themen = sorted([th for th in cfg["themen"] if th.get("status") == "vollstaendig"], key=lambda t: t.get("reihe", 999))
+    # Alle Pools laden und gemeinsam bewerten: ein Titel hat in jedem Thema denselben Score und dasselbe Signal
+    raws = lade_rohdaten(y, themen, use_cache)
+    curs = set()
+    for rr in raws.values():
+        curs.add((rr["qs"].get("price") or {}).get("currency"))
+        curs.add((rr["qs"].get("financialData") or {}).get("financialCurrency"))
+    fx_cache: dict[str, float] = fx_table(y, {c for c in curs if c})
+    ch_syms = {s for th in themen for s in th["poolCH"]}
+    recs_alle = {}
+    for sym, rr in raws.items():
+        try:
+            recs_alle[sym] = build_record(sym, rr, fx_cache, sym in ch_syms)
+        except Exception as e:
+            print("   Datensatz fehlerhaft:", sym, e, flush=True)
+    scores(list(recs_alle.values()))
+    done, fehler = {}, []
+    breit_zaehler: dict[str, int] = {}
+    g_memo: dict[str, dict] = {}
+    for th in themen:
+        try:
+            done[th["id"]] = run_thema(y, th, recs_alle, fx_cache, xposts, use_cache, breit_zaehler, g_memo,
+                                       schreiben=not only or th["id"] == only)
+        except Exception as e:  # ein Thema scheitert: alte Datei bleibt, die übrigen laufen weiter
+            fehler.append(th["id"])
+            print(f"   FEHLER {th['id']}: {e} – bestehende Datei bleibt unverändert", flush=True)
+    if only:
+        done = {k: v for k, v in done.items() if k == only}
     write_index(cfg, done)
     if "--ohne-kurse" not in args:
         import kurse
         kurse.run(push=False)
-    if "--push" in args:
+    if "--push" in args and not fehler:
         from git_push import push_data
         push_data("Analysen " + today())
+    if fehler:
+        print("Themen mit Fehler:", ", ".join(fehler))
+        sys.exit(2)
 
 
 if __name__ == "__main__":

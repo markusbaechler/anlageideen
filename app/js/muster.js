@@ -21,10 +21,11 @@ export function musterBerechnen(ctx, p, st, sicht, wahl = standardWahl()) {
   const hausW = regionsGewichte(haus, { markus: false, schweiz: st.schweiz }).w;
   // Themen-Satellit: eigener Block aus dem Aktienteil; der Rest wird wie bisher aufgeteilt (Regionen-Kern plus allgemeine Einzeltitel)
   const sat = satellitBerechnen(ctx, wahl, { aktienW: ak.aktien, p, faktoren });
-  const aus = einzeltitelAuswahl(alleTitel, w, p, { ausschluss: sat.symbole });
   const et = st.et;
   const B = st.betrag || 0;
-  const A1 = ak.aktien - sat.platziert1, A2 = ak.aktien - sat.platziert2; // Aktienteil ohne Satellit (Output 1 / Output 2)
+  const A1 = ak.aktien - sat.platziert1, A2 = ak.aktien - sat.platziert2; // Aktienteil ohne Satellit (Variante A / Variante B)
+  const sleeve = (A1 * et) / 100;
+  const aus = einzeltitelAuswahl(alleTitel, w, p, { ausschluss: sat.symbole, sleeve });
   const parts = [
     { n: "Aktien", w: ak.aktien, c: "#3554F4" }, { n: "Obligationen CHF", w: ak.obli, c: "#00C2A8" },
     { n: "Gold", w: ak.gold, c: "#FFB020" }, { n: "Liquidität", w: ak.liq, c: "#C5CADB" },
@@ -37,7 +38,6 @@ export function musterBerechnen(ctx, p, st, sicht, wahl = standardWahl()) {
   const satRows2 = sat.themen.filter((x) => x.out2 === "etf").map((x) => ({ key: "th-" + x.id, name: x.name + " · Megathema", w: x.share, e: x.e, thema: x }));
   const satEtf1 = sat.themen.filter((x) => x.out1 === "etf").map((x) => ({ key: "th-" + x.id, name: x.name + " · Megathema", w: x.share, e: x.e, thema: x }));
   const terGes = [...etfRows, ...satRows2].reduce((s, r) => s + (r.e ? r.e.ter * r.w : 0), 0) / Math.max(1, [...etfRows, ...satRows2].reduce((s, r) => s + r.w, 0));
-  const sleeve = (A1 * et) / 100;
   const etfKern = regs.map((r) => ({ key: r, name: "Aktien " + REG_NAME[r] + (aus.gedeckt.includes(r) ? " (Kern)" : ""), w: ((A1 - sleeve) * w[r]) / 100 + (aus.gedeckt.includes(r) ? 0 : (sleeve * w[r]) / 100), e: etfFuer(etfs, r) }));
   const sleeveEff = aus.titel.reduce((s2, t) => s2 + (sleeve * t.gewichtImSleeve) / 100, 0);
   const dt = (e) => (e ? det[e.ticker] : null);

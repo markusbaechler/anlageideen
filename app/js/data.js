@@ -21,6 +21,7 @@ export const data = {
   etfDetails: () => getJSON("etf-details.json").catch(() => ({ etfs: {} })),
   haus: () => getJSON("hausmeinung.json"),
   extra: () => getJSON("extra.json").catch(() => ({ titel: {}, offen: [] })),
+  handelbarkeit: () => getJSON("handelbarkeit.json").catch(() => ({ etfs: {} })),
   titelIndex: () => getJSON("titel-index.json"),
   // Alle Titel aller ausgearbeiteten Themen in der Form, die der Anlagevorschlag und das Portfolio brauchen.
   // Schmaler Index statt aller Themen-Dateien; Rückfall auf die Themen-Dateien, falls der Index fehlt.
@@ -29,8 +30,10 @@ export const data = {
       const ix = await data.titelIndex();
       return ix.titel.map((e) => ({
         symbol: e.s, anzeigename: e.n, kurzname: e.n, name: e.n, themaId: e.t, themaName: ix.themen[e.t] || e.t, kategorie: e.k,
-        looserGruppe: e.lg, land: e.land, sektor: e.sek, ch: !!e.ch, kurs: { waehrung: e.whg },
-        fazit: { signal: e.sig, score: e.sc }, analysten: { potenzial: e.pot },
+        looserGruppe: e.lg, land: e.land, sektor: e.sek, ch: !!e.ch, kurs: { waehrung: e.whg, preis: e.kp ?? null, datum: e.kd ?? null },
+        reinheit: e.r || null,
+        fazit: { signal: e.sig, score: e.sc },
+        analysten: e.an ? { anzahl: e.an.n, kurszielMittel: e.an.kz, kurszielHoch: e.an.hi, kurszielTief: e.an.lo, datum: e.an.d, waehrung: e.an.w, potenzial: e.pot } : { potenzial: e.pot },
       }));
     } catch {
       const idx = await data.index();

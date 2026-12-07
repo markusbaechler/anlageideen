@@ -11,6 +11,7 @@ Aufruf:  python3 updater/x_import.py pfad/zu/x-antwort-1.json [weitere.json ...]
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -24,6 +25,9 @@ KONTEXT = re.compile(r"(stock|shares|aktie|kurs|analyst|earnings|price target|ku
 FALSCH = re.compile(r"(nat schindler|hexagon purus|hexagon composites)", re.I)
 SPAM = re.compile(r"(whatsapp|telegram|discord|join (my|our)|dm me|free signals?|link in bio|giveaway|airdrop|"
                   r"100x|pump|medbed|exclusive access|watchlist ready|alerts? (group|room)|subscribe|promo code|🚀{3,})", re.I)
+
+
+MAX_CASHTAGS = 3  # Posts mit vielen Cashtags sind fast immer Listen/Werbung, keine Aussage zu einem Titel
 
 
 def titel_liste() -> dict[str, dict]:
@@ -79,10 +83,10 @@ def main():
         for p in daten:
             if not isinstance(p, dict) or "id" not in p or p["id"] in seen:
                 continue
-            text = ((p.get("note_tweet") or {}).get("text")) or p.get("text") or ""
+            text = html.unescape(((p.get("note_tweet") or {}).get("text")) or p.get("text") or "")
             ents = (p.get("note_tweet") or {}).get("entities") or p.get("entities") or {}
             tags = {c["tag"].upper() for c in ents.get("cashtags", [])}
-            if SPAM.search(text) or len(tags) > 5:
+            if SPAM.search(text) or len(tags) > MAX_CASHTAGS:
                 continue
             u = users.get(p.get("author_id"), {})
             likes = (p.get("public_metrics") or {}).get("like_count", 0)
@@ -99,7 +103,7 @@ def main():
                 base = s.split(".")[0].upper()
                 if base in tags:
                     treffer.append(s)
-                elif len(n) >= 4 and re.search(r"\b" + re.escape(n.lower()) + r"\b", low_s) and KONTEXT.search(text) and not FALSCH.search(text):
+                elif not tags and len(n) >= 4 and re.search(r"\b" + re.escape(n.lower()) + r"\b", low_s) and KONTEXT.search(text) and not FALSCH.search(text):
                     treffer.append(s)
             if not treffer:
                 continue
@@ -117,7 +121,7 @@ def main():
     old = load_json(APP_DATA / "x-posts.json", {}) or {}
     out = {"schema": "anlageideen-x", "stand": today(), "erstellt": now_iso(),
            "quelle": "X (Suche über die X-API v2, öffentliche Posts der letzten 7 Tage)",
-           "filter": "ohne Retweets/Antworten; ohne offensichtlichen Spam; mindestens 1 Like oder 2'000 Follower; höchstens 5 Cashtags pro Post",
+           "filter": "ohne Retweets/Antworten; ohne offensichtlichen Spam; mindestens 1 Like oder 2'000 Follower; höchstens 3 Cashtags pro Post; Zuordnung über Cashtag oder – nur bei Posts ohne Cashtag – über den Firmennamen mit Börsen-Kontext",
            "posts": posts or old.get("posts", {})}
     write_json(APP_DATA / "x-posts.json", out)
     print(f"X-Posts: {sum(len(v) for v in posts.values())} Zuordnungen für {len(posts)} Titel")

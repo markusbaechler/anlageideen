@@ -37,7 +37,7 @@ with sync_playwright() as p:
             pg.fill("#pf-q", q); pg.wait_for_timeout(250)
             return pg.locator("#pf-res [data-add]:not([disabled])")
         # Aktien
-        for q in ["roche", "tesla", "hitachi"]:
+        for q in ["roche", "nvidia", "hitachi"]:
             btn = suche(q); check(btn.count() > 0, f"{name}: keine Treffer für {q}")
             if btn.count(): btn.first.click(); pg.wait_for_timeout(300)
         # ETF per ISIN / Name
@@ -50,7 +50,7 @@ with sync_playwright() as p:
         # Liquidität
         pg.click("[data-act=konto]"); pg.wait_for_timeout(300)
         n = pg.locator(".pf-row").count(); check(n == 6, f"{name}: erwartet 6 Positionen, {n}")
-        # Gewichte setzen: Roche 20, Tesla 15, Nvidia 15, ETF 30, Oracle 10, Konto 10
+        # Gewichte setzen: Roche 20, Nvidia 15, Hitachi 15, ETF 30, Testtitel 10, Konto 10
         gew = [20, 15, 15, 30, 10, 10]
         ins = pg.locator(".pf-row input[data-w]")
         for i, g in enumerate(gew):
@@ -85,7 +85,7 @@ with sync_playwright() as p:
         pg.click("#pf-cta a"); pg.wait_for_timeout(1800)
         check(pg.url.endswith("#/portfolio/vergleich"), f"{name}: Vergleich-URL {pg.url}")
         txt = pg.inner_text("main")
-        for t in ("Gesamtrating", "Asset Allocation", "Währungen", "Länder", "Branchen", "Megathemen", "Kosten (TER)", "Konzentration", "Anzahl Titel", "Das bringt am meisten", "Bewertungslogik"):
+        for t in ("Gesamtrating", "Asset Allocation", "Währungen", "Länder", "Branchen", "Megathemen", "Kosten (TER)", "Konzentration", "Anzahl Titel", "Grösste Abweichungen vom Muster", "Bewertungslogik"):
             check(t.lower() in txt.lower(), f"{name}: Vergleich ohne «{t}»")
         check(pg.locator(".dim").count() == 8, f"{name}: erwartet 8 Bereiche, {pg.locator('.dim').count()}")
         check(pg.locator(".mir-row").count() > 20, f"{name}: zu wenige Spiegelbalken")

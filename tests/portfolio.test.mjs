@@ -31,7 +31,9 @@ for (const [o, M] of [["1", M1], ["2", M2]]) {
 // 2. Gewichte summieren auf 100
 assert.equal(DIMENSIONEN.reduce((s, d) => s + d.gewicht, 0), 100);
 // 3. Schiefes Portfolio: 100 % Tesla -> schlecht, Konzentration 0, mit Hinweisen
-const tsla = aufloesen(ctx, { typ: "aktie", ref: "TSLA", thema: "robotik", wert: 100 });
+// Tesla, falls in den aktuellen Daten; sonst ein anderer Robotik-Titel (Auswahl ändert sich wöchentlich)
+const einzel = ix.titel.find((e) => e.s === "TSLA") || ix.titel.find((e) => e.t === "robotik" && !e.ch);
+const tsla = aufloesen(ctx, { typ: "aktie", ref: einzel.s, thema: einzel.t, wert: 100 });
 assert.ok(tsla.daten);
 const v = vergleichen([{ ...tsla.pl, w: 100 }], M1.pos1, opt("1"));
 assert.ok(v.gesamt.score < 35, "Tesla allein ist weit vom Muster: " + v.gesamt.score);
@@ -61,7 +63,7 @@ assert.equal(g.rows.find((r) => r.k === "A").own, 100); assert.ok(Math.abs(g.D -
 assert.ok(Math.abs(kennzahlen([1, 2, 3, 4].map((i) => ({ w: 25, klasse: "aktien", typ: "aktie", symbol: "X" + i, t: { symbol: "X" + i } }))).neff - 4) < 1e-9);
 // 9. Suche über alle Titel, Ticker und ISIN
 const se = suchEintraege(ctx);
-assert.ok(suchen(se, "tesla")[0].ref === "TSLA");
+assert.ok(suchen(se, einzel.n.split(" ")[0])[0].ref === einzel.s, "Suche nach Name");
 assert.ok(suchen(se, welt.isin)[0].ref === welt.ticker);
 assert.ok(suchen(se, "welt etf").length > 0 || suchen(se, "msci world").length > 0);
 assert.deepEqual(eingabeFinden(ctx, welt.isin), { typ: "etf", ref: welt.ticker });

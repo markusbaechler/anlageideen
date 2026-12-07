@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import http.cookiejar
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -42,7 +43,10 @@ def write_json(path: Path, obj: Any, compact: bool = False) -> None:
         txt = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
     else:
         txt = json.dumps(obj, ensure_ascii=False, indent=1)
-    path.write_text(txt + "\n", encoding="utf-8")
+    # atomar schreiben: ein Abbruch mitten im Schreiben hinterlässt nie eine halbe Datei
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(txt + "\n", encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def ts_date(epoch: Any) -> str | None:

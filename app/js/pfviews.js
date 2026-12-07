@@ -1,7 +1,8 @@
-// Output 3 «Mein Portfolio»: Erfassen (freie Titelwahl) und Vergleich mit dem Musterportfolio.
+// «Mein Portfolio»: Erfassen (freie Titelwahl) und Vergleich mit dem Musterportfolio.
 // Rechenlogik: pfmodell.js (Auflösung, Suche), muster.js (Muster), vergleich.js (Bewertung). Hier nur Darstellung und Bedienung.
 import { data, store } from "./data.js";
 import { esc, num, chf, fpct, cls, datum, icon, reveal, countUp, gauge, ring, toast, konfetti, reduced } from "./ui.js";
+import { spielAn } from "./progress.js";
 import { profilLaden } from "./profilstore.js";
 import { sichtLaden } from "./sicht.js";
 import { wahlLaden } from "./themenmix.js";
@@ -23,7 +24,7 @@ const ico = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const TYP = { aktie: "Aktie", etf: "ETF", extra: "Wunschliste", frei: "Frei", konto: "Konto" };
 
 export function pfViews(h) {
-  const { main, set, DISCLAIMER, segNav, umleiten, bindKurs, chipsHtml } = h;
+  const { main, set, DISCLAIMER, RISIKO = "", segNav, umleiten, bindKurs, chipsHtml } = h;
 
   async function laden() {
     const [haus, uni, idx, kurse, etfDet, extra, titel, thE] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse(), data.etfDetails(), data.extra(), data.titelListe(), data.themenEtfs()]);
@@ -83,8 +84,8 @@ export function pfViews(h) {
         <p style="font-size:14px">Die App ist statisch und kann Kurse nicht live von Börsendaten-Anbietern abrufen (diese erlauben keinen Zugriff aus dem Browser). Diese ${offen.length === 1 ? "Eingabe wird" : offen.length + " Eingaben werden"} in den Vergleich aufgenommen, so weit es ohne Daten geht (Anlageklasse laut deiner Angabe, Gewicht, Anzahl). Länder, Branchen und Währung folgen, sobald der Titel in die tägliche Kursaktualisierung (<code>updater/kurse.py</code>) aufgenommen ist.</p>
         <div class="kv" style="margin-bottom:12px">${offen.map((r) => `<span class="pill warn">${esc(normEingabe(r.p.eingabe))} · ${esc(FREI_ARTEN[r.p.art || "aktie"])}</span>`).join("")}</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn ghost small" id="wunsch-kopieren">Wunschliste kopieren</button>
-          <a class="btn small" href="${url}" target="_blank" rel="noopener noreferrer">Als GitHub-Wunsch einreichen</a></div>
-        <p class="src">Eintrag in <code>config/wunschliste.json</code> (oder Issue mit Titel «Wunschliste: …»): <code>python3 updater/wunsch.py</code> löst Ticker und ISIN bei Yahoo Finance auf und nimmt den Titel mit Kurs, Land, Sektor und Währung auf. Danach erscheint er hier automatisch mit Daten.</p>
+          <a class="btn small" href="${url}" target="_blank" rel="noopener noreferrer">Als GitHub-Wunsch einreichen (öffentlich)</a></div>
+        <p class="src">Hinweis: Ein GitHub-Wunsch ist ein öffentliches Issue – die eingegebenen Ticker/ISIN und dein GitHub-Konto sind dort für alle sichtbar. Wer das nicht möchte, kopiert die Liste und schickt sie direkt. Eintrag in <code>config/wunschliste.json</code> (oder Issue mit Titel «Wunschliste: …»): <code>python3 updater/wunsch.py</code> löst Ticker und ISIN bei Yahoo Finance auf und nimmt den Titel mit Kurs, Land, Sektor und Währung auf. Danach erscheint er hier automatisch mit Daten.</p>
         <textarea class="sr-only" id="wunsch-text" tabindex="-1" aria-hidden="true">${esc(body)}</textarea></section>`;
     };
     const resHtml = () => {
@@ -97,7 +98,7 @@ export function pfViews(h) {
       const eing = normEingabe(q);
       const gueltig = istIsin(eing) || istTicker(eing);
       const exakt = hits.some((e) => e.ids.some((i) => normEingabe(i) === eing));
-      const frei = !exakt && q.length >= 2 ? `<li class="res frei"><div class="res-t"><b>«${esc(q)}» ist nicht in der App?</b><span>${gueltig ? "Ticker oder ISIN frei hinzufügen. Daten folgen mit dem nächsten Update." : "Für die freie Eingabe bitte einen Ticker (z. B. ORCL, SAP.DE) oder eine ISIN eingeben."}</span></div>
+      const frei = !exakt && q.length >= 2 && (!hits.length || istIsin(eing)) ? `<li class="res frei"><div class="res-t"><b>«${esc(q)}» ist nicht in der App?</b><span>${gueltig ? "Ticker oder ISIN frei hinzufügen. Daten folgen mit dem nächsten Update." : "Für die freie Eingabe bitte einen Ticker (z. B. ORCL, SAP.DE) oder eine ISIN eingeben."}</span></div>
         ${gueltig ? (S.freiOffen ? `<div class="frei-form"><label class="field">Art<select id="frei-art">${Object.entries(FREI_ARTEN).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label><label class="field">Name (optional)<input type="text" id="frei-name" maxlength="60" placeholder="z. B. Oracle"></label><button type="button" class="btn small" id="frei-add">${ico("plus")} Frei hinzufügen</button></div>` : `<button type="button" class="btn ghost small" id="frei-offen">Frei hinzufügen</button>`) : ""}</li>` : "";
       return `<ul class="pf-res" aria-label="Suchergebnisse">${li}${frei}${!li && !frei ? `<li class="res"><span class="nodata">Keine Treffer.</span></li>` : ""}</ul>`;
     };
@@ -161,7 +162,7 @@ export function pfViews(h) {
     set(`<div class="wrap">
       ${segNav("portfolio")}
       <section class="sec" style="padding-bottom:6px">
-        <p class="eyebrow">Anlage · Output 3</p>
+        <p class="eyebrow">Anlage · Mein Portfolio</p>
         <h1 style="margin:0 0 6px;font-size:clamp(26px,5vw,40px)">Mein Portfolio</h1>
         <p style="max-width:720px;margin:0">Wähle frei Aktien und ETFs, gib Gewichte in Prozent oder Franken an und vergleiche dein Portfolio mit dem Musterportfolio für dein Profil. Alles bleibt in diesem Browser gespeichert.</p>
         ${tabsHtml("erfassen")}
@@ -256,7 +257,7 @@ export function pfViews(h) {
     }
     const max = Math.max(...zeigen.map((r) => Math.max(r.own, r.muster)), 0.0001);
     const relativ = d.art === "relativ";
-    const deltaText = (r) => (d.id === "kosten" ? `${r.delta > 0 ? "+" : r.delta < 0 ? "−" : "±"}${num(Math.abs(r.delta), 2)} Pp` : r.ganz ? `${r.delta > 0 ? "+" : r.delta < 0 ? "−" : "±"}${num(Math.abs(r.delta), 0)}` : r.dez ? `${r.delta > 0 ? "+" : r.delta < 0 ? "−" : "±"}${num(Math.abs(r.delta), r.dez)}` : `${r.delta > 0.049 ? "+" : r.delta < -0.049 ? "−" : "±"}${num(Math.abs(r.delta), 1)} Pp`);
+    const deltaText = (r) => (d.id === "kosten" ? `${r.delta > 0 ? "+" : r.delta < 0 ? "−" : "±"}${num(Math.abs(r.delta), 2)} Prozentpunkte` : r.ganz ? `${r.delta > 0 ? "+" : r.delta < 0 ? "−" : "±"}${num(Math.abs(r.delta), 0)}` : r.dez ? `${r.delta > 0 ? "+" : r.delta < 0 ? "−" : "±"}${num(Math.abs(r.delta), r.dez)}` : `${r.delta > 0.049 ? "+" : r.delta < -0.049 ? "−" : "±"}${num(Math.abs(r.delta), 1)} Pp`);
     const ton = (r) => {
       const a = Math.abs(r.delta);
       if (relativ) { if (d.id === "anzahl") return "info"; return a < 0.0001 ? "info" : r.delta > 0 ? "neg" : "pos"; }
@@ -299,7 +300,7 @@ export function pfViews(h) {
     const pf = pfLaden();
     const gespeichert = profilLaden();
     const kopf = `${segNav("portfolio")}
-      <section class="sec" style="padding-bottom:6px"><p class="eyebrow">Anlage · Output 3</p>
+      <section class="sec" style="padding-bottom:6px"><p class="eyebrow">Anlage · Mein Portfolio</p>
         <h1 style="margin:0 0 6px;font-size:clamp(26px,5vw,40px)">Vergleich mit dem Muster</h1>${tabsHtml("vergleich")}</section>`;
     if (!pf.positionen.length) { set(`<div class="wrap">${kopf}<div class="card white"><h2 style="font-size:20px">Zuerst das Portfolio erfassen</h2><p>Für den Vergleich braucht es mindestens eine Position.</p><a class="btn" href="#/portfolio">Portfolio erfassen</a></div></div>${DISCLAIMER}`, "Vergleich"); return; }
     if (!gespeichert) { set(`<div class="wrap">${kopf}<div class="card white"><h2 style="font-size:20px">Zuerst das Profil bestimmen</h2><p>Das Musterportfolio hängt von deinem Profil ab (fünf kurze Fragen, einmalig).</p><a class="btn" href="#/profil/quiz">Profil in 1 Minute</a></div></div>${DISCLAIMER}`, "Vergleich"); return; }
@@ -336,8 +337,8 @@ export function pfViews(h) {
         <section class="card white reveal" aria-labelledby="h-vm" style="margin-top:14px">
           <h2 id="h-vm" style="font-size:20px">Gegen welches Muster?</h2>
           <div class="chips" role="group" aria-label="Muster wählen">
-            <button class="chip" type="button" data-muster="1" aria-pressed="${muster === "1"}">Output 1 · mit Einzeltiteln</button>
-            <button class="chip" type="button" data-muster="2" aria-pressed="${muster === "2"}">Output 2 · nur ETFs</button></div>
+            <button class="chip" type="button" data-muster="1" aria-pressed="${muster === "1"}">Variante A · mit Einzeltiteln</button>
+            <button class="chip" type="button" data-muster="2" aria-pressed="${muster === "2"}">Variante B · nur ETFs</button></div>
           <p style="font-size:13.5px;margin:2px 0 10px">${o.muster ? "Von dir gewählt." : `Automatisch gewählt: dein Portfolio besteht zu ${num(einzelAnteil, 0)} % aus Einzeltiteln.`} Muster für Typ «${esc(p.persona.name)}»: Aktien ${num(ak.aktien, 0)} %, Obligationen ${num(ak.obli, 0)} %, Gold ${num(ak.gold, 0)} %, Liquidität ${num(ak.liq, 0)} %.</p>
           <label class="switch"><input type="checkbox" id="v-markus" ${st.markus ? "checked" : ""}><span><b style="color:var(--ink)">${esc(sicht.name || "Markus' Sicht")} im Muster</b><br><small style="color:var(--muted)">${st.markus ? "Das Muster enthält die persönliche Sicht (Regionen), eingestellt im Anlagevorschlag." : "Neutrales Muster ohne persönliche Sicht. Zuschalten verschiebt die Regionen und Megathemen im Muster."}</small></span></label>
           <p class="src">Das Muster ist dasselbe wie im <a href="#/anlage">Anlagevorschlag</a> (Schweiz-Anteil ${num(st.schweiz, 0)} %, Einzeltitel-Anteil ${num(st.et, 0)} % der Aktien). ${M.sat.aktiv ? `Es enthält deine Megathemen-Auswahl: ${num(muster === "1" ? M.sat.platziert1 : M.sat.platziert2, 1)} % des Vermögens in ${M.sat.themen.map((x) => esc(x.name)).join(", ")}${muster === "2" && M.sat.ohneEtf.length ? ` (ohne ${M.sat.ohneEtf.map((x) => esc(x.name)).join(", ")}: kein geeigneter ETF)` : ""}.` : `Es enthält keine Megathemen-Auswahl; im Anlagevorschlag lassen sich Megathemen ins Muster aufnehmen.`}</p>
@@ -350,9 +351,11 @@ export function pfViews(h) {
             <div class="kv"><span class="pill dark" style="background:rgba(255,255,255,.2)">${v.dims.filter((x) => x.bewertet).length} von ${v.dims.length} Bereichen bewertet</span>${nb.length ? `<span class="pill" style="background:rgba(255,255,255,.2);color:#fff" title="${esc(nb.join(", "))}">Nicht bewertet: ${esc(nb.join(", "))}</span>` : ""}</div></div>
         </section>
         ${ohneDaten > 0.5 ? `<p class="notice" style="margin-top:12px">${num(ohneDaten, 0)} % deines Portfolios sind freie Eingaben ohne Daten («Daten folgen mit nächstem Update»). Sie zählen bei Anlageklasse und Konzentration mit, bei Ländern, Branchen und Währungen nicht. <a href="#/portfolio">Zur Wunschliste</a></p>` : ""}
-        <section class="card white reveal" aria-labelledby="h-ab" style="margin-top:14px"><h2 id="h-ab" style="font-size:20px">Deine Abzeichen</h2><div class="badges" style="margin-top:6px">${bhtml}</div></section>
-        <section class="card white prio reveal" aria-labelledby="h-prio" style="margin-top:14px"><h2 id="h-prio" style="font-size:20px">Das bringt am meisten</h2>
-          ${v.prio.length ? `<ol class="prio-l">${v.prio.map((x) => `<li><a href="#dim-${x.dim}" data-scroll="dim-${x.dim}"><b>${esc(x.titel)}</b></a><span>${esc(x.text)}</span><span class="pill info">Hebel: bis +${x.punkte} Punkte</span></li>`).join("")}</ol>` : `<p style="margin:0">Keine grossen Hebel: Dein Portfolio liegt in allen bewerteten Bereichen nahe am Muster.</p>`}
+        ${g.luecken?.length ? `<p class="notice warn" style="margin-top:12px">Datenlücke bei ${esc(g.luecken.join(", "))}: diese Bereiche zählen in der Gesamtnote mit höchstens 50 Punkten, damit fehlende Daten das Rating nicht verbessern.</p>` : ""}
+        <div style="margin-top:12px">${RISIKO}</div>
+        ${spielAn() ? `<section class="card white reveal" aria-labelledby="h-ab" style="margin-top:14px"><h2 id="h-ab" style="font-size:20px">Abzeichen</h2><div class="badges" style="margin-top:6px">${bhtml}</div></section>` : ""}
+        <section class="card white prio reveal" aria-labelledby="h-prio" style="margin-top:14px"><h2 id="h-prio" style="font-size:20px">Grösste Abweichungen vom Muster</h2>
+          ${v.prio.length ? `<ol class="prio-l">${v.prio.map((x) => `<li><a href="#dim-${x.dim}" data-scroll="dim-${x.dim}"><b>${esc(x.titel)}</b></a><span>${esc(x.text)}</span><span class="pill info">Anteil an der Abweichung: ${x.punkte} Punkte</span></li>`).join("")}</ol>` : `<p style="margin:0">Keine grossen Abweichungen: Das Portfolio liegt in allen bewerteten Bereichen nahe am Muster.</p>`}
         </section>
         <h2 style="font-size:22px;margin:26px 0 12px">Bereich für Bereich</h2>
         <div class="dim-grid">${v.dims.map(dimKarte).join("")}</div>
@@ -363,15 +366,15 @@ export function pfViews(h) {
       main.querySelector("#v-markus").addEventListener("change", (e) => { store.set("ergebnisOpt", { ...st, markus: e.target.checked }); const y = scrollY; render(); window.scrollTo(0, y); toast(e.target.checked ? "Muster mit persönlicher Sicht" : "Neutrales Muster"); });
       main.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); const t = main.querySelector("#" + a.dataset.scroll); if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); }));
       reveal(main); countUp(main);
-      if (g.score >= 85 && !sessionStorage.getItem("pfKonfetti")) { sessionStorage.setItem("pfKonfetti", "1"); konfetti(); }
+      if (spielAn() && g.score >= 85 && !sessionStorage.getItem("pfKonfetti")) { sessionStorage.setItem("pfKonfetti", "1"); konfetti(); }
     };
     render();
   }
 
   function methodik(v) {
     const S = SCHWELLEN;
-    return `<p>Das Gesamtrating (0–100) ist der gewichtete Mittelwert der bewerteten Bereiche. Nicht bewertbare Bereiche (zu wenig Daten) fallen heraus, die übrigen Gewichte werden auf 100 hochgerechnet. Note = 1 + 5 × Rating / 100 (Skala 1–6). Stufen: ab 85 «Musterschüler», ab 70 «Sehr solide», ab 55 «Solide Basis», ab 40 «Mit Potenzial», darunter «Noch weit weg».</p>
-    <p>Die Gewichte im Portfolio werden auf 100 % normiert (Summe der Eingaben = 100 %). Referenz ist das Musterportfolio des gespeicherten Profils (Output 1 oder 2, inkl. persönlicher Sicht, falls eingeschaltet), gerechnet mit denselben Daten und Funktionen wie im Anlagevorschlag.</p>
+    return `<p>Das Gesamtrating (0–100) ist der gewichtete Mittelwert der bewerteten Bereiche. Bereiche ohne vergleichbaren Inhalt fallen heraus. Bereiche, die nur wegen fehlender Daten (unter 50 % Abdeckung, unbekannte TER) nicht bewertbar sind, zählen mit höchstens 50 Punkten (bzw. dem tieferen Schnitt der übrigen Bereiche) – fehlende Daten verbessern das Rating nie. Ein Portfolio nur aus Liquidität erhält bei Kosten, Konzentration, Anzahl, Ländern und Branchen 0 Punkte. Kosten: verglichen wird die durchschnittliche TER des ETF-Teils; Einzeltitel haben keine TER, ihre Transaktionskosten sind nicht erfasst. Note = 1 + 5 × Rating / 100 (Skala 1–6). Stufen: ab 85 «Musterschüler», ab 70 «Sehr solide», ab 55 «Solide Basis», ab 40 «Mit Potenzial», darunter «Noch weit weg».</p>
+    <p>Die Gewichte im Portfolio werden auf 100 % normiert (Summe der Eingaben = 100 %). Referenz ist das Musterportfolio des gespeicherten Profils (Variante A oder B, inkl. persönlicher Sicht, falls eingeschaltet), gerechnet mit denselben Daten und Funktionen wie im Anlagevorschlag.</p>
     <table class="ftable"><caption class="sr-only">Bewertungsbereiche</caption><thead><tr><th scope="col">Bereich</th><th scope="col" class="r">Gewicht</th></tr></thead><tbody>
     ${DIMENSIONEN.map((d) => `<tr><th scope="row">${esc(d.titel)}<small>${d.art === "struktur" ? `Abweichung vom Muster A = ½ · Σ |dein Anteil − Muster-Anteil| in Prozentpunkten. Punkte = 100 × (1 − A / ${d.dmax}), mindestens 0.` : ""}${d.id === "kosten" ? `Laufende Produktkosten (TER) in % des Gesamtportfolios; Einzeltitel und Liquidität zählen mit 0 %. Gleich bis ±${S.kosten.gleich} Pp. Punkte = 100, solange nicht teurer als das Muster, sonst 100 − 100 × Mehrkosten / 0.30 Pp. Unter ${S.deckungMin} % bekannter TER bei den ETFs: nicht bewertet.` : ""}${d.id === "konzentration" ? `Grösster Einzeltitel und Summe der drei grössten (in % des Portfolios). Punkte = 100 − bis zu 60 (grösster Titel von ${S.konz.einzelOk} % bis ${S.konz.einzelMax} %) − bis zu 40 (Top 3 von ${S.konz.top3Ok} % bis ${S.konz.top3Max} %). ETFs gelten als breit gestreut. Besser/schlechter = Punkte im Vergleich zum Muster (± 5).` : ""}${d.id === "anzahl" ? `Effektive Anzahl = 1 / Σ (Anteil²) über alle Positionen ohne Liquidität. Punkte = 100 × min(1, deine effektive Anzahl / Muster), −10 bei mehr als ${S.viele} Positionen.` : ""}${d.id === "themen" ? "Nur bewertet, wenn das Muster Einzeltitel enthält (Output 1). Einzeltitel in mehreren Megathemen zählen zu gleichen Teilen. ETFs zählen nicht zu Megathemen." : ""}${d.naeherung ? " Währung ist eine Näherung: Einzeltitel = Handelswährung, ETFs = Hauptwährung ihrer Länder, CHF-gesicherte ETFs = CHF." : ""}</small></th><td class="v">${d.gewicht} %</td></tr>`).join("")}</tbody></table>
     <p>Struktur-Bereiche (Anlageklassen, Währungen, Länder, Branchen, Megathemen) messen die <b>Nähe zum Muster</b>: Eine Abweichung ist nicht automatisch schlecht, zeigt aber, wo dein Portfolio vom Modell für dein Profil abweicht. Länder und Branchen beziehen sich auf den Aktienteil. Kosten, Konzentration und Streuung werden dagegen <b>direkt verglichen</b> («Besser/Gleichwertig/Schlechter als Muster»).</p>

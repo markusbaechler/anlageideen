@@ -1,0 +1,378 @@
+{
+ "schema": "anlageideen-handelbarkeit",
+ "stand": "2026-12-07",
+ "erstellt": "2026-12-07T20:06:18+01:00",
+ "quelle": "Swissquote, öffentliche ETF-Suche (sqi_web_search, viewMode=restricted), alle Seiten",
+ "anzahlSwissquote": 913,
+ "hinweis": "Gelistet = Symbol und Handelswährung erscheinen in der öffentlichen Swissquote-ETF-Liste. «Nicht in der Liste gefunden» heisst nicht zwingend «nicht handelbar»: SIX-Titel lassen sich bei Swissquote oft trotzdem handeln – in der Handelsmaske prüfen. Saxo veröffentlicht keine Liste ohne Login; SIX-kotierte ETFs sind dort üblicherweise handelbar, das ist aber nicht geprüft.",
+ "etfs": {
+  "WRDUSW": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "WRDUSW (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "VWRA": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "VWRL": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "VWRL (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SSAC": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SSAC (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SWDA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SWDA (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "WORLD": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "IWDC": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "IWDC (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SPYL": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SPY5": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SPY5 (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "CSSPX": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "CSSPX (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "VUSA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "VUSA (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "IMEA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "IMEA (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "IMEU": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "IMEU (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "XMEU": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SPICHA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SPICHA (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "CHSPI": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "CHSPI (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SPIA": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SMICHA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SMICHA (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SMMCHA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SMMCHA (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SPMCHA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SPMCHA (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SJPA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SJPA (JPY)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "XMJP": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "XMJP (JPY)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "IJPN": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "IJPN (JPY)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "CSJP": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "CSJP (JPY)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "EMMUSC": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "EMMUSC (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "XMME": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "XMME (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "EIMI": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "EIMI (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SEMA": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "SEMA (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "IWQU": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "IWQU (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "MVOL": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "MVOL (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "XDWH": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "IUIT": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "IUIT (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "INFR": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "INFR (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "AUUSI": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "AUUSI (CHF)",
+    "AUUSI (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "CSGOLD": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "CSGOLD (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "ZGLD": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "ZGLD (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "CSBGC7": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "CSBGC7 (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "CHCORP": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "CHCORP (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "PCOM": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "SMHV": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "QNTM": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "RBOT": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "RBOT (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "ISPY": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "ISPY (CHF)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "JEDI": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "AGED": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "AGED (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "IH2O": {
+   "swissquote": "gelistet",
+   "swissquoteLinien": [
+    "IH2O (USD)"
+   ],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "FGRD": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "URNM": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "COPX": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "PAVE": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "DFNS": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "ESSN": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "MOOO": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "PIKA": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "WIRE": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "FTEK": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "FINX": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "DPAY": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  },
+  "INDA": {
+   "swissquote": "nicht in der Liste gefunden",
+   "swissquoteLinien": [],
+   "saxo": "nicht geprüft (nur mit Login prüfbar)"
+  }
+ }
+}

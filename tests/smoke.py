@@ -45,7 +45,7 @@ with sync_playwright() as p:
         pg.locator(".ans-opts .opt").nth(1).click(); pg.wait_for_timeout(500)
         if "Antwort gespeichert" not in pg.content() and "Profil aktualisiert" not in pg.content(): fehler.append(f"{name}: Änderung einer Antwort nicht bestätigt")
         pg.screenshot(path=f"{out}/{name}-profil-aendern.png", full_page=True)
-        pg.get_by_role("link", name="Anlagevorschlag ansehen").click(); pg.wait_for_timeout(1500)
+        pg.get_by_role("link", name="Modellportfolio ansehen").click(); pg.wait_for_timeout(1500)
         if not pg.url.endswith("#/anlage"): fehler.append(f"{name}: CTA führt nicht zu #/anlage ({pg.url})")
         # Reload: Profil bleibt, #/genius -> direkt Anlagevorschlag
         pg.goto(base + "#/genius"); pg.wait_for_timeout(300); pg.reload(); pg.wait_for_timeout(1500)

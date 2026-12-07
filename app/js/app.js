@@ -6,26 +6,21 @@ import { profilLaden, profilSpeichern, profilLoeschen } from "./profilstore.js";
 import { zusammensetzung, kuerzen, faerben } from "./portfolio.js";
 import { musterBerechnen, musterOptionen } from "./muster.js";
 import { pfViews } from "./pfviews.js";
-import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_HINT, REG_FARBE, REG_KEYS } from "./genius.js";
+import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_HINT, REG_FARBE, REG_KEYS, MIN_POSITION } from "./genius.js";
 import { wahlLaden, wahlSpeichern, themenVerteilung, clampGewicht, clampAnteil, GEWICHT_MIN, GEWICHT_MAX, GEWICHT_STEP, ANTEIL_MIN, ANTEIL_MAX, ANTEIL_STEP } from "./themenmix.js";
 import { sichtLaden, sichtSpeichern, sichtZuruecksetzen, standardSicht, istStandard, faktorText, clampFaktor, FAKTOR_MIN, FAKTOR_MAX, FAKTOR_STEP } from "./sicht.js";
-import { tagBuchen, themaBuchen, titelBuchen, quizBuchen, sichtBuchen, stand, titelGesehen, fortschrittLoeschen } from "./progress.js";
+import { tagBuchen, themaBuchen, titelBuchen, quizBuchen, sichtBuchen, stand, titelGesehen, fortschrittLoeschen, spielAn, spielSetzen } from "./progress.js";
+import { KAT, KAT_TXT, SIG_CLS, LOOSER_GRUPPE, looserGruppe, REINHEIT, signalText, potenzialLive, potenzialKurz, fundWert, MIN_ANALYSTEN } from "./analyse.js";
+import { exportDatei, importDatei } from "./sicherung.js";
 
 const main = document.getElementById("main");
-const KAT = { leader: "Leader", rising: "Rising Stars", loosers: "Loosers", ch: "CH-Aktien" };
-const KAT_TXT = {
-  leader: "Die grössten Titel des Themas nach Börsenwert.",
-  rising: "Kleinere Titel (unter 50 Mrd. CHF Börsenwert) mit dem stärksten Wachstum und Momentum.",
-  loosers: "Die schwächsten Titel der letzten 12 Monate – klar getrennt nach «Meiden/Verkaufen» und «Erholungskandidaten».",
-  ch: "Die grössten an der SIX kotierten Schweizer Titel des Themas.",
-};
 const LAND = { "United States": "USA", Switzerland: "Schweiz", Japan: "Japan", Germany: "Deutschland", France: "Frankreich", "United Kingdom": "Grossbritannien", Ireland: "Irland", Denmark: "Dänemark", Netherlands: "Niederlande", Belgium: "Belgien", Spain: "Spanien", Italy: "Italien", Sweden: "Schweden", Norway: "Norwegen", "South Korea": "Südkorea", China: "China", "Hong Kong": "Hongkong", Canada: "Kanada", Bermuda: "Bermuda", Israel: "Israel", Taiwan: "Taiwan", Austria: "Österreich", Finland: "Finnland", Jersey: "Jersey", Luxembourg: "Luxemburg" };
 const land = (l) => LAND[l] || l;
 const KONSENS = { strong_buy: "Stark kaufen", buy: "Kaufen", hold: "Halten", underperform: "Untergewichten", sell: "Verkaufen", strong_sell: "Stark verkaufen" };
-const SIG_CLS = { Positiv: "pos", Erholungskandidat: "pos", Neutral: "info", Vorsicht: "neg", Meiden: "neg", "Zu wenige Daten": "" };
 const sortThemen = (list) => [...list].sort((a, b) => (a.reihe ?? 999) - (b.reihe ?? 999) || a.name.localeCompare(b.name, "de-CH"));
-const toastBadges = (list) => (list || []).forEach((b, i) => setTimeout(() => toast("Abzeichen: " + b.name), 500 + i * 800));
+const toastBadges = (list) => { if (spielAn()) (list || []).forEach((b, i) => setTimeout(() => toast("Abzeichen: " + b.name), 500 + i * 800)); };
 function htmlFortschritt(idx) {
+  if (!spielAn()) return "";
   const fertigIds = (idx.themen || []).filter((x) => x.status === "vollstaendig").map((x) => x.id);
   const st = stand(fertigIds);
   const lv = st.level;
@@ -50,7 +45,9 @@ function htmlFortschritt(idx) {
   </section>`;
 }
 
-const DISCLAIMER = `<div class="disclaimer wrap" role="note"><strong>Keine Anlageberatung.</strong> Diese App zeigt Modellrechnungen und Daten aus öffentlichen Quellen (u. a. Yahoo Finance, Google News, X) mit Datum. Sie ist keine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten und ersetzt keine persönliche Beratung. Kurse können verzögert sein. Vergangene Entwicklungen sind kein verlässlicher Hinweis auf künftige Ergebnisse.</div>`;
+const DISCLAIMER = `<div class="disclaimer wrap" role="note"><strong>Keine Anlageberatung.</strong> Diese App zeigt Modellrechnungen und Daten aus öffentlichen Quellen (u. a. Yahoo Finance, Google News, X) mit Datum. Sie ist kein Angebot und keine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten, berücksichtigt deine persönliche finanzielle Situation nicht vollständig und ersetzt keine persönliche Beratung. Kurse können verzögert sein. Vergangene Entwicklungen sind kein verlässlicher Hinweis auf künftige Ergebnisse. <a href="#/info">Methodik</a> · <a href="#/datenschutz">Datenschutz</a> · <a href="#/impressum">Impressum</a></div>`;
+// Risikohinweis direkt beim Modellportfolio und beim Vergleich
+const RISIKO = `<div class="notice risk" role="note"><b>Risikohinweis:</b> Das Modellportfolio ist eine schematische Modellrechnung aus wenigen Profilfragen und öffentlichen Daten – keine persönliche Anlageberatung und keine Aufforderung zum Kauf oder Verkauf. Aktien, Themen- und Einzeltitel können stark schwanken; ein Totalverlust einzelner Titel ist möglich. Fremdwährungen bringen ein Währungsrisiko. Prüfe vor jeder Anlage Kosten, Produktunterlagen (Basisinformationsblatt) und ob sie zu deiner gesamten finanziellen Lage passt.</div>`;
 
 // ------------------------------------------------------------ Router
 const routes = [
@@ -71,26 +68,53 @@ const routes = [
   [/^#\/thema\/([\w-]+)(?:\/(\w+))?$/, viewThema, "themen"],
   [/^#\/titel\/([\w-]+)\/(.+)$/, viewTitel, "themen"],
   [/^#\/info$/, viewInfo, "info"],
+  [/^#\/datenschutz$/, viewDatenschutz, "info"],
+  [/^#\/impressum$/, viewImpressum, "info"],
 ];
-async function route() {
+// Zurück-Navigation: Scroll-Position je Seite merken und beim Zurückkehren wiederherstellen
+const verlauf = [];
+const scrollPos = new Map();
+const fehlerSeite = (titel, text, retry = true) => `<div class="wrap sec err-page"><h1>${esc(titel)}</h1><p>${text}</p><div class="err-actions">${retry ? `<button class="btn" type="button" data-retry>Erneut versuchen</button>` : ""}<a class="btn ghost" href="#/">Zur Startseite</a></div></div>`;
+let letzteSeite = null;
+async function route(ev) {
   const h = location.hash || "#/";
+  if (letzteSeite) scrollPos.set(letzteSeite, window.scrollY);
+  // Zurück (Browser oder Zurück-Link auf die vorherige Seite)? Dann gemerkte Position wiederherstellen
+  const zurueck = verlauf.length >= 2 && verlauf[verlauf.length - 2] === h;
+  if (zurueck) verlauf.pop(); else if (verlauf[verlauf.length - 1] !== h) verlauf.push(h);
+  if (verlauf.length > 50) verlauf.shift();
+  letzteSeite = h;
   for (const [re, fn, nav] of routes) {
     const m = h.match(re);
     if (m) {
       document.querySelectorAll("[data-nav]").forEach((a) => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
       main.innerHTML = `<div class="wrap"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
       try { tagBuchen(); await fn(...m.slice(1).map((x) => x && decodeURIComponent(x))); }
-      catch (e) { console.error(e); main.innerHTML = `<div class="wrap sec"><h1>Hoppla</h1><p>Die Daten konnten nicht geladen werden (${esc(e.message)}).</p><a class="btn" href="#/">Zur Startseite</a></div>`; }
-      const y0 = ["#/anlage", "#/portfolio", "#/portfolio/vergleich"].includes(h) ? sessionStorage.getItem("anlageY") : null;
+      catch (e) {
+        console.error(e);
+        const offline = navigator.onLine === false;
+        const nichtGefunden = /nicht gefunden|^404/.test(e.message || "");
+        main.innerHTML = offline
+          ? fehlerSeite("Keine Verbindung", "Du bist offline. Die Daten werden geladen, sobald die Verbindung wieder steht. Gespeicherte Profile und Portfolios bleiben auf diesem Gerät erhalten.")
+          : nichtGefunden
+            ? fehlerSeite("Nicht gefunden", "Dieser Titel oder ETF ist in den aktuellen Daten nicht (mehr) enthalten – die Auswahl ändert sich mit der wöchentlichen Analyse. Über «Megathemen» oder die Suche in «Mein Portfolio» findest du die aktuelle Liste.", false)
+            : fehlerSeite("Daten nicht verfügbar", `Die Daten konnten nicht geladen werden. Bitte später nochmals versuchen. <small class="src">(Technisch: ${esc(e.message)})</small>`);
+        main.querySelector("[data-retry]")?.addEventListener("click", () => route());
+        document.title = "Fehler – " + CONFIG.appName + " · mb";
+      }
+      const y0 = zurueck ? scrollPos.get(h) : null;
       window.scrollTo({ top: y0 ? +y0 : 0, behavior: "instant" });
-      sessionStorage.removeItem("anlageY");
       main.focus({ preventScroll: true });
       reveal(main); countUp(main);
       return;
     }
   }
-  location.hash = "#/";
+  main.innerHTML = fehlerSeite("Seite nicht gefunden", "Diese Adresse gibt es in der App nicht. Vielleicht ist der Link veraltet.", false);
+  document.title = "Nicht gefunden – " + CONFIG.appName + " · mb";
+  main.focus({ preventScroll: true });
 }
+const sicherUrl = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
+const veraltetTage = (iso) => (iso ? Math.floor((Date.now() - new Date(iso + "T12:00:00").getTime()) / 864e5) : 999);
 const set = (html, title) => { main.innerHTML = `<div class="view">${html}</div>`; document.title = (title ? title + " – " : "") + CONFIG.appName + " · mb"; };
 
 // ------------------------------------------------------------ Start
@@ -102,28 +126,28 @@ async function viewStart() {
   <section class="hero" aria-labelledby="h1">
     <p class="eyebrow">mb · Anlageideen</p>
     <h1 id="h1">Klare Anlageideen. Von der Strategie bis zum Einzeltitel.</h1>
-    <p>Eine neutral hergeleitete Hausmeinung, die sich deinem Profil anpasst – und Megathemen mit Leadern, Rising Stars, Loosers und Schweizer Titeln. Mit Quellen und Datum.</p>
+    <p>Ein neutral hergeleitetes Modellportfolio, das sich deinem Profil anpasst – und Megathemen mit Leadern, Rising Stars, Kursverlierern und Schweizer Titeln. Mit Quellen und Datum, zur Information.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-      <a class="btn light" href="${prof ? "#/anlage" : "#/genius"}">${icon("genius")} ${prof ? "Mein Anlagevorschlag" : "Profil in 1 Minute"}</a>
+      <a class="btn light" href="${prof ? "#/anlage" : "#/genius"}">${icon("genius")} ${prof ? "Mein Modellportfolio" : "Profil in 1 Minute"}</a>
       <a class="btn light" href="#/themen">Megathemen entdecken</a>
     </div>
   </section>
   <div class="wrap">
-    <section class="sec" aria-label="Dein Fortschritt">${htmlFortschritt(idx)}</section>
+    ${spielAn() ? `<section class="sec" aria-label="Dein Fortschritt">${htmlFortschritt(idx)}</section>` : ""}
     <section class="sec" aria-label="Die zwei Ebenen" style="padding-top:0">
       <div class="grid g2">
         <a class="card entry feat reveal" href="#/genius">
           <span class="ico">${icon("genius")}</span>
           <p class="eyebrow" style="color:rgba(255,255,255,.8)">Ebene 1</p>
           <h3>Strategischer Investment Genius</h3>
-          <p>Einmal fünf spielerische Fragen (Profil), danach direkt dein Anlagevorschlag: Output 1 in Einzeltiteln, Output 2 in günstigen, liquiden ETFs an der SIX, Output 3 dein eigenes Portfolio im Vergleich mit dem Muster. Mit Asset Allocation, Währungen, Ländern und Branchen. Zuschaltbar und einstellbar: «Markus' Sicht».</p>
-          <span class="go">${prof ? "Anlagevorschlag ansehen" : "Los geht's"} ${icon("pfeil")}</span>
+          <p>Fünf kurze Fragen (Profil), danach das Modellportfolio für dein Profil in zwei Varianten: mit Einzeltiteln oder nur mit günstigen, liquiden ETFs an der SIX. Dazu der Vergleich deines eigenen Portfolios mit dem Modell. Mit Asset Allocation, Währungen, Ländern und Branchen. Zuschaltbar und einstellbar: «Markus' Sicht».</p>
+          <span class="go">${prof ? "Modellportfolio ansehen" : "Los geht's"} ${icon("pfeil")}</span>
         </a>
         <a class="card entry reveal" href="#/themen">
           <span class="ico">${icon("themen")}</span>
           <p class="eyebrow">Ebene 2</p>
           <h3>Megathemen</h3>
-          <p>${idx.themen.length} Themen mit Einschätzung und Bewertung. Pro Thema 4 × 10 Titel mit Fundamentalanalyse, Kursentwicklung, Analystenmeinungen, Gerüchten und Fazit.</p>
+          <p>${idx.themen.length} Themen mit Einschätzung und Bewertung. Pro Thema bis zu 40 Titel in vier Gruppen (zusammen ${num(fertig.reduce((n, t) => n + (t.anzahl || 0), 0), 0)} Einträge) mit Fundamentalanalyse, Kursentwicklung, Analystenmeinungen, Medienberichten und regelbasiertem Fazit.</p>
           <span class="go">Zu den Themen ${icon("pfeil")}</span>
         </a>
       </div>
@@ -132,7 +156,7 @@ async function viewStart() {
       <div class="sec-h"><h2 id="h-ready">Bereits ausgearbeitet</h2><a href="#/themen">Alle ${idx.themen.length} Themen</a></div>
       <div class="grid g3">${fertig.map(themeCard).join("")}</div>
     </section>
-    <p class="src">Kurse vom ${datum(kurse.stand)} (${esc(kurse.quelle || "Yahoo Finance")}). Analysen vom ${datum(idx.stand)}.</p>
+    <p class="src">Kurse vom ${datum(kurse.stand)} (${esc(kurse.quelle || "Yahoo Finance")}). Analysen vom ${datum(idx.stand)}${veraltetTage(idx.stand) > 9 ? ` – <b>älter als eine Woche</b>, die wöchentliche Aktualisierung ist ausstehend` : ""}.</p>
   </div>${DISCLAIMER}`);
 }
 
@@ -147,11 +171,11 @@ function themeCard(t) {
   const gesehen = titelGesehen(t.id).length;
   const inner = `
     <div class="tc-top"><span class="tico">${icon(t.icon)}</span><div><h3>${esc(t.name)}</h3>
-    <div class="kv" style="margin-top:4px">${soon ? `<span class="pill warn">Folgt bald</span>` : `<span class="pill pos">${t.anzahl || 40} Titel</span>`}${!soon && gesehen ? `<span class="pill info">${gesehen} angesehen</span>` : ""}</div></div></div>
+    <div class="kv" style="margin-top:4px">${soon ? `<span class="pill warn">Folgt bald</span>` : `<span class="pill pos">${t.anzahl ?? "–"} Titel</span>`}${!soon && gesehen && spielAn() ? `<span class="pill info">${gesehen} angesehen</span>` : ""}</div></div></div>
     <p>${esc(t.kurz)}</p>
     ${e ? `<div class="kv"><span class="pill">Bewertung: ${esc(e.bewertungsniveau || "–")}</span><span class="pill">Momentum: ${esc(e.momentum || "–")}</span><span class="pill">Wachstum: ${esc(e.wachstum || "–")}</span></div>
     <div class="tc-foot"><span style="font-size:12.5px">Attraktivität (Modell)</span>${gauge(e.attraktivitaet, 5, { size: 56, label: "Attraktivität", sub: "von 5" })}</div>` : `<p style="font-size:12.5px"><em>Einschätzung und Titelauswahl folgen in einer nächsten Runde.</em></p>`}
-    ${!soon ? `<div class="tc-foot" style="margin-top:8px">${ring(gesehen, t.anzahl || 40, { size: 48, label: `${gesehen} von ${t.anzahl || 40} Titeln angesehen` })}<span style="font-size:12.5px;color:var(--muted)">${gesehen ? `${gesehen} von ${t.anzahl || 40} Titeln angesehen` : "Noch kein Titel angesehen"}</span></div>` : ""}`;
+    ${!soon && spielAn() ? `<div class="tc-foot" style="margin-top:8px">${ring(gesehen, t.anzahl || 1, { size: 48, label: `${gesehen} von ${t.anzahl} Titeln angesehen` })}<span style="font-size:12.5px;color:var(--muted)">${gesehen ? `${gesehen} von ${t.anzahl} Titeln angesehen` : "Noch kein Titel angesehen"}</span></div>` : ""}`;
   return soon
     ? `<div class="card theme-card soon reveal" style="--tc:${t.farbe}" aria-label="${esc(t.name)}, folgt bald">${inner}</div>`
     : `<a class="card theme-card reveal" style="--tc:${t.farbe}" href="#/thema/${t.id}">${inner}</a>`;
@@ -169,7 +193,7 @@ async function viewThemen() {
   set(`<div class="wrap">
     <section class="sec">
       <p class="eyebrow">Ebene 2</p><h1>Megathemen</h1>
-      <p style="max-width:720px">18 Themen in einer Liste – von KI und Robotik über Gesundheit und Energie bis zu Schwellenländern. ${n("folgt") ? `${n("fertig")} sind vollständig ausgearbeitet, die übrigen folgen bald.` : "Alle sind vollständig ausgearbeitet, je mit Leadern, Rising Stars, Loosers und CH-Aktien."}</p>
+      <p style="max-width:720px">${themen.length} Themen in einer Liste – von KI und Robotik über Gesundheit und Energie bis zu Schwellenländern. ${n("folgt") ? `${n("fertig")} sind vollständig ausgearbeitet, die übrigen folgen bald.` : "Alle sind vollständig ausgearbeitet, je mit Leadern, Rising Stars, Kursverlierern und Schweizer Titeln."}</p>
       ${htmlFortschritt(idx)}
       <div class="chips" role="group" aria-label="Filter" style="margin-top:18px">
         ${[["alle", "Alle"], ["fertig", "Ausgearbeitet"], ["folgt", "Folgt bald"]].filter(([k]) => k !== "folgt" || n("folgt") > 0).map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${f === k}">${l}<span class="n">${n(k)}</span></button>`).join("")}
@@ -187,7 +211,7 @@ function trow(t, k, tid) {
   return `<a class="trow reveal" href="#/titel/${tid}/${encodeURIComponent(t.symbol)}">
     <span class="rk" aria-hidden="true">${t.rang}</span>
     <span><span class="nm">${gesehen ? `<i class="seen" title="Bereits angesehen"></i>` : ""}${esc(t.anzeigename || t.kurzname)}</span>
-      <span class="sub"><span>${esc(t.symbol)}</span>${t.land ? `<span>${esc(land(t.land))}</span>` : ""}<span class="pill ${SIG_CLS[t.fazit.signal]}">${esc(t.fazit.signal)}</span>
+      <span class="sub"><span>${esc(t.symbol)}</span>${t.land ? `<span>${esc(land(t.land))}</span>` : ""}<span class="pill ${SIG_CLS[signalText(t.fazit.signal)] || ""}">${esc(signalText(t.fazit.signal))}</span>${t.reinheit && t.reinheit !== "rein" ? `<span class="pill" title="${esc(REINHEIT[t.reinheit].text)}">${esc(REINHEIT[t.reinheit].name)}</span>` : ""}
       ${sc !== null ? `<span class="sg" title="Score ${sc} von 100">${gauge(sc, 100, { size: 36, label: "Score" })}</span>` : ""}</span></span>
     <span class="rt"><b>${preis(p, cur)}</b><span class="${cls(r1j)}">${fpct(r1j)}</span> <small>1 J</small></span>
   </a>`;
@@ -202,12 +226,10 @@ async function viewThema(id, kat = "leader") {
   const liste = th.titel.filter((t) => t.kategorie === kat);
   let listHtml;
   if (kat === "loosers") {
-    const g = (x) => liste.filter((t) => t.looserGruppe === x);
-    listHtml = `
-      <div class="group-h meiden" role="heading" aria-level="3"><strong>Meiden / Verkaufen</strong><span>${g("meiden").length} Titel · schwache Kurse und schwache Fundamentaldaten oder Analystensicht</span></div>
-      <div class="tlist">${g("meiden").map((t) => trow(t, k, id)).join("") || `<p class="nodata">Keine Titel in dieser Gruppe.</p>`}</div>
-      <div class="group-h erholung" role="heading" aria-level="3"><strong>Erholungskandidaten</strong><span>${g("erholung").length} Titel · Kurs schwach, Fundament und Analysten intakt</span></div>
-      <div class="tlist">${g("erholung").map((t) => trow(t, k, id)).join("") || `<p class="nodata">Keine Titel in dieser Gruppe.</p>`}</div>`;
+    const g = (x) => liste.filter((t) => looserGruppe(t.looserGruppe) === x);
+    listHtml = ["schwach", "erholung"].map((x) => `
+      <div class="group-h ${x === "schwach" ? "meiden" : "erholung"}" role="heading" aria-level="3"><strong>${LOOSER_GRUPPE[x].name}</strong><span>${g(x).length} Titel · ${LOOSER_GRUPPE[x].text}</span></div>
+      <div class="tlist">${g(x).map((t) => trow(t, k, id)).join("") || `<p class="nodata">Keine Titel in dieser Gruppe.</p>`}</div>`).join("");
   } else listHtml = `<div class="tlist">${liste.map((t) => trow(t, k, id)).join("")}</div>`;
   set(`<div class="wrap">
     <a class="back" href="#/themen">${icon("zurueck")} Alle Themen</a>
@@ -229,21 +251,21 @@ async function viewThema(id, kat = "leader") {
         </div>
         <p class="src">${esc(e.basis)} Stand ${datum(e.datum)}. Treiber und Risiken: redaktionelle Einschätzung.</p>
       </div>
-      <div class="card white" style="margin-top:12px;display:flex;align-items:center;gap:12px">
-        ${ring(titelGesehen(id).length, 40, { size: 56, label: "Titel angesehen" })}
-        <div><b>Dein Entdecken in diesem Thema</b><p style="margin:0;font-size:13.5px;color:var(--muted)">${titelGesehen(id).length} von ${(th.titel || []).length || 40} Titeln angesehen.</p></div>
-      </div>
+      ${spielAn() ? `<div class="card white" style="margin-top:12px;display:flex;align-items:center;gap:12px">
+        ${ring(titelGesehen(id).length, (th.titel || []).length || 1, { size: 56, label: "Titel angesehen" })}
+        <div><b>Dein Entdecken in diesem Thema</b><p style="margin:0;font-size:13.5px;color:var(--muted)">${titelGesehen(id).length} von ${(th.titel || []).length} Titeln angesehen.</p></div>
+      </div>` : ""}
     </section>
     <div class="tabs" role="tablist" aria-label="Kategorien">
-      ${Object.entries(KAT).map(([kk, l]) => `<a class="tab" role="tab" href="#/thema/${id}/${kk}" aria-selected="${kk === kat}">${l} <span class="n" style="opacity:.6">${th.titel.filter((t) => t.kategorie === kk).length}</span></a>`).join("")}
+      ${Object.entries(KAT).map(([kk, l]) => `<a class="tab" role="tab" href="#/thema/${id}/${kk}" aria-selected="${kk === kat}">${l} <span class="n">${th.titel.filter((t) => t.kategorie === kk).length}</span></a>`).join("")}
     </div>
     <section class="panel" role="tabpanel" aria-label="${KAT[kat]}">
-      <p style="font-size:13.5px;color:var(--muted)">${KAT_TXT[kat]} <a href="#" data-regel>Regel anzeigen</a></p>
-      <p class="notice info" hidden id="regel">${esc(th.regeln[kat])} ${esc(th.regeln.pool)}</p>
+      <p style="font-size:13.5px;color:var(--muted)">${KAT_TXT[kat]} <button type="button" class="linkbtn" data-regel aria-expanded="false" aria-controls="regel">Regel anzeigen</button></p>
+      <p class="notice info" hidden id="regel">${esc(th.regeln[kat])} ${esc(th.regeln.pool)}${th.regeln.signal ? " " + esc(th.regeln.signal) : ""}${th.regeln.reinheit ? " " + esc(th.regeln.reinheit) : ""}</p>
       ${listHtml}
     </section>
   </div>${DISCLAIMER}`, meta.name);
-  main.querySelector("[data-regel]").addEventListener("click", (ev) => { ev.preventDefault(); const r = main.querySelector("#regel"); r.hidden = !r.hidden; });
+  main.querySelector("[data-regel]").addEventListener("click", (ev) => { const r = main.querySelector("#regel"); r.hidden = !r.hidden; ev.currentTarget.setAttribute("aria-expanded", String(!r.hidden)); ev.currentTarget.textContent = r.hidden ? "Regel anzeigen" : "Regel ausblenden"; });
   if (sessionStorage.getItem("tabFocus")) { main.querySelector('.tab[aria-selected="true"]')?.focus(); sessionStorage.removeItem("tabFocus"); }
   main.querySelectorAll(".tab").forEach((a) => a.addEventListener("click", () => { sessionStorage.setItem("tabFocus", "1"); }));
 }
@@ -266,9 +288,16 @@ const FUND = [
   ["beta", "Beta", "Schwankung im Vergleich zum Markt (1 = wie der Markt)", 2, ""],
 ];
 async function viewTitel(tid, sym, von = null) {
-  const [th, k, idx] = await Promise.all([data.thema(tid), data.kurse(), data.index()]);
+  const [th, k, idx, tix] = await Promise.all([data.thema(tid), data.kurse(), data.index(), data.titelIndex().catch(() => ({ titel: [], themen: {} }))]);
   const t = th.titel.find((x) => x.symbol === sym);
-  if (!t) throw new Error("Titel nicht gefunden");
+  if (!t) {
+    // Titel hat das Thema seit dem letzten Lauf gewechselt: im anderen Thema öffnen, falls vorhanden
+    const anders = (tix.titel || []).find((e) => e.s === sym && e.t !== tid);
+    if (anders) { location.replace(von === "anlage" ? `#/anlage/aktie/${anders.t}/${encodeURIComponent(sym)}` : `#/titel/${anders.t}/${encodeURIComponent(sym)}`); return; }
+    throw new Error("Titel nicht gefunden");
+  }
+  const auchIn = (tix.titel || []).filter((e) => e.s === sym && e.t !== tid);
+  const pl = potenzialLive(t.analysten, t.kurs, k.werte?.[sym]);
   const fertigIds = idx.themen.filter((x) => x.status === "vollstaendig").map((x) => x.id);
   toastBadges(titelBuchen(tid, sym, fertigIds));
   const meta = idx.themen.find((x) => x.id === tid) || {};
@@ -280,9 +309,9 @@ async function viewTitel(tid, sym, von = null) {
   const distHtml = dist ? (() => {
     const tot = Object.values(dist).reduce((s, v) => s + (v || 0), 0) || 1;
     const C = { strongBuy: ["#0b7a3e", "Stark kaufen"], buy: ["#5fb37f", "Kaufen"], hold: ["#c9ced6", "Halten"], sell: ["#e58b80", "Verkaufen"], strongSell: ["#b3261e", "Stark verkaufen"] };
-    return `<div class="dist" role="img" aria-label="Verteilung der Empfehlungen">${Object.entries(C).map(([kk, [c]]) => `<i style="width:${((dist[kk] || 0) / tot) * 100}%;background:${c}"></i>`).join("")}</div>
+    return `<div class="dist" role="img" aria-label="Verteilung der Analystenurteile">${Object.entries(C).map(([kk, [c]]) => `<i style="width:${((dist[kk] || 0) / tot) * 100}%;background:${c}"></i>`).join("")}</div>
       <div class="legend">${Object.entries(C).map(([kk, [c, l]]) => `<span style="--c:${c}">${l} ${dist[kk] || 0}</span>`).join("")}</div>`;
-  })() : `<p class="nodata">Keine Verteilung der Empfehlungen verfügbar.</p>`;
+  })() : `<p class="nodata">Keine Verteilung der Analystenurteile verfügbar.</p>`;
   let rangeHtml = "";
   if (a.kurszielTief && a.kurszielHoch && p) {
     const lo = Math.min(a.kurszielTief, p) * 0.97, hi = Math.max(a.kurszielHoch, p) * 1.03, pos = (v) => ((v - lo) / (hi - lo)) * 100;
@@ -293,15 +322,16 @@ async function viewTitel(tid, sym, von = null) {
     </div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:16px"><span>Tiefstes Ziel ${num(a.kurszielTief, 2)}</span><span>Höchstes Ziel ${num(a.kurszielHoch, 2)}</span></div>`;
   }
   const aend = (a.aenderungen || []).map((c) => `<li><b>${datum(c.datum)}</b> · ${esc(c.haus)}: ${esc({ up: "Hochstufung", down: "Abstufung", init: "Neuaufnahme", main: "bestätigt", reit: "bestätigt" }[c.aktion] || c.aktion || "")} ${c.von && c.von !== c.zu ? esc(c.von) + " → " : ""}${esc(c.zu || "")}${c.kursziel ? `, Kursziel ${num(c.kursziel, 2)}${c.kurszielVorher ? ` (vorher ${num(c.kurszielVorher, 2)})` : ""}` : ""}</li>`).join("");
-  const medien = (g.medien || []).map((n) => `<div class="item"><div class="meta"><span>${datum(n.datum)}</span><span>${esc(n.quelle || "")}</span>${n.geruecht ? `<span class="pill warn">Gerücht/Spekulation</span>` : ""}<span>${n.sprache === "de" ? "Deutsch" : "Englisch"}</span></div><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.titel)}</a></div>`).join("");
-  const xs = (g.x || []).map((x) => `<div class="item"><div class="meta"><span>${datum(x.datum)}</span><span>@${esc(x.autor)}</span>${x.likes != null ? `<span>${num(x.likes, 0)} Likes</span>` : ""}</div><p style="margin:0 0 4px">${esc(x.text)}</p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="font-size:13px">Post auf X öffnen</a></div>`).join("");
-  const ins = (g.insider || []).map((x) => `<div class="item"><div class="meta"><span>${datum(x.datum)}</span><span class="pill ${/purchase|buy|kauf/i.test(x.text || "") ? "pos" : /sale|sell/i.test(x.text || "") ? "neg" : ""}">${/purchase|buy/i.test(x.text || "") ? "Kauf" : /sale|sell/i.test(x.text || "") ? "Verkauf" : "Transaktion"}</span></div><b>${esc(x.person)}</b> <span style="color:var(--muted)">(${esc(x.rolle || "")})</span><div style="font-size:13.5px">${esc(x.text || "Meldung ohne Beschreibung")}${x.aktien ? ` · ${num(x.aktien, 0)} Aktien` : ""}${x.wert ? ` · Wert ${num(x.wert, 0)} ${esc(cur)}` : ""}</div></div>`).join("");
+  const medien = (g.medien || []).map((n) => `<div class="item"><div class="meta"><span>${datum(n.datum)}</span><span>${esc(n.quelle || "")}</span>${n.geruecht ? `<span class="pill warn">Gerücht/Spekulation</span>` : ""}<span>${n.sprache === "de" ? "Deutsch" : "Englisch"}</span></div>${sicherUrl(n.url) ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.titel)}</a>` : esc(n.titel)}</div>`).join("");
+  const xs = (g.x || []).map((x) => `<div class="item"><div class="meta"><span>${datum(x.datum)}</span><span>@${esc(x.autor)}</span>${x.likes != null ? `<span>${num(x.likes, 0)} Likes</span>` : ""}</div><p style="margin:0 0 4px">${esc(x.text)}</p>${sicherUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="font-size:13px">Post auf X öffnen</a>` : ""}</div>`).join("");
+  const insArt = (x) => x.art || (/^purchase/i.test(x.text || "") ? "kauf" : /^sale/i.test(x.text || "") ? "verkauf" : null);
+  const ins = (g.insider || []).filter((x) => insArt(x)).map((x) => `<div class="item"><div class="meta"><span>${datum(x.datum)}</span><span class="pill ${insArt(x) === "kauf" ? "pos" : "neg"}">${insArt(x) === "kauf" ? "Kauf am Markt" : "Verkauf am Markt"}</span></div><b>${esc(x.person)}</b> <span style="color:var(--muted)">(${esc(x.rolle || "")})</span><div style="font-size:13.5px">${esc(x.text || "Meldung ohne Beschreibung")}${x.aktien ? ` · ${num(x.aktien, 0)} Aktien` : ""}${x.wert ? ` · Wert ${num(x.wert, 0)} ${esc(cur)}` : ""}</div></div>`).join("");
   const gross = (g.grossanleger || []).map((x) => `<div class="item"><div class="meta"><span>Meldung per ${datum(x.datum)}</span></div><b>${esc(x.person)}</b><div style="font-size:13.5px">Anteil ${fmt(x.anteil, 2, " %")} · Veränderung der Position <span class="${cls(x.veraenderung)}">${fpct(x.veraenderung)}</span></div></div>`).join("");
   const netto = g.insiderNetto ? `<p style="font-size:13.5px">Insider-Saldo (${esc(g.insiderNetto.periode)}): ${g.insiderNetto.kaeufe ?? 0} Käufe, ${g.insiderNetto.verkaeufe ?? 0} Verkäufe.</p>` : "";
   set(`<div class="wrap">
     ${von === "anlage" || von === "portfolio" ? `<a class="back" href="${von === "portfolio" ? "#/portfolio" : "#/anlage"}">${icon("zurueck")} ${von === "portfolio" ? "Zurück zu Mein Portfolio" : "Zurück zum Anlagevorschlag"}</a>` : `<a class="back" href="#/thema/${tid}/${t.kategorie}">${icon("zurueck")} ${esc(meta.name)} · ${KAT[t.kategorie]}</a>`}
     <header class="dhead">
-      <div class="kv"><span class="pill dark">${KAT[t.kategorie]}${t.kategorie === "loosers" ? " · " + (t.looserGruppe === "meiden" ? "Meiden/Verkaufen" : "Erholungskandidat") : ""}</span><span class="pill">${esc(t.symbol)}</span>${t.boerse ? `<span class="pill">${esc(t.boerse)}</span>` : ""}${t.land ? `<span class="pill">${esc(land(t.land))}</span>` : ""}</div>
+      <div class="kv"><span class="pill dark" title="Rolle im Thema «${esc(meta.name)}»">${KAT[t.kategorie]}${t.kategorie === "loosers" ? " · " + LOOSER_GRUPPE[looserGruppe(t.looserGruppe)].name : ""}</span>${t.reinheit ? `<span class="pill" title="${esc(REINHEIT[t.reinheit].text)}">${esc(REINHEIT[t.reinheit].name)}</span>` : ""}<span class="pill">${esc(t.symbol)}</span>${t.boerse ? `<span class="pill">${esc(t.boerse)}</span>` : ""}${t.land ? `<span class="pill">${esc(land(t.land))}</span>` : ""}</div>
       <h1 style="font-size:clamp(26px,5.5vw,44px);margin:6px 0 0">${esc(t.anzeigename || t.name)}</h1>
       <p style="margin:0;color:var(--muted)">${esc(t.branche || "")}${t.sektor ? " · " + esc(t.sektor) : ""}${t.boersenwertChfMrd ? ` · Börsenwert ${num(t.boersenwertChfMrd, 1)} Mrd. CHF` : ""}</p>
       <div class="dprice" style="margin-top:8px"><b>${preis(p, cur)}</b>${live.r1t != null ? `<span class="${cls(live.r1t)}">${fpct(live.r1t, 2)} heute</span>` : ""}<span style="font-size:12.5px;color:var(--muted)">Stand ${datum(live.d || t.kurs.datum)}${live.veraltet ? " (veraltet)" : ""}</span></div>
@@ -310,16 +340,16 @@ async function viewTitel(tid, sym, von = null) {
       ${[["fazit", "Fazit"], ["kurs", "Kurs"], ["fundamental", "Fundamental"], ["analysten", "Analysten"], ["geruechte", "Gerüchte"]].map(([kk, l], i) => `<button class="tab" role="tab" id="tab-${kk}" aria-controls="p-${kk}" aria-selected="${i === 0}" data-tab="${kk}">${l}</button>`).join("")}
     </div>
     <section class="panel" role="tabpanel" id="p-fazit" aria-labelledby="tab-fazit">
-      <div class="fazit ${esc(t.fazit.signal)}">
+      <div class="fazit ${esc(signalText(t.fazit.signal))}">
         <div class="fazit-head">
           <div>
-            <p class="eyebrow" style="margin:0">Gesamtfazit</p>
-            <div class="sig">${esc(t.fazit.signal)}</div>
+            <p class="eyebrow" style="margin:0">Gesamtsignal (Datenauswertung)</p>
+            <div class="sig">${esc(signalText(t.fazit.signal))}</div>
           </div>
           ${t.fazit.score !== null ? gauge(t.fazit.score, 100, { size: 88, label: "Score", sub: "von 100" }) : ""}
         </div>
         <p style="margin:10px 0 0">${esc(t.fazit.text)}</p>
-        <p class="src">${esc(t.fazit.art)}, Stand ${datum(t.fazit.datum)}.</p>
+        <p class="src">${esc(t.fazit.art)}, Stand der Analyse ${datum(t.fazit.datum)}. Das Gesamtsignal ist für diesen Titel in allen Themen gleich; die Rolle im Thema (${esc(KAT[t.kategorie])}${t.kategorie === "loosers" ? ", " + esc(LOOSER_GRUPPE[looserGruppe(t.looserGruppe)].name) : ""}) gilt für «${esc(meta.name)}».${auchIn.length ? ` Auch in: ${auchIn.map((e) => `<a href="#/titel/${e.t}/${encodeURIComponent(sym)}">${esc(tix.themen[e.t] || e.t)}</a> (${esc(KAT[e.k] || e.k)})`).join(", ")}.` : ""}</p>
       </div>
       ${t.scores?.teil ? `<div class="card white" style="margin-top:12px"><h3 style="font-size:15px">Score-Bausteine</h3><div class="regbars">${Object.entries({ bewertung: "Bewertung", qualitaet: "Qualität", wachstum: "Wachstum", bilanz: "Bilanz", momentum: "Momentum", analysten: "Analysten" }).map(([kk, l]) => `<div class="rb"><div class="lbl"><span>${l}</span><span>${t.scores.teil[kk] ?? "–"}</span></div><div class="track"><i style="width:${t.scores.teil[kk] ?? 0}%"></i></div></div>`).join("")}</div><p class="src">${esc(t.scores.basis)}.</p></div>` : ""}
       ${t.beschreibungEn ? `<details class="more"><summary>Über das Unternehmen (Yahoo Finance, Englisch)</summary><p style="margin:8px 0 0;font-size:14px" lang="en">${esc(t.beschreibungEn)}</p></details>` : ""}
@@ -332,8 +362,9 @@ async function viewTitel(tid, sym, von = null) {
     </section>
     <section class="panel" role="tabpanel" id="p-fundamental" aria-labelledby="tab-fundamental" hidden>
       <table class="ftable"><caption class="sr-only">Fundamentaldaten</caption><tbody>
-      ${FUND.map(([kk, l, s, nd, suf]) => `<tr><th scope="row">${l}${s ? `<small>${s}</small>` : ""}</th><td class="v">${f[kk] === null || f[kk] === undefined ? `<span class="nodata">keine Daten</span>` : (suf === "%" && ["umsatzWachstum", "umsatzCagr3j"].includes(kk) ? fpct(f[kk], nd) : num(f[kk], nd) + (suf ? " " + suf : ""))}</td></tr>`).join("")}
+      ${FUND.map(([kk, l, s, nd, suf]) => { const fw = fundWert(f, kk); return `<tr><th scope="row">${l}${s ? `<small>${s}</small>` : ""}</th><td class="v">${fw.ausreisser !== null ? `<span class="nodata" title="Rohwert laut Yahoo: ${esc(num(fw.ausreisser, nd))}${suf ? " " + suf : ""}">nicht aussagekräftig</span>` : fw.wert === null ? `<span class="nodata">keine Daten</span>` : (suf === "%" && ["umsatzWachstum", "umsatzCagr3j"].includes(kk) ? fpct(fw.wert, nd) : num(fw.wert, nd) + (suf ? " " + suf : ""))}</td></tr>`; }).join("")}
       </tbody></table>
+      ${f.ausreisser ? `<p class="notice" style="margin-top:10px">«Nicht aussagekräftig»: ${esc(f.ausreisserHinweis || "Wert ausserhalb des plausiblen Bereichs.")} Rohwerte: ${Object.entries(f.ausreisser).map(([kk, v]) => `${esc((FUND.find((x) => x[0] === kk) || [kk, kk])[1])} ${esc(num(v, 1))}`).join(", ")}.</p>` : ""}
       <p class="src">Quelle: Yahoo Finance (inoffizielle API), Stand ${datum(f.datum)}; Berichtswährung ${esc(f.berichtswaehrung || "–")}. ${f.umsatzCagrPeriode ? "3-Jahres-Wachstum " + esc(f.umsatzCagrPeriode) + " aus Jahreszahlen. " : ""}Nettoschulden/EBITDA und FCF-Rendite: eigene Rechnung. Nicht gegen den Geschäftsbericht geprüft.</p>
     </section>
     <section class="panel" role="tabpanel" id="p-analysten" aria-labelledby="tab-analysten" hidden>
@@ -341,20 +372,22 @@ async function viewTitel(tid, sym, von = null) {
         <div class="stat"><div class="l">Konsens</div><div class="v">${esc(KONSENS[a.konsens] || "–")}</div><div class="s">Mittel ${fmt(a.mittel, 2)} (1 = stark kaufen, 5 = verkaufen)</div></div>
         <div class="stat"><div class="l">Analysten</div><div class="v" data-count="${a.anzahl}">${a.anzahl}</div><div class="s">Meinungen</div></div>
         <div class="stat"><div class="l">Kursziel Ø</div><div class="v">${fmt(a.kurszielMittel, 2)}</div><div class="s">${esc(cur)}</div></div>
-        <div class="stat"><div class="l">Potenzial</div><div class="v ${cls(a.potenzial)}">${fpct(a.potenzial)}</div><div class="s">zum Kurs am ${datum(a.datum)}</div></div>
+        <div class="stat"><div class="l">Potenzial</div><div class="v ${cls(pl.wert)}">${pl.wert === null ? `<span class="nodata">keine Angabe</span>` : fpct(pl.wert)}</div><div class="s">${pl.wert === null ? esc(pl.grund || "") : `Kursziel-Mittel vom ${datum(pl.zielDatum)} zum Kurs vom ${datum(pl.kursDatum)}`}</div></div>
       </div>
-      <h3 style="font-size:15px;margin-top:18px">Empfehlungen</h3>${distHtml}
+      ${pl.extrem ? `<p class="notice warn" style="margin-top:12px"><b>Extremwert:</b> ${Math.abs(pl.wert) >= 50 ? `Das Kursziel-Mittel liegt ${fpct(pl.wert)} vom aktuellen Kurs entfernt. ` : ""}${pl.spanne && pl.spanne >= 3 ? `Das höchste Kursziel ist ${num(pl.spanne, 1)}-mal so hoch wie das tiefste. ` : ""}Solche Werte sind oft veraltet oder sehr unsicher – mit Vorsicht lesen.</p>` : ""}
+      <p class="src">Potenzial = Kursziel-Mittel ÷ aktueller Kurs − 1, bei jeder Anzeige mit dem Tageskurs neu gerechnet; erst ab ${MIN_ANALYSTEN} Analysten. Die Kursziele selbst stammen aus der wöchentlichen Analyse (Stand ${datum(a.datum)}) und können älter sein.</p>
+      <h3 style="font-size:15px;margin-top:18px">Verteilung der Analystenurteile</h3>${distHtml}
       ${rangeHtml ? `<h3 style="font-size:15px;margin-top:18px">Kursziele</h3>${rangeHtml}` : ""}
       <h3 style="font-size:15px;margin-top:18px">Änderungen der letzten 4 Monate</h3>${aend ? `<ul style="padding-left:18px;font-size:14px">${aend}</ul>` : `<p class="nodata">Keine gemeldeten Änderungen (für Europa/Japan/Schweiz oft leer).</p>`}`
       : `<p class="nodata">Keine Analystendaten verfügbar.</p>`}
       <p class="src">Quelle: Yahoo Finance Analysten (financialData, recommendationTrend, upgradeDowngradeHistory), Stand ${datum(a.datum)}.</p>
     </section>
     <section class="panel" role="tabpanel" id="p-geruechte" aria-labelledby="tab-geruechte" hidden>
-      <p class="notice">Gerüchte und Medienberichte sind unbestätigt. Sie zeigen, worüber gesprochen wird – nicht, was stimmt. Immer Quelle und Datum beachten.</p>
+      <p class="notice">Medienberichte und Posts zeigen, worüber gesprochen wird – nicht, was stimmt. Als «Gerücht/Spekulation» markiert sind nur Berichte mit unbestätigten Angaben (z. B. «laut Kreisen», «in Gesprächen», «erwägt Verkauf»). Immer Quelle und Datum beachten.</p>
       <h3 style="font-size:16px;margin-top:16px">Wirtschaftsnews & Medien</h3><div class="feed">${medien || `<p class="nodata">Keine Daten.</p>`}</div>
       <h3 style="font-size:16px;margin-top:20px">Posts auf X</h3><div class="feed">${xs || `<p class="nodata">Keine Daten aus dem letzten X-Abruf.</p>`}</div>
-      <h3 style="font-size:16px;margin-top:20px">Insider-Transaktionen</h3>${netto}<div class="feed">${ins || `<p class="nodata">Keine gemeldeten Insider-Transaktionen der letzten 6 Monate (für nicht-US-Titel oft nicht verfügbar).</p>`}</div>
-      <h3 style="font-size:16px;margin-top:20px">Grossanleger (Positionsveränderungen ≥ 5 %)</h3><div class="feed">${gross || `<p class="nodata">Keine Daten.</p>`}</div>
+      <h3 style="font-size:16px;margin-top:20px">Insider-Transaktionen</h3>${netto}<div class="feed">${ins || `<p class="nodata">Keine gemeldeten Insider-Käufe oder -Verkäufe am Markt in den letzten 6 Monaten (Zuteilungen, Schenkungen und Optionsausübungen werden nicht gezeigt; für nicht-US-Titel oft keine Daten).</p>`}</div>
+      <h3 style="font-size:16px;margin-top:20px">Grossanleger (Positionsveränderungen ≥ 5 %, Meldungen der letzten 6 Monate)</h3><div class="feed">${gross || `<p class="nodata">Keine Daten.</p>`}</div>
       <p class="src">Quellen: Yahoo Finance News, Google News (RSS), X-Suche, Yahoo Finance insiderTransactions/institutionOwnership (v. a. SEC-Meldungen Form 4 und 13F). Stand ${datum(g.stand)}.</p>
     </section>
   </div>${DISCLAIMER}`, t.anzeigename || t.kurzname);
@@ -374,7 +407,7 @@ async function viewTitel(tid, sym, von = null) {
 
 // ------------------------------------------------------------ Profil (Analyse) und Anlagevorschlag (Anlage) sind getrennt
 const umleiten = (h) => { location.replace(location.pathname + location.search + h); };
-const segNav = (aktiv) => `<nav class="seg" aria-label="Investment Genius"><a href="#/anlage"${aktiv === "anlage" ? ' aria-current="page"' : ""}>Anlagevorschlag</a><a href="#/portfolio"${aktiv === "portfolio" ? ' aria-current="page"' : ""}>Mein Portfolio</a><a href="#/profil"${aktiv === "profil" ? ' aria-current="page"' : ""}>Mein Profil</a></nav>`;
+const segNav = (aktiv) => `<nav class="seg" aria-label="Investment Genius"><a href="#/anlage"${aktiv === "anlage" ? ' aria-current="page"' : ""}>Modellportfolio</a><a href="#/portfolio"${aktiv === "portfolio" ? ' aria-current="page"' : ""}>Mein Portfolio</a><a href="#/profil"${aktiv === "profil" ? ' aria-current="page"' : ""}>Mein Profil</a></nav>`;
 function profilGeaendert(antworten) {
   const pr = profilSpeichern(antworten);
   const o = store.get("ergebnisOpt");
@@ -382,7 +415,7 @@ function profilGeaendert(antworten) {
   return pr;
 }
 
-// Einstieg «Investment Genius»: mit gespeichertem Profil direkt der Anlagevorschlag, sonst das Quiz
+// Einstieg «Investment Genius»: mit gespeichertem Profil direkt das Modellportfolio, sonst das Quiz
 async function viewGeniusEinstieg() { umleiten(profilLaden() ? "#/anlage" : "#/profil/quiz"); }
 
 // ------------------------------------------------------------ Profil: Quiz (einmalig, oder «neu bestimmen»)
@@ -391,7 +424,7 @@ async function viewQuiz() {
   const antworten = {};
   let i = 0;
   set(`<div class="wrap"><section class="quiz" aria-labelledby="qh">
-    <p class="eyebrow">${vorhanden ? "Mein Profil · neu bestimmen" : "Analyse · Dein Anlegerprofil"}</p>
+    <p class="eyebrow">${vorhanden ? "Mein Profil · neu bestimmen" : "Investment Genius · Dein Anlegerprofil"}</p>
     <h1 id="qh" style="font-size:clamp(24px,5vw,34px)">Dein Anlegerprofil in fünf Karten</h1>
     <div class="progress" aria-hidden="true">${FRAGEN.map(() => "<i></i>").join("")}</div>
     <p class="sr-only" aria-live="polite" id="qlive"></p>
@@ -457,26 +490,27 @@ async function viewProfil() {
     }).join("");
     set(`<div class="wrap">${segNav("profil")}
       <section class="sec" style="padding-bottom:10px">
-        <p class="eyebrow">Analyse · Mein Profil</p>
+        <p class="eyebrow">Investment Genius · Mein Profil</p>
         <div class="persona"><span class="av">${icon(p.persona.icon)}</span><div><h1 style="margin:0;font-size:clamp(26px,5vw,40px)">Typ «${esc(p.persona.name)}»</h1><p style="margin:0">${esc(p.persona.text)}</p></div></div>
-        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn" href="#/anlage">Anlagevorschlag ansehen ${icon("pfeil")}</a><a class="btn ghost" href="#/profil/quiz">Profil neu bestimmen</a></div>
-        <p class="src">Einmal erfasst und auf diesem Gerät gespeichert (erstellt ${datum(gp.erstellt)}, zuletzt geändert ${datum(gp.geaendert)}). Beim nächsten Besuch öffnet «Investment Genius» direkt den Anlagevorschlag.</p>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn" href="#/anlage">Modellportfolio ansehen ${icon("pfeil")}</a><a class="btn ghost" href="#/profil/quiz">Profil neu bestimmen</a></div>
+        <p class="src">Einmal erfasst und auf diesem Gerät gespeichert (erstellt ${datum(gp.erstellt)}, zuletzt geändert ${datum(gp.geaendert)}). Beim nächsten Besuch öffnet «Investment Genius» direkt das Modellportfolio. Sichern oder auf ein anderes Gerät übertragen: <a href="#/info#sicherung">Export/Import unter Info</a>.</p>
       </section>
       <section class="card white reveal" aria-labelledby="h-folge">
         <h2 id="h-folge" style="font-size:20px">Was daraus folgt</h2>
         <div class="profil-grid">
           <div class="pg-g">${gauge(p.risiko, 100, { size: 92, label: "Risikoprofil", sub: "von 100" })}<small>Risikoprofil</small></div>
           <div class="stats pg-s">
-            <div class="stat"><div class="l">Aktienquote (Hausmeinung)</div><div class="v">${num(ak.aktien, 0)} %</div><div class="s">Obligationen ${num(ak.obli, 0)} % · Gold ${num(ak.gold, 0)} % · Liquidität ${num(ak.liq, 0)} %</div></div>
+            <div class="stat"><div class="l">Aktienquote (Modell)</div><div class="v">${num(ak.aktien, 0)} %</div><div class="s">Obligationen ${num(ak.obli, 0)} % · Gold ${num(ak.gold, 0)} % · Liquidität ${num(ak.liq, 0)} %</div></div>
             <div class="stat"><div class="l">Anlagehorizont</div><div class="v" style="font-size:17px">${esc(antwort("horizont")[0])}</div><div class="s">begrenzt die Aktienquote (max. ${haus.modell.horizontKappe[p.hKey]} %)</div></div>
-            <div class="stat"><div class="l">Einzeltitel-Anteil</div><div class="v">${num(p.etAnteil, 0)} %</div><div class="s">der Aktien, im Anlagevorschlag verstellbar</div></div>
+            <div class="stat"><div class="l">Einzeltitel-Anteil</div><div class="v">${num(p.etAnteil, 0)} %</div><div class="s">der Aktien, im Modellportfolio verstellbar${p.etGedeckelt ? " · wegen «Ganz neu» auf 15 % begrenzt" : ""}</div></div>
           </div>
         </div>
+        <p class="src">So entsteht das Risikoprofil: Ziel 35 %, Reaktion auf Verluste 40 %, Anlagehorizont 25 %. Die Erfahrung fliesst nicht ins Risiko ein – sie begrenzt nur bei «Ganz neu» den Start-Anteil der Einzeltitel. Der Einzeltitel-Aufwand bestimmt, wie viel der Aktien in Einzeltiteln statt ETFs liegt.</p>
         <div class="donut-wrap" style="margin-top:14px">${donut(parts, "Aktien:" + num(ak.aktien, 0) + " %")}<div class="alloc">${parts.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${x.n}</span><b>${num(x.w, 0)} %</b></div>`).join("")}</div></div>
       </section>
       <section class="card white reveal" style="margin-top:14px" aria-labelledby="h-ans">
         <h2 id="h-ans" style="font-size:20px">Deine Antworten</h2>
-        <p style="font-size:14px">Einzelne Antworten ändern: Der Anlagevorschlag passt sich sofort an. Alles zurück auf Anfang geht mit «Profil neu bestimmen».</p>
+        <p style="font-size:14px">Einzelne Antworten ändern: Das Modellportfolio passt sich sofort an. Alles zurück auf Anfang geht mit «Profil neu bestimmen».</p>
         <ul class="anslist">${items}</ul>
       </section>
     </div>${DISCLAIMER}`, "Mein Profil");
@@ -500,7 +534,7 @@ async function viewProfil() {
   if (sessionStorage.getItem("quizJustDone")) {
     sessionStorage.removeItem("quizJustDone");
     const neu = quizBuchen(fertig);
-    konfetti();
+    if (spielAn()) konfetti();
     toast("Profil erstellt – Typ «" + profilLaden().abgeleitet.persona.name + "»");
     toastBadges(neu);
   }
@@ -511,7 +545,7 @@ async function viewAnlage() {
   const gespeichert = profilLaden();
   if (!gespeichert) { umleiten("#/profil/quiz"); return; }
   const p = gespeichert.abgeleitet;
-  const [haus, uni, idx, kurse, etfDet, thE] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse(), data.etfDetails(), data.themenEtfs()]);
+  const [haus, uni, idx, kurse, etfDet, thE, hb] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse(), data.etfDetails(), data.themenEtfs(), data.handelbarkeit()]);
   const det = etfDet.etfs || {};
   const fertig = idx.themen.filter((t) => t.status === "vollstaendig");
   const themenIds = idx.themen.map((t) => t.id);
@@ -525,6 +559,7 @@ async function viewAnlage() {
   const themenName = (id) => themaMeta[id]?.name || id;
   const themaFarbe = (id) => themaMeta[id]?.farbe || "#6B4DFF";
   const PASSUNG = { passend: "passend", teilweise: "teilweise", keiner: "kein ETF" };
+  const hbHtml = (e) => { const h = hb.etfs?.[e.ticker]; if (!h) return `<span title="Handelbarkeit nicht geprüft">Swissquote/Saxo: nicht geprüft</span>`; return `<span title="${esc(hb.hinweis || "")}">Swissquote: ${h.swissquote === "gelistet" ? `<b>gelistet</b>` : esc(h.swissquote)} · Saxo: nicht geprüft</span>`; };
 
   const compute = () => musterBerechnen({ haus, etfs, det, alleTitel, themenEtf: thE.themen, themenName }, p, st, sicht, wahl);
 
@@ -532,24 +567,25 @@ async function viewAnlage() {
     const e = r.e, live = e ? kurse.werte?.[e.ticker + ".SW"] : null;
     return `<div class="etf-row reveal"><div><b style="color:var(--ink)">${esc(r.name)}</b><div style="font-size:13px">${e ? `<a class="stretch" href="#/anlage/etf/${encodeURIComponent(e.ticker)}" data-detail>${esc(e.name)}</a>` : '<span class="nodata">kein ETF im Universum</span>'}</div></div>
       <div class="w">${num(r.w, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${B ? chf((B * r.w) / 100) : ""}</div></div>
-      ${e ? `<div class="meta">${r.thema ? `<span class="pill ${r.thema.passung === "passend" ? "pos" : "info"}">Passung: ${esc(r.thema.passung)}</span>` : ""}<span>SIX-Ticker <b>${esc(e.ticker)}</b></span><span>ISIN <b>${esc(e.isin)}</b></span><span>TER <b>${num(e.ter, 2)} %</b></span><span>Handelswährung <b>${esc((e.six || []).map((x) => x.ccy).join(", ") || e.sixCcy)}</b></span><span>Fondswährung ${esc(e.fondswhg)}</span><span>${esc(e.ertrag)}</span>${e.groesseChfMio ? `<span>Fondsgrösse ${num(e.groesseChfMio / 1000, 1)} Mrd. CHF</span>` : ""}${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)} (${datum(live.d)})</span>` : ""}<span class="go-d">Kurs und Details ${icon("pfeil")}</span></div>${r.thema && r.thema.hinweis ? `<div class="tx-note">${esc(r.thema.hinweis)}</div>` : ""}` : ""}</div>`;
+      ${e ? `<div class="meta">${r.thema ? `<span class="pill ${r.thema.passung === "passend" ? "pos" : "info"}">Passung: ${esc(r.thema.passung)}</span>` : ""}<span>SIX-Ticker <b>${esc(e.ticker)}</b></span><span>ISIN <b>${esc(e.isin)}</b></span><span>TER <b>${num(e.ter, 2)} %</b></span><span>Handelswährung <b>${esc((e.six || []).map((x) => x.ccy).join(", ") || e.sixCcy)}</b>${!(e.six || []).some((x) => x.ccy === "CHF") && e.sixCcy !== "CHF" ? ` <span class="pill warn" title="Kauf in Fremdwährung: Die Bank wechselt CHF und verlangt dafür in der Regel einen Wechselkurszuschlag (je nach Bank verschieden).">keine CHF-Linie · Wechselkosten</span>` : ""}</span><span>Fondswährung ${esc(e.fondswhg)}</span>${hbHtml(e)}<span>${esc(e.ertrag)}</span>${e.groesseChfMio ? `<span>Fondsgrösse ${num(e.groesseChfMio / 1000, 1)} Mrd. CHF</span>` : ""}${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)} (${datum(live.d)})</span>` : ""}<span class="go-d">Kurs und Details ${icon("pfeil")}</span></div>${r.thema && r.thema.hinweis ? `<div class="tx-note">${esc(r.thema.hinweis)}</div>` : ""}` : ""}</div>`;
   };
 
-  const htmlRegbars = (c) => regs.map((r) => `<div class="rb"><div class="lbl"><span>${REG_NAME[r]}</span><span>${num(c.w[r], 1)} %</span></div><div class="track"><i style="width:${c.w[r]}%;background:${REG_FARBE[r]}"></i><b style="left:${c.neutral[r]}%" title="Marktgewicht"></b></div><small>Marktgewicht ${num(c.neutral[r], 1)} %${r !== "schweiz" ? ` · Langfrist-Konsens ${num(haus.erwarteteRenditen.regionen[r].mittel, 1)} % p.a. (${haus.erwarteteRenditen.regionen[r].werte.length} Häuser)` : " · Heimmarkt-Anteil (Annahme)"}${st.markus ? ` · Sicht ${num(c.w[r] - c.hausW[r], 1)} Pp` : ""}</small></div>`).join("");
+  const mg = haus.marktGewichte;
+  const htmlRegbars = (c) => regs.map((r) => `<div class="rb"><div class="lbl"><span>${REG_NAME[r]}</span><span>${num(c.w[r], 1)} %</span></div><div class="track"><i style="width:${c.w[r]}%;background:${REG_FARBE[r]}"></i><b style="left:${c.neutral[r]}%" title="Neutral (Indexgewicht nach Heimmarkt-Anteil)"></b></div><small>MSCI ACWI ${num(mg.gewichte[r], 1)} % · neutral mit Heimmarkt ${num(c.neutral[r], 1)} %${r !== "schweiz" ? ` · Langfrist-Konsens ${num(haus.erwarteteRenditen.regionen[r].mittel, 1)} % p.a. (${haus.erwarteteRenditen.regionen[r].werte.length} Häuser)` : " · Heimmarkt-Anteil (Annahme)"}${st.markus ? ` · Sicht ${num(c.w[r] - c.hausW[r], 1)} Prozentpunkte` : ""}</small></div>`).join("") + `<p class="src">Indexgewichte: ${esc(mg.quelle)}, Stand ${esc(mg.stand)}${sicherUrl(mg.url) ? ` (<a href="${esc(mg.url)}" target="_blank" rel="noopener noreferrer">Factsheet</a>)` : ""}. «Neutral mit Heimmarkt» = Indexgewichte ohne Schweiz, auf ${num(100 - st.schweiz, 0)} % verteilt, plus ${num(st.schweiz, 0)} % Schweiz. ${esc(mg.hinweis || "")}</p>`;
 
   const htmlVorschau = (c) => {
     const rows = regs.map((r) => {
       const d = c.w[r] - c.hausW[r];
       const clsD = d > 0.05 ? "up" : d < -0.05 ? "down" : "";
-      return `<div class="arow" style="--c:${REG_FARBE[r]}"><i></i><span>${REG_NAME[r]}</span><b>${num(c.w[r], 1)} % <small class="delta ${clsD}">${d === 0 ? "±0" : (d > 0 ? "+" : "") + num(d, 1)} Pp</small></b></div>`;
+      return `<div class="arow" style="--c:${REG_FARBE[r]}"><i></i><span>${REG_NAME[r]}</span><b>${num(c.w[r], 1)} % <small class="delta ${clsD}" title="Prozentpunkte gegenüber dem neutralen Modell">${d === 0 ? "±0" : (d > 0 ? "+" : "") + num(d, 1)} Pp.</small></b></div>`;
     }).join("");
     const tv1 = themenVerteilung(c.pos1);
     const thLine = tv1.liste.slice(0, 6).map((x) => `${esc(themenName(x.id))} ${num(x.w, 1)} %`).join(" · ") || "keine passenden Titel";
     const etfN = c.etfRows.filter((r) => r.w > 0.05).length;
     return `<h4>Live-Vorschau der Allokation</h4>
-      <p style="font-size:13px;margin:0 0 8px">Veränderung gegenüber der Hausmeinung (gleiche Schweiz-Quote, ohne persönliche Faktoren). Einzeltitel und ETFs unten werden mitgeführt.</p>
+      <p style="font-size:13px;margin:0 0 8px">Veränderung in Prozentpunkten gegenüber dem neutralen Modell (gleiche Schweiz-Quote, ohne persönliche Faktoren). Einzeltitel und ETFs unten werden mitgeführt.</p>
       <div class="alloc">${rows}</div>
-      <p class="src" style="margin-top:10px"><b>Output 1:</b> ${c.aus.titel.length + c.sat.themen.filter((x) => x.out1 === "titel").reduce((n, x) => n + x.titel.length, 0)} Einzeltitel, ${num(c.sleeveEff + c.sat.platziert1, 1)} % des Vermögens · Megathemen: ${thLine}.<br><b>Output 2:</b> ${etfN + c.satRows2.length} ETFs (gewichtete TER ${num(c.terGes, 2)} %), davon ${c.satRows2.length} Themen-ETFs. Megathemen wählst du im Block «Megathemen im Anlagevorschlag».</p>`;
+      <p class="src" style="margin-top:10px"><b>Variante A (mit Einzeltiteln):</b> ${c.aus.titel.length + c.sat.themen.filter((x) => x.out1 === "titel").reduce((n, x) => n + x.titel.length, 0)} Einzeltitel, ${num(c.sleeveEff + c.sat.platziert1, 1)} % des Vermögens · Megathemen: ${thLine}.<br><b>Variante B (nur ETFs):</b> ${etfN + c.satRows2.length} ETFs (gewichtete TER ${num(c.terGes, 2)} %), davon ${c.satRows2.length} Themen-ETFs. Megathemen wählst du im Block «Megathemen im Modellportfolio». Pp. = Prozentpunkte.</p>`;
   };
 
   const legende = (l, B) => `<div class="alloc">${l.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${esc(x.n)}</span><b>${num(x.w, 1)} %${B ? `<small class="amt">${chf((B * x.w) / 100)}</small>` : ""}</b></div>`).join("")}</div>`;
@@ -574,7 +610,7 @@ async function viewAnlage() {
         <div class="donut-wrap">${donut(wh, "Grösste:" + (gr ? gr.k + " " + num(gr.w, 0) + " %" : "–"))}${legende(wh)}</div></section>
       <section class="card white chart-card" aria-labelledby="ch-la"><h3 id="ch-la">Länder</h3><p class="cs">Anteil am Aktienteil (${num(c.ak.aktien, 0)} % des Portfolios)</p>${balken(la)}</section>
       <section class="card white chart-card" aria-labelledby="ch-br"><h3 id="ch-br">Branchen</h3><p class="cs">Anteil am Aktienteil (${num(c.ak.aktien, 0)} % des Portfolios)</p>${balken(br)}</section>
-      <section class="card white chart-card wide" aria-labelledby="ch-th"><h3 id="ch-th">Megathemen</h3><p class="cs">Anteil am gesamten Portfolio: Einzeltitel nach ihrem Megathema, Themen-ETFs nach ihrem Thema${out === "2" ? ". In Output 2 zählen nur Themen-ETFs" : ""}</p>${th.length ? balken(th) : `<p class="nodata">keine Megathemen im Vorschlag</p>`}</section>
+      <section class="card white chart-card wide" aria-labelledby="ch-th"><h3 id="ch-th">Megathemen</h3><p class="cs">Anteil am gesamten Portfolio: Einzeltitel nach ihrem Megathema, Themen-ETFs nach ihrem Thema${out === "2" ? ". In Variante B zählen nur Themen-ETFs" : ""}</p>${th.length ? balken(th) : `<p class="nodata">keine Megathemen im Vorschlag</p>`}</section>
     </div>
     <details class="more"><summary>Alle Werte als Tabelle</summary><div class="tbl3">${tab("Währungen", lang(z.waehrung))}${tab("Länder (Aktienteil)", lang(z.laender))}${tab("Branchen (Aktienteil)", lang(z.branchen))}${tab("Megathemen (Gesamtportfolio)", th)}</div></details>
     <p class="src">Berechnet aus den Titeln und ETFs dieses Vorschlags. Einzeltitel: Sitzland, Sektor und Handelswährung laut Yahoo Finance. ETFs: Länder und Branchen aus der Zusammensetzung laut justETF (Anbieterdaten). ${stand}«Übrige» = vom Datenanbieter nicht einzeln ausgewiesen.${z.ohneDaten > 0.05 ? ` Für ${num(z.ohneDaten, 1)} % des Portfolios liegt keine Zusammensetzung vor («keine Daten»).` : ""}
@@ -585,16 +621,16 @@ async function viewAnlage() {
     const sat = c.sat;
     const satT1 = sat.themen.filter((x) => x.out1 === "titel");
     const nSat = satT1.reduce((n, x) => n + x.titel.length, 0);
-    const zeileTitel = (t, wv, x) => { const live = kurse.werte?.[t.symbol]; return `<div class="st-row reveal"><div><a href="#/anlage/aktie/${t.themaId}/${encodeURIComponent(t.symbol)}" data-detail>${esc(t.anzeigename || t.kurzname)}</a><div style="font-size:12.5px;color:var(--muted)">${esc(REG_NAME[t.reg])} · ${esc(t.themaName)} · ${KAT[t.kategorie]}${x ? ` · Gewicht ×${num(x.gewicht, 1)}` : ""}</div></div><div class="w">${num(wv, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * wv) / 100) : ""}</div></div><div class="meta"><span class="pill ${SIG_CLS[t.fazit.signal]}">${esc(t.fazit.signal)} · Score ${t.fazit.score}</span><span>${esc(t.symbol)}</span>${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)}</span>` : ""}<span>Analysten ${t.analysten.potenzial != null ? fpct(t.analysten.potenzial) : "–"}</span><span class="go-d">Kurs und Details ${icon("pfeil")}</span></div></div>`; };
+    const zeileTitel = (t, wv, x) => { const live = kurse.werte?.[t.symbol]; return `<div class="st-row reveal"><div><a href="#/anlage/aktie/${t.themaId}/${encodeURIComponent(t.symbol)}" data-detail>${esc(t.anzeigename || t.kurzname)}</a><div style="font-size:12.5px;color:var(--muted)">${esc(REG_NAME[t.reg])} · ${esc(t.themaName)} · ${KAT[t.kategorie]}${x ? ` · Gewicht ×${num(x.gewicht, 1)}` : ""}</div></div><div class="w">${num(wv, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * wv) / 100) : ""}</div></div><div class="meta"><span class="pill ${SIG_CLS[signalText(t.fazit.signal)] || ""}">Signal ${esc(signalText(t.fazit.signal))} · Score ${t.fazit.score}</span><span>${esc(t.symbol)}</span>${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)}</span>` : ""}${(() => { const pk = potenzialKurz(potenzialLive(t.analysten, t.kurs, live), fpct); return `<span title="${esc(pk.title)}">Analysten-Potenzial ${pk.html}</span>`; })()}${t.kurs?.waehrung && t.kurs.waehrung !== "CHF" ? `<span title="Handel in Fremdwährung: Wechselkosten beim Kauf und Verkauf, Währungsrisiko">Handel in ${esc(t.kurs.waehrung === "GBp" ? "GBP" : t.kurs.waehrung)}</span>` : ""}<span class="go-d">Kurs und Details ${icon("pfeil")}</span></div></div>`; };
     const satOut1 = !sat.aktiv ? "" : `
       <h3 style="margin-top:18px">Megathemen-Satellit (${sat.themen.length} ${sat.themen.length === 1 ? "Thema" : "Themen"}, ${num(sat.platziert1, 1)} % des Vermögens)</h3>
-      <p class="src" style="margin:0 0 8px">Titel aus deinen gewählten Megathemen: ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} (je nach Risikoprofil ${p.risiko >= 55 ? "mit" : "ohne"} Rising Stars) mit Fazit «Positiv» oder «Neutral», je Thema die höchsten Scores${st.markus ? "; Regionen mit Faktor 0 in «" + esc(sicht.name) + "» sind ausgeschlossen" : ""}. Anteil je Thema nach deinem Gewicht, gleichmässig auf die Titel verteilt.</p>
-      <div class="tlist">${sat.themen.map((x) => x.out1 === "titel" ? x.titel.map(({ t, w: wv }) => zeileTitel(t, wv, x)).join("") : x.out1 === "etf" ? etfRow({ name: x.name + " · Megathema (kein passender Einzeltitel, ersatzweise ETF)", w: x.share, e: x.e, thema: x }, c.B) : `<div class="etf-row"><div><b style="color:var(--ink)">${esc(x.name)} · Megathema</b><div style="font-size:13px"><span class="nodata">weder passende Titel noch Themen-ETF: ${num(x.share, 1)} % bleiben im Regionen-Kern</span></div></div></div>`).join("")}</div>`;
+      <p class="src" style="margin:0 0 8px">Titel aus deinen gewählten Megathemen: nur reine Themenwerte (fehlen solche, Titel mit starkem Themenbezug), ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} (je nach Risikoprofil ${p.risiko >= 55 ? "mit" : "ohne"} Rising Stars) mit Signal «Positiv» oder «Neutral», je Thema die höchsten Scores, jede Position mindestens ${MIN_POSITION} % des Vermögens${st.markus ? "; Regionen mit Faktor 0 in «" + esc(sicht.name) + "» sind ausgeschlossen" : ""}. Anteil je Thema nach deinem Gewicht, gleichmässig auf die Titel verteilt.</p>
+      <div class="tlist">${sat.themen.map((x) => x.out1 === "titel" ? x.titel.map(({ t, w: wv }) => zeileTitel(t, wv, x)).join("") : x.out1 === "etf" ? etfRow({ name: x.name + " · Megathema (kein passender Einzeltitel, ersatzweise ETF)", w: x.share, e: x.e, thema: x }, c.B) : `<div class="etf-row"><div><b style="color:var(--ink)">${esc(x.name)} · Megathema</b><div style="font-size:13px"><span class="nodata">${x.share < MIN_POSITION ? `Anteil ${num(x.share, 1)} % unter der Mindestgrösse von ${MIN_POSITION} %` : "weder passende reine Themenwerte noch Themen-ETF"}: ${num(x.share, 1)} % bleiben im Regionen-Kern</span></div></div></div>`).join("")}</div>`;
     const out1 = `
-      <div class="card white"><h3>Output 1 · Allokation mit Einzeltiteln</h3>
-      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "Hausmeinung"}), <b>${num(c.et, 0)} % der Aktien</b> sind für Einzeltitel vorgesehen; davon gehen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> in ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.${sat.aktiv ? ` Zusätzlich bildet der Megathemen-Satellit einen eigenen Block mit <b>${num(sat.platziert1, 1)} % des Vermögens</b> (${nSat} Titel aus deinen gewählten Themen), der vor der Aufteilung aus dem Aktienteil herausgenommen wird.` : ""}</p>
+      <div class="card white"><h3>Variante A · mit Einzeltiteln</h3>
+      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "Hausmeinung"}), <b>${num(c.et, 0)} % der Aktien</b> sind im Modell für Einzeltitel vorgesehen; davon entfallen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> auf ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.${c.aus.zuKlein ? ` <b>Der Einzeltitel-Anteil (${num(c.sleeve, 1)} % des Vermögens) reicht nicht für Positionen von mindestens ${MIN_POSITION} % – er bleibt im ETF-Kern.</b>` : ""}${sat.aktiv ? ` Zusätzlich bildet der Megathemen-Satellit einen eigenen Block mit <b>${num(sat.platziert1, 1)} % des Vermögens</b> (${nSat} Titel aus deinen gewählten Themen), der vor der Aufteilung aus dem Aktienteil herausgenommen wird.` : ""}</p>
       <label class="field" style="margin:10px 0 4px"><span class="row"><span>Anteil Einzeltitel an den Aktien</span><b id="etv">${num(c.et, 0)} %</b></span><input type="range" min="0" max="80" step="5" value="${c.et}" id="etr" aria-describedby="etv"></label>
-      <p class="src">Auswahl: Kategorien ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} mit Fazit «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht, gleichgewichtet innerhalb der Region${sat.aktiv ? "; Titel des Satelliten sind hier nicht doppelt enthalten" : ""}. Regionen ohne passende Titel (${Object.keys(c.aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
+      <p class="src">Auswahl: Kategorien ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} mit Signal «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht, gleichgewichtet innerhalb der Region, jede Position mindestens ${MIN_POSITION} % des Vermögens (sonst bleibt der Anteil im ETF-Kern)${sat.aktiv ? "; Titel des Satelliten sind hier nicht doppelt enthalten" : ""}. Regionen ohne passende Titel (${Object.keys(c.aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
       ${satOut1}
       <h3 style="margin-top:18px">${sat.aktiv ? "Weitere Einzeltitel" : "Einzeltitel"} (${c.aus.titel.length})</h3>
       <div class="tlist">${c.aus.titel.map((t) => zeileTitel(t, (c.sleeve * t.gewichtImSleeve) / 100, null)).join("") || `<p class="nodata">Keine passenden Titel.</p>`}</div>
@@ -605,11 +641,11 @@ async function viewAnlage() {
     const sat2 = !sat.aktiv ? "" : `
       <h3 style="margin-top:18px">Themen-ETFs · Megathemen-Satellit (${c.satRows2.length} von ${sat.themen.length} Themen, ${num(sat.platziert2, 1)} % des Vermögens)</h3>
       <div class="tlist">${c.satRows2.map((r) => etfRow(r, c.B)).join("") || `<p class="nodata">Für die gewählten Themen gibt es keinen geeigneten Themen-ETF.</p>`}</div>
-      ${sat.ohneEtf.map((x) => `<div class="tx-none"><b>${esc(x.name)}: kein geeigneter Themen-ETF</b><p>${esc(x.hinweis)} Der Anteil von ${num(x.share, 1)} % bleibt im Regionen-Kern (Output 1 enthält dafür passende Einzeltitel).</p>${x.kandidaten.length ? `<p class="src">Geprüft, aber nicht verwendet: ${x.kandidaten.map((k) => `${esc(k.ticker || k.name)} (${esc(k.isin)}, ${k.groesseChfMio != null ? "ca. " + num(k.groesseChfMio, 0) + " Mio. CHF" : "keine Grösse"}, TER ${k.ter != null ? num(k.ter, 2) + " %" : "keine Daten"}: ${esc(k.grund)})`).join("; ")}.</p>` : ""}</div>`).join("")}`;
+      ${sat.ohneEtf.map((x) => `<div class="tx-none"><b>${esc(x.name)}: kein geeigneter Themen-ETF</b><p>${esc(x.hinweis)} Der Anteil von ${num(x.share, 1)} % bleibt im Regionen-Kern (Variante A enthält dafür passende Einzeltitel).</p>${x.kandidaten.length ? `<p class="src">Geprüft, aber nicht verwendet: ${x.kandidaten.map((k) => `${esc(k.ticker || k.name)} (${esc(k.isin)}, ${k.groesseChfMio != null ? "ca. " + num(k.groesseChfMio, 0) + " Mio. CHF" : "keine Grösse"}, TER ${k.ter != null ? num(k.ter, 2) + " %" : "keine Daten"}: ${esc(k.grund)})`).join("; ")}.</p>` : ""}</div>`).join("")}`;
     const out2 = `
-      <div class="card white"><h3>Output 2 · Allokation nur mit ETFs</h3>
-      <p style="font-size:14px">Das ganze Vermögen über ${c.etfRows.filter((r) => r.w > 0.05).length + c.satRows2.length} liquide, günstige ETFs an der SIX (handelbar z. B. bei Saxo und Swissquote). Gewichtete TER: <b>${num(c.terGes, 2)} %</b> pro Jahr.</p>
-      <p class="src">Auswahl je Baustein: aktive Linie aus dem ETF-Universum (justETF, abgerufen 06.12.2026, übernommen aus Advisor Bae), Fondsgrösse ≥ 300 Mio. CHF, dann tiefste TER, bei Gleichstand CHF-Handelslinie und grösserer Fonds. Themen-ETFs: SIX-kotiert, Fondsgrösse ≥ 200 Mio. CHF, ISIN, TER und Grösse laut justETF (${esc(thE.stand ? thE.stand.split("-").reverse().join(".") : "")}). Verfügbarkeit bei Saxo/Swissquote vor dem Kauf in der Handelsmaske prüfen.</p></div>
+      <div class="card white"><h3>Variante B · nur ETFs</h3>
+      <p style="font-size:14px">Das ganze Vermögen im Modell über ${c.etfRows.filter((r) => r.w > 0.05).length + c.satRows2.length} liquide, günstige ETFs an der SIX. Gewichtete TER: <b>${num(c.terGes, 2)} %</b> pro Jahr.</p>
+      <p class="src">Auswahl je Baustein: aktive Linie aus dem ETF-Universum (justETF, abgerufen 06.12.2026, übernommen aus Advisor Bae), Fondsgrösse ≥ 300 Mio. CHF, dann tiefste TER, bei Gleichstand CHF-Handelslinie und grösserer Fonds. Themen-ETFs: SIX-kotiert, Fondsgrösse ≥ 200 Mio. CHF, ISIN, TER und Grösse laut justETF (${esc(thE.stand ? thE.stand.split("-").reverse().join(".") : "")}). Handelbarkeit: ${hb.stand ? `Swissquote laut öffentlicher ETF-Liste vom ${datum(hb.stand)} geprüft; Saxo ist ohne Login nicht prüfbar (SIX-kotierte ETFs sind dort üblich, aber nicht bestätigt)` : "nicht geprüft"}. ETFs ohne CHF-Linie werden in Fremdwährung gekauft: Wechselkosten der Bank beachten.</p></div>
       <div class="tlist" style="margin-top:12px">${c.etfRows.filter((r) => r.w > 0.05).map((r) => etfRow(r, c.B)).join("")}
       ${c.ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(c.ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * c.ak.liq) / 100) : ""}</div></div></div>` : ""}</div>${sat2}`;
     return htmlCharts(c, st.out, anim) + (st.out === "1" ? out1 : out2);
@@ -617,10 +653,10 @@ async function viewAnlage() {
 
   const htmlMethode = (c) => {
     const er = haus.erwarteteRenditen.regionen;
-    return `<p><b>1. Neutraler Anker:</b> Marktgewichte des MSCI ACWI (${esc(haus.marktGewichte.stand)}; ${esc(haus.marktGewichte.quelle)}).</p>
+    return `<p><b>1. Neutraler Anker:</b> Indexgewichte des MSCI ACWI (${esc(haus.marktGewichte.stand)}; ${esc(haus.marktGewichte.quelle)}): ${["usa", "europa", "schweiz", "japan", "em"].map((r) => `${REG_NAME[r]} ${num(haus.marktGewichte.gewichte[r], 2)} %`).join(", ")}. Zuordnung der Titel nach MSCI-Länderklassifikation (Kanada, Australien, Singapur, Hongkong, Israel = übrige Industrieländer).</p>
           <p><b>2. Konsens-Tilt:</b> Mittel der 10-Jahres-Renditeerwartungen von ${[...new Set(Object.values(er).flatMap((x) => x.werte.map((v) => v.haus)))].map(esc).join(", ")}. ${esc(haus.modell.tiltHinweis)} Ergebnis: ${["usa", "europa", "japan", "em"].map((r) => `${REG_NAME[r]} ×${num(c.tilt[r], 2)}`).join(", ")}.</p>
           <p><b>3. Heimmarkt:</b> ${esc(haus.modell.schweizHinweis)}</p>
-          <p><b>4. Profil:</b> ${esc(haus.modell.aktienquote.hinweis)} Horizont-Obergrenze für «${esc(p.hKey)}»: ${haus.modell.horizontKappe[p.hKey]} %. ${esc(haus.modell.gold.hinweis)}</p>
+          <p><b>4. Profil:</b> Risikoprofil aus Ziel (35 %), Reaktion auf Verluste (40 %) und Horizont (25 %); die Erfahrung zählt nicht. ${esc(haus.modell.aktienquote.hinweis)} Horizont-Obergrenze für «${esc(p.hKey)}»: ${haus.modell.horizontKappe[p.hKey]} %. ${esc(haus.modell.gold.hinweis)}</p>
           ${st.markus ? `<p><b>${esc(sicht.name)}:</b> ${esc(haus.markusSicht.hinweis)} Aktuelle Regionen-Faktoren: ${regs.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r], 1)}`).join(", ")}.</p>` : ""}
           ${c.sat.aktiv ? `<p><b>5. Megathemen-Satellit:</b> ${num(c.sat.anteil, 0)} % des Vermögens (höchstens die Aktienquote), verteilt nach deinen Gewichten auf ${c.sat.themen.map((x) => `${esc(x.name)} ×${num(x.gewicht, 1)}`).join(", ")}. Der Rest der Aktien wird wie oben auf Regionen verteilt.</p>` : ""}
           <p class="src">${esc(haus.herkunft)} ${esc(haus.erwarteteRenditen.hinweis)}</p>`;
@@ -646,7 +682,7 @@ async function viewAnlage() {
     }).join("");
     return `<label class="field" style="margin:4px 0 12px"><span class="row"><span>Anteil des Satelliten am Gesamtvermögen</span><b id="txav">${num(wahl.anteil, 0)} %</b></span>
         <input type="range" min="${ANTEIL_MIN}" max="${ANTEIL_MAX}" step="${ANTEIL_STEP}" value="${wahl.anteil}" id="txa" aria-describedby="txav txhint"></label>
-      <p class="src" id="txhint" style="margin:-6px 0 12px">${anzahl ? `${anzahl} ${anzahl === 1 ? "Thema" : "Themen"} gewählt${begrenzt ? ` · begrenzt auf die Aktienquote (${num(c.ak.aktien, 0)} %)` : ""}${c.B ? ` · ${chf((c.B * sat.anteil) / 100)}` : ""}.` : "Noch kein Thema gewählt: Der Vorschlag besteht aus Regionen-Kern und allgemeinen Einzeltiteln. Wähle Themen aus, um sie ins Portfolio aufzunehmen."}</p>
+      <p class="src" id="txhint" style="margin:-6px 0 12px">${anzahl ? `${anzahl} ${anzahl === 1 ? "Thema" : "Themen"} gewählt${begrenzt ? ` · begrenzt auf die Aktienquote (${num(c.ak.aktien, 0)} %)` : ""}${c.B ? ` · ${chf((c.B * sat.anteil) / 100)}` : ""}.` : "Noch kein Thema gewählt: Das Modell besteht aus Regionen-Kern und allgemeinen Einzeltiteln. Wähle Themen aus, um sie ins Modell aufzunehmen."}</p>
       <div class="tx-grid" id="tx-grid" role="group" aria-label="Megathemen wählen">${karten}</div>
       <div class="sicht-actions"><button type="button" class="btn ghost small" id="tx-reset" ${anzahl ? "" : "disabled"}>Auswahl leeren</button></div>`;
   };
@@ -664,7 +700,7 @@ async function viewAnlage() {
       <div class="sicht-v" id="sicht-vorschau">${htmlVorschau(c)}</div>
       <h3 style="font-size:16px;margin:0 0 8px">Regionen</h3>
       <div class="fsgrid" id="sicht-regionen">${slidersReg}</div>
-      <p class="lead" style="margin:6px 0 0">Megathemen wählst und gewichtest du weiter unten im Block «Megathemen im Anlagevorschlag». Ein Regionen-Faktor von 0 schliesst Titel dieser Region auch dort aus.
+      <p class="lead" style="margin:6px 0 0">Megathemen wählst und gewichtest du weiter unten im Block «Megathemen im Modellportfolio». Ein Regionen-Faktor von 0 schliesst Titel dieser Region auch dort aus.
         <button type="button" class="btn ghost small" id="to-themen" style="margin-left:6px">Zu den Megathemen</button></p>
       <div class="sicht-actions"><button type="button" class="btn ghost small" id="sicht-reset" ${std ? "disabled" : ""}>Zurücksetzen auf Standard</button></div>
     </div>`;
@@ -689,7 +725,6 @@ async function viewAnlage() {
     const md = main.querySelector("#sicht-methode"); if (md) md.innerHTML = htmlMethode(c);
     const op = main.querySelector("#out-panel"); if (op) { op.innerHTML = htmlOut(c, false); bindOut(); }
     const rst = main.querySelector("#sicht-reset"); if (rst) rst.disabled = istStandard(sicht, haus, []);
-    main.querySelectorAll("#out-panel a[data-detail]").forEach((a) => a.addEventListener("click", () => sessionStorage.setItem("anlageY", String(window.scrollY))));
     reveal(main);
   };
 
@@ -699,12 +734,13 @@ async function viewAnlage() {
     set(`<div class="wrap">
       ${segNav("anlage")}
       <section class="sec" style="padding-bottom:10px">
-        <p class="eyebrow">Anlage · Dein Anlagevorschlag</p>
-        <h1 style="margin:0 0 6px;font-size:clamp(26px,5vw,40px)">Anlagevorschlag für Typ «${esc(p.persona.name)}»</h1>
+        <p class="eyebrow">Investment Genius · Modellportfolio</p>
+        <h1 style="margin:0 0 6px;font-size:clamp(26px,5vw,40px)">Modellportfolio für dein Profil «${esc(p.persona.name)}»</h1>
         <p class="profil-chip"><span class="av-s" aria-hidden="true">${icon(p.persona.icon)}</span><span>Risikoprofil <b>${p.risiko}</b>/100 · Horizont ${esc(FRAGEN[1].opts[gespeichert.antworten.horizont][0].toLowerCase())}</span><a href="#/profil">Profil ansehen oder ändern</a></p>
+        ${RISIKO}
       </section>
       <section class="card white reveal" aria-labelledby="h-mix">
-        <h2 id="h-mix" style="font-size:20px">Hausmeinung für dein Profil</h2>
+        <h2 id="h-mix" style="font-size:20px">Modell-Allokation für dein Profil</h2>
         <div class="donut-wrap">${donut(c.parts, "Aktien:" + num(c.ak.aktien, 0) + " %")}
           <div class="alloc">${c.parts.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${x.n}</span><b>${num(x.w, 0)} %</b></div>`).join("")}
           <label class="field" style="margin-top:8px">Anlagebetrag in CHF (optional)<input type="text" inputmode="numeric" id="betrag" value="${st.betrag ? num(st.betrag, 0) : ""}" placeholder="z. B. 100’000"></label></div>
@@ -717,17 +753,18 @@ async function viewAnlage() {
         <details class="more"><summary>Wie die Hausmeinung entsteht</summary><div id="sicht-methode" style="font-size:13.5px;margin-top:8px">${htmlMethode(c)}</div></details>
       </section>
       <section class="card white reveal" id="themen-sec" aria-labelledby="h-thx" style="margin-top:18px">
-        <h2 id="h-thx" style="font-size:20px">Megathemen im Anlagevorschlag</h2>
-        <p style="font-size:14px;margin:0 0 10px">Nimm die Megathemen auf, die du im Portfolio haben willst: Thema antippen, mit dem Regler gewichten. Daraus entsteht ein <b>Satellit</b>: in Output 1 mit Einzeltiteln aus den Themen, in Output 2 mit passenden Themen-ETFs. Grafiken und der Vergleich in «Mein Portfolio» berücksichtigen die Auswahl. Gespeichert auf diesem Gerät.</p>
+        <h2 id="h-thx" style="font-size:20px">Megathemen im Modellportfolio</h2>
+        <p style="font-size:14px;margin:0 0 10px">Nimm die Megathemen auf, die das Modell enthalten soll: Thema antippen, mit dem Regler gewichten. Daraus entsteht ein <b>Satellit</b>: in Variante A mit reinen Themenwerten, in Variante B mit passenden Themen-ETFs. Grafiken und der Vergleich in «Mein Portfolio» berücksichtigen die Auswahl. Gespeichert auf diesem Gerät.</p>
         <div id="themen-box">${htmlThemen(c)}</div>
       </section>
       <div class="tabs" role="tablist" aria-label="Umsetzung" style="margin-top:22px">
-        <button class="tab" role="tab" data-out="1" aria-selected="${st.out === "1"}">Output 1 · Einzeltitel</button>
-        <button class="tab" role="tab" data-out="2" aria-selected="${st.out === "2"}">Output 2 · ETFs</button>
-        <a class="tab" role="tab" href="#/portfolio" aria-selected="false" data-output3>Output 3 · Mein Portfolio</a>
+        <button class="tab" role="tab" data-out="1" aria-selected="${st.out === "1"}">Variante A · mit Einzeltiteln</button>
+        <button class="tab" role="tab" data-out="2" aria-selected="${st.out === "2"}">Variante B · nur ETFs</button>
+        <a class="tab" role="tab" href="#/portfolio" aria-selected="false" data-output3>Mein Portfolio vergleichen</a>
       </div>
       <section class="panel" role="tabpanel" id="out-panel">${htmlOut(c)}</section>
-    </div>${DISCLAIMER}`, "Dein Ergebnis");
+      ${RISIKO}
+    </div>${DISCLAIMER}`, "Modellportfolio");
     const save = () => store.set("ergebnisOpt", st);
     const yKeep = () => window.scrollY;
     main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; save(); if (st.markus) toastBadges(sichtBuchen(fertig.map((x) => x.id))); const y = yKeep(); render(); window.scrollTo(0, y); toast(st.markus ? `${sicht.name} ist eingeschaltet` : "Neutrale Hausmeinung"); const n = main.querySelector("#markus"); if (n) n.focus(); });
@@ -759,7 +796,6 @@ async function viewAnlage() {
     });
     const rst = main.querySelector("#sicht-reset");
     if (rst) rst.addEventListener("click", () => { sicht = sichtZuruecksetzen(haus, []); save(); const y = yKeep(); render(); window.scrollTo(0, y); toast("Standard wiederhergestellt (Europa stark unter, Japan über)"); });
-    main.querySelectorAll("a[data-detail]").forEach((a) => a.addEventListener("click", () => sessionStorage.setItem("anlageY", String(window.scrollY))));
     const toT = main.querySelector("#to-themen"); if (toT) toT.addEventListener("click", () => { const t = main.querySelector("#themen-sec"); if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); });
     bindThemen();
     countUp(main);
@@ -777,7 +813,7 @@ async function viewAnlage() {
       bindThemen();
       patchAlloc({ ohneSicht: true });
       const n = box.querySelector(`[data-tx="${id}"]`); if (n) n.focus();
-      if (wahl.aktiv[id] != null) { const m = thE.themen[id]; if (m && !m.etf) toast(themenName(id) + ": kein geeigneter Themen-ETF, siehe Output 2"); else toast(themenName(id) + " aufgenommen"); }
+      if (wahl.aktiv[id] != null) { const m = thE.themen[id]; if (m && !m.etf) toast(themenName(id) + ": kein geeigneter Themen-ETF, siehe Variante B"); else toast(themenName(id) + " aufgenommen"); }
     }));
     box.querySelectorAll("[data-txw]").forEach((el) => el.addEventListener("input", (e) => {
       wahl.aktiv[e.target.dataset.txw] = clampGewicht(e.target.value);
@@ -816,7 +852,7 @@ function bindKurs(sym) {
 // ------------------------------------------------------------ ETF-Detail
 const BAUSTEIN_NAME = { welt: "Welt", "welt-acwi": "Welt inkl. Schwellenländer", usa: "USA", europa: "Europa", schweiz: "Schweiz", "schweiz-large": "Schweiz (Large Caps)", "schweiz-mid": "Schweiz (Mid Caps)", japan: "Japan", em: "Schwellenländer", qualitaet: "Qualität", minvol: "Minimale Volatilität", gesundheit: "Gesundheit", technologie: "Technologie", infrastruktur: "Infrastruktur", gold: "Gold", obligationen: "Obligationen CHF", rohstoffe: "Rohstoffe" };
 async function viewEtf(ticker, von = "anlage") {
-  const [uni, k, etfDet] = await Promise.all([data.etfs(), data.kurse(), data.etfDetails()]);
+  const [uni, k, etfDet, hb] = await Promise.all([data.etfs(), data.kurse(), data.etfDetails(), data.handelbarkeit()]);
   const e = uni.etfs.find((x) => x.ticker === ticker);
   if (!e) throw new Error("ETF nicht gefunden");
   const d = etfDet.etfs?.[ticker];
@@ -866,7 +902,9 @@ async function viewEtf(ticker, von = "anlage") {
         ${zeile("Domizil", esc(e.domizil), "Irland oder Schweiz sind steuerlich meist günstig")}
         ${zeile("Index", esc(e.index), "")}
         ${zeile("Anbieter", esc(e.anbieter), "")}
-        ${zeile("Saxo / Swissquote", esc(e.saxo), "vor dem Kauf in der Handelsmaske prüfen")}
+        ${zeile("Swissquote", hb.etfs?.[ticker] ? esc(hb.etfs[ticker].swissquote) + (hb.etfs[ticker].swissquoteLinien?.length ? " · " + esc(hb.etfs[ticker].swissquoteLinien.join(", ")) : "") : "nicht geprüft", hb.stand ? `öffentliche Swissquote-ETF-Liste, Stand ${datum(hb.stand)}` : "")}
+        ${zeile("Saxo", "nicht geprüft", "ohne Login nicht prüfbar; SIX-kotierte ETFs sind dort üblich – vor dem Kauf in der Handelsmaske bestätigen")}
+        ${zeile("Wechselkosten", (e.six || []).some((x) => x.ccy === "CHF") || e.sixCcy === "CHF" ? "CHF-Linie vorhanden: Kauf ohne Währungswechsel möglich" : "keine CHF-Linie: Kauf in Fremdwährung, die Bank verlangt in der Regel einen Wechselkurszuschlag", "")}
       </tbody></table>
       ${e.hinweis ? `<p class="notice" style="margin-top:12px">${esc(e.hinweis)}</p>` : ""}
       <p class="src">Quelle: ${esc(e.quelle)}${e.groesseChfHinweis ? ". " + esc(e.groesseChfHinweis) : ""}</p>
@@ -893,24 +931,72 @@ async function viewInfo() {
   set(`<div class="wrap"><section class="sec" style="max-width:820px">
     <p class="eyebrow">Über die App</p><h1>Methodik, Quellen und Grenzen</h1>
     <h2 style="font-size:20px;margin-top:24px">Aktualität</h2>
-    <p>Kurse: täglich (letzter Lauf ${datum(kurse.stand)}). Analysen, Kategorien und Gerüchte: wöchentlich (letzter Lauf ${datum(idx.stand)}).</p>
-    <h2 style="font-size:20px;margin-top:24px">Ebene 1 · Hausmeinung</h2>
-    <p>Neutral hergeleitet: Marktgewichte des MSCI ACWI als Anker, leicht geneigt nach den Langfrist-Renditeerwartungen grosser Häuser (Research Affiliates, Vanguard, J.P. Morgan, BlackRock), plus Heimmarkt Schweiz. Das Anlegerprofil bestimmt Aktienquote, Obligationen, Gold und Liquidität. «Markus' Sicht» ist eine zuschaltbare, persönliche Variante (Standard: Europa stark unter-, Japan übergewichtet) und lässt sich pro Region und Megathema mit Reglern anpassen. Die Einstellungen bleiben auf diesem Gerät und sind für eine spätere Synchronisation mit Logins vorbereitet. Referenzwährung CHF.</p>
+    <p>Kurse: an Börsentagen täglich (letzter Lauf ${datum(kurse.stand)}). Analysen, Kategorien, Kursziele, Medienberichte und X-Posts: wöchentlich am Montag (letzter Lauf ${datum(idx.stand)}${veraltetTage(idx.stand) > 9 ? ", <b>älter als eine Woche</b>" : ""}). Das Analysten-Potenzial rechnet die App bei jeder Anzeige mit dem Tageskurs neu.</p>
+    <h2 style="font-size:20px;margin-top:24px">Ebene 1 · Modellportfolio</h2>
+    <p>Neutral hergeleitet: Indexgewichte des MSCI ACWI als Anker, leicht geneigt nach den Langfrist-Renditeerwartungen grosser Häuser (Research Affiliates, Vanguard, J.P. Morgan, BlackRock), plus Heimmarkt Schweiz. Das Risikoprofil (Ziel, Verlust-Reaktion, Horizont – nicht die Erfahrung) bestimmt Aktienquote, Obligationen, Gold und Liquidität. Einzeltitel-Positionen sind mindestens ${MIN_POSITION} % des Vermögens gross. «Markus' Sicht» ist eine zuschaltbare, persönliche Variante (Standard: Europa stark unter-, Japan übergewichtet) und lässt sich pro Region anpassen. Referenzwährung CHF. Das Modellportfolio ist eine schematische Information, keine persönliche Empfehlung.</p>
     <h2 style="font-size:20px;margin-top:24px">Ebene 2 · Megathemen</h2>
-    <p>Alle 18 Megathemen stehen in einer gemeinsamen, thematisch sortierten Liste. Pro Thema ein Kandidaten-Pool. Die Kategorien werden wöchentlich nach festen Regeln aus den Daten bestimmt: <b>Loosers</b> = schwächste 1-Jahres-Kursentwicklung, getrennt in «Meiden/Verkaufen» und «Erholungskandidaten»; <b>Leader</b> = grösster Börsenwert; <b>Rising Stars</b> = kleinere Titel mit stärkstem Wachstum und Momentum; <b>CH-Aktien</b> = grösste Schweizer Titel. Score und Fazit sind regelbasiert (Perzentile im Themen-Pool) und keine Empfehlung.</p>
+    <p>${idx.themen.length} Megathemen in einer gemeinsamen Liste, pro Thema ein Kandidaten-Pool mit redaktioneller Einordnung der thematischen Reinheit (rein / starker Bezug / breiter Profiteur). Rollen im Thema, wöchentlich nach festen Regeln: <b>Leader</b> = grösster Börsenwert, zuerst reine Themenwerte; <b>Rising Stars</b> = kleinere Titel mit stärkstem Wachstum und Momentum; <b>Kursverlierer</b> = schwächste 1-Jahres-Kursentwicklung, getrennt in «Schwaches Profil» und «Erholungskriterien erfüllt»; <b>Schweizer Titel</b> = SIX-kotiert, nach Reinheit und Börsenwert. Titel, die nur breit passen, erscheinen in höchstens zwei Themen.</p>
+    <p><b>Score und Gesamtsignal</b> sind themenübergreifend: Perzentile im Gesamtuniversum aller Pool-Titel (Bewertung, Qualität, Wachstum, Bilanz, Momentum, Analysten). Ein Titel hat deshalb in jedem Thema dasselbe Signal (Positiv ≥ 60, Neutral 40–59, Vorsicht < 40); nur seine Rolle im Thema kann sich unterscheiden. Ausreisser (z. B. Margen über ±100 %) und fehlende Werte stehen als «nicht aussagekräftig» bzw. «keine Daten» und zählen nicht. Analysten-Potenzial erst ab ${MIN_ANALYSTEN} Analysten, Extremwerte sind markiert.</p>
     <h2 style="font-size:20px;margin-top:24px">Quellen</h2>
-    <ul><li>Kurse, Kennzahlen, Analysten, Insider/Grossanleger: Yahoo Finance (inoffizielle API, teils verzögert)</li><li>ETF-Zusammensetzung (Länder, Branchen, grösste Positionen): justETF-Profilseiten, mit Stand je ETF; ETF-Kennzahlen (TER, Fondsgrösse, Replikation): justETF, 06.12.2026</li><li>Medienberichte: Yahoo Finance News und Google News (RSS, deutschsprachig)</li><li>Posts auf X: X-Suche nach Cashtag bzw. Firmenname</li><li>ETF-Universum: justETF (06.12.2026), übernommen aus Advisor Bae</li><li>Marktgewichte und Renditeerwartungen: MSCI, Research Affiliates, Vanguard, J.P. Morgan, BlackRock (Stand siehe Hausmeinung)</li></ul>
+    <ul><li>Kurse, Kennzahlen, Analysten, Insider/Grossanleger: Yahoo Finance (inoffizielle Schnittstelle, teils verzögert, ohne Gewähr)</li><li>ETF-Zusammensetzung (Länder, Branchen, grösste Positionen): justETF-Profilseiten, mit Stand je ETF; ETF-Kennzahlen (TER, Fondsgrösse, Replikation): justETF, 06.12.2026</li><li>Handelbarkeit: öffentliche ETF-Liste von Swissquote; Saxo ohne Login nicht prüfbar</li><li>Medienberichte: Yahoo Finance News und Google News (RSS, deutschsprachig)</li><li>Posts auf X: X-Suche nach Cashtag bzw. Firmenname, nur eindeutig zugeordnete Posts</li><li>Insider: nur Käufe und Verkäufe am Markt (v. a. SEC Form 4); Zuteilungen, Schenkungen, Optionsausübungen ausgeblendet</li><li>Indexgewichte und Renditeerwartungen: MSCI, Research Affiliates, Vanguard, J.P. Morgan, BlackRock (Stand siehe Modellportfolio)</li></ul>
     <p>Fehlt ein Wert, steht «keine Daten» – es werden keine Zahlen geschätzt oder erfunden.</p>
-    <h2 style="font-size:20px;margin-top:24px">Zugang</h2>
-    <p>Version ${esc(CONFIG.version)} ist offen für alle, die den Link kennen (Modus «${esc(auth.modus)}»). Persönliche Logins sind vorbereitet und können später ergänzt werden. Dein Profil, deine persönliche Sicht und dein Entdecken-Fortschritt bleiben nur in diesem Browser gespeichert.</p>
+    <h2 style="font-size:20px;margin-top:24px" id="sicherung">Daten sichern und übertragen</h2>
+    <p>Profil, Modell-Einstellungen, Megathemen-Auswahl, persönliche Sicht und «Mein Portfolio» liegen nur in diesem Browser (localStorage). Wird der Browserspeicher gelöscht, sind sie weg. Mit dem Export entsteht eine JSON-Datei auf deinem Gerät, die du hier wieder importieren kannst (auch auf einem anderen Gerät).</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn small" type="button" id="export">Als Datei exportieren</button><label class="btn ghost small filebtn">Datei importieren<input type="file" id="import" accept="application/json,.json" class="sr-only"></label></div>
+    <p class="src" id="import-status" aria-live="polite"></p>
+    <h2 style="font-size:20px;margin-top:24px">Darstellung</h2>
+    <label class="switch"><input type="checkbox" id="spiel" ${spielAn() ? "checked" : ""}><span><b style="color:var(--ink)">Fortschritt und Abzeichen anzeigen</b><br><small style="color:var(--muted)">Spielerische Elemente (Stufen, Serie, Abzeichen). Ausgeschaltet bleibt die App rein sachlich.</small></span></label>
+    <h2 style="font-size:20px;margin-top:24px">Zugang und Speicher</h2>
+    <p>Version ${esc(CONFIG.version)} ist offen für alle, die den Link kennen (Modus «${esc(auth.modus)}»). Persönliche Logins sind vorbereitet. Details: <a href="#/datenschutz">Datenschutz</a> · <a href="#/impressum">Impressum</a>.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost small" id="reset">Mein Profil auf diesem Gerät löschen</button><button class="btn ghost small" id="reset-sicht">Persönliche Sicht zurücksetzen</button><button class="btn ghost small" id="reset-xp">Entdeckungs-Fortschritt löschen</button></div>
   </section></div>${DISCLAIMER}`, "Info");
   main.querySelector("#reset").addEventListener("click", () => { profilLoeschen(); toast("Profil gelöscht"); });
   main.querySelector("#reset-sicht").addEventListener("click", () => { store.del("sicht"); toast("Persönliche Sicht zurückgesetzt"); });
   main.querySelector("#reset-xp").addEventListener("click", () => { fortschrittLoeschen(); toast("Entdeckungs-Fortschritt gelöscht"); });
+  main.querySelector("#spiel").addEventListener("change", (e) => { spielSetzen(e.target.checked); toast(e.target.checked ? "Fortschritt und Abzeichen eingeblendet" : "Spielelemente ausgeblendet"); });
+  main.querySelector("#export").addEventListener("click", () => { exportDatei(); toast("Datei gespeichert"); });
+  main.querySelector("#import").addEventListener("change", async (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const st = main.querySelector("#import-status");
+    try { const r = importDatei(await f.text()); st.textContent = `Importiert: ${r.join(", ")}.`; toast("Import abgeschlossen"); }
+    catch (err) { st.textContent = "Import fehlgeschlagen: " + err.message; }
+    e.target.value = "";
+  });
+}
+
+// ------------------------------------------------------------ Datenschutz und Impressum
+async function viewDatenschutz() {
+  set(`<div class="wrap"><section class="sec legal" style="max-width:820px">
+    <p class="eyebrow">Rechtliches</p><h1>Datenschutz</h1>
+    <p><b>Kurz:</b> Die App hat kein Benutzerkonto, keinen eigenen Server mit Personendaten, keine Cookies, kein Tracking und keine Werbung. Deine Eingaben bleiben in deinem Browser.</p>
+    <h2>Was auf deinem Gerät gespeichert wird</h2>
+    <p>Im lokalen Speicher deines Browsers (localStorage, Schlüssel mit Präfix «${esc(CONFIG.speicherPrefix)}»): deine Profil-Antworten, die Einstellungen des Modellportfolios (z. B. Anlagebetrag, Schweiz-Anteil), die Megathemen-Auswahl, die persönliche Sicht, «Mein Portfolio», die Darstellungs-Einstellung und der Entdecken-Fortschritt. Im Sitzungsspeicher (sessionStorage) kurzzeitig Filter und Navigationszustand. Diese Daten werden nicht übertragen. Du kannst sie unter <a href="#/info">Info</a> exportieren oder löschen; das Löschen der Browserdaten entfernt sie ebenfalls.</p>
+    <h2>Hosting und Server-Protokolle</h2>
+    <p>Die App wird über GitHub Pages (GitHub Inc., USA) ausgeliefert. Beim Abruf verarbeitet GitHub technisch notwendige Verbindungsdaten wie die IP-Adresse und kann sie in Server-Protokollen speichern (siehe Datenschutzerklärung von GitHub). Der Betreiber nutzt keine Analyse- oder Statistikdienste.</p>
+    <h2>Fremdressourcen</h2>
+    <p>Schriften, Symbole und Grafiken werden von derselben Adresse wie die App geladen (keine Google Fonts, keine CDNs, keine eingebetteten Inhalte Dritter). Erst wenn du einen Link zu einer Quelle öffnest (z. B. Nachrichtenartikel, Post auf X, Factsheet), verlässt du die App; dann gelten die Bestimmungen jener Anbieter.</p>
+    <h2>Wunschliste in «Mein Portfolio»</h2>
+    <p>Die Schaltfläche, um fehlende Titel zur Aufnahme vorzuschlagen, öffnet ein öffentliches Issue auf GitHub. Das ist freiwillig; der Inhalt (die eingegebenen Ticker/ISIN) und dein GitHub-Konto sind dort öffentlich sichtbar. Alternativ lässt sich die Liste kopieren und dem Betreiber direkt senden.</p>
+    <h2>Kontakt</h2>
+    <p>Verantwortlich: siehe <a href="#/impressum">Impressum</a>.</p>
+    <p class="src">Stand: Version ${esc(CONFIG.version)}. Diese Beschreibung gibt den technischen Aufbau wieder und ersetzt keine rechtliche Prüfung.</p>
+  </section></div>${DISCLAIMER}`, "Datenschutz");
+}
+async function viewImpressum() {
+  set(`<div class="wrap"><section class="sec legal" style="max-width:820px">
+    <p class="eyebrow">Rechtliches</p><h1>Impressum</h1>
+    <p><b>Verantwortlich für Inhalt und Betrieb</b><br>Markus Bächler</p>
+    <p class="notice warn"><b>Platzhalter – noch nicht ausgefüllt:</b><br>[Postadresse]<br>[E-Mail-Adresse für Kontakt]</p>
+    <h2>Art des Angebots</h2>
+    <p>Private, nicht kommerzielle Informations-App für einen ausgewählten Personenkreis. Sie zeigt Modellrechnungen und Daten aus öffentlichen Quellen. Es werden keine Finanzdienstleistungen erbracht: keine Anlageberatung, keine Vermögensverwaltung, keine Annahme oder Übermittlung von Aufträgen.</p>
+    <h2>Haftung</h2>
+    <p>Die Daten stammen aus öffentlichen Quellen (u. a. Yahoo Finance, justETF, Swissquote, Google News, X) und werden automatisiert verarbeitet. Sie können fehlerhaft, unvollständig oder verzögert sein. Für Entscheide auf Grundlage dieser Informationen wird keine Haftung übernommen.</p>
+    <h2>Marken und Quellen</h2>
+    <p>Genannte Index-, Produkt- und Firmennamen gehören ihren Inhabern. Quellen sind bei den Daten jeweils mit Datum angegeben.</p>
+  </section></div>${DISCLAIMER}`, "Impressum");
 }
 
 // ------------------------------------------------------------ Start
-const pf = pfViews({ main, set, DISCLAIMER, segNav, umleiten, bindKurs, chipsHtml });
+const pf = pfViews({ main, set, DISCLAIMER, RISIKO, segNav, umleiten, bindKurs, chipsHtml });
 window.addEventListener("hashchange", route);
 auth.ensureSession().then(route);

@@ -66,6 +66,9 @@ Jede Kennzahl trägt Quelle und Datum. Fehlt ein Wert, zeigt die App «keine Dat
 | Was | Wie oft | Skript | Schreibt |
 | --- | --- | --- | --- |
 | Kurse und Charts | täglich (Mo–Fr) | `python3 updater/kurse.py [--push]` | `app/data/kurse.json`, `app/data/charts/*.json` |
+| Wöchentlicher Gesamtlauf | Montag 08:00 (Routine) | `python3 updater/woechentlich.py` | alles unten, geprüft und gepusht |
+| Datenprüfung | nach jeder Analyse, im Deploy-Workflow | `python3 updater/pruefen.py` | Exit 1 bei Ausreissern, inkonsistenten Signalen |
+| Handelbarkeit Swissquote | wöchentlich | `python3 updater/handelbarkeit.py` | `app/data/handelbarkeit.json` |
 | X-Posts zuordnen | wöchentlich, vor den Analysen | `python3 updater/x_import.py updater/x-raw/*.json` | `app/data/x-posts.json` |
 | ETF-Zusammensetzung (Länder, Branchen, Top 10) | wöchentlich (oder nach Änderungen im ETF-Universum) | `python3 updater/etf_details.py [TICKER …]` (ca. 3 Min., 1.5 s Pause pro Abruf) | `app/data/etf-details.json` |
 | Titelindex für Suche und Portfolio (aus den Themen-Dateien, ohne Netzwerk) | automatisch nach jedem Kurs-Update und bei jedem Veröffentlichen | `python3 updater/suchindex.py` | `app/data/titel-index.json` |
@@ -78,19 +81,16 @@ Jede Kennzahl trägt Quelle und Datum. Fehlt ein Wert, zeigt die App «keine Dat
 
 **Täglich automatisch:** Der Workflow `.github/workflows/pages.yml` läuft Mo–Fr um 22:15 UTC (23:15 Zürich), führt `updater/kurse.py` aus, committet und veröffentlicht. Manuell: Actions → «Run workflow» (optional mit Analysen). Fällt Yahoo für GitHub-Server aus, kann dieselbe Aufgabe eine Routine auf dem Computer übernehmen: `python3 updater/kurse.py --push`.
 
-**Wöchentlich (Routine auf dem Computer, z. B. Sonntag):**
+**Wöchentlich (Routine auf dem Computer, Montag 08:00 Zürich):**
 
-1. `python3 updater/x_import.py --abfragen` zeigt die X-Suchabfragen (US-Titel per Cashtag, übrige per Firmenname, letzte 7 Tage).
-2. Die Routine führt jede Abfrage mit dem X-Werkzeug aus (Suche `search_posts_all`, Felder `created_at, public_metrics, author_id, entities`, Erweiterung `author_id`, `user.fields` `username, verified, public_metrics`) und speichert jede rohe JSON-Antwort als Datei in `updater/x-raw/`.
-3. `python3 updater/x_import.py updater/x-raw/*.json` – ordnet zu, filtert Spam (ohne Retweets/Antworten, ≥ 1 Like oder ≥ 2'000 Follower, ≤ 5 Cashtags).
-4. `python3 updater/analysen.py --ohne-cache --push` – rechnet alle 18 Themen neu (ca. 45–60 Min., Yahoo-Pausen), schreibt Themen, Index, Kurse und Titelindex und pusht.
-5. Optional: `python3 updater/etf_details.py` (ETF-Zusammensetzung), danach `git add app/data && git commit -m "ETF-Details" && git pull --rebase && git push`.
-
-Als eine Befehlszeile für die Routine (nach Schritt 2):
+1. Optional X: `python3 updater/x_import.py --abfragen` zeigt die X-Suchabfragen. Die Routine führt jede Abfrage mit dem X-Werkzeug aus (Suche `search_posts_all`, Felder `created_at, public_metrics, author_id, entities`, Erweiterung `author_id`, `user.fields` `username, verified, public_metrics`) und speichert jede rohe JSON-Antwort als Datei in `updater/x-raw/` (alte Dateien vorher nach `updater/x-raw/alt/` verschieben).
+2. Danach eine Befehlszeile – sie holt den neuesten Stand, ordnet X-Posts zu (≤ 3 Cashtags, Firmenname nur ohne Cashtag), rechnet alle Analysen ohne Cache neu (ca. 45–60 Min.), prüft die Daten (`updater/pruefen.py`), aktualisiert Kurse, Titelindex und Swissquote-Handelbarkeit und pusht (mit `pull --rebase`-Wiederholung, nie `--force`):
 
 ```
-cd anlageideen && git pull --rebase && python3 updater/x_import.py updater/x-raw/*.json && python3 updater/analysen.py --ohne-cache --push
+cd anlageideen && python3 updater/woechentlich.py
 ```
+
+Exit-Codes: 0 ok · 1 Datenprüfung fehlgeschlagen, nichts gepusht · 2 einzelne Schritte fehlgeschlagen (betroffene Themen behalten die alten Daten) · 3 Push fehlgeschlagen. Ein Thema, das abbricht, überschreibt nie die alte Datei (atomisches Schreiben). Ohne X-Schritt: `--ohne-x`; nur lokal: `--ohne-push`.
 
 Alte Rohdateien in `updater/x-raw/` vor Schritt 2 in einen Unterordner verschieben (z. B. `updater/x-raw/alt/`), damit nur die Posts der letzten 7 Tage zählen. Die X-Suche liefert höchstens 25 Posts pro Abfrage; bei 75 Abfragen reicht das Tageskontingent (1000 Lesezugriffe) gut.
 

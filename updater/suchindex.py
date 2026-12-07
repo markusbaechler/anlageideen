@@ -41,6 +41,13 @@ def bauen() -> dict:
                 "sig": fz.get("signal"),
                 "sc": fz.get("score"),
                 "pot": an.get("potenzial"),
+                # für das Live-Potenzial (App rechnet mit dem Tageskurs neu)
+                "an": {"n": an.get("anzahl"), "kz": an.get("kurszielMittel"), "hi": an.get("kurszielHoch"),
+                       "lo": an.get("kurszielTief"), "d": an.get("datum"), "w": an.get("waehrung") or kurs.get("waehrung")}
+                if an.get("anzahl") else None,
+                "kp": kurs.get("preis"),
+                "kd": kurs.get("datum"),
+                "r": t.get("reinheit"),
             }
             if t.get("looserGruppe"):
                 e["lg"] = t["looserGruppe"]
