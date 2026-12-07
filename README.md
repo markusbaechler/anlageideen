@@ -1,6 +1,6 @@
 # Anlageideen · mb
 
-Web-App mit zwei Ebenen, im eigenen Erscheinungsbild der Marke **mb**. Statisch, ohne Build-Schritt, mobil zuerst. Eigenständige App, unabhängig von Advisor Bae (`markusbaechler/anlage-app`), dessen Themenliste, ETF-Universum und Hausmeinungs-Quellen als Ausgangspunkt dienten. **Keine Anlageberatung.**
+Web-App mit zwei Ebenen, im eigenen Erscheinungsbild der Marke **mb** (Kobalt, Mint, Koralle; spielerische Elemente mit Stufen, Abzeichen und Entdecken-Fortschritt). Statisch, ohne Build-Schritt, mobil zuerst. Eigenständige App, unabhängig von Advisor Bae (`markusbaechler/anlage-app`), dessen Themenliste, ETF-Universum und Hausmeinungs-Quellen als Ausgangspunkt dienten. **Keine Anlageberatung.**
 
 - **Live:** https://markusbaechler.github.io/anlageideen/
 - **Repository:** https://github.com/markusbaechler/anlageideen
@@ -17,7 +17,7 @@ Web-App mit zwei Ebenen, im eigenen Erscheinungsbild der Marke **mb**. Statisch,
 
 Output 1 (Einzeltitel): Kern-Satellit. Der Einzeltitel-Anteil der Aktien (aus dem Quiz, änderbar) geht in 8–20 Titel aus den ausgearbeiteten Megathemen (Leader und CH-Aktien, ab Risikoprofil 55 auch Rising Stars; nur Fazit «Positiv»/«Neutral»), je Region nach Score, Anzahl proportional zum Regionsgewicht. Der Rest bleibt im ETF-Kern. Output 2 (ETFs): ganzes Vermögen über SIX-ETFs (Ticker, ISIN, TER, Handels- und Fondswährung), je Baustein Fondsgrösse ≥ 300 Mio. CHF und tiefste TER. Referenzwährung CHF. Datei: `app/data/hausmeinung.json`, Modell: `app/js/genius.js`.
 
-**Ebene 2 · Megathemen.** 18 Themen: 11 aus Advisor Bae, 7 neu ergänzte «blinde Flecken». In Version 1 vollständig: **Gesundheit & Medizin, Stromnetze & Elektrifizierung, Robotik & Automatisierung** (je 4 × 10 Titel). Die übrigen sind sichtbar als «Folgt bald» markiert. Pro Thema: Einschätzung (Bewertungsniveau, Momentum, Wachstum, Analystenpotenzial, Attraktivität 1–5, Treiber, Risiken). Pro Titel: Fundamentalanalyse, Kurs (Chart 1M/1J/5J), Analysten (Konsens, Verteilung, Kursziele, Änderungen), Gerüchte (Medien, X, Insider, Grossanleger, je mit Quelle und Datum), regelbasiertes Gesamtfazit mit Score.
+**Ebene 2 · Megathemen.** 18 Themen in einer gemeinsamen, thematisch sortierten Liste (ohne Herkunftskennzeichnung). In dieser Version vollständig: **Robotik & Automatisierung, Gesundheit & Medizin, Stromnetze & Elektrifizierung** (je 4 × 10 Titel). Die übrigen sind als «Folgt bald» markiert. Pro Thema: Einschätzung (Bewertungsniveau, Momentum, Wachstum, Analystenpotenzial, Attraktivität 1–5, Treiber, Risiken). Pro Titel: Fundamentalanalyse, Kurs (Chart 1M/1J/5J), Analysten (Konsens, Verteilung, Kursziele, Änderungen), Gerüchte (Medien, X, Insider, Grossanleger, je mit Quelle und Datum), regelbasiertes Gesamtfazit mit Score.
 
 ### Kategorie-Regeln (wöchentlich, `updater/analysen.py`)
 
@@ -74,4 +74,4 @@ python3 tests/smoke.py http://localhost:18555/ shots   # Playwright, 390 px und 
 
 Barrierefreiheit: Tastaturbedienung (Tabs mit Pfeiltasten, Quiz als Radiogruppe), sichtbarer Fokus, Kontraste ≥ 4.5:1 für Text, `prefers-reduced-motion` schaltet Animationen ab, Diagramme mit Textalternative.
 
-Erscheinungsbild: Wortmarke und Zeichen «mb» (SVG), Farbwelt Waldgrün/Warmweiss/Messing. Schriften: Fraunces (Titel) und Manrope (Text), SIL Open Font License, lokal eingebettet.
+Erscheinungsbild: Wortmarke und Zeichen «mb» (SVG), Farbwelt Kobalt/Mint/Koralle auf kühlem Weiss, weiche Karten. Schriften: Fraunces (Titel) und Manrope (Text), SIL Open Font License, lokal eingebettet. Entdecken-Fortschritt, Stufen und Abzeichen liegen im `localStorage` (`app/js/progress.js`); Animationen und Konfetti respektieren `prefers-reduced-motion`.

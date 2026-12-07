@@ -606,7 +606,7 @@ def write_index(cfg: dict, done: dict[str, dict]) -> None:
     idx = {"schema": "anlageideen-index", "stand": today(), "themen": []}
     old = {t["id"]: t for t in (load_json(APP_DATA / "themen.json", {}) or {}).get("themen", [])}
     for th in cfg["themen"]:
-        e = {k: th.get(k) for k in ("id", "name", "quelle", "status", "icon", "farbe", "kurz", "treiber", "risiken", "warumNeu", "etf") if th.get(k) is not None}
+        e = {k: th.get(k) for k in ("id", "name", "quelle", "status", "icon", "farbe", "reihe", "kurz", "treiber", "risiken", "warumNeu", "etf") if th.get(k) is not None}
         d = done.get(th["id"])
         if d is None and th.get("status") == "vollstaendig":
             d = load_json(APP_DATA / "themen" / f"{th['id']}.json")

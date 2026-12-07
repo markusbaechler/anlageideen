@@ -3,12 +3,139 @@
  "stand": "2026-12-07",
  "themen": [
   {
+   "id": "ki-halbleiter",
+   "name": "KI & Halbleiter",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "chip",
+   "farbe": "#3554F4",
+   "kurz": "Chips, Chip-Ausrüster, Rechenzentren und KI-Software – der grösste Investitionszyklus der Gegenwart.",
+   "warumNeu": "Fehlte bei Advisor Bae als eigenes Thema, obwohl es Stromnetze, Robotik und Quantencomputing antreibt und die Indizes dominiert (Klumpenrisiko sichtbar machen).",
+   "reihe": 1
+  },
+  {
+   "id": "quantencomputing",
+   "name": "Quantencomputing",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "quant",
+   "farbe": "#7B5CFF",
+   "kurz": "Hardware, Software und Zulieferer für Quantenrechner – frühes Stadium, sehr hohe Schwankung.",
+   "reihe": 2
+  },
+  {
+   "id": "robotik",
+   "name": "Robotik & Automatisierung",
+   "quelle": "advisor-bae",
+   "status": "vollstaendig",
+   "icon": "roboter",
+   "farbe": "#2F7BFF",
+   "kurz": "Industrieroboter, Antriebe, Sensorik, Lagerautomation, Chirurgie-Roboter und humanoide Robotik.",
+   "treiber": [
+    "Fachkräftemangel und Reshoring",
+    "KI macht Roboter flexibler (Physical AI)",
+    "Lager- und Logistik-Automation"
+   ],
+   "risiken": [
+    "Zyklische Industrienachfrage (China, Auto)",
+    "Hype um humanoide Roboter",
+    "Hohe Bewertungen bei Einzeltiteln"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 22.0,
+     "umsatzWachstumMedian": 14.6,
+     "opMargeMedian": 13.1,
+     "r1jMedian": 11.7,
+     "r1mMedian": -0.6,
+     "potenzialMedian": 34.0,
+     "anteilKaufen": 72,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "erhöht",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "hoch",
+    "attraktivitaet": 4.2,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "TSLA",
+     "name": "Tesla, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "SIE.DE",
+     "name": "Siemens Aktiengesellschaft",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "AUTO.OL",
+     "name": "AutoStore Holdings Ltd.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "OUST",
+     "name": "Ouster, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "RR",
+     "name": "Richtech Robotics Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "SERV",
+     "name": "Serve Robotics Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "SCHN.SW",
+     "name": "Schindler Holding AG",
+     "kategorie": "ch"
+    }
+   ],
+   "reihe": 3
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersicherheit",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "schloss",
+   "farbe": "#0EA5A0",
+   "kurz": "Schutz von Netzwerken, Identitäten und Cloud – wiederkehrende Umsätze, wachsender Bedarf.",
+   "warumNeu": "Strukturelles Wachstum mit hohem Abo-Anteil; bisher nicht abgedeckt.",
+   "reihe": 4
+  },
+  {
+   "id": "raumfahrt",
+   "name": "Raumfahrt & Satelliten",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "rakete",
+   "farbe": "#5B4DFF",
+   "kurz": "Satelliten-Internet, Erdbeobachtung und Startdienste – kommerzielle Raumfahrt statt staatlicher Programme.",
+   "warumNeu": "Neuer Markt mit wenigen kotierten Reinformen; hohe Schwankung, aber eigenständiger Treiber.",
+   "reihe": 5
+  },
+  {
    "id": "gesundheit",
    "name": "Gesundheit & Medizin",
    "quelle": "advisor-bae",
    "status": "vollstaendig",
    "icon": "herz",
-   "farbe": "#c45b6c",
+   "farbe": "#E11D48",
    "kurz": "Pharma, Biotech, Medtech und Zulieferer – getragen von Alterung, neuen Therapien (GLP-1, Zelltherapien) und Plattform-Technologien.",
    "treiber": [
     "Alternde Bevölkerung und steigende Gesundheitsausgaben",
@@ -84,7 +211,48 @@
      "name": "Novartis AG",
      "kategorie": "ch"
     }
-   ]
+   ],
+   "reihe": 6
+  },
+  {
+   "id": "alterung",
+   "name": "Alternde Gesellschaft & Langlebigkeit",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "sanduhr",
+   "farbe": "#FF6B4A",
+   "kurz": "Pflege, Hörgeräte, Implantate, Vorsorge und Vermögensverwaltung für eine älter werdende Bevölkerung.",
+   "reihe": 7
+  },
+  {
+   "id": "amr",
+   "name": "Antibiotika-Resistenzen (AMR)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "kapsel",
+   "farbe": "#D61F69",
+   "kurz": "Neue Antibiotika, Diagnostik und Hygiene gegen resistente Keime.",
+   "reihe": 8
+  },
+  {
+   "id": "nahrung",
+   "name": "Nahrung (Boden, Dünger, Mechanisierung)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "aehre",
+   "farbe": "#16A34A",
+   "kurz": "Dünger, Saatgut, Landtechnik und Bewässerung – mehr Ertrag auf weniger Fläche.",
+   "reihe": 9
+  },
+  {
+   "id": "wasser",
+   "name": "Wasser (Aufbereitung, Reinstwasser)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "tropfen",
+   "farbe": "#0EA5E9",
+   "kurz": "Aufbereitung, Messtechnik, Leitungen und Reinstwasser für Chipfabriken.",
+   "reihe": 10
   },
   {
    "id": "stromnetze",
@@ -92,7 +260,7 @@
    "quelle": "advisor-bae",
    "status": "vollstaendig",
    "icon": "blitz",
-   "farbe": "#e0a800",
+   "farbe": "#F5B400",
    "kurz": "Netzausbau, Transformatoren, Kabel, Schaltanlagen und Rechenzentrums-Strom – der Engpass der Energiewende und der KI.",
    "treiber": [
     "Strombedarf von Rechenzentren und Elektrifizierung",
@@ -168,90 +336,8 @@
      "name": "BELIMO Holding AG",
      "kategorie": "ch"
     }
-   ]
-  },
-  {
-   "id": "robotik",
-   "name": "Robotik & Automatisierung",
-   "quelle": "advisor-bae",
-   "status": "vollstaendig",
-   "icon": "roboter",
-   "farbe": "#3a7bd5",
-   "kurz": "Industrieroboter, Antriebe, Sensorik, Lagerautomation, Chirurgie-Roboter und humanoide Robotik.",
-   "treiber": [
-    "Fachkräftemangel und Reshoring",
-    "KI macht Roboter flexibler (Physical AI)",
-    "Lager- und Logistik-Automation"
    ],
-   "risiken": [
-    "Zyklische Industrienachfrage (China, Auto)",
-    "Hype um humanoide Roboter",
-    "Hohe Bewertungen bei Einzeltiteln"
-   ],
-   "einschaetzung": {
-    "kennzahlen": {
-     "kgvMedian": 22.0,
-     "umsatzWachstumMedian": 14.6,
-     "opMargeMedian": 13.1,
-     "r1jMedian": 11.7,
-     "r1mMedian": -0.6,
-     "potenzialMedian": 34.0,
-     "anteilKaufen": 72,
-     "anzahlTitel": 40
-    },
-    "bewertungsniveau": "erhöht",
-    "momentum": "positiv",
-    "analystenpotenzial": "hoch",
-    "wachstum": "hoch",
-    "attraktivitaet": 4.2,
-    "src": "CALC",
-    "datum": "2026-12-07",
-    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
-   },
-   "stand": "2026-12-07",
-   "anzahl": 40,
-   "top": [
-    {
-     "symbol": "TSLA",
-     "name": "Tesla, Inc.",
-     "kategorie": "leader"
-    },
-    {
-     "symbol": "SIE.DE",
-     "name": "Siemens Aktiengesellschaft",
-     "kategorie": "leader"
-    },
-    {
-     "symbol": "AUTO.OL",
-     "name": "AutoStore Holdings Ltd.",
-     "kategorie": "rising"
-    },
-    {
-     "symbol": "OUST",
-     "name": "Ouster, Inc.",
-     "kategorie": "rising"
-    },
-    {
-     "symbol": "RR",
-     "name": "Richtech Robotics Inc.",
-     "kategorie": "loosers"
-    },
-    {
-     "symbol": "SERV",
-     "name": "Serve Robotics Inc.",
-     "kategorie": "loosers"
-    },
-    {
-     "symbol": "ABBN.SW",
-     "name": "ABB Ltd",
-     "kategorie": "ch"
-    },
-    {
-     "symbol": "SCHN.SW",
-     "name": "Schindler Holding AG",
-     "kategorie": "ch"
-    }
-   ]
+   "reihe": 11
   },
   {
    "id": "energie",
@@ -259,62 +345,9 @@
    "quelle": "advisor-bae",
    "status": "folgt",
    "icon": "atom",
-   "farbe": "#d9772c",
-   "kurz": "Uran, Anreicherung, Reaktorbau und Gasinfrastruktur – Grundlast für den steigenden Strombedarf."
-  },
-  {
-   "id": "quantencomputing",
-   "name": "Quantencomputing",
-   "quelle": "advisor-bae",
-   "status": "folgt",
-   "icon": "quant",
-   "farbe": "#7b4bd1",
-   "kurz": "Hardware, Software und Zulieferer für Quantenrechner – frühes Stadium, sehr hohe Schwankung."
-  },
-  {
-   "id": "nahrung",
-   "name": "Nahrung (Boden, Dünger, Mechanisierung)",
-   "quelle": "advisor-bae",
-   "status": "folgt",
-   "icon": "aehre",
-   "farbe": "#6a9a3a",
-   "kurz": "Dünger, Saatgut, Landtechnik und Bewässerung – mehr Ertrag auf weniger Fläche."
-  },
-  {
-   "id": "wasser",
-   "name": "Wasser (Aufbereitung, Reinstwasser)",
-   "quelle": "advisor-bae",
-   "status": "folgt",
-   "icon": "tropfen",
-   "farbe": "#1f9bd1",
-   "kurz": "Aufbereitung, Messtechnik, Leitungen und Reinstwasser für Chipfabriken."
-  },
-  {
-   "id": "qualitaet",
-   "name": "Solide Titel (Qualität)",
-   "quelle": "advisor-bae",
-   "status": "folgt",
-   "icon": "schild",
-   "farbe": "#1A3C34",
-   "kurz": "Unternehmen mit hoher Rendite auf das Kapital, stabiler Marge und wenig Schulden – das ruhige Fundament."
-  },
-  {
-   "id": "amr",
-   "name": "Antibiotika-Resistenzen (AMR)",
-   "quelle": "advisor-bae",
-   "status": "folgt",
-   "icon": "kapsel",
-   "farbe": "#b0476b",
-   "kurz": "Neue Antibiotika, Diagnostik und Hygiene gegen resistente Keime."
-  },
-  {
-   "id": "alterung",
-   "name": "Alternde Gesellschaft & Langlebigkeit",
-   "quelle": "advisor-bae",
-   "status": "folgt",
-   "icon": "sanduhr",
-   "farbe": "#a06a3c",
-   "kurz": "Pflege, Hörgeräte, Implantate, Vorsorge und Vermögensverwaltung für eine älter werdende Bevölkerung."
+   "farbe": "#FF8A1F",
+   "kurz": "Uran, Anreicherung, Reaktorbau und Gasinfrastruktur – Grundlast für den steigenden Strombedarf.",
+   "reihe": 12
   },
   {
    "id": "kupfer",
@@ -322,38 +355,9 @@
    "quelle": "advisor-bae",
    "status": "folgt",
    "icon": "wuerfel",
-   "farbe": "#b86b3a",
-   "kurz": "Kupfer, Lithium und weitere Metalle für Netze, Elektroautos und Rechenzentren."
-  },
-  {
-   "id": "ki-halbleiter",
-   "name": "KI & Halbleiter",
-   "quelle": "neu",
-   "status": "folgt",
-   "icon": "chip",
-   "farbe": "#0a8be0",
-   "kurz": "Chips, Chip-Ausrüster, Rechenzentren und KI-Software – der grösste Investitionszyklus der Gegenwart.",
-   "warumNeu": "Fehlte bei Advisor Bae als eigenes Thema, obwohl es Stromnetze, Robotik und Quantencomputing antreibt und die Indizes dominiert (Klumpenrisiko sichtbar machen)."
-  },
-  {
-   "id": "cybersecurity",
-   "name": "Cybersicherheit",
-   "quelle": "neu",
-   "status": "folgt",
-   "icon": "schloss",
-   "farbe": "#2b5876",
-   "kurz": "Schutz von Netzwerken, Identitäten und Cloud – wiederkehrende Umsätze, wachsender Bedarf.",
-   "warumNeu": "Strukturelles Wachstum mit hohem Abo-Anteil; bisher nicht abgedeckt."
-  },
-  {
-   "id": "raumfahrt",
-   "name": "Raumfahrt & Satelliten",
-   "quelle": "neu",
-   "status": "folgt",
-   "icon": "rakete",
-   "farbe": "#4b4b8f",
-   "kurz": "Satelliten-Internet, Erdbeobachtung und Startdienste – kommerzielle Raumfahrt statt staatlicher Programme.",
-   "warumNeu": "Neuer Markt mit wenigen kotierten Reinformen; hohe Schwankung, aber eigenständiger Treiber."
+   "farbe": "#E07A2F",
+   "kurz": "Kupfer, Lithium und weitere Metalle für Netze, Elektroautos und Rechenzentren.",
+   "reihe": 13
   },
   {
    "id": "infrastruktur",
@@ -361,9 +365,10 @@
    "quelle": "neu",
    "status": "folgt",
    "icon": "bruecke",
-   "farbe": "#5f6b7a",
+   "farbe": "#6470FF",
    "kurz": "Bau, Baustoffe, Logistik und Industrie-Rückverlagerung nach Nordamerika und Europa.",
-   "warumNeu": "Profitiert von Konjunkturprogrammen und Lieferketten-Umbau, unabhängig vom Technologie-Zyklus."
+   "warumNeu": "Profitiert von Konjunkturprogrammen und Lieferketten-Umbau, unabhängig vom Technologie-Zyklus.",
+   "reihe": 14
   },
   {
    "id": "fintech",
@@ -371,19 +376,10 @@
    "quelle": "neu",
    "status": "folgt",
    "icon": "karte",
-   "farbe": "#0f7b6c",
+   "farbe": "#00B894",
    "kurz": "Zahlungsnetzwerke, Börsen, Finanzsoftware und tokenisierte Vermögenswerte.",
-   "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste."
-  },
-  {
-   "id": "sicherheit",
-   "name": "Sicherheit & Verteidigung",
-   "quelle": "neu",
-   "status": "folgt",
-   "icon": "radar",
-   "farbe": "#545454",
-   "kurz": "Verteidigungsbudgets steigen in Europa und Asien – nur zur Einordnung und Beobachtung.",
-   "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste."
+   "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste.",
+   "reihe": 15
   },
   {
    "id": "schwellenlaender",
@@ -391,9 +387,31 @@
    "quelle": "neu",
    "status": "folgt",
    "icon": "globus",
-   "farbe": "#c27c0e",
+   "farbe": "#FF8C42",
    "kurz": "Wachsende Mittelschicht, Digitalisierung und Finanzdienstleistungen in Indien und Südostasien.",
-   "warumNeu": "Die Megathemen waren bisher auf Industrieländer konzentriert; Indien ist die am schnellsten wachsende grosse Volkswirtschaft."
+   "warumNeu": "Die Megathemen waren bisher auf Industrieländer konzentriert; Indien ist die am schnellsten wachsende grosse Volkswirtschaft.",
+   "reihe": 16
+  },
+  {
+   "id": "sicherheit",
+   "name": "Sicherheit & Verteidigung",
+   "quelle": "neu",
+   "status": "folgt",
+   "icon": "radar",
+   "farbe": "#4B6B8A",
+   "kurz": "Verteidigungsbudgets steigen in Europa und Asien – nur zur Einordnung und Beobachtung.",
+   "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste.",
+   "reihe": 17
+  },
+  {
+   "id": "qualitaet",
+   "name": "Solide Titel (Qualität)",
+   "quelle": "advisor-bae",
+   "status": "folgt",
+   "icon": "schild",
+   "farbe": "#3554F4",
+   "kurz": "Unternehmen mit hoher Rendite auf das Kapital, stabiler Marge und wenig Schulden – das ruhige Fundament.",
+   "reihe": 18
   }
  ]
 }

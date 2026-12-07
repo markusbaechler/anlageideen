@@ -43,7 +43,7 @@ export function region(t) {
 }
 export const REG_NAME = { usa: "USA", europa: "Europa & übrige Industrieländer", schweiz: "Schweiz", japan: "Japan", em: "Schwellenländer" };
 export const REG_HINT = { em: "inkl. Indonesien und andere Emerging Markets" };
-export const REG_FARBE = { usa: "#1A3C34", europa: "#5A8A74", schweiz: "#C45B4A", japan: "#C4A35A", em: "#6B8F7A" };
+export const REG_FARBE = { usa: "#3554F4", europa: "#7B9CFF", schweiz: "#E11D48", japan: "#00C2A8", em: "#FF8C42" };
 export const REG_KEYS = ["usa", "europa", "schweiz", "japan", "em"];
 
 export function regionsGewichte(haus, { markus = false, schweiz = null, faktoren = null } = {}) {

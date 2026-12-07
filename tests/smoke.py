@@ -19,6 +19,9 @@ with sync_playwright() as p:
             pg.goto(base + h); pg.wait_for_timeout(wait); pg.screenshot(path=f"{out}/{name}-{fn}.png", full_page=full)
         shot("#/", "start", full=True)
         shot("#/themen", "themen", full=True)
+        txt = pg.inner_text("main")
+        for s in ("blinder Fleck", "Aus Advisor Bae", "Neu ergänzt", "blinde Flecken"):
+            if s in txt: fehler.append(f"{name} themen: Herkunftstext sichtbar: {s}")
         shot("#/thema/gesundheit", "thema-gesundheit", full=True)
         shot("#/thema/stromnetze/loosers", "thema-stromnetze-loosers", full=True)
         shot("#/titel/robotik/6861.T", "titel-keyence", full=True)

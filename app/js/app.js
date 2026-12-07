@@ -1,9 +1,10 @@
 import { CONFIG } from "./config.js";
 import { auth } from "./auth.js";
 import { data, store } from "./data.js";
-import { esc, fmt, fpct, cls, chf, datum, preis, icon, reveal, countUp, lineChart, donut, num, reduced, toast } from "./ui.js";
+import { esc, fmt, fpct, cls, chf, datum, preis, icon, reveal, countUp, lineChart, donut, num, reduced, toast, gauge, ring, konfetti } from "./ui.js";
 import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_HINT, REG_FARBE, REG_KEYS } from "./genius.js";
 import { sichtLaden, sichtSpeichern, sichtZuruecksetzen, standardSicht, istStandard, faktorText, clampFaktor, FAKTOR_MIN, FAKTOR_MAX, FAKTOR_STEP } from "./sicht.js";
+import { tagBuchen, themaBuchen, titelBuchen, quizBuchen, sichtBuchen, stand, titelGesehen, fortschrittLoeschen } from "./progress.js";
 
 const main = document.getElementById("main");
 const KAT = { leader: "Leader", rising: "Rising Stars", loosers: "Loosers", ch: "CH-Aktien" };
@@ -17,6 +18,33 @@ const LAND = { "United States": "USA", Switzerland: "Schweiz", Japan: "Japan", G
 const land = (l) => LAND[l] || l;
 const KONSENS = { strong_buy: "Stark kaufen", buy: "Kaufen", hold: "Halten", underperform: "Untergewichten", sell: "Verkaufen", strong_sell: "Stark verkaufen" };
 const SIG_CLS = { Positiv: "pos", Erholungskandidat: "pos", Neutral: "info", Vorsicht: "neg", Meiden: "neg", "Zu wenige Daten": "" };
+const sortThemen = (list) => [...list].sort((a, b) => (a.reihe ?? 999) - (b.reihe ?? 999) || a.name.localeCompare(b.name, "de-CH"));
+const toastBadges = (list) => (list || []).forEach((b, i) => setTimeout(() => toast("Abzeichen: " + b.name), 500 + i * 800));
+function htmlFortschritt(idx) {
+  const fertigIds = (idx.themen || []).filter((x) => x.status === "vollstaendig").map((x) => x.id);
+  const st = stand(fertigIds);
+  const lv = st.level;
+  const ziel = lv.next ? lv.next.min : lv.min || 1;
+  const basis = lv.min;
+  const pct = lv.next ? Math.max(4, Math.round(((st.punkte - basis) / (ziel - basis)) * 100)) : 100;
+  const badges = st.badges.map((b) => `<span class="badge" title="${esc(b.text)}"><span class="dot" aria-hidden="true">✓</span>${esc(b.name)}</span>`).join("");
+  const offen = st.offen.slice(0, 2).map((b) => `<span class="badge off" title="${esc(b.text)}"><span class="dot" aria-hidden="true">○</span>${esc(b.name)}</span>`).join("");
+  return `<section class="card white xp reveal" aria-labelledby="h-xp">
+    ${ring(st.themenZahl, (idx.themen || []).length || 18, { size: 86, label: `${st.themenZahl} von ${(idx.themen || []).length} Themen erkundet` })}
+    <div class="xp-copy">
+      <h2 id="h-xp">Stufe «${esc(lv.name)}»</h2>
+      <p>${esc(lv.text)} <b data-count="${st.punkte}">${st.punkte}</b> Punkte${lv.next ? ` · noch ${lv.next.min - st.punkte} bis «${esc(lv.next.name)}»` : " · höchste Stufe erreicht"}.</p>
+      <div class="xp-bar" style="--w:${pct}%" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <div class="xp-meta">
+        ${st.serie >= 2 ? `<span class="serie">Serie · ${st.serie} Tage</span>` : `<span class="pill">Schau morgen wieder vorbei – so startet deine Serie</span>`}
+        <span class="pill">${st.themenZahl} Themen erkundet</span>
+        <span class="pill">${st.titelZahl} Titel gelesen</span>
+      </div>
+      <div class="badges">${badges || `<span class="badge off"><span class="dot">○</span>Noch keine Abzeichen – starte mit dem Profil oder einem Thema</span>`}${offen}</div>
+    </div>
+  </section>`;
+}
+
 const DISCLAIMER = `<div class="disclaimer wrap" role="note"><strong>Keine Anlageberatung.</strong> Diese App zeigt Modellrechnungen und Daten aus öffentlichen Quellen (u. a. Yahoo Finance, Google News, X) mit Datum. Sie ist keine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten und ersetzt keine persönliche Beratung. Kurse können verzögert sein. Vergangene Entwicklungen sind kein verlässlicher Hinweis auf künftige Ergebnisse.</div>`;
 
 // ------------------------------------------------------------ Router
@@ -36,7 +64,7 @@ async function route() {
     if (m) {
       document.querySelectorAll("[data-nav]").forEach((a) => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
       main.innerHTML = `<div class="wrap"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
-      try { await fn(...m.slice(1).map((x) => x && decodeURIComponent(x))); }
+      try { tagBuchen(); await fn(...m.slice(1).map((x) => x && decodeURIComponent(x))); }
       catch (e) { console.error(e); main.innerHTML = `<div class="wrap sec"><h1>Hoppla</h1><p>Die Daten konnten nicht geladen werden (${esc(e.message)}).</p><a class="btn" href="#/">Zur Startseite</a></div>`; }
       if (!h.includes("ergebnis") || !sessionStorage.getItem("keepScroll")) window.scrollTo({ top: 0, behavior: "instant" });
       sessionStorage.removeItem("keepScroll");
@@ -52,7 +80,7 @@ const set = (html, title) => { main.innerHTML = `<div class="view">${html}</div>
 // ------------------------------------------------------------ Start
 async function viewStart() {
   const [idx, kurse] = await Promise.all([data.index(), data.kurse()]);
-  const fertig = idx.themen.filter((t) => t.status === "vollstaendig");
+  const fertig = sortThemen(idx.themen.filter((t) => t.status === "vollstaendig"));
   const prof = store.get("profil");
   set(`
   <section class="hero" aria-labelledby="h1">
@@ -61,11 +89,12 @@ async function viewStart() {
     <p>Eine neutral hergeleitete Hausmeinung, die sich deinem Profil anpasst – und Megathemen mit Leadern, Rising Stars, Loosers und Schweizer Titeln. Mit Quellen und Datum.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
       <a class="btn light" href="#/genius">${icon("genius")} ${prof ? "Mein Ergebnis" : "Profil in 1 Minute"}</a>
-      <a class="btn ghost" style="background:rgba(244,239,230,.12);color:#F4EFE6;border:1px solid rgba(244,239,230,.42)" href="#/themen">Megathemen entdecken</a>
+      <a class="btn light" href="#/themen">Megathemen entdecken</a>
     </div>
   </section>
   <div class="wrap">
-    <section class="sec" aria-label="Die zwei Ebenen">
+    <section class="sec" aria-label="Dein Fortschritt">${htmlFortschritt(idx)}</section>
+    <section class="sec" aria-label="Die zwei Ebenen" style="padding-top:0">
       <div class="grid g2">
         <a class="card entry feat reveal" href="#/genius">
           <span class="ico">${icon("genius")}</span>
@@ -99,12 +128,14 @@ function meter(v, max = 5) {
 function themeCard(t) {
   const e = t.einschaetzung;
   const soon = t.status !== "vollstaendig";
+  const gesehen = titelGesehen(t.id).length;
   const inner = `
     <div class="tc-top"><span class="tico">${icon(t.icon)}</span><div><h3>${esc(t.name)}</h3>
-    <div class="kv" style="margin-top:4px">${soon ? `<span class="pill warn">Folgt bald</span>` : `<span class="pill pos">40 Titel</span>`}${t.quelle === "neu" ? `<span class="pill info">Neu: blinder Fleck</span>` : ""}</div></div></div>
+    <div class="kv" style="margin-top:4px">${soon ? `<span class="pill warn">Folgt bald</span>` : `<span class="pill pos">40 Titel</span>`}${!soon && gesehen ? `<span class="pill info">${gesehen} angesehen</span>` : ""}</div></div></div>
     <p>${esc(t.kurz)}</p>
     ${e ? `<div class="kv"><span class="pill">Bewertung: ${esc(e.bewertungsniveau || "–")}</span><span class="pill">Momentum: ${esc(e.momentum || "–")}</span><span class="pill">Wachstum: ${esc(e.wachstum || "–")}</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px"><span>Attraktivität (Modell)</span>${meter(e.attraktivitaet)}</div>` : `<p style="font-size:12.5px"><em>Einschätzung und Titelauswahl folgen in einer nächsten Runde.</em></p>`}`;
+    <div class="tc-foot"><span style="font-size:12.5px">Attraktivität (Modell)</span>${gauge(e.attraktivitaet, 5, { size: 56, label: "Attraktivität", sub: "von 5" })}</div>` : `<p style="font-size:12.5px"><em>Einschätzung und Titelauswahl folgen in einer nächsten Runde.</em></p>`}
+    ${!soon ? `<div class="tc-foot" style="margin-top:8px">${ring(gesehen, 40, { size: 48, label: `${gesehen} von 40 Titeln angesehen` })}<span style="font-size:12.5px;color:var(--muted)">${gesehen ? `${gesehen} von 40 Titeln angesehen` : "Noch kein Titel angesehen"}</span></div>` : ""}`;
   return soon
     ? `<div class="card theme-card soon reveal" style="--tc:${t.farbe}" aria-label="${esc(t.name)}, folgt bald">${inner}</div>`
     : `<a class="card theme-card reveal" style="--tc:${t.farbe}" href="#/thema/${t.id}">${inner}</a>`;
@@ -113,37 +144,43 @@ function themeCard(t) {
 // ------------------------------------------------------------ Themen
 async function viewThemen() {
   const idx = await data.index();
-  const f = sessionStorage.getItem("themenFilter") || "alle";
-  const filt = { alle: () => true, fertig: (t) => t.status === "vollstaendig", neu: (t) => t.quelle === "neu", bae: (t) => t.quelle === "advisor-bae" };
-  const n = (k) => idx.themen.filter(filt[k]).length;
+  const themen = sortThemen(idx.themen);
+  let f = sessionStorage.getItem("themenFilter") || "alle";
+  if (f === "neu" || f === "bae") f = "alle";
+  const filt = { alle: () => true, fertig: (x) => x.status === "vollstaendig", folgt: (x) => x.status !== "vollstaendig" };
+  const n = (k) => themen.filter(filt[k]).length;
   set(`<div class="wrap">
     <section class="sec">
       <p class="eyebrow">Ebene 2</p><h1>Megathemen</h1>
-      <p style="max-width:720px">Alle Themen aus Advisor Bae plus neu ergänzte «blinde Flecken». Drei Themen sind in dieser Version vollständig ausgearbeitet, die übrigen folgen.</p>
-      <div class="chips" role="group" aria-label="Filter">
-        ${[["alle", "Alle"], ["fertig", "Ausgearbeitet"], ["bae", "Aus Advisor Bae"], ["neu", "Neu ergänzt"]].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${f === k}">${l}<span class="n">${n(k)}</span></button>`).join("")}
+      <p style="max-width:720px">18 Themen in einer Liste – von KI und Robotik über Gesundheit und Energie bis zu Schwellenländern. Drei sind vollständig ausgearbeitet, die übrigen folgen bald.</p>
+      ${htmlFortschritt(idx)}
+      <div class="chips" role="group" aria-label="Filter" style="margin-top:18px">
+        ${[["alle", "Alle"], ["fertig", "Ausgearbeitet"], ["folgt", "Folgt bald"]].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${f === k}">${l}<span class="n">${n(k)}</span></button>`).join("")}
       </div>
-      <div class="grid g3" id="tgrid" style="margin-top:10px">${idx.themen.filter(filt[f]).map(themeCard).join("")}</div>
+      <div class="grid g3" id="tgrid" style="margin-top:10px">${themen.filter(filt[f]).map(themeCard).join("")}</div>
     </section></div>${DISCLAIMER}`, "Megathemen");
-  main.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sessionStorage.setItem("themenFilter", b.dataset.f); viewThemen().then(() => reveal(main)); }));
+  main.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sessionStorage.setItem("themenFilter", b.dataset.f); viewThemen().then(() => { reveal(main); countUp(main); }); }));
 }
 
 function trow(t, k, tid) {
   const live = k?.werte?.[t.symbol];
   const p = live?.p ?? t.kurs.preis, cur = live?.cur ?? t.kurs.waehrung, r1j = live?.r1j ?? t.kurs.r1j;
   const sc = t.fazit.score;
+  const gesehen = titelGesehen(tid).includes(t.symbol);
   return `<a class="trow reveal" href="#/titel/${tid}/${encodeURIComponent(t.symbol)}">
     <span class="rk" aria-hidden="true">${t.rang}</span>
-    <span><span class="nm">${esc(t.anzeigename || t.kurzname)}</span>
+    <span><span class="nm">${gesehen ? `<i class="seen" title="Bereits angesehen"></i>` : ""}${esc(t.anzeigename || t.kurzname)}</span>
       <span class="sub"><span>${esc(t.symbol)}</span>${t.land ? `<span>${esc(land(t.land))}</span>` : ""}<span class="pill ${SIG_CLS[t.fazit.signal]}">${esc(t.fazit.signal)}</span>
-      ${sc !== null ? `<span title="Score ${sc} von 100"><span class="scorebar"><i style="width:${sc}%"></i></span> ${sc}</span>` : ""}</span></span>
+      ${sc !== null ? `<span class="sg" title="Score ${sc} von 100">${gauge(sc, 100, { size: 36, label: "Score" })}</span>` : ""}</span></span>
     <span class="rt"><b>${preis(p, cur)}</b><span class="${cls(r1j)}">${fpct(r1j)}</span> <small>1 J</small></span>
   </a>`;
 }
 
 async function viewThema(id, kat = "leader") {
   const [idx, th, k] = await Promise.all([data.index(), data.thema(id), data.kurse()]);
-  const meta = idx.themen.find((t) => t.id === id) || {};
+  const fertigIds = idx.themen.filter((x) => x.status === "vollstaendig").map((x) => x.id);
+  toastBadges(themaBuchen(id, fertigIds));
+  const meta = idx.themen.find((x) => x.id === id) || {};
   const e = th.einschaetzung, km = e.kennzahlen;
   const liste = th.titel.filter((t) => t.kategorie === kat);
   let listHtml;
@@ -162,7 +199,7 @@ async function viewThema(id, kat = "leader") {
       <div><p class="eyebrow" style="margin:0">Megathema</p><h1 style="margin:0;font-size:clamp(26px,5vw,42px)">${esc(meta.name || th.name)}</h1></div></div>
       <p style="margin-top:12px;max-width:760px">${esc(meta.kurz || "")}</p>
       <div class="card white" style="margin-top:14px">
-        <div class="sec-h" style="margin-bottom:10px"><h2 style="font-size:20px">Einschätzung & Bewertung</h2>${meter(e.attraktivitaet)}</div>
+        <div class="sec-h" style="margin-bottom:10px"><h2 style="font-size:20px">Einschätzung & Bewertung</h2>${gauge(e.attraktivitaet, 5, { size: 72, label: "Attraktivität", sub: "von 5" })}</div>
         <div class="stats">
           <div class="stat"><div class="l">Bewertungsniveau</div><div class="v">${esc(e.bewertungsniveau || "–")}</div><div class="s">KGV-Median ${fmt(km.kgvMedian, 1)}</div></div>
           <div class="stat"><div class="l">Momentum</div><div class="v">${esc(e.momentum || "–")}</div><div class="s">1 J Median ${fpct(km.r1jMedian)}</div></div>
@@ -174,6 +211,10 @@ async function viewThema(id, kat = "leader") {
           <div><h3 style="font-size:15px">Risiken</h3><ul style="margin:0;padding-left:18px">${(meta.risiken || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
         </div>
         <p class="src">${esc(e.basis)} Stand ${datum(e.datum)}. Treiber und Risiken: redaktionelle Einschätzung.</p>
+      </div>
+      <div class="card white" style="margin-top:12px;display:flex;align-items:center;gap:12px">
+        ${ring(titelGesehen(id).length, 40, { size: 56, label: "Titel angesehen" })}
+        <div><b>Dein Entdecken in diesem Thema</b><p style="margin:0;font-size:13.5px;color:var(--muted)">${titelGesehen(id).length} von 40 Titeln angesehen.</p></div>
       </div>
     </section>
     <div class="tabs" role="tablist" aria-label="Kategorien">
@@ -211,6 +252,8 @@ async function viewTitel(tid, sym) {
   const [th, k, idx] = await Promise.all([data.thema(tid), data.kurse(), data.index()]);
   const t = th.titel.find((x) => x.symbol === sym);
   if (!t) throw new Error("Titel nicht gefunden");
+  const fertigIds = idx.themen.filter((x) => x.status === "vollstaendig").map((x) => x.id);
+  toastBadges(titelBuchen(tid, sym, fertigIds));
   const meta = idx.themen.find((x) => x.id === tid) || {};
   const live = k.werte?.[sym] || {};
   const p = live.p ?? t.kurs.preis, cur = live.cur ?? t.kurs.waehrung;
@@ -251,8 +294,13 @@ async function viewTitel(tid, sym) {
     </div>
     <section class="panel" role="tabpanel" id="p-fazit" aria-labelledby="tab-fazit">
       <div class="fazit ${esc(t.fazit.signal)}">
-        <p class="eyebrow" style="margin:0">Gesamtfazit</p>
-        <div class="sig">${esc(t.fazit.signal)}${t.fazit.score !== null ? ` <span style="font-size:15px;color:var(--muted)">· Score ${t.fazit.score}/100</span>` : ""}</div>
+        <div class="fazit-head">
+          <div>
+            <p class="eyebrow" style="margin:0">Gesamtfazit</p>
+            <div class="sig">${esc(t.fazit.signal)}</div>
+          </div>
+          ${t.fazit.score !== null ? gauge(t.fazit.score, 100, { size: 88, label: "Score", sub: "von 100" }) : ""}
+        </div>
         <p style="margin:10px 0 0">${esc(t.fazit.text)}</p>
         <p class="src">${esc(t.fazit.art)}, Stand ${datum(t.fazit.datum)}.</p>
       </div>
@@ -350,7 +398,7 @@ async function viewGenius() {
     card.classList.add("out-l");
     setTimeout(() => {
       if (i < FRAGEN.length - 1) { i++; render(true); }
-      else { store.set("profil", profil(antworten)); location.hash = "#/genius/ergebnis"; }
+      else { store.set("profil", profil(antworten)); sessionStorage.setItem("quizJustDone", "1"); location.hash = "#/genius/ergebnis"; }
     }, reduced() ? 0 : 320);
   };
   const choose = (k, card) => {
@@ -387,8 +435,8 @@ async function viewErgebnis() {
     const et = st.et;
     const B = st.betrag || 0;
     const parts = [
-      { n: "Aktien", w: ak.aktien, c: "#1A3C34" }, { n: "Obligationen CHF", w: ak.obli, c: "#3D6B5C" },
-      { n: "Gold", w: ak.gold, c: "#C4A35A" }, { n: "Liquidität", w: ak.liq, c: "#C5BEB3" },
+      { n: "Aktien", w: ak.aktien, c: "#3554F4" }, { n: "Obligationen CHF", w: ak.obli, c: "#00C2A8" },
+      { n: "Gold", w: ak.gold, c: "#FFB020" }, { n: "Liquidität", w: ak.liq, c: "#C5CADB" },
     ];
     const etfRows = [];
     regs.forEach((r) => { const e = etfFuer(etfs, r); etfRows.push({ key: r, name: "Aktien " + REG_NAME[r], w: (ak.aktien * w[r]) / 100, e }); });
@@ -465,7 +513,7 @@ async function viewErgebnis() {
     const slidersReg = regs.map((r) => `<div class="fsrow"><div class="fs-top"><span>${esc(REG_NAME[r])}</span><b id="lab-reg-${r}">${esc(faktorText(sicht.regionFaktoren[r], num))}</b></div>
       ${REG_HINT[r] ? `<div class="fs-sub">${esc(REG_HINT[r])}</div>` : ""}
       <input type="range" min="${FAKTOR_MIN}" max="${FAKTOR_MAX}" step="${FAKTOR_STEP}" value="${sicht.regionFaktoren[r]}" id="fak-reg-${r}" data-reg="${r}" aria-valuetext="${esc(faktorText(sicht.regionFaktoren[r], num))}"></div>`).join("");
-    const slidersTh = idx.themen.map((th) => {
+    const slidersTh = sortThemen(idx.themen).map((th) => {
       const f = sicht.themaFaktoren[th.id] ?? 1;
       const soon = th.status !== "vollstaendig";
       return `<div class="fsrow"><div class="fs-top"><span>${esc(th.name)}</span><b id="lab-th-${th.id}">${esc(faktorText(f, num))}</b></div>
@@ -535,7 +583,7 @@ async function viewErgebnis() {
     </div>${DISCLAIMER}`, "Dein Ergebnis");
     const save = () => store.set("ergebnisOpt", st);
     const yKeep = () => window.scrollY;
-    main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; save(); const y = yKeep(); render(); window.scrollTo(0, y); toast(st.markus ? `${sicht.name} ist eingeschaltet` : "Neutrale Hausmeinung"); const n = main.querySelector("#markus"); if (n) n.focus(); });
+    main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; save(); if (st.markus) toastBadges(sichtBuchen(fertig.map((x) => x.id))); const y = yKeep(); render(); window.scrollTo(0, y); toast(st.markus ? `${sicht.name} ist eingeschaltet` : "Neutrale Hausmeinung"); const n = main.querySelector("#markus"); if (n) n.focus(); });
     main.querySelector("#chr").addEventListener("input", (e) => { main.querySelector("#chv").textContent = e.target.value + " %"; });
     main.querySelector("#chr").addEventListener("change", (e) => { st.schweiz = +e.target.value; save(); const y = yKeep(); render(); window.scrollTo(0, y); main.querySelector("#chr").focus(); });
     main.querySelector("#betrag").addEventListener("change", (e) => { st.betrag = parseInt(e.target.value.replace(/\D/g, "")) || 0; save(); const y = yKeep(); render(); window.scrollTo(0, y); });
@@ -580,6 +628,13 @@ async function viewErgebnis() {
   };
   const rerender = () => { store.set("ergebnisOpt", st); const y = window.scrollY; render(); window.scrollTo(0, y); reveal(main); };
   render();
+  if (sessionStorage.getItem("quizJustDone")) {
+    sessionStorage.removeItem("quizJustDone");
+    const neu = quizBuchen(fertig.map((x) => x.id));
+    konfetti();
+    toast("Profil erstellt – Typ «" + p.persona.name + "»");
+    toastBadges(neu);
+  }
 }
 
 // ------------------------------------------------------------ Info
@@ -592,16 +647,17 @@ async function viewInfo() {
     <h2 style="font-size:20px;margin-top:24px">Ebene 1 · Hausmeinung</h2>
     <p>Neutral hergeleitet: Marktgewichte des MSCI ACWI als Anker, leicht geneigt nach den Langfrist-Renditeerwartungen grosser Häuser (Research Affiliates, Vanguard, J.P. Morgan, BlackRock), plus Heimmarkt Schweiz. Das Anlegerprofil bestimmt Aktienquote, Obligationen, Gold und Liquidität. «Markus' Sicht» ist eine zuschaltbare, persönliche Variante (Standard: Europa stark unter-, Japan übergewichtet) und lässt sich pro Region und Megathema mit Reglern anpassen. Die Einstellungen bleiben auf diesem Gerät und sind für eine spätere Synchronisation mit Logins vorbereitet. Referenzwährung CHF.</p>
     <h2 style="font-size:20px;margin-top:24px">Ebene 2 · Megathemen</h2>
-    <p>Pro Thema ein Kandidaten-Pool. Die Kategorien werden wöchentlich nach festen Regeln aus den Daten bestimmt: <b>Loosers</b> = schwächste 1-Jahres-Kursentwicklung, getrennt in «Meiden/Verkaufen» und «Erholungskandidaten»; <b>Leader</b> = grösster Börsenwert; <b>Rising Stars</b> = kleinere Titel mit stärkstem Wachstum und Momentum; <b>CH-Aktien</b> = grösste Schweizer Titel. Score und Fazit sind regelbasiert (Perzentile im Themen-Pool) und keine Empfehlung.</p>
+    <p>Alle 18 Megathemen stehen in einer gemeinsamen, thematisch sortierten Liste. Pro Thema ein Kandidaten-Pool. Die Kategorien werden wöchentlich nach festen Regeln aus den Daten bestimmt: <b>Loosers</b> = schwächste 1-Jahres-Kursentwicklung, getrennt in «Meiden/Verkaufen» und «Erholungskandidaten»; <b>Leader</b> = grösster Börsenwert; <b>Rising Stars</b> = kleinere Titel mit stärkstem Wachstum und Momentum; <b>CH-Aktien</b> = grösste Schweizer Titel. Score und Fazit sind regelbasiert (Perzentile im Themen-Pool) und keine Empfehlung.</p>
     <h2 style="font-size:20px;margin-top:24px">Quellen</h2>
     <ul><li>Kurse, Kennzahlen, Analysten, Insider/Grossanleger: Yahoo Finance (inoffizielle API, teils verzögert)</li><li>Medienberichte: Yahoo Finance News und Google News (RSS, deutschsprachig)</li><li>Posts auf X: X-Suche nach Cashtag bzw. Firmenname</li><li>ETF-Universum: justETF (06.12.2026), übernommen aus Advisor Bae</li><li>Marktgewichte und Renditeerwartungen: MSCI, Research Affiliates, Vanguard, J.P. Morgan, BlackRock (Stand siehe Hausmeinung)</li></ul>
     <p>Fehlt ein Wert, steht «keine Daten» – es werden keine Zahlen geschätzt oder erfunden.</p>
     <h2 style="font-size:20px;margin-top:24px">Zugang</h2>
-    <p>Version ${esc(CONFIG.version)} ist offen für alle, die den Link kennen (Modus «${esc(auth.modus)}»). Persönliche Logins sind vorbereitet und können später ergänzt werden. Dein Profil und deine persönliche Sicht bleiben nur in diesem Browser gespeichert.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost small" id="reset">Mein Profil auf diesem Gerät löschen</button><button class="btn ghost small" id="reset-sicht">Persönliche Sicht zurücksetzen</button></div>
+    <p>Version ${esc(CONFIG.version)} ist offen für alle, die den Link kennen (Modus «${esc(auth.modus)}»). Persönliche Logins sind vorbereitet und können später ergänzt werden. Dein Profil, deine persönliche Sicht und dein Entdecken-Fortschritt bleiben nur in diesem Browser gespeichert.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost small" id="reset">Mein Profil auf diesem Gerät löschen</button><button class="btn ghost small" id="reset-sicht">Persönliche Sicht zurücksetzen</button><button class="btn ghost small" id="reset-xp">Entdeckungs-Fortschritt löschen</button></div>
   </section></div>${DISCLAIMER}`, "Info");
   main.querySelector("#reset").addEventListener("click", () => { store.del("antworten"); store.del("profil"); store.del("ergebnisOpt"); toast("Profil gelöscht"); });
   main.querySelector("#reset-sicht").addEventListener("click", () => { store.del("sicht"); toast("Persönliche Sicht zurückgesetzt"); });
+  main.querySelector("#reset-xp").addEventListener("click", () => { fortschrittLoeschen(); toast("Entdeckungs-Fortschritt gelöscht"); });
 }
 
 // ------------------------------------------------------------ Start

@@ -126,5 +126,84 @@ export function donut(parts, label) {
 
 export function toast(msg) {
   const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+  const n = document.querySelectorAll(".toast").length;
+  t.style.bottom = `calc(var(--nav-h) + 16px + ${n * 54}px)`;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2800);
+}
+
+
+// Kreis-Gauge für Scores (0–max), respektiert prefers-reduced-motion
+export function gauge(val, max = 100, opts = {}) {
+  if (val === null || val === undefined || Number.isNaN(val)) return `<span class="nodata">keine Daten</span>`;
+  const size = opts.size || 72, label = opts.label || "", sub = opts.sub || "";
+  const pct = Math.max(0, Math.min(1, val / max));
+  const r = 15.5, c = 2 * Math.PI * r, dash = pct * c;
+  const col = opts.color || (pct >= 0.6 ? "var(--mint)" : pct >= 0.4 ? "var(--p)" : "var(--coral)");
+  const cls = "gauge" + (opts.size && opts.size <= 44 ? " sm" : "");
+  const txt = opts.center != null ? opts.center : (max === 100 ? String(Math.round(val)) : num(val, 1));
+  return `<span class="${cls}" style="--gs:${size}px;--gc:${col}" role="img" aria-label="${esc(label || "Wert")} ${esc(String(txt))}${max === 100 ? " von 100" : " von " + max}">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle class="gtrack full" cx="20" cy="20" r="${r}"/>
+      <circle class="gval" cx="20" cy="20" r="${r}" stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 20 20)"/>
+    </svg>
+    <span class="gcenter"><b>${esc(txt)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+  </span>`;
+}
+
+export function ring(done, total, opts = {}) {
+  const size = opts.size || 64;
+  const t = Math.max(1, total || 1), pct = Math.max(0, Math.min(1, (done || 0) / t));
+  const r = 15.5, c = 2 * Math.PI * r, dash = pct * c;
+  return `<span class="prings" style="--gs:${size}px" role="img" aria-label="${opts.label || (done + " von " + total)}">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle class="gtrack full" cx="20" cy="20" r="${r}"/>
+      <circle class="gval" cx="20" cy="20" r="${r}" pathLength="${c.toFixed(2)}" stroke-dasharray="${dash.toFixed(2)} ${(c - dash).toFixed(2)}" stroke-dashoffset="0" transform="rotate(-90 20 20)"/>
+    </svg>
+    <span class="gcenter"><b>${done}</b><small>/${total}</small></span>
+  </span>`;
+}
+
+// Kurzes Konfetti nach dem Quiz. Bei prefers-reduced-motion keine Partikel.
+export function konfetti() {
+  if (reduced() || typeof document === "undefined") return;
+  const cvs = document.createElement("canvas");
+  cvs.className = "konfetti";
+  cvs.setAttribute("aria-hidden", "true");
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = innerWidth, h = innerHeight;
+  cvs.width = w * dpr; cvs.height = h * dpr;
+  cvs.style.width = w + "px"; cvs.style.height = h + "px";
+  document.body.appendChild(cvs);
+  const ctx = cvs.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const cols = ["#3554F4", "#7B5CFF", "#00C2A8", "#FF4D6D", "#FFB020", "#5B8CFF"];
+  const N = 110;
+  const parts = Array.from({ length: N }, (_, i) => ({
+    x: w * 0.15 + Math.random() * w * 0.7,
+    y: -20 - Math.random() * 80,
+    vx: (Math.random() - 0.5) * 6,
+    vy: 2 + Math.random() * 5,
+    g: 0.12 + Math.random() * 0.12,
+    s: 5 + Math.random() * 7,
+    rot: Math.random() * 6,
+    vr: (Math.random() - 0.5) * 0.3,
+    c: cols[i % cols.length],
+    typ: i % 3,
+  }));
+  const t0 = performance.now();
+  const tick = (now) => {
+    const t = now - t0;
+    ctx.clearRect(0, 0, w, h);
+    parts.forEach((p) => {
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+      if (p.typ === 0) ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      else if (p.typ === 1) { ctx.beginPath(); ctx.arc(0, 0, p.s / 2.4, 0, 6.3); ctx.fill(); }
+      else { ctx.beginPath(); ctx.moveTo(0, -p.s / 2); ctx.lineTo(p.s / 2, p.s / 2); ctx.lineTo(-p.s / 2, p.s / 2); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+    });
+    if (t < 1600) requestAnimationFrame(tick);
+    else cvs.remove();
+  };
+  requestAnimationFrame(tick);
 }
