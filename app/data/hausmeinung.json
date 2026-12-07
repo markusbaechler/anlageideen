@@ -234,7 +234,7 @@
  },
  "markusSicht": {
   "titel": "Markus' Sicht",
-  "beschreibung": "Europa stark untergewichten (bis nahezu raus), Japan übergewichten. Die Gewichte lassen sich pro Region und Megathema anpassen.",
+  "beschreibung": "Europa stark untergewichten (bis nahezu raus), Japan übergewichten. Die Gewichte lassen sich pro Region anpassen; Megathemen wählst du separat im Anlagevorschlag.",
   "europaFaktor": 0.1,
   "japanFaktor": 2.0,
   "regionFaktoren": {

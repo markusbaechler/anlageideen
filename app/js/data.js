@@ -17,6 +17,7 @@ export const data = {
   kurse: () => getJSON("kurse.json").catch(() => ({ werte: {} })),
   chart: (sym) => getJSON(`charts/${safeSym(sym)}.json`),
   etfs: () => getJSON("etf-universum.json"),
+  themenEtfs: () => getJSON("themen-etfs.json").catch(() => ({ themen: {} })),
   etfDetails: () => getJSON("etf-details.json").catch(() => ({ etfs: {} })),
   haus: () => getJSON("hausmeinung.json"),
   extra: () => getJSON("extra.json").catch(() => ({ titel: {}, offen: [] })),

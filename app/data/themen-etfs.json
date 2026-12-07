@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "stand": "2026-12-07",
+ "erstellt": "2026-12-07T13:28:26+01:00",
+ "quelle": "justETF-Profilseiten (TER, Fondsgrösse, Kotierung), abgerufen am Erstellungsdatum; Fondsgrösse in CHF mit EZB-Referenzkurs umgerechnet",
+ "kriterium": "An der SIX kotiert und Fondsgrösse mindestens 200 Mio. CHF. Kleinere oder nicht an der SIX gehandelte Fonds stehen als Kandidaten und werden nicht verwendet.",
+ "themen": {
+  "ki-halbleiter": {
+   "passung": "passend",
+   "hinweis": "Hält die grössten Halbleiterfirmen (Chips, Anlagen, Design). Software und Rechenzentrum-Zulieferer sind nur am Rand enthalten.",
+   "etf": "th-smhv"
+  },
+  "quantencomputing": {
+   "passung": "passend",
+   "hinweis": "Junger, schwankungsreicher Fonds mit Unternehmen aus Quantencomputing und Zulieferern.",
+   "etf": "th-qntm"
+  },
+  "robotik": {
+   "passung": "passend",
+   "hinweis": "Automatisierung, Robotik und Industrie-KI weltweit; an der SIX in USD.",
+   "etf": "th-rbot"
+  },
+  "cybersecurity": {
+   "passung": "passend",
+   "hinweis": "Reiner Cybersecurity-Fonds, an der SIX in CHF.",
+   "etf": "th-ispy"
+  },
+  "raumfahrt": {
+   "passung": "passend",
+   "hinweis": "Satelliten, Raketen und Raumfahrt-Infrastruktur; nur rund 25 Titel, daher konzentriert.",
+   "etf": "th-jedi"
+  },
+  "gesundheit": {
+   "passung": "teilweise",
+   "hinweis": "Breiter Gesundheitssektor der Industrieländer, nicht nur die ausgewählten Gesundheitsthemen.",
+   "etf": "hc-xtrackers"
+  },
+  "alterung": {
+   "passung": "passend",
+   "hinweis": "Pflege, Hörgeräte, Implantate und Vorsorge für eine alternde Gesellschaft; an der SIX in USD.",
+   "etf": "th-aged"
+  },
+  "amr": {
+   "passung": "keiner",
+   "hinweis": "Für Antibiotikaresistenz gibt es keinen eigenen UCITS-ETF. Breite Biotech- oder Healthcare-Innovation-ETFs enthalten das Thema nur am Rand und werden hier nicht als Ersatz verwendet.",
+   "etf": null
+  },
+  "nahrung": {
+   "passung": "keiner",
+   "hinweis": "Kein geeigneter Fonds: Rize Sustainable Future of Food (ESSN) ist an der SIX kotiert, aber zu klein; der grössere iShares Agribusiness (ISAG) ist an der SIX nicht kotiert.",
+   "etf": null,
+   "kandidaten": [
+    {
+     "isin": "IE00BLRPQH31",
+     "name": "Rize Sustainable Future of Food UCITS ETF",
+     "ticker": "ESSN",
+     "ter": 0.45,
+     "groesseChfMio": 48,
+     "grund": "zu klein"
+    },
+    {
+     "isin": "IE00B6R52143",
+     "name": "iShares Agribusiness UCITS ETF",
+     "ticker": null,
+     "ter": 0.55,
+     "groesseChfMio": 451,
+     "grund": "nicht an der SIX kotiert"
+    },
+    {
+     "isin": "IE000GLK5WA7",
+     "name": "VanEck Agribusiness UCITS ETF A",
+     "ticker": "MOOO",
+     "ter": 0.55,
+     "groesseChfMio": 6,
+     "grund": "zu klein"
+    }
+   ]
+  },
+  "wasser": {
+   "passung": "passend",
+   "hinweis": "Wasserversorger, Aufbereitung und Infrastruktur; ausschüttend, an der SIX in USD.",
+   "etf": "th-ih2o"
+  },
+  "stromnetze": {
+   "passung": "passend",
+   "hinweis": "Intelligente Stromnetze und Elektro-Infrastruktur.",
+   "etf": "th-fgrd",
+   "kandidaten": [
+    {
+     "isin": "IE000YYVSM16",
+     "name": "VanEck Electrification and Power Infrastructure UCITS ETF Acc",
+     "ticker": "PIKA",
+     "ter": 0.55,
+     "groesseChfMio": 78,
+     "grund": "zu klein"
+    },
+    {
+     "isin": "IE000O7Q2E56",
+     "name": "Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C",
+     "ticker": "WIRE",
+     "ter": 0.35,
+     "groesseChfMio": 134,
+     "grund": "zu klein"
+    }
+   ]
+  },
+  "energie": {
+   "passung": "teilweise",
+   "hinweis": "Deckt nur den Uran-Teil des Themas (Uran-Minen). Gasinfrastruktur und Kernkraftwerk-Zulieferer sind nicht enthalten.",
+   "etf": "th-urnm"
+  },
+  "kupfer": {
+   "passung": "passend",
+   "hinweis": "Kupferminen weltweit (Aktien, kein physisches Kupfer); lässt sich von Rohstoffpreisen stark bewegen.",
+   "etf": "th-copx"
+  },
+  "infrastruktur": {
+   "passung": "teilweise",
+   "hinweis": "Nur USA: Baustoffe, Bau und Industrie rund um Infrastruktur. Europäische Titel des Themas fehlen.",
+   "etf": "th-pave"
+  },
+  "fintech": {
+   "passung": "keiner",
+   "hinweis": "Kein geeigneter Fonds: alle UCITS-Fintech-ETFs an der SIX sind mit unter 60 Mio. CHF zu klein.",
+   "etf": null,
+   "kandidaten": [
+    {
+     "isin": "IE00BYMS5W68",
+     "name": "Invesco KBW NASDAQ Fintech UCITS ETF Acc",
+     "ticker": "FTEK",
+     "ter": 0.49,
+     "groesseChfMio": 53,
+     "grund": "zu klein"
+    },
+    {
+     "isin": "IE00BLCHJZ35",
+     "name": "Global X FinTech UCITS ETF USD Accumulating",
+     "ticker": "FINX",
+     "ter": 0.6,
+     "groesseChfMio": 4,
+     "grund": "zu klein"
+    },
+    {
+     "isin": "IE00BF92J153",
+     "name": "L&G Digital Payments UCITS ETF",
+     "ticker": "DPAY",
+     "ter": 0.49,
+     "groesseChfMio": 6,
+     "grund": "zu klein"
+    }
+   ]
+  },
+  "schwellenlaender": {
+   "passung": "teilweise",
+   "hinweis": "Breiter Schwellenländer-ETF (Näherung): enthält Indien und die übrigen Schwellenländer, aber nicht gezielt Konsum und Digitalisierung. Er ist zugleich der Regionen-Kern für Schwellenländer.",
+   "etf": "em-ishares-imi",
+   "kern": true,
+   "kandidaten": [
+    {
+     "isin": "IE000N70F6V6",
+     "name": "UBS MSCI India SF UCITS ETF USD (Acc)",
+     "ticker": "INDA",
+     "ter": 0.15,
+     "groesseChfMio": 198,
+     "grund": "zu klein"
+    },
+    {
+     "isin": "IE00BZCQB185",
+     "name": "iShares MSCI India UCITS ETF USD (Acc)",
+     "ticker": null,
+     "ter": 0.65,
+     "groesseChfMio": 4923,
+     "grund": "nicht an der SIX kotiert"
+    }
+   ]
+  },
+  "sicherheit": {
+   "passung": "passend",
+   "hinweis": "Rüstung, Verteidigungselektronik und Cybersecurity für Verteidigung; stark in US- und Europa-Titeln.",
+   "etf": "th-dfns"
+  },
+  "qualitaet": {
+   "passung": "passend",
+   "hinweis": "Qualitätsfaktor-ETF (hohe Kapitalrendite, stabile Gewinne, wenig Schulden) auf den MSCI World.",
+   "etf": "qual-ishares"
+  }
+ }
+}

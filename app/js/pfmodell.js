@@ -7,7 +7,7 @@ import { landDe } from "./portfolio.js";
 export const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9.\s^=-]/g, " ").replace(/\s+/g, " ").trim();
 
 // ctx: { titel (titelListe), etfs, det, extra, kurse }
-export function kontextBauen({ titel, etfs, det, extra, kurse }) {
+export function kontextBauen({ titel, etfs, det, extra, kurse, themenEtf = null }) {
   const themenVon = new Map(); // Symbol -> [Themen-IDs]
   const ersterTitel = new Map(); // Symbol -> Titel (erstes Thema)
   const themaNamen = new Map(); // Symbol -> [Themennamen]
@@ -16,9 +16,15 @@ export function kontextBauen({ titel, etfs, det, extra, kurse }) {
     if (!themenVon.get(t.symbol).includes(t.themaId)) { themenVon.get(t.symbol).push(t.themaId); themaNamen.get(t.symbol).push(t.themaName); }
   });
   const etfNachTicker = new Map(etfs.map((e) => [e.ticker, e]));
+  // Themen-ETFs (themen-etfs.json): ETF-Ticker -> Megathemen. Breite Kern-ETFs (kern: true, z. B. Schwellenländer) zählen nicht als Thema.
+  const themenEtfVon = new Map();
+  Object.entries(themenEtf || {}).forEach(([id, m]) => {
+    const e = m.etf && !m.kern ? etfs.find((x) => x.id === m.etf) : null;
+    if (e) themenEtfVon.set(e.ticker, [...(themenEtfVon.get(e.ticker) || []), id]);
+  });
   const extraT = (extra && extra.titel) || {};
   const zuordnung = (extra && extra.zuordnung) || {};
-  return { titel, etfs, det: det || {}, extra: extraT, zuordnung, kurse: kurse || { werte: {} }, themenVon, ersterTitel, themaNamen, etfNachTicker };
+  return { titel, etfs, det: det || {}, extra: extraT, zuordnung, kurse: kurse || { werte: {} }, themenVon, ersterTitel, themaNamen, etfNachTicker, themenEtfVon };
 }
 
 export function liveVon(ctx, p) {
@@ -65,7 +71,7 @@ export function aufloesen(ctx, p) {
   if (q.typ === "etf") {
     const e = ctx.etfNachTicker.get(q.ref);
     if (e) return { ...basis, kind: "etf", name: e.name, sub: [`${e.ticker}`, `TER ${e.ter.toFixed(2)} %`, e.isin].join(" · "), daten: true, href: `#/portfolio/etf/${encodeURIComponent(e.ticker)}`, e,
-      pl: { typ: "etf", klasse: klasseVonBaustein(e.baustein), e, det: ctx.det[e.ticker] || null, name: e.name } };
+      pl: { typ: "etf", klasse: klasseVonBaustein(e.baustein), e, det: ctx.det[e.ticker] || null, name: e.name, ...(ctx.themenEtfVon?.get(e.ticker) ? { themen: ctx.themenEtfVon.get(e.ticker) } : {}) } };
   }
   if (q.typ === "extra") {
     const x = ctx.extra[q.ref];

@@ -56,9 +56,8 @@ export function sichtLaden(haus, themaIds = []) {
   for (const k of REGS) {
     if (raw.regionFaktoren && raw.regionFaktoren[k] != null) regionFaktoren[k] = clampFaktor(raw.regionFaktoren[k]);
   }
+  // Megathemen-Regler gibt es hier nicht mehr (siehe themenmix.js, «Megathemen im Anlagevorschlag»); alte Werte werden dort einmalig übernommen
   const themaFaktoren = { ...std.themaFaktoren };
-  Object.assign(themaFaktoren, raw.themaFaktoren || {});
-  Object.keys(themaFaktoren).forEach((id) => { themaFaktoren[id] = clampFaktor(themaFaktoren[id]); });
   const name = String(raw.name || std.name).trim().slice(0, 60) || std.name;
   return { version: 1, name, regionFaktoren, themaFaktoren };
 }
@@ -68,7 +67,7 @@ export function sichtSpeichern(sicht) {
     version: 1,
     name: String(sicht.name || "Markus' Sicht").trim().slice(0, 60) || "Markus' Sicht",
     regionFaktoren: { ...sicht.regionFaktoren },
-    themaFaktoren: { ...sicht.themaFaktoren },
+    themaFaktoren: {},
     aktualisiert: new Date().toISOString(),
   };
   store.set(SICHT_KEY, payload);

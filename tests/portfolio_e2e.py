@@ -103,7 +103,7 @@ with sync_playwright() as p:
         # Anlagevorschlag zeigt Output 3 Tab
         pg.goto(base + "#/anlage"); pg.wait_for_timeout(1500)
         check(pg.locator("[data-output3]").count() == 1, f"{name}: Output-3-Tab im Anlagevorschlag")
-        check(pg.locator(".chart-card").count() == 4, f"{name}: Anlagevorschlag-Grafiken")
+        check(pg.locator(".chart-card").count() == 5, f"{name}: Anlagevorschlag-Grafiken")
         # horizontaler Überlauf
         for h in ["#/portfolio", "#/portfolio/vergleich", "#/anlage"]:
             pg.goto(base + h); pg.wait_for_timeout(900)

@@ -98,7 +98,8 @@ export function etfFuer(etfs, key) {
   return pool[0] || null;
 }
 
-export function einzeltitelAuswahl(alleTitel, regW, p, { themaFaktoren = null } = {}) {
+// ausschluss: Symbole, die schon im Themen-Satelliten stehen (kein Titel doppelt)
+export function einzeltitelAuswahl(alleTitel, regW, p, { themaFaktoren = null, ausschluss = null } = {}) {
   const N = Math.round(8 + (p.risiko / 100) * 12);
   const okKat = p.risiko >= 55 ? ["leader", "ch", "rising"] : ["leader", "ch"];
   const tf = (t) => {
@@ -108,6 +109,7 @@ export function einzeltitelAuswahl(alleTitel, regW, p, { themaFaktoren = null } 
   const seen = new Set();
   const kand = alleTitel
     .filter((t) => okKat.includes(t.kategorie) && t.fazit && ["Positiv", "Neutral"].includes(t.fazit.signal) && t.fazit.score !== null)
+    .filter((t) => !ausschluss?.has(t.symbol))
     .filter((t) => (seen.has(t.symbol) ? false : (seen.add(t.symbol), true)))
     .map((t) => ({ ...t, reg: region(t) }))
     .filter((t) => tf(t) > 0);

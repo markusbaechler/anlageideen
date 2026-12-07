@@ -4,6 +4,7 @@ import { data, store } from "./data.js";
 import { esc, num, chf, fpct, cls, datum, icon, reveal, countUp, gauge, ring, toast, konfetti, reduced } from "./ui.js";
 import { profilLaden } from "./profilstore.js";
 import { sichtLaden } from "./sicht.js";
+import { wahlLaden } from "./themenmix.js";
 import { musterBerechnen, musterOptionen } from "./muster.js";
 import { REG_NAME } from "./genius.js";
 import { vergleichen, DIMENSIONEN, SCHWELLEN, stufe } from "./vergleich.js";
@@ -25,9 +26,9 @@ export function pfViews(h) {
   const { main, set, DISCLAIMER, segNav, umleiten, bindKurs, chipsHtml } = h;
 
   async function laden() {
-    const [haus, uni, idx, kurse, etfDet, extra, titel] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse(), data.etfDetails(), data.extra(), data.titelListe()]);
-    const ctx = kontextBauen({ titel, etfs: uni.etfs, det: etfDet.etfs || {}, extra, kurse });
-    return { haus, uni, idx, kurse, extra, titel, ctx, themenIds: idx.themen.map((t) => t.id) };
+    const [haus, uni, idx, kurse, etfDet, extra, titel, thE] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse(), data.etfDetails(), data.extra(), data.titelListe(), data.themenEtfs()]);
+    const ctx = kontextBauen({ titel, etfs: uni.etfs, det: etfDet.etfs || {}, extra, kurse, themenEtf: thE.themen });
+    return { haus, uni, idx, kurse, extra, titel, ctx, thE, themenIds: idx.themen.map((t) => t.id) };
   }
   const tabsHtml = (aktiv) => `<div class="tabs" role="tablist" aria-label="Mein Portfolio">
     <a class="tab" role="tab" href="#/portfolio" aria-selected="${aktiv === "erfassen"}" data-pftab="erfassen">1 · Erfassen</a>
@@ -294,7 +295,7 @@ export function pfViews(h) {
 
   async function viewVergleich() {
     const L = await laden();
-    const { ctx, haus, uni, themenIds, idx, titel } = L;
+    const { ctx, haus, uni, themenIds, idx, titel, thE } = L;
     const pf = pfLaden();
     const gespeichert = profilLaden();
     const kopf = `${segNav("portfolio")}
@@ -313,8 +314,10 @@ export function pfViews(h) {
       const o = store.get("vergleichOpt") || {};
       const muster = o.muster === "1" || o.muster === "2" ? o.muster : auto;
       const st = musterOptionen(haus, p, store.get("ergebnisOpt"));
-      const sicht = sichtLaden(haus, themenIds);
-      const M = musterBerechnen({ haus, etfs: uni.etfs, det, alleTitel: titel }, p, st, sicht);
+      const sicht = sichtLaden(haus, []);
+      const themaName0 = (id) => (idx.themen.find((t) => t.id === id) || {}).name || id;
+      const wahl = wahlLaden(store, themenIds);
+      const M = musterBerechnen({ haus, etfs: uni.etfs, det, alleTitel: titel, themenEtf: thE.themen, themenName: themaName0 }, p, st, sicht, wahl);
       const mpos = muster === "1" ? M.pos1 : M.pos2;
       const musterEtfs = mpos.filter((x) => x.typ === "etf" && x.e).map((x) => x.e);
       const alternative = (e) => {
@@ -336,8 +339,8 @@ export function pfViews(h) {
             <button class="chip" type="button" data-muster="1" aria-pressed="${muster === "1"}">Output 1 · mit Einzeltiteln</button>
             <button class="chip" type="button" data-muster="2" aria-pressed="${muster === "2"}">Output 2 · nur ETFs</button></div>
           <p style="font-size:13.5px;margin:2px 0 10px">${o.muster ? "Von dir gewählt." : `Automatisch gewählt: dein Portfolio besteht zu ${num(einzelAnteil, 0)} % aus Einzeltiteln.`} Muster für Typ «${esc(p.persona.name)}»: Aktien ${num(ak.aktien, 0)} %, Obligationen ${num(ak.obli, 0)} %, Gold ${num(ak.gold, 0)} %, Liquidität ${num(ak.liq, 0)} %.</p>
-          <label class="switch"><input type="checkbox" id="v-markus" ${st.markus ? "checked" : ""}><span><b style="color:var(--ink)">${esc(sicht.name || "Markus' Sicht")} im Muster</b><br><small style="color:var(--muted)">${st.markus ? "Das Muster enthält die persönliche Sicht (Regionen und Megathemen), eingestellt im Anlagevorschlag." : "Neutrales Muster ohne persönliche Sicht. Zuschalten verschiebt die Regionen und Megathemen im Muster."}</small></span></label>
-          <p class="src">Das Muster ist dasselbe wie im <a href="#/anlage">Anlagevorschlag</a> (Schweiz-Anteil ${num(st.schweiz, 0)} %, Einzeltitel-Anteil ${num(st.et, 0)} % der Aktien).</p>
+          <label class="switch"><input type="checkbox" id="v-markus" ${st.markus ? "checked" : ""}><span><b style="color:var(--ink)">${esc(sicht.name || "Markus' Sicht")} im Muster</b><br><small style="color:var(--muted)">${st.markus ? "Das Muster enthält die persönliche Sicht (Regionen), eingestellt im Anlagevorschlag." : "Neutrales Muster ohne persönliche Sicht. Zuschalten verschiebt die Regionen und Megathemen im Muster."}</small></span></label>
+          <p class="src">Das Muster ist dasselbe wie im <a href="#/anlage">Anlagevorschlag</a> (Schweiz-Anteil ${num(st.schweiz, 0)} %, Einzeltitel-Anteil ${num(st.et, 0)} % der Aktien). ${M.sat.aktiv ? `Es enthält deine Megathemen-Auswahl: ${num(muster === "1" ? M.sat.platziert1 : M.sat.platziert2, 1)} % des Vermögens in ${M.sat.themen.map((x) => esc(x.name)).join(", ")}${muster === "2" && M.sat.ohneEtf.length ? ` (ohne ${M.sat.ohneEtf.map((x) => esc(x.name)).join(", ")}: kein geeigneter ETF)` : ""}.` : `Es enthält keine Megathemen-Auswahl; im Anlagevorschlag lassen sich Megathemen ins Muster aufnehmen.`}</p>
         </section>
         <section class="score-hero reveal" aria-labelledby="h-score">
           <div class="sh-ring">${gauge(g.score, 100, { size: 132, label: "Gesamtrating", sub: "von 100", color: g.score >= 70 ? "#6BF2D8" : g.score >= 40 ? "#fff" : "#FFB3C0" })}</div>

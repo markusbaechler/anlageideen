@@ -98,6 +98,16 @@ Quellen: Yahoo Finance (inoffizielle API: quoteSummary, Chart, Fundamentals-Zeit
 
 Ein neues Thema ausarbeiten: in `config/themen.json` `pool` (international, ≥ 30 Titel) und `poolCH` (≥ 10 SIX-Titel), `treiber`, `risiken` ergänzen, `status` auf `vollstaendig`, dann `python3 updater/analysen.py --thema <id>`.
 
+## Megathemen im Anlagevorschlag (Themen-Satellit)
+
+Im Anlagevorschlag gibt es den Block «Megathemen im Anlagevorschlag»: Themen antippen, mit dem Regler gewichten (×0.5 bis ×3) und den Anteil des Satelliten am Gesamtvermögen einstellen (0 bis 30 %, höchstens die Aktienquote). Eine Bedienung für alles: Die früheren Megathemen-Regler in «Markus' Sicht» gibt es nicht mehr; Faktoren über 1 werden beim ersten Öffnen einmalig als Auswahl übernommen. «Markus' Sicht» steuert nur noch die Regionen, ein Regionen-Faktor von 0 schliesst Titel dieser Region auch aus dem Satelliten aus.
+
+- **Output 1 (Einzeltitel):** je Thema 1 bis 4 Titel (nach Anteil), Kategorien nach Risikoprofil (Leader und CH-Aktien, ab Risiko 55 auch Rising Stars), Fazit «Positiv» oder «Neutral», höchste Scores zuerst. Der Satellit wird vor der Kern-Satelliten-Aufteilung aus dem Aktienteil genommen; kein Titel kommt doppelt vor. Gibt es für ein Thema keinen Titel, steht ersatzweise der Themen-ETF, sonst bleibt der Anteil im Kern.
+- **Output 2 (ETFs):** je Thema ein echter, an der SIX kotierter Themen-ETF mit ISIN, TER und Fondsgrösse (`app/data/themen-etfs.json`, ETFs im `etf-universum.json` mit id `th-<ticker>`). Aufnahmekriterium: SIX-Kotierung und mindestens 200 Mio. CHF Fondsgrösse. Ohne geeigneten ETF steht «kein geeigneter Themen-ETF» samt Begründung und geprüften, aber nicht verwendeten Kandidaten (Antibiotika-Resistenzen, Nahrung, Digitale Finanzen); der Anteil bleibt dann im Regionen-Kern. Die Passung ist ehrlich gekennzeichnet: `passend`, `teilweise` (z. B. Gesundheit breit, Energie nur Uran, Infrastruktur nur USA, Schwellenländer breit) oder `keiner`.
+- **Grafiken und Vergleich:** Asset Allocation (eigenes Segment «Megathemen-Satellit»), Währungen, Länder, Branchen und die neue Grafik «Megathemen» rechnen mit den Titeln und ETFs der Auswahl. «Mein Portfolio» vergleicht gegen dasselbe Muster; die Dimension «Megathemen» zählt Einzeltitel und Themen-ETFs.
+- **Speicherung:** nur auf diesem Gerät, `localStorage` Schlüssel `anlageideen:themenwahl` (`{version, anteil, aktiv: {themaId: Gewicht}}`). Logik: `app/js/themenmix.js`, Einbindung `app/js/muster.js`.
+- **Pflege der ETF-Zuordnung:** `python3 updater/themen_etfs.py` (justETF-Profilseiten: TER, Fondsgrösse, SIX-Ticker; bricht ab, wenn ein zugeordneter ETF die Kriterien verfehlt), danach `python3 updater/etf_details.py <neue Ticker>` und `python3 updater/kurse.py`. Quartalsweise genügt. Neue Zuordnung oder neuer Kandidat: Liste `THEMEN` in `updater/themen_etfs.py`.
+
 ## Logins nachrüsten
 
 Version 1 ist offen (wer den Link kennt; `noindex`). Alle Datenzugriffe laufen über `app/js/data.js`, das `auth.authHeaders()` anhängt; `app/js/auth.js` kapselt den Anbieter, `app/js/config.js` setzt `auth.modus`. Für persönliche Logins:
@@ -111,6 +121,8 @@ Version 1 ist offen (wer den Link kennt; `noindex`). Alle Datenzugriffe laufen �
 cd app && python3 -m http.server 18555        # http://localhost:18555
 node tests/genius.test.mjs                    # Rechentest Ebene 1
 node tests/portfolio.test.mjs                 # Rechentest Mein Portfolio (Bewertung, Suche, Speicher-Umrechnung)
+node tests/themenmix.test.mjs                 # Rechentest Megathemen-Satellit (Auswahl, Migration, Output 1/2, Vergleich)
+python3 tests/themen_e2e.py http://localhost:18555/ shots      # Playwright: Megathemen wählen, Output 1/2, Reload, Vergleich
 python3 tests/portfolio_e2e.py http://localhost:18555/ shots   # Playwright: Portfolio erfassen, Reload, Vergleich
 python3 tests/smoke.py http://localhost:18555/ shots   # Playwright, 390 px und Desktop
 ```

@@ -53,7 +53,13 @@ export function kennzahlen(posRoh, themenVon = () => null) {
   const z = zusammensetzung(pos);
   const themen = new Map();
   let einzel = 0;
+  let themaEtf = 0; // Themen-ETFs (Satellit): zählen zum Megathema, nicht zu den Einzeltiteln
   pos.forEach((p) => {
+    if (p.typ === "etf" && p.themen?.length) {
+      themaEtf += p.w;
+      p.themen.forEach((id) => themen.set(id, (themen.get(id) || 0) + p.w / p.themen.length));
+      return;
+    }
     if (p.typ !== "aktie") return;
     einzel += p.w;
     const th = p.themen || themenVon(p.t?.symbol || p.symbol) || [];
@@ -73,7 +79,7 @@ export function kennzahlen(posRoh, themenVon = () => null) {
   const aktien = pos.filter((p) => p.typ === "aktie").sort((a, b) => b.w - a.w);
   const nameVon = (p) => p.name || p.t?.anzeigename || p.t?.name || p.e?.name || p.symbol || "Position";
   return {
-    pos, klassen, z, themen, einzel, mitThema, etfW,
+    pos, klassen, z, themen, einzel, mitThema, themaEtf, etfW,
     ter: terSumme, terBekanntAnteil: etfW > 0 ? ((etfW - etfOhneTer) / etfW) * 100 : 100, etfOhneTer,
     nEinzel: aktien.length, nEtf: pos.filter((p) => p.typ === "etf").length, nGesamt: anlage.length, neff,
     maxEinzel: aktien[0] ? aktien[0].w : 0, maxEinzelName: aktien[0] ? nameVon(aktien[0]) : null,
@@ -188,20 +194,20 @@ export function vergleichen(eigenPos, musterPos, opt = {}) {
     const keys = new Set([...E.themen.keys(), ...M.themen.keys()]);
     const rows = [...keys].map((k) => ({ k, n: k === "ohne" ? "Einzeltitel ohne Megathema" : themaName(k), own: E.themen.get(k) || 0, muster: M.themen.get(k) || 0 }))
       .map((r) => ({ ...r, delta: r.own - r.muster })).sort((a, b) => (a.k === "ohne") - (b.k === "ohne") || Math.max(b.own, b.muster) - Math.max(a.own, a.muster));
-    const gesE = E.einzel, gesM = M.einzel;
+    const gesE = E.einzel + E.themaEtf, gesM = M.einzel + M.themaEtf; // Einzeltitel und Themen-ETFs
     // Vergleichsbasis: Anteil am Gesamtportfolio, plus Rest = ETFs/Anleihen/Gold/Liquidität (kein Einzeltitel)
     const restE = 100 - gesE, restM = 100 - gesM;
-    const alle = [...rows.filter((r) => r.k !== "ohne"), ...rows.filter((r) => r.k === "ohne"), { k: "etf", n: "Keine Einzeltitel (ETFs, Anleihen, Gold, Liquidität)", own: restE, muster: restM, delta: restE - restM, rest: true }];
+    const alle = [...rows.filter((r) => r.k !== "ohne"), ...rows.filter((r) => r.k === "ohne"), { k: "etf", n: "Keine Megathemen (breite ETFs, Anleihen, Gold, Liquidität)", own: restE, muster: restM, delta: restE - restM, rest: true }];
     const D = alle.reduce((s, r) => s + Math.abs(r.delta), 0) / 2;
-    if (musterOut !== "1" || gesM < 1) {
-      dims.push({ ...d, score: null, bewertet: false, grund: "Das ETF-Muster (Output 2) enthält keine Einzeltitel aus Megathemen: nur zur Information, keine Bewertung.", rows: alle, D, verdict: { ton: "", text: "Nicht bewertet" }, warum: `Du hältst ${de(E.mitThema, 0)} % in Einzeltiteln aus Megathemen. Das ETF-Muster hält keine.`, hinweise: [], einheit: "Anteil am Gesamtportfolio" });
+    if (M.mitThema < 1) {
+      dims.push({ ...d, score: null, bewertet: false, grund: "Das Muster enthält keine Megathemen (Einzeltitel oder Themen-ETFs): nur zur Information, keine Bewertung. Unter «Anlagevorschlag» lassen sich Megathemen ins Muster aufnehmen.", rows: alle, D, verdict: { ton: "", text: "Nicht bewertet" }, warum: `Du hältst ${de(E.mitThema, 0)} % in Megathemen (Einzeltitel und Themen-ETFs). Das Muster hält keine.`, hinweise: [], einheit: "Anteil am Gesamtportfolio" });
     } else {
       const score = scoreStruktur(D, d.dmax);
       const hinweise = [];
       const dm = E.mitThema - M.mitThema;
-      let warum = `Einzeltitel aus Megathemen: ${de(E.mitThema, 0)} % deines Portfolios (Muster ${de(M.mitThema, 0)} %). `;
-      if (dm > 15) { warum += "Das Portfolio ist thematischer als das Muster: höhere Chancen, aber auch höhere Schwankung."; hinweise.push(`Der Anteil thematischer Einzeltitel liegt ${de(dm, 0)} Pp über dem Muster. Ein breiter ETF-Kern als Basis begrenzt das Risiko.`); }
-      else if (dm < -10) { warum += "Das Muster setzt stärker auf Megathemen."; hinweise.push(`Das Muster hält ${de(M.mitThema, 0)} % in Titeln aus den Megathemen (gestreut über mehrere Themen). Bei Interesse unter «Megathemen» Leader und Rising Stars prüfen.`); }
+      let warum = `Megathemen (Einzeltitel und Themen-ETFs): ${de(E.mitThema, 0)} % deines Portfolios (Muster ${de(M.mitThema, 0)} %). `;
+      if (dm > 15) { warum += "Das Portfolio ist thematischer als das Muster: höhere Chancen, aber auch höhere Schwankung."; hinweise.push(`Der Anteil in Megathemen (Einzeltitel und Themen-ETFs) liegt ${de(dm, 0)} Pp über dem Muster. Ein breiter ETF-Kern als Basis begrenzt das Risiko.`); }
+      else if (dm < -10) { warum += "Das Muster setzt stärker auf Megathemen."; hinweise.push(`Das Muster hält ${de(M.mitThema, 0)} % in Megathemen (gestreut über mehrere Themen). Bei Interesse unter «Megathemen» Leader und Rising Stars prüfen.`); }
       const o = abweichText(rows.filter((r) => r.k !== "ohne"), (r) => r.n, 3);
       if (o) warum += o;
       dims.push({ ...d, score, bewertet: true, D, rows: alle, verdict: verdictStruktur(score), warum: warum.trim(), hinweise, einheit: "Anteil am Gesamtportfolio" });

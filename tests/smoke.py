@@ -50,7 +50,7 @@ with sync_playwright() as p:
         # Reload: Profil bleibt, #/genius -> direkt Anlagevorschlag
         pg.goto(base + "#/genius"); pg.wait_for_timeout(300); pg.reload(); pg.wait_for_timeout(1500)
         if not pg.url.endswith("#/anlage"): fehler.append(f"{name}: mit Profil sollte #/genius direkt #/anlage öffnen ({pg.url})")
-        if pg.locator(".chart-card").count() != 4: fehler.append(f"{name}: erwartet 4 Grafik-Karten, {pg.locator('.chart-card').count()}")
+        if pg.locator(".chart-card").count() != 5: fehler.append(f"{name}: erwartet 5 Grafik-Karten, {pg.locator('.chart-card').count()}")
         for t in ("Asset Allocation", "Währungen", "Länder", "Branchen"):
             if t not in pg.inner_text("#out-panel"): fehler.append(f"{name}: Grafik «{t}» fehlt")
         pg.screenshot(path=f"{out}/{name}-anlage-out1.png", full_page=True)
@@ -62,7 +62,7 @@ with sync_playwright() as p:
         vorher = pg.inner_text(".chart-card:nth-child(3)") + pg.inner_text(".chart-card:nth-child(2)")
         pg.locator("#fak-reg-japan").evaluate("el => { el.value = 0; el.dispatchEvent(new Event('input', { bubbles: true })); }")
         pg.locator("#fak-reg-europa").evaluate("el => { el.value = 3; el.dispatchEvent(new Event('input', { bubbles: true })); }")
-        pg.locator("#fak-th-robotik").evaluate("el => { el.value = 2; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+        pg.locator("[data-tx='robotik']").click()  # Megathema aufnehmen (statt früherer Themen-Regler in Markus' Sicht)
         pg.wait_for_timeout(600)
         nachher = pg.inner_text(".chart-card:nth-child(3)") + pg.inner_text(".chart-card:nth-child(2)")
         if vorher == nachher: fehler.append(f"{name}: Grafiken reagieren nicht auf «Markus' Sicht»")

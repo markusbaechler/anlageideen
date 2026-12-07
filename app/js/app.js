@@ -7,6 +7,7 @@ import { zusammensetzung, kuerzen, faerben } from "./portfolio.js";
 import { musterBerechnen, musterOptionen } from "./muster.js";
 import { pfViews } from "./pfviews.js";
 import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_HINT, REG_FARBE, REG_KEYS } from "./genius.js";
+import { wahlLaden, wahlSpeichern, themenVerteilung, clampGewicht, clampAnteil, GEWICHT_MIN, GEWICHT_MAX, GEWICHT_STEP, ANTEIL_MIN, ANTEIL_MAX, ANTEIL_STEP } from "./themenmix.js";
 import { sichtLaden, sichtSpeichern, sichtZuruecksetzen, standardSicht, istStandard, faktorText, clampFaktor, FAKTOR_MIN, FAKTOR_MAX, FAKTOR_STEP } from "./sicht.js";
 import { tagBuchen, themaBuchen, titelBuchen, quizBuchen, sichtBuchen, stand, titelGesehen, fortschrittLoeschen } from "./progress.js";
 
@@ -510,23 +511,28 @@ async function viewAnlage() {
   const gespeichert = profilLaden();
   if (!gespeichert) { umleiten("#/profil/quiz"); return; }
   const p = gespeichert.abgeleitet;
-  const [haus, uni, idx, kurse, etfDet] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse(), data.etfDetails()]);
+  const [haus, uni, idx, kurse, etfDet, thE] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse(), data.etfDetails(), data.themenEtfs()]);
   const det = etfDet.etfs || {};
   const fertig = idx.themen.filter((t) => t.status === "vollstaendig");
   const themenIds = idx.themen.map((t) => t.id);
   const alleTitel = await data.titelListe();
   const st = musterOptionen(haus, p, store.get("ergebnisOpt"));
-  let sicht = sichtLaden(haus, themenIds);
+  let sicht = sichtLaden(haus, []);
+  let wahl = wahlLaden(store, themenIds); // Megathemen-Auswahl (Satellit), übernimmt einmalig die früheren Regler aus «Markus' Sicht»
   const regs = REG_KEYS;
   const etfs = uni.etfs;
+  const themaMeta = Object.fromEntries(idx.themen.map((t) => [t.id, t]));
+  const themenName = (id) => themaMeta[id]?.name || id;
+  const themaFarbe = (id) => themaMeta[id]?.farbe || "#6B4DFF";
+  const PASSUNG = { passend: "passend", teilweise: "teilweise", keiner: "kein ETF" };
 
-  const compute = () => musterBerechnen({ haus, etfs, det, alleTitel }, p, st, sicht);
+  const compute = () => musterBerechnen({ haus, etfs, det, alleTitel, themenEtf: thE.themen, themenName }, p, st, sicht, wahl);
 
   const etfRow = (r, B) => {
     const e = r.e, live = e ? kurse.werte?.[e.ticker + ".SW"] : null;
     return `<div class="etf-row reveal"><div><b style="color:var(--ink)">${esc(r.name)}</b><div style="font-size:13px">${e ? `<a class="stretch" href="#/anlage/etf/${encodeURIComponent(e.ticker)}" data-detail>${esc(e.name)}</a>` : '<span class="nodata">kein ETF im Universum</span>'}</div></div>
       <div class="w">${num(r.w, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${B ? chf((B * r.w) / 100) : ""}</div></div>
-      ${e ? `<div class="meta"><span>SIX-Ticker <b>${esc(e.ticker)}</b></span><span>ISIN <b>${esc(e.isin)}</b></span><span>TER <b>${num(e.ter, 2)} %</b></span><span>Handelswährung <b>${esc((e.six || []).map((x) => x.ccy).join(", ") || e.sixCcy)}</b></span><span>Fondswährung ${esc(e.fondswhg)}</span><span>${esc(e.ertrag)}</span>${e.groesseChfMio ? `<span>Fondsgrösse ${num(e.groesseChfMio / 1000, 1)} Mrd. CHF</span>` : ""}${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)} (${datum(live.d)})</span>` : ""}<span class="go-d">Kurs und Details ${icon("pfeil")}</span></div>` : ""}</div>`;
+      ${e ? `<div class="meta">${r.thema ? `<span class="pill ${r.thema.passung === "passend" ? "pos" : "info"}">Passung: ${esc(r.thema.passung)}</span>` : ""}<span>SIX-Ticker <b>${esc(e.ticker)}</b></span><span>ISIN <b>${esc(e.isin)}</b></span><span>TER <b>${num(e.ter, 2)} %</b></span><span>Handelswährung <b>${esc((e.six || []).map((x) => x.ccy).join(", ") || e.sixCcy)}</b></span><span>Fondswährung ${esc(e.fondswhg)}</span><span>${esc(e.ertrag)}</span>${e.groesseChfMio ? `<span>Fondsgrösse ${num(e.groesseChfMio / 1000, 1)} Mrd. CHF</span>` : ""}${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)} (${datum(live.d)})</span>` : ""}<span class="go-d">Kurs und Details ${icon("pfeil")}</span></div>${r.thema && r.thema.hinweis ? `<div class="tx-note">${esc(r.thema.hinweis)}</div>` : ""}` : ""}</div>`;
   };
 
   const htmlRegbars = (c) => regs.map((r) => `<div class="rb"><div class="lbl"><span>${REG_NAME[r]}</span><span>${num(c.w[r], 1)} %</span></div><div class="track"><i style="width:${c.w[r]}%;background:${REG_FARBE[r]}"></i><b style="left:${c.neutral[r]}%" title="Marktgewicht"></b></div><small>Marktgewicht ${num(c.neutral[r], 1)} %${r !== "schweiz" ? ` · Langfrist-Konsens ${num(haus.erwarteteRenditen.regionen[r].mittel, 1)} % p.a. (${haus.erwarteteRenditen.regionen[r].werte.length} Häuser)` : " · Heimmarkt-Anteil (Annahme)"}${st.markus ? ` · Sicht ${num(c.w[r] - c.hausW[r], 1)} Pp` : ""}</small></div>`).join("");
@@ -537,25 +543,27 @@ async function viewAnlage() {
       const clsD = d > 0.05 ? "up" : d < -0.05 ? "down" : "";
       return `<div class="arow" style="--c:${REG_FARBE[r]}"><i></i><span>${REG_NAME[r]}</span><b>${num(c.w[r], 1)} % <small class="delta ${clsD}">${d === 0 ? "±0" : (d > 0 ? "+" : "") + num(d, 1)} Pp</small></b></div>`;
     }).join("");
-    const byTh = {};
-    c.aus.titel.forEach((t) => { byTh[t.themaName] = (byTh[t.themaName] || 0) + (c.sleeve * t.gewichtImSleeve) / 100; });
-    const thLine = Object.entries(byTh).sort((a, b) => b[1] - a[1]).map(([n, v]) => `${esc(n)} ${num(v, 1)} %`).join(" · ") || "keine passenden Titel";
+    const tv1 = themenVerteilung(c.pos1);
+    const thLine = tv1.liste.slice(0, 6).map((x) => `${esc(themenName(x.id))} ${num(x.w, 1)} %`).join(" · ") || "keine passenden Titel";
     const etfN = c.etfRows.filter((r) => r.w > 0.05).length;
     return `<h4>Live-Vorschau der Allokation</h4>
       <p style="font-size:13px;margin:0 0 8px">Veränderung gegenüber der Hausmeinung (gleiche Schweiz-Quote, ohne persönliche Faktoren). Einzeltitel und ETFs unten werden mitgeführt.</p>
       <div class="alloc">${rows}</div>
-      <p class="src" style="margin-top:10px"><b>Output 1:</b> ${c.aus.titel.length} Einzeltitel, ${num(c.sleeveEff, 1)} % des Vermögens · ${thLine}.<br><b>Output 2:</b> ${etfN} ETFs folgen den Regionen (gewichtete TER ${num(c.terGes, 2)} %). Megathemen-Regler wirken nur auf die Einzeltitel.</p>`;
+      <p class="src" style="margin-top:10px"><b>Output 1:</b> ${c.aus.titel.length + c.sat.themen.filter((x) => x.out1 === "titel").reduce((n, x) => n + x.titel.length, 0)} Einzeltitel, ${num(c.sleeveEff + c.sat.platziert1, 1)} % des Vermögens · Megathemen: ${thLine}.<br><b>Output 2:</b> ${etfN + c.satRows2.length} ETFs (gewichtete TER ${num(c.terGes, 2)} %), davon ${c.satRows2.length} Themen-ETFs. Megathemen wählst du im Block «Megathemen im Anlagevorschlag».</p>`;
   };
 
   const legende = (l, B) => `<div class="alloc">${l.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${esc(x.n)}</span><b>${num(x.w, 1)} %${B ? `<small class="amt">${chf((B * x.w) / 100)}</small>` : ""}</b></div>`).join("")}</div>`;
   const htmlCharts = (c, out, anim) => {
     const z = zusammensetzung(out === "1" ? c.pos1 : c.pos2);
     const assets = (out === "1"
-      ? [{ n: "Aktien · Einzeltitel", w: c.sleeveEff, c: "#6B4DFF" }, { n: "Aktien · ETFs", w: c.ak.aktien - c.sleeveEff, c: "#3554F4" }]
-      : [{ n: "Aktien · ETFs", w: c.ak.aktien, c: "#3554F4" }]
+      ? [{ n: "Aktien · Einzeltitel", w: c.sleeveEff, c: "#6B4DFF" }, { n: "Aktien · ETFs", w: c.ak.aktien - c.sat.platziert1 - c.sleeveEff, c: "#3554F4" }, { n: "Megathemen-Satellit", w: c.sat.platziert1, c: "#FF8C42" }]
+      : [{ n: "Aktien · ETFs", w: c.ak.aktien - c.sat.platziert2, c: "#3554F4" }, { n: "Megathemen-ETFs", w: c.sat.platziert2, c: "#FF8C42" }]
     ).concat([{ n: "Obligationen CHF", w: c.ak.obli, c: "#00C2A8" }, { n: "Gold", w: c.ak.gold, c: "#FFB020" }, { n: "Liquidität", w: c.ak.liq, c: "#C5CADB" }]).filter((x) => x.w > 0.05);
     const wh = faerben(kuerzen(z.waehrung, 6)), la = faerben(kuerzen(z.laender, 8)), br = faerben(kuerzen(z.branchen, 8));
     const gr = wh.find((x) => !x.rest);
+    const tv = themenVerteilung(out === "1" ? c.pos1 : c.pos2);
+    const th = tv.liste.map((x) => ({ n: themenName(x.id) + (x.etf > 0 && x.einzel > 0 ? " (Titel und ETF)" : x.etf > 0 ? " (ETF)" : ""), w: x.w, c: themaFarbe(x.id) }));
+    if (th.length && tv.ohne > 0.05) th.push({ n: "Ohne Megathema (breite ETFs, Obligationen, Gold, Liquidität)", w: tv.ohne, c: "#C5CADB", rest: true });
     const tab = (titel, l) => `<table class="ftable"><caption>${titel}</caption><thead><tr><th scope="col">Name</th><th scope="col" class="r">Anteil</th></tr></thead><tbody>${l.map((x) => `<tr><th scope="row">${esc(x.n)}</th><td class="v">${num(x.w, 1)} %</td></tr>`).join("")}</tbody></table>`;
     const lang = (l) => faerben(l);
     const stand = z.staende.length ? `Stand der ETF-Zusammensetzung ${z.staende.sort((a, b) => a.split(".").reverse().join("").localeCompare(b.split(".").reverse().join("")))[0]}${z.staende.length > 1 ? " bis " + z.staende[z.staende.length - 1] : ""}. ` : "";
@@ -566,31 +574,44 @@ async function viewAnlage() {
         <div class="donut-wrap">${donut(wh, "Grösste:" + (gr ? gr.k + " " + num(gr.w, 0) + " %" : "–"))}${legende(wh)}</div></section>
       <section class="card white chart-card" aria-labelledby="ch-la"><h3 id="ch-la">Länder</h3><p class="cs">Anteil am Aktienteil (${num(c.ak.aktien, 0)} % des Portfolios)</p>${balken(la)}</section>
       <section class="card white chart-card" aria-labelledby="ch-br"><h3 id="ch-br">Branchen</h3><p class="cs">Anteil am Aktienteil (${num(c.ak.aktien, 0)} % des Portfolios)</p>${balken(br)}</section>
+      <section class="card white chart-card wide" aria-labelledby="ch-th"><h3 id="ch-th">Megathemen</h3><p class="cs">Anteil am gesamten Portfolio: Einzeltitel nach ihrem Megathema, Themen-ETFs nach ihrem Thema${out === "2" ? ". In Output 2 zählen nur Themen-ETFs" : ""}</p>${th.length ? balken(th) : `<p class="nodata">keine Megathemen im Vorschlag</p>`}</section>
     </div>
-    <details class="more"><summary>Alle Werte als Tabelle</summary><div class="tbl3">${tab("Währungen", lang(z.waehrung))}${tab("Länder (Aktienteil)", lang(z.laender))}${tab("Branchen (Aktienteil)", lang(z.branchen))}</div></details>
+    <details class="more"><summary>Alle Werte als Tabelle</summary><div class="tbl3">${tab("Währungen", lang(z.waehrung))}${tab("Länder (Aktienteil)", lang(z.laender))}${tab("Branchen (Aktienteil)", lang(z.branchen))}${tab("Megathemen (Gesamtportfolio)", th)}</div></details>
     <p class="src">Berechnet aus den Titeln und ETFs dieses Vorschlags. Einzeltitel: Sitzland, Sektor und Handelswährung laut Yahoo Finance. ETFs: Länder und Branchen aus der Zusammensetzung laut justETF (Anbieterdaten). ${stand}«Übrige» = vom Datenanbieter nicht einzeln ausgewiesen.${z.ohneDaten > 0.05 ? ` Für ${num(z.ohneDaten, 1)} % des Portfolios liegt keine Zusammensetzung vor («keine Daten»).` : ""}
     <br><b>Währungen sind eine Näherung:</b> Einzeltitel zählen mit ihrer Handelswährung, ETFs mit der Hauptwährung ihrer Länder, CHF-gesicherte ETFs als CHF (ohne perfekte Absicherung), Obligationen und Gold mit der Fondswährung. Umsatzwährungen der Unternehmen sind nicht enthalten. Branchen sind zwischen Anbietern vereinheitlicht und können leicht abweichen.</p>`;
   };
 
   const htmlOut = (c, anim = true) => {
-    const themaAktiv = st.markus && Object.values(sicht.themaFaktoren).some((f) => Math.abs(f - 1) > 1e-6);
+    const sat = c.sat;
+    const satT1 = sat.themen.filter((x) => x.out1 === "titel");
+    const nSat = satT1.reduce((n, x) => n + x.titel.length, 0);
+    const zeileTitel = (t, wv, x) => { const live = kurse.werte?.[t.symbol]; return `<div class="st-row reveal"><div><a href="#/anlage/aktie/${t.themaId}/${encodeURIComponent(t.symbol)}" data-detail>${esc(t.anzeigename || t.kurzname)}</a><div style="font-size:12.5px;color:var(--muted)">${esc(REG_NAME[t.reg])} · ${esc(t.themaName)} · ${KAT[t.kategorie]}${x ? ` · Gewicht ×${num(x.gewicht, 1)}` : ""}</div></div><div class="w">${num(wv, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * wv) / 100) : ""}</div></div><div class="meta"><span class="pill ${SIG_CLS[t.fazit.signal]}">${esc(t.fazit.signal)} · Score ${t.fazit.score}</span><span>${esc(t.symbol)}</span>${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)}</span>` : ""}<span>Analysten ${t.analysten.potenzial != null ? fpct(t.analysten.potenzial) : "–"}</span><span class="go-d">Kurs und Details ${icon("pfeil")}</span></div></div>`; };
+    const satOut1 = !sat.aktiv ? "" : `
+      <h3 style="margin-top:18px">Megathemen-Satellit (${sat.themen.length} ${sat.themen.length === 1 ? "Thema" : "Themen"}, ${num(sat.platziert1, 1)} % des Vermögens)</h3>
+      <p class="src" style="margin:0 0 8px">Titel aus deinen gewählten Megathemen: ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} (je nach Risikoprofil ${p.risiko >= 55 ? "mit" : "ohne"} Rising Stars) mit Fazit «Positiv» oder «Neutral», je Thema die höchsten Scores${st.markus ? "; Regionen mit Faktor 0 in «" + esc(sicht.name) + "» sind ausgeschlossen" : ""}. Anteil je Thema nach deinem Gewicht, gleichmässig auf die Titel verteilt.</p>
+      <div class="tlist">${sat.themen.map((x) => x.out1 === "titel" ? x.titel.map(({ t, w: wv }) => zeileTitel(t, wv, x)).join("") : x.out1 === "etf" ? etfRow({ name: x.name + " · Megathema (kein passender Einzeltitel, ersatzweise ETF)", w: x.share, e: x.e, thema: x }, c.B) : `<div class="etf-row"><div><b style="color:var(--ink)">${esc(x.name)} · Megathema</b><div style="font-size:13px"><span class="nodata">weder passende Titel noch Themen-ETF: ${num(x.share, 1)} % bleiben im Regionen-Kern</span></div></div></div>`).join("")}</div>`;
     const out1 = `
       <div class="card white"><h3>Output 1 · Allokation mit Einzeltiteln</h3>
-      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "Hausmeinung"}), <b>${num(c.et, 0)} % der Aktien</b> sind für Einzeltitel vorgesehen; davon gehen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> in ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.</p>
+      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "Hausmeinung"}), <b>${num(c.et, 0)} % der Aktien</b> sind für Einzeltitel vorgesehen; davon gehen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> in ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.${sat.aktiv ? ` Zusätzlich bildet der Megathemen-Satellit einen eigenen Block mit <b>${num(sat.platziert1, 1)} % des Vermögens</b> (${nSat} Titel aus deinen gewählten Themen), der vor der Aufteilung aus dem Aktienteil herausgenommen wird.` : ""}</p>
       <label class="field" style="margin:10px 0 4px"><span class="row"><span>Anteil Einzeltitel an den Aktien</span><b id="etv">${num(c.et, 0)} %</b></span><input type="range" min="0" max="80" step="5" value="${c.et}" id="etr" aria-describedby="etv"></label>
-      <p class="src">Auswahl: Kategorien ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} mit Fazit «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht${themaAktiv ? ", innerhalb der Region gewichtet nach Megathema-Faktor" : ", gleichgewichtet innerhalb der Region"}. Regionen ohne passende Titel (${Object.keys(c.aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
-      <h3 style="margin-top:18px">Einzeltitel (${c.aus.titel.length})</h3>
-      <div class="tlist">${c.aus.titel.map((t) => { const wv = (c.sleeve * t.gewichtImSleeve) / 100; const live = kurse.werte?.[t.symbol]; return `<div class="st-row reveal"><div><a href="#/anlage/aktie/${t.themaId}/${encodeURIComponent(t.symbol)}" data-detail>${esc(t.anzeigename || t.kurzname)}</a><div style="font-size:12.5px;color:var(--muted)">${esc(REG_NAME[t.reg])} · ${esc(t.themaName)} · ${KAT[t.kategorie]}</div></div><div class="w">${num(wv, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * wv) / 100) : ""}</div></div><div class="meta"><span class="pill ${SIG_CLS[t.fazit.signal]}">${esc(t.fazit.signal)} · Score ${t.fazit.score}</span><span>${esc(t.symbol)}</span>${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)}</span>` : ""}<span>Analysten ${t.analysten.potenzial != null ? fpct(t.analysten.potenzial) : "–"}</span><span class="go-d">Kurs und Details ${icon("pfeil")}</span></div></div>`; }).join("") || `<p class="nodata">Keine passenden Titel.</p>`}</div>
+      <p class="src">Auswahl: Kategorien ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} mit Fazit «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht, gleichgewichtet innerhalb der Region${sat.aktiv ? "; Titel des Satelliten sind hier nicht doppelt enthalten" : ""}. Regionen ohne passende Titel (${Object.keys(c.aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
+      ${satOut1}
+      <h3 style="margin-top:18px">${sat.aktiv ? "Weitere Einzeltitel" : "Einzeltitel"} (${c.aus.titel.length})</h3>
+      <div class="tlist">${c.aus.titel.map((t) => zeileTitel(t, (c.sleeve * t.gewichtImSleeve) / 100, null)).join("") || `<p class="nodata">Keine passenden Titel.</p>`}</div>
       <h3 style="margin-top:18px">Rest des Portfolios über ETFs</h3>
       <div class="tlist">${c.etfKern.filter((r) => r.w > 0.05).map((r) => etfRow(r, c.B)).join("")}${c.etfRows.slice(5).map((r) => etfRow(r, c.B)).join("")}
       ${c.ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(c.ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * c.ak.liq) / 100) : ""}</div></div></div>` : ""}</div>
 `;
+    const sat2 = !sat.aktiv ? "" : `
+      <h3 style="margin-top:18px">Themen-ETFs · Megathemen-Satellit (${c.satRows2.length} von ${sat.themen.length} Themen, ${num(sat.platziert2, 1)} % des Vermögens)</h3>
+      <div class="tlist">${c.satRows2.map((r) => etfRow(r, c.B)).join("") || `<p class="nodata">Für die gewählten Themen gibt es keinen geeigneten Themen-ETF.</p>`}</div>
+      ${sat.ohneEtf.map((x) => `<div class="tx-none"><b>${esc(x.name)}: kein geeigneter Themen-ETF</b><p>${esc(x.hinweis)} Der Anteil von ${num(x.share, 1)} % bleibt im Regionen-Kern (Output 1 enthält dafür passende Einzeltitel).</p>${x.kandidaten.length ? `<p class="src">Geprüft, aber nicht verwendet: ${x.kandidaten.map((k) => `${esc(k.ticker || k.name)} (${esc(k.isin)}, ${k.groesseChfMio != null ? "ca. " + num(k.groesseChfMio, 0) + " Mio. CHF" : "keine Grösse"}, TER ${k.ter != null ? num(k.ter, 2) + " %" : "keine Daten"}: ${esc(k.grund)})`).join("; ")}.</p>` : ""}</div>`).join("")}`;
     const out2 = `
       <div class="card white"><h3>Output 2 · Allokation nur mit ETFs</h3>
-      <p style="font-size:14px">Das ganze Vermögen über ${c.etfRows.filter((r) => r.w > 0.05).length} liquide, günstige ETFs an der SIX (handelbar z. B. bei Saxo und Swissquote). Gewichtete TER: <b>${num(c.terGes, 2)} %</b> pro Jahr.</p>
-      <p class="src">Auswahl je Baustein: aktive Linie aus dem ETF-Universum (justETF, abgerufen 06.12.2026, übernommen aus Advisor Bae), Fondsgrösse ≥ 300 Mio. CHF, dann tiefste TER, bei Gleichstand CHF-Handelslinie und grösserer Fonds. Verfügbarkeit bei Saxo/Swissquote vor dem Kauf in der Handelsmaske prüfen.</p></div>
+      <p style="font-size:14px">Das ganze Vermögen über ${c.etfRows.filter((r) => r.w > 0.05).length + c.satRows2.length} liquide, günstige ETFs an der SIX (handelbar z. B. bei Saxo und Swissquote). Gewichtete TER: <b>${num(c.terGes, 2)} %</b> pro Jahr.</p>
+      <p class="src">Auswahl je Baustein: aktive Linie aus dem ETF-Universum (justETF, abgerufen 06.12.2026, übernommen aus Advisor Bae), Fondsgrösse ≥ 300 Mio. CHF, dann tiefste TER, bei Gleichstand CHF-Handelslinie und grösserer Fonds. Themen-ETFs: SIX-kotiert, Fondsgrösse ≥ 200 Mio. CHF, ISIN, TER und Grösse laut justETF (${esc(thE.stand ? thE.stand.split("-").reverse().join(".") : "")}). Verfügbarkeit bei Saxo/Swissquote vor dem Kauf in der Handelsmaske prüfen.</p></div>
       <div class="tlist" style="margin-top:12px">${c.etfRows.filter((r) => r.w > 0.05).map((r) => etfRow(r, c.B)).join("")}
-      ${c.ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(c.ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * c.ak.liq) / 100) : ""}</div></div></div>` : ""}</div>`;
+      ${c.ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(c.ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * c.ak.liq) / 100) : ""}</div></div></div>` : ""}</div>${sat2}`;
     return htmlCharts(c, st.out, anim) + (st.out === "1" ? out1 : out2);
   };
 
@@ -601,22 +622,41 @@ async function viewAnlage() {
           <p><b>3. Heimmarkt:</b> ${esc(haus.modell.schweizHinweis)}</p>
           <p><b>4. Profil:</b> ${esc(haus.modell.aktienquote.hinweis)} Horizont-Obergrenze für «${esc(p.hKey)}»: ${haus.modell.horizontKappe[p.hKey]} %. ${esc(haus.modell.gold.hinweis)}</p>
           ${st.markus ? `<p><b>${esc(sicht.name)}:</b> ${esc(haus.markusSicht.hinweis)} Aktuelle Regionen-Faktoren: ${regs.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r], 1)}`).join(", ")}.</p>` : ""}
+          ${c.sat.aktiv ? `<p><b>5. Megathemen-Satellit:</b> ${num(c.sat.anteil, 0)} % des Vermögens (höchstens die Aktienquote), verteilt nach deinen Gewichten auf ${c.sat.themen.map((x) => `${esc(x.name)} ×${num(x.gewicht, 1)}`).join(", ")}. Der Rest der Aktien wird wie oben auf Regionen verteilt.</p>` : ""}
           <p class="src">${esc(haus.herkunft)} ${esc(haus.erwarteteRenditen.hinweis)}</p>`;
+  };
+
+  // Megathemen-Auswahl: ein Block für Auswahl, Gewicht und Satelliten-Anteil (ersetzt die früheren Themen-Regler in «Markus' Sicht»)
+  const thLabel = (x, c) => `×${num(x.gewicht, 1)} · ${num(x.share, 1)} % des Vermögens${c.B ? " (" + chf((c.B * x.share) / 100) + ")" : ""}`;
+  const htmlThemen = (c) => {
+    const sat = c.sat, anzahl = Object.keys(wahl.aktiv).length;
+    const begrenzt = anzahl > 0 && sat.gewollt > c.ak.aktien;
+    const karten = sortThemen(idx.themen).map((th) => {
+      const on = wahl.aktiv[th.id] != null, m = thE.themen[th.id] || {}, e = m.etf ? etfs.find((x) => x.id === m.etf) : null;
+      const bereit = th.status === "vollstaendig";
+      const x = sat.themen.find((y) => y.id === th.id);
+      const etfTxt = e ? (m.passung === "passend" ? "ETF " : "ETF teilweise ") + e.ticker : "kein ETF";
+      return `<div class="tx${on ? " on" : ""}" style="--c:${th.farbe || "#6B4DFF"}">
+        <button type="button" class="tx-btn" data-tx="${th.id}" aria-pressed="${on}" ${bereit ? "" : "disabled"}>
+          <span class="tx-ic" aria-hidden="true">${icon(th.icon)}</span><span class="tx-n">${esc(th.name)}</span>
+          <span class="tx-etf ${e ? (m.passung === "passend" ? "ok" : "teil") : "none"}" title="${esc(m.hinweis || (bereit ? "" : "Folgt bald"))}">${bereit ? esc(etfTxt) : "folgt bald"}</span></button>
+        ${on && x ? `<div class="tx-w"><label for="txw-${th.id}"><span>Gewicht</span><b id="txl-${th.id}">${esc(thLabel(x, c))}</b></label>
+          <input type="range" id="txw-${th.id}" data-txw="${th.id}" min="${GEWICHT_MIN}" max="${GEWICHT_MAX}" step="${GEWICHT_STEP}" value="${wahl.aktiv[th.id]}" aria-valuetext="${esc(thLabel(x, c))}"></div>` : ""}
+      </div>`;
+    }).join("");
+    return `<label class="field" style="margin:4px 0 12px"><span class="row"><span>Anteil des Satelliten am Gesamtvermögen</span><b id="txav">${num(wahl.anteil, 0)} %</b></span>
+        <input type="range" min="${ANTEIL_MIN}" max="${ANTEIL_MAX}" step="${ANTEIL_STEP}" value="${wahl.anteil}" id="txa" aria-describedby="txav txhint"></label>
+      <p class="src" id="txhint" style="margin:-6px 0 12px">${anzahl ? `${anzahl} ${anzahl === 1 ? "Thema" : "Themen"} gewählt${begrenzt ? ` · begrenzt auf die Aktienquote (${num(c.ak.aktien, 0)} %)` : ""}${c.B ? ` · ${chf((c.B * sat.anteil) / 100)}` : ""}.` : "Noch kein Thema gewählt: Der Vorschlag besteht aus Regionen-Kern und allgemeinen Einzeltiteln. Wähle Themen aus, um sie ins Portfolio aufzunehmen."}</p>
+      <div class="tx-grid" id="tx-grid" role="group" aria-label="Megathemen wählen">${karten}</div>
+      <div class="sicht-actions"><button type="button" class="btn ghost small" id="tx-reset" ${anzahl ? "" : "disabled"}>Auswahl leeren</button></div>`;
   };
 
   const htmlSicht = (c) => {
     if (!st.markus) return "";
-    const std = istStandard(sicht, haus, themenIds);
+    const std = istStandard(sicht, haus, []);
     const slidersReg = regs.map((r) => `<div class="fsrow"><div class="fs-top"><span>${esc(REG_NAME[r])}</span><b id="lab-reg-${r}">${esc(faktorText(sicht.regionFaktoren[r], num))}</b></div>
       ${REG_HINT[r] ? `<div class="fs-sub">${esc(REG_HINT[r])}</div>` : ""}
       <input type="range" min="${FAKTOR_MIN}" max="${FAKTOR_MAX}" step="${FAKTOR_STEP}" value="${sicht.regionFaktoren[r]}" id="fak-reg-${r}" data-reg="${r}" aria-valuetext="${esc(faktorText(sicht.regionFaktoren[r], num))}"></div>`).join("");
-    const slidersTh = sortThemen(idx.themen).map((th) => {
-      const f = sicht.themaFaktoren[th.id] ?? 1;
-      const soon = th.status !== "vollstaendig";
-      return `<div class="fsrow"><div class="fs-top"><span>${esc(th.name)}</span><b id="lab-th-${th.id}">${esc(faktorText(f, num))}</b></div>
-        <div class="fs-sub">${soon ? "Folgt bald – wirkt, sobald Titel vorliegen." : "Wirkt auf die Einzeltitel dieses Themas."}</div>
-        <input type="range" min="${FAKTOR_MIN}" max="${FAKTOR_MAX}" step="${FAKTOR_STEP}" value="${f}" id="fak-th-${th.id}" data-th="${th.id}" aria-valuetext="${esc(faktorText(f, num))}"></div>`;
-    }).join("");
     return `<div class="sicht-box" id="sicht-box">
       <h3 id="sicht-h">${esc(sicht.name)} einstellen</h3>
       <p class="lead">Faktoren relativ zur Hausmeinung: 0 = ganz raus, 1 = unverändert, bis 3 = dreifach. Die Vorschau und die Outputs darunter aktualisieren sich sofort. Gespeichert auf diesem Gerät.</p>
@@ -624,9 +664,8 @@ async function viewAnlage() {
       <div class="sicht-v" id="sicht-vorschau">${htmlVorschau(c)}</div>
       <h3 style="font-size:16px;margin:0 0 8px">Regionen</h3>
       <div class="fsgrid" id="sicht-regionen">${slidersReg}</div>
-      <h3 style="font-size:16px;margin:16px 0 8px">Megathemen</h3>
-      <p class="lead">Über- und Untergewichtung in der Einzeltitel-Auswahl. ETFs bleiben regionale Kernbausteine.</p>
-      <div class="fsgrid themen" id="sicht-themen">${slidersTh}</div>
+      <p class="lead" style="margin:6px 0 0">Megathemen wählst und gewichtest du weiter unten im Block «Megathemen im Anlagevorschlag». Ein Regionen-Faktor von 0 schliesst Titel dieser Region auch dort aus.
+        <button type="button" class="btn ghost small" id="to-themen" style="margin-left:6px">Zu den Megathemen</button></p>
       <div class="sicht-actions"><button type="button" class="btn ghost small" id="sicht-reset" ${std ? "disabled" : ""}>Zurücksetzen auf Standard</button></div>
     </div>`;
   };
@@ -639,14 +678,17 @@ async function viewAnlage() {
     }
   };
 
-  const patchAlloc = () => {
-    sichtSpeichern(sicht);
+  const patchAlloc = ({ ohneSicht = false } = {}) => {
+    if (!ohneSicht) sichtSpeichern(sicht);
     const c = compute();
+    // Beschriftungen der Themen-Regler und des Satelliten nachführen (ohne den Block neu zu zeichnen: Fokus bleibt)
+    c.sat.themen.forEach((x) => { const lab = main.querySelector("#txl-" + x.id); if (lab) lab.textContent = thLabel(x, c); const inp = main.querySelector("#txw-" + x.id); if (inp) inp.setAttribute("aria-valuetext", thLabel(x, c)); });
+    const hint = main.querySelector("#txhint"); if (hint && Object.keys(wahl.aktiv).length) hint.textContent = `${Object.keys(wahl.aktiv).length} ${Object.keys(wahl.aktiv).length === 1 ? "Thema" : "Themen"} gewählt${wahl.anteil > c.ak.aktien ? ` · begrenzt auf die Aktienquote (${num(c.ak.aktien, 0)} %)` : ""}${c.B ? ` · ${chf((c.B * c.sat.anteil) / 100)}` : ""}.`;
     const rb = main.querySelector("#regbars"); if (rb) rb.innerHTML = htmlRegbars(c);
     const vp = main.querySelector("#sicht-vorschau"); if (vp) vp.innerHTML = htmlVorschau(c);
     const md = main.querySelector("#sicht-methode"); if (md) md.innerHTML = htmlMethode(c);
     const op = main.querySelector("#out-panel"); if (op) { op.innerHTML = htmlOut(c, false); bindOut(); }
-    const rst = main.querySelector("#sicht-reset"); if (rst) rst.disabled = istStandard(sicht, haus, themenIds);
+    const rst = main.querySelector("#sicht-reset"); if (rst) rst.disabled = istStandard(sicht, haus, []);
     main.querySelectorAll("#out-panel a[data-detail]").forEach((a) => a.addEventListener("click", () => sessionStorage.setItem("anlageY", String(window.scrollY))));
     reveal(main);
   };
@@ -674,6 +716,11 @@ async function viewAnlage() {
         <label class="field" style="margin-top:12px"><span class="row"><span>Heimmarkt Schweiz (Anteil an den Aktien, vor persönlichem Faktor)</span><b id="chv">${num(st.schweiz, 0)} %</b></span><input type="range" min="0" max="60" step="5" value="${st.schweiz}" id="chr"></label>
         <details class="more"><summary>Wie die Hausmeinung entsteht</summary><div id="sicht-methode" style="font-size:13.5px;margin-top:8px">${htmlMethode(c)}</div></details>
       </section>
+      <section class="card white reveal" id="themen-sec" aria-labelledby="h-thx" style="margin-top:18px">
+        <h2 id="h-thx" style="font-size:20px">Megathemen im Anlagevorschlag</h2>
+        <p style="font-size:14px;margin:0 0 10px">Nimm die Megathemen auf, die du im Portfolio haben willst: Thema antippen, mit dem Regler gewichten. Daraus entsteht ein <b>Satellit</b>: in Output 1 mit Einzeltiteln aus den Themen, in Output 2 mit passenden Themen-ETFs. Grafiken und der Vergleich in «Mein Portfolio» berücksichtigen die Auswahl. Gespeichert auf diesem Gerät.</p>
+        <div id="themen-box">${htmlThemen(c)}</div>
+      </section>
       <div class="tabs" role="tablist" aria-label="Umsetzung" style="margin-top:22px">
         <button class="tab" role="tab" data-out="1" aria-selected="${st.out === "1"}">Output 1 · Einzeltitel</button>
         <button class="tab" role="tab" data-out="2" aria-selected="${st.out === "2"}">Output 2 · ETFs</button>
@@ -692,7 +739,7 @@ async function viewAnlage() {
     const nameEl = main.querySelector("#sicht-name");
     if (nameEl) {
       nameEl.addEventListener("change", (e) => {
-        sicht.name = (e.target.value || "").trim().slice(0, 60) || standardSicht(haus).name;
+        sicht.name = (e.target.value || "").trim().slice(0, 60) || standardSicht(haus, []).name;
         e.target.value = sicht.name;
         sichtSpeichern(sicht);
         const sw = main.querySelector("#sicht-switch-name"); if (sw) sw.textContent = sicht.name + " zuschalten";
@@ -710,22 +757,40 @@ async function viewAnlage() {
         patchAlloc();
       });
     });
-    main.querySelectorAll("[data-th]").forEach((el) => {
-      el.addEventListener("input", (e) => {
-        const id = e.target.dataset.th;
-        sicht.themaFaktoren[id] = clampFaktor(e.target.value);
-        const lab = main.querySelector("#lab-th-" + id);
-        const txt = faktorText(sicht.themaFaktoren[id], num);
-        if (lab) lab.textContent = txt;
-        e.target.setAttribute("aria-valuetext", txt);
-        patchAlloc();
-      });
-    });
     const rst = main.querySelector("#sicht-reset");
-    if (rst) rst.addEventListener("click", () => { sicht = sichtZuruecksetzen(haus, themenIds); save(); const y = yKeep(); render(); window.scrollTo(0, y); toast("Standard wiederhergestellt (Europa stark unter, Japan über)"); });
+    if (rst) rst.addEventListener("click", () => { sicht = sichtZuruecksetzen(haus, []); save(); const y = yKeep(); render(); window.scrollTo(0, y); toast("Standard wiederhergestellt (Europa stark unter, Japan über)"); });
     main.querySelectorAll("a[data-detail]").forEach((a) => a.addEventListener("click", () => sessionStorage.setItem("anlageY", String(window.scrollY))));
+    const toT = main.querySelector("#to-themen"); if (toT) toT.addEventListener("click", () => { const t = main.querySelector("#themen-sec"); if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); });
+    bindThemen();
     countUp(main);
     reveal(main);
+  };
+  const bindThemen = () => {
+    const box = main.querySelector("#themen-box");
+    if (!box) return;
+    const speichern = () => wahlSpeichern(store, wahl);
+    box.querySelectorAll("[data-tx]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.tx;
+      if (wahl.aktiv[id] != null) delete wahl.aktiv[id]; else wahl.aktiv[id] = 1;
+      speichern();
+      box.innerHTML = htmlThemen(compute());
+      bindThemen();
+      patchAlloc({ ohneSicht: true });
+      const n = box.querySelector(`[data-tx="${id}"]`); if (n) n.focus();
+      if (wahl.aktiv[id] != null) { const m = thE.themen[id]; if (m && !m.etf) toast(themenName(id) + ": kein geeigneter Themen-ETF, siehe Output 2"); else toast(themenName(id) + " aufgenommen"); }
+    }));
+    box.querySelectorAll("[data-txw]").forEach((el) => el.addEventListener("input", (e) => {
+      wahl.aktiv[e.target.dataset.txw] = clampGewicht(e.target.value);
+      speichern(); patchAlloc({ ohneSicht: true });
+    }));
+    const a = box.querySelector("#txa");
+    if (a) a.addEventListener("input", (e) => {
+      wahl.anteil = clampAnteil(e.target.value);
+      box.querySelector("#txav").textContent = num(wahl.anteil, 0) + " %";
+      speichern(); patchAlloc({ ohneSicht: true });
+    });
+    const r = box.querySelector("#tx-reset");
+    if (r) r.addEventListener("click", () => { wahl.aktiv = {}; speichern(); box.innerHTML = htmlThemen(compute()); bindThemen(); patchAlloc({ ohneSicht: true }); toast("Megathemen-Auswahl geleert"); });
   };
   const rerender = () => { store.set("ergebnisOpt", st); const y = window.scrollY; render(); window.scrollTo(0, y); reveal(main); };
   render();

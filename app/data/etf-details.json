@@ -1,6 +1,6 @@
 {
  "hinweis": "Zusammensetzung laut Anbieter-/Datenportal-Angaben; «Other/Übrige» = Rest ausserhalb der veröffentlichten Positionen.",
- "aktualisiert": "07.12.2026 10:03",
+ "aktualisiert": "07.12.2026 13:29",
  "etfs": {
   "SWDA": {
    "laender": [
@@ -4983,6 +4983,1482 @@
    "top10Pct": null,
    "stand": null,
    "quelle": "justETF (justetf.com), Profilseite IE00BKY4W127",
+   "abgerufen": "07.12.2026"
+  },
+  "SMHV": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 71.1
+    },
+    {
+     "name": "Taiwan",
+     "pct": 10.57
+    },
+    {
+     "name": "Netherlands",
+     "pct": 9.33
+    },
+    {
+     "name": "South Korea",
+     "pct": 8.51
+    },
+    {
+     "name": "Other",
+     "pct": 0.49
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Technology",
+     "pct": 100.0
+    }
+   ],
+   "top": [
+    {
+     "name": "AMD",
+     "isin": "US0079031078",
+     "pct": 10.78
+    },
+    {
+     "name": "Taiwan Semiconductor Manufacturing Co., Ltd.",
+     "isin": "US8740391003",
+     "pct": 10.57
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "isin": "US67066G1040",
+     "pct": 10.37
+    },
+    {
+     "name": "Broadcom Inc.",
+     "isin": "US11135F1012",
+     "pct": 10.14
+    },
+    {
+     "name": "Micron Technology",
+     "isin": "US5951121038",
+     "pct": 9.75
+    },
+    {
+     "name": "ASML Holding NV",
+     "isin": "USN070592100",
+     "pct": 8.64
+    },
+    {
+     "name": "SK hynix, Inc.",
+     "isin": "US78392B2060",
+     "pct": 8.51
+    },
+    {
+     "name": "Intel Corp.",
+     "isin": "US4581401001",
+     "pct": 4.38
+    },
+    {
+     "name": "Applied Materials, Inc.",
+     "isin": "US0382221051",
+     "pct": 4.0
+    },
+    {
+     "name": "Lam Research",
+     "isin": "US5128073062",
+     "pct": 3.82
+    }
+   ],
+   "anzahlPositionen": 25,
+   "top10Pct": 80.96,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE00BMC38736",
+   "abgerufen": "07.12.2026"
+  },
+  "QNTM": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 64.62
+    },
+    {
+     "name": "Japan",
+     "pct": 18.38
+    },
+    {
+     "name": "South Korea",
+     "pct": 7.37
+    },
+    {
+     "name": "Finland",
+     "pct": 4.3
+    },
+    {
+     "name": "Germany",
+     "pct": 3.98
+    },
+    {
+     "name": "Other",
+     "pct": 1.35
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Technology",
+     "pct": 70.16
+    },
+    {
+     "name": "Industrials",
+     "pct": 12.7
+    },
+    {
+     "name": "Finance",
+     "pct": 8.09
+    },
+    {
+     "name": "Telecommunication",
+     "pct": 4.58
+    },
+    {
+     "name": "Consumer Non-Cyclicals",
+     "pct": 4.46
+    },
+    {
+     "name": "Other",
+     "pct": 0.01
+    }
+   ],
+   "top": [
+    {
+     "name": "IonQ, Inc.",
+     "isin": "US46222L1089",
+     "pct": 7.38
+    },
+    {
+     "name": "D-Wave Quantum",
+     "isin": "US26740W1099",
+     "pct": 5.78
+    },
+    {
+     "name": "Synopsys",
+     "isin": "US8716071076",
+     "pct": 5.57
+    },
+    {
+     "name": "Rigetti Computing",
+     "isin": "US76655K1034",
+     "pct": 5.04
+    },
+    {
+     "name": "IBM",
+     "isin": "US4592001014",
+     "pct": 5.03
+    },
+    {
+     "name": "Honeywell International, Inc.",
+     "isin": "US4385162056",
+     "pct": 4.99
+    },
+    {
+     "name": "Microsoft Corp",
+     "isin": "US5949181045",
+     "pct": 4.97
+    },
+    {
+     "name": "NEC Corp.",
+     "isin": "JP3733000008",
+     "pct": 4.91
+    },
+    {
+     "name": "NTT, Inc.",
+     "isin": "JP3735400008",
+     "pct": 4.58
+    },
+    {
+     "name": "Hitachi Ltd.",
+     "isin": "JP3788600009",
+     "pct": 4.49
+    }
+   ],
+   "anzahlPositionen": 30,
+   "top10Pct": 52.74,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE0007Y8Y157",
+   "abgerufen": "07.12.2026"
+  },
+  "RBOT": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 55.34
+    },
+    {
+     "name": "Japan",
+     "pct": 14.14
+    },
+    {
+     "name": "Germany",
+     "pct": 7.95
+    },
+    {
+     "name": "Switzerland",
+     "pct": 5.5
+    },
+    {
+     "name": "Taiwan",
+     "pct": 3.99
+    },
+    {
+     "name": "Canada",
+     "pct": 3.3
+    },
+    {
+     "name": "Finland",
+     "pct": 1.6
+    },
+    {
+     "name": "Cayman Islands",
+     "pct": 1.53
+    },
+    {
+     "name": "Sweden",
+     "pct": 1.35
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 1.19
+    },
+    {
+     "name": "France",
+     "pct": 1.16
+    },
+    {
+     "name": "Other",
+     "pct": 2.95
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Technology",
+     "pct": 62.94
+    },
+    {
+     "name": "Industrials",
+     "pct": 31.04
+    },
+    {
+     "name": "Healthcare",
+     "pct": 2.95
+    },
+    {
+     "name": "Finance",
+     "pct": 2.38
+    },
+    {
+     "name": "Consumer Cyclicals",
+     "pct": 0.29
+    },
+    {
+     "name": "Other",
+     "pct": 0.41
+    }
+   ],
+   "top": [
+    {
+     "name": "Advantest Corp.",
+     "isin": "JP3122400009",
+     "pct": 3.87
+    },
+    {
+     "name": "SAP SE",
+     "isin": "DE0007164600",
+     "pct": 3.79
+    },
+    {
+     "name": "Snowflake",
+     "isin": "US8334451098",
+     "pct": 3.67
+    },
+    {
+     "name": "Emerson Electric",
+     "isin": "US2910111044",
+     "pct": 3.33
+    },
+    {
+     "name": "KEYENCE Corp.",
+     "isin": "JP3236200006",
+     "pct": 3.05
+    },
+    {
+     "name": "AMD",
+     "isin": "US0079031078",
+     "pct": 3.05
+    },
+    {
+     "name": "Intuitive Surgical",
+     "isin": "US46120E6023",
+     "pct": 2.91
+    },
+    {
+     "name": "Autodesk",
+     "isin": "US0527691069",
+     "pct": 2.9
+    },
+    {
+     "name": "Constellation Software, Inc.",
+     "isin": "CA21037X1006",
+     "pct": 2.84
+    },
+    {
+     "name": "NVIDIA Corp.",
+     "isin": "US67066G1040",
+     "pct": 2.82
+    }
+   ],
+   "anzahlPositionen": 158,
+   "top10Pct": 32.23,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE00BYZK4552",
+   "abgerufen": "07.12.2026"
+  },
+  "ISPY": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 79.89
+    },
+    {
+     "name": "Israel",
+     "pct": 7.73
+    },
+    {
+     "name": "Japan",
+     "pct": 5.96
+    },
+    {
+     "name": "Canada",
+     "pct": 5.3
+    },
+    {
+     "name": "Other",
+     "pct": 1.12
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Technology",
+     "pct": 99.4
+    },
+    {
+     "name": "Business Services",
+     "pct": 0.57
+    },
+    {
+     "name": "Other",
+     "pct": 0.03
+    }
+   ],
+   "top": [
+    {
+     "name": "Netskope",
+     "isin": "US64119N6085",
+     "pct": 6.71
+    },
+    {
+     "name": "Check Point Software Tech",
+     "isin": "IL0010824113",
+     "pct": 5.77
+    },
+    {
+     "name": "Rubrik",
+     "isin": "US7811541090",
+     "pct": 5.73
+    },
+    {
+     "name": "Qualys",
+     "isin": "US74758T3032",
+     "pct": 5.58
+    },
+    {
+     "name": "Trend Micro, Inc.",
+     "isin": "JP3637300009",
+     "pct": 5.36
+    },
+    {
+     "name": "Gen Digital",
+     "isin": "US6687711084",
+     "pct": 5.14
+    },
+    {
+     "name": "Fortinet Inc",
+     "isin": "US34959E1091",
+     "pct": 5.04
+    },
+    {
+     "name": "Cisco Systems, Inc.",
+     "isin": "US17275R1023",
+     "pct": 5.04
+    },
+    {
+     "name": "SentinelOne",
+     "isin": "US81730H1095",
+     "pct": 4.98
+    },
+    {
+     "name": "CrowdStrike Holdings",
+     "isin": "US22788C1053",
+     "pct": 4.86
+    }
+   ],
+   "anzahlPositionen": 37,
+   "top10Pct": 54.21,
+   "stand": "26.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE00BYPLS672",
+   "abgerufen": "07.12.2026"
+  },
+  "JEDI": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 65.75
+    },
+    {
+     "name": "Japan",
+     "pct": 7.25
+    },
+    {
+     "name": "Canada",
+     "pct": 5.83
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 4.87
+    },
+    {
+     "name": "Taiwan",
+     "pct": 4.45
+    },
+    {
+     "name": "Luxembourg",
+     "pct": 3.43
+    },
+    {
+     "name": "Italy",
+     "pct": 3.16
+    },
+    {
+     "name": "Germany",
+     "pct": 2.34
+    },
+    {
+     "name": "France",
+     "pct": 2.01
+    },
+    {
+     "name": "Other",
+     "pct": 0.91
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Telecommunication",
+     "pct": 43.23
+    },
+    {
+     "name": "Industrials",
+     "pct": 42.11
+    },
+    {
+     "name": "Technology",
+     "pct": 14.66
+    }
+   ],
+   "top": [
+    {
+     "name": "EchoStar Corp",
+     "isin": "US2787681061",
+     "pct": 8.34
+    },
+    {
+     "name": "Rocket Lab Corp",
+     "isin": "US7731211089",
+     "pct": 7.79
+    },
+    {
+     "name": "ViaSat",
+     "isin": "US92552V1008",
+     "pct": 7.77
+    },
+    {
+     "name": "Globalstar",
+     "isin": "US3789735079",
+     "pct": 6.79
+    },
+    {
+     "name": "AST SpaceMobile",
+     "isin": "US00217D1000",
+     "pct": 5.89
+    },
+    {
+     "name": "MDA Space",
+     "isin": "CA55293N1096",
+     "pct": 5.83
+    },
+    {
+     "name": "Melrose Industries",
+     "isin": "GB00BNGDN821",
+     "pct": 4.87
+    },
+    {
+     "name": "Iridium Communications",
+     "isin": "US46269C1027",
+     "pct": 4.82
+    },
+    {
+     "name": "WNC Corp.",
+     "isin": "TW0006285000",
+     "pct": 4.45
+    },
+    {
+     "name": "Planet Labs PBC",
+     "isin": "US72703X1063",
+     "pct": 4.39
+    }
+   ],
+   "anzahlPositionen": 25,
+   "top10Pct": 60.94,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE000YU9K6K2",
+   "abgerufen": "07.12.2026"
+  },
+  "AGED": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 48.85
+    },
+    {
+     "name": "Japan",
+     "pct": 6.48
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 5.36
+    },
+    {
+     "name": "Switzerland",
+     "pct": 4.44
+    },
+    {
+     "name": "Australia",
+     "pct": 3.97
+    },
+    {
+     "name": "Canada",
+     "pct": 3.09
+    },
+    {
+     "name": "Israel",
+     "pct": 2.47
+    },
+    {
+     "name": "France",
+     "pct": 2.45
+    },
+    {
+     "name": "China",
+     "pct": 2.24
+    },
+    {
+     "name": "Taiwan",
+     "pct": 1.92
+    },
+    {
+     "name": "Netherlands",
+     "pct": 1.91
+    },
+    {
+     "name": "Ireland",
+     "pct": 1.6
+    },
+    {
+     "name": "Sweden",
+     "pct": 1.55
+    },
+    {
+     "name": "South Africa",
+     "pct": 1.38
+    },
+    {
+     "name": "Germany",
+     "pct": 1.36
+    },
+    {
+     "name": "Denmark",
+     "pct": 1.34
+    },
+    {
+     "name": "South Korea",
+     "pct": 1.28
+    },
+    {
+     "name": "Hong Kong",
+     "pct": 1.27
+    },
+    {
+     "name": "Brazil",
+     "pct": 1.18
+    },
+    {
+     "name": "Thailand",
+     "pct": 1.15
+    },
+    {
+     "name": "Italy",
+     "pct": 1.09
+    },
+    {
+     "name": "Other",
+     "pct": 3.62
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Healthcare",
+     "pct": 48.38
+    },
+    {
+     "name": "Finance",
+     "pct": 43.94
+    },
+    {
+     "name": "Consumer Services",
+     "pct": 3.4
+    },
+    {
+     "name": "Consumer Non-Cyclicals",
+     "pct": 1.69
+    },
+    {
+     "name": "Consumer Cyclicals",
+     "pct": 1.64
+    },
+    {
+     "name": "Non-Corporate",
+     "pct": 0.14
+    },
+    {
+     "name": "Other",
+     "pct": 0.84
+    }
+   ],
+   "top": [
+    {
+     "name": "Genmab A/S",
+     "isin": "DK0010272202",
+     "pct": 1.14
+    },
+    {
+     "name": "Glaukos",
+     "isin": "US3773221029",
+     "pct": 0.92
+    },
+    {
+     "name": "Halozyme Therapeutics",
+     "isin": "US40637H1095",
+     "pct": 0.89
+    },
+    {
+     "name": "Tenet Healthcare",
+     "isin": "US88033G4073",
+     "pct": 0.8
+    },
+    {
+     "name": "Regeneron Pharmaceuticals, Inc.",
+     "isin": "US75886F1075",
+     "pct": 0.73
+    },
+    {
+     "name": "Eisai Co., Ltd.",
+     "isin": "JP3160400002",
+     "pct": 0.67
+    },
+    {
+     "name": "Protagonist Therapeutics",
+     "isin": "US74366E1029",
+     "pct": 0.66
+    },
+    {
+     "name": "Ramsay Health Care Ltd.",
+     "isin": "AU000000RHC8",
+     "pct": 0.66
+    },
+    {
+     "name": "Labcorp Holdings",
+     "isin": "US5049221055",
+     "pct": 0.65
+    },
+    {
+     "name": "Exelixis",
+     "isin": "US30161Q1040",
+     "pct": 0.64
+    }
+   ],
+   "anzahlPositionen": 343,
+   "top10Pct": 7.76,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE00BYZK4669",
+   "abgerufen": "07.12.2026"
+  },
+  "IH2O": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 56.72
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 14.59
+    },
+    {
+     "name": "Switzerland",
+     "pct": 7.17
+    },
+    {
+     "name": "Brazil",
+     "pct": 5.85
+    },
+    {
+     "name": "France",
+     "pct": 4.18
+    },
+    {
+     "name": "Japan",
+     "pct": 3.76
+    },
+    {
+     "name": "India",
+     "pct": 1.38
+    },
+    {
+     "name": "Malaysia",
+     "pct": 1.15
+    },
+    {
+     "name": "Italy",
+     "pct": 1.08
+    },
+    {
+     "name": "Other",
+     "pct": 4.12
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Utilities",
+     "pct": 41.61
+    },
+    {
+     "name": "Industrials",
+     "pct": 34.54
+    },
+    {
+     "name": "Non-Energy Materials",
+     "pct": 15.95
+    },
+    {
+     "name": "Business Services",
+     "pct": 5.42
+    },
+    {
+     "name": "Energy",
+     "pct": 1.5
+    },
+    {
+     "name": "Consumer Non-Cyclicals",
+     "pct": 0.66
+    },
+    {
+     "name": "Finance",
+     "pct": 0.13
+    },
+    {
+     "name": "Non-Corporate",
+     "pct": 0.0
+    },
+    {
+     "name": "Other",
+     "pct": 0.2
+    }
+   ],
+   "top": [
+    {
+     "name": "American Water Works Co",
+     "isin": "US0304201033",
+     "pct": 8.88
+    },
+    {
+     "name": "Xylem",
+     "isin": "US98419M1009",
+     "pct": 7.11
+    },
+    {
+     "name": "Veralto",
+     "isin": "US92338C1036",
+     "pct": 6.73
+    },
+    {
+     "name": "United Utilities Group Plc",
+     "isin": "GB00B39J2M42",
+     "pct": 6.39
+    },
+    {
+     "name": "Essential Utilities",
+     "isin": "US29670G1022",
+     "pct": 5.68
+    },
+    {
+     "name": "Severn Trent",
+     "isin": "GB00B1FH8J72",
+     "pct": 4.53
+    },
+    {
+     "name": "Ecolab",
+     "isin": "US2788651006",
+     "pct": 4.27
+    },
+    {
+     "name": "Veolia Environnement SA",
+     "isin": "FR0000124141",
+     "pct": 4.18
+    },
+    {
+     "name": "Companhia de Saneamento Basico do Estado de Sao Paulo SABESP",
+     "isin": "BRSBSPACNOR5",
+     "pct": 4.07
+    },
+    {
+     "name": "Geberit AG",
+     "isin": "CH0030170408",
+     "pct": 4.06
+    }
+   ],
+   "anzahlPositionen": 74,
+   "top10Pct": 55.9,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE00B1TXK627",
+   "abgerufen": "07.12.2026"
+  },
+  "FGRD": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 27.68
+    },
+    {
+     "name": "Ireland",
+     "pct": 17.23
+    },
+    {
+     "name": "Switzerland",
+     "pct": 9.38
+    },
+    {
+     "name": "France",
+     "pct": 8.93
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 7.76
+    },
+    {
+     "name": "Italy",
+     "pct": 6.7
+    },
+    {
+     "name": "Brazil",
+     "pct": 3.4
+    },
+    {
+     "name": "Japan",
+     "pct": 3.31
+    },
+    {
+     "name": "South Korea",
+     "pct": 3.05
+    },
+    {
+     "name": "Canada",
+     "pct": 2.55
+    },
+    {
+     "name": "Germany",
+     "pct": 2.13
+    },
+    {
+     "name": "Spain",
+     "pct": 1.98
+    },
+    {
+     "name": "Taiwan",
+     "pct": 1.77
+    },
+    {
+     "name": "Belgium",
+     "pct": 1.4
+    },
+    {
+     "name": "Denmark",
+     "pct": 1.02
+    },
+    {
+     "name": "Other",
+     "pct": 1.71
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Industrials",
+     "pct": 65.6
+    },
+    {
+     "name": "Utilities",
+     "pct": 16.25
+    },
+    {
+     "name": "Technology",
+     "pct": 13.37
+    },
+    {
+     "name": "Consumer Cyclicals",
+     "pct": 2.78
+    },
+    {
+     "name": "Business Services",
+     "pct": 1.36
+    },
+    {
+     "name": "Non-Energy Materials",
+     "pct": 0.37
+    },
+    {
+     "name": "Other",
+     "pct": 0.27
+    }
+   ],
+   "top": [
+    {
+     "name": "Johnson Controls International Plc",
+     "isin": "IE00BY7QL619",
+     "pct": 9.29
+    },
+    {
+     "name": "Quanta Services Inc",
+     "isin": "US74762E1029",
+     "pct": 8.82
+    },
+    {
+     "name": "Eaton Corp. Plc",
+     "isin": "IE00B8KQN827",
+     "pct": 7.94
+    },
+    {
+     "name": "ABB Ltd.",
+     "isin": "CH0012221716",
+     "pct": 7.57
+    },
+    {
+     "name": "Schneider Electric SE",
+     "isin": "FR0000121972",
+     "pct": 6.68
+    },
+    {
+     "name": "National Grid",
+     "isin": "GB00BDR05C01",
+     "pct": 4.57
+    },
+    {
+     "name": "Prysmian SpA",
+     "isin": "IT0004176001",
+     "pct": 3.81
+    },
+    {
+     "name": "nVent Electric",
+     "isin": "IE00BDVJJQ56",
+     "pct": 2.95
+    },
+    {
+     "name": "Hubbell",
+     "isin": "US4435106079",
+     "pct": 2.95
+    },
+    {
+     "name": "TERNA Rete Elettrica Nazionale SpA",
+     "isin": "IT0003242622",
+     "pct": 2.4
+    }
+   ],
+   "anzahlPositionen": 108,
+   "top10Pct": 56.98,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE000J80JTL1",
+   "abgerufen": "07.12.2026"
+  },
+  "URNM": {
+   "laender": [
+    {
+     "name": "Canada",
+     "pct": 45.92
+    },
+    {
+     "name": "Kazakhstan",
+     "pct": 15.85
+    },
+    {
+     "name": "Australia",
+     "pct": 14.02
+    },
+    {
+     "name": "United States",
+     "pct": 10.68
+    },
+    {
+     "name": "Hong Kong",
+     "pct": 5.35
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 4.26
+    },
+    {
+     "name": "Spain",
+     "pct": 1.16
+    },
+    {
+     "name": "Other",
+     "pct": 2.76
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Energy",
+     "pct": 72.44
+    },
+    {
+     "name": "Non-Corporate",
+     "pct": 13.93
+    },
+    {
+     "name": "Industrials",
+     "pct": 9.61
+    },
+    {
+     "name": "Non-Energy Materials",
+     "pct": 1.26
+    },
+    {
+     "name": "Other",
+     "pct": 2.76
+    }
+   ],
+   "top": [
+    {
+     "name": "NAC Kazatomprom",
+     "isin": "US63253R2013",
+     "pct": 15.85
+    },
+    {
+     "name": "Cameco",
+     "isin": "CA13321L1085",
+     "pct": 14.94
+    },
+    {
+     "name": "Sprott Physical Uranium",
+     "isin": "CA85210A1049",
+     "pct": 13.93
+    },
+    {
+     "name": "CGN Mining",
+     "isin": "KYG2029E1052",
+     "pct": 5.35
+    },
+    {
+     "name": "NexGen Energy Ltd.",
+     "isin": "CA65340P1062",
+     "pct": 4.88
+    },
+    {
+     "name": "Denison Mines Corp.",
+     "isin": "CA2483561072",
+     "pct": 4.34
+    },
+    {
+     "name": "Paladin Energy",
+     "isin": "AU000000PDN8",
+     "pct": 4.26
+    },
+    {
+     "name": "Yellow Cake",
+     "isin": "JE00BF50RG45",
+     "pct": 4.26
+    },
+    {
+     "name": "Uranium Energy Corp.",
+     "isin": "US9168961038",
+     "pct": 4.23
+    },
+    {
+     "name": "Energy Fuels",
+     "isin": "CA2926717083",
+     "pct": 3.64
+    }
+   ],
+   "anzahlPositionen": 44,
+   "top10Pct": 75.68,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE0005YK6564",
+   "abgerufen": "07.12.2026"
+  },
+  "COPX": {
+   "laender": [
+    {
+     "name": "Canada",
+     "pct": 35.75
+    },
+    {
+     "name": "Australia",
+     "pct": 12.44
+    },
+    {
+     "name": "United States",
+     "pct": 11.83
+    },
+    {
+     "name": "China",
+     "pct": 8.29
+    },
+    {
+     "name": "Japan",
+     "pct": 6.75
+    },
+    {
+     "name": "Switzerland",
+     "pct": 5.5
+    },
+    {
+     "name": "Sweden",
+     "pct": 4.69
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 4.66
+    },
+    {
+     "name": "Poland",
+     "pct": 4.66
+    },
+    {
+     "name": "Germany",
+     "pct": 2.34
+    },
+    {
+     "name": "Other",
+     "pct": 3.09
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Non-Energy Materials",
+     "pct": 92.65
+    },
+    {
+     "name": "Energy",
+     "pct": 5.11
+    },
+    {
+     "name": "Industrials",
+     "pct": 0.43
+    },
+    {
+     "name": "Other",
+     "pct": 1.82
+    }
+   ],
+   "top": [
+    {
+     "name": "Teck Resources Limited",
+     "isin": "CA8787422044",
+     "pct": 5.99
+    },
+    {
+     "name": "Hudbay Minerals, Inc.",
+     "isin": "CA4436281022",
+     "pct": 5.66
+    },
+    {
+     "name": "Southern Copper Corp.",
+     "isin": "US84265V1052",
+     "pct": 5.65
+    },
+    {
+     "name": "BHP Group Ltd.",
+     "isin": "AU000000BHP4",
+     "pct": 5.48
+    },
+    {
+     "name": "Freeport-McMoRan, Inc.",
+     "isin": "US35671D8570",
+     "pct": 5.26
+    },
+    {
+     "name": "Glencore Plc",
+     "isin": "JE00B4T3BW64",
+     "pct": 5.11
+    },
+    {
+     "name": "Boliden AB",
+     "isin": "SE0020050417",
+     "pct": 4.69
+    },
+    {
+     "name": "First Quantum Minerals Ltd.",
+     "isin": "CA3359341052",
+     "pct": 4.68
+    },
+    {
+     "name": "Antofagasta Plc",
+     "isin": "GB0000456144",
+     "pct": 4.66
+    },
+    {
+     "name": "KGHM Polska Miedz SA",
+     "isin": "PLKGHM000017",
+     "pct": 4.66
+    }
+   ],
+   "anzahlPositionen": 39,
+   "top10Pct": 51.84,
+   "stand": "29.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE0003Z9E2Y3",
+   "abgerufen": "07.12.2026"
+  },
+  "PAVE": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 92.5
+    },
+    {
+     "name": "Ireland",
+     "pct": 6.59
+    },
+    {
+     "name": "Other",
+     "pct": 0.91
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Industrials",
+     "pct": 68.43
+    },
+    {
+     "name": "Non-Energy Materials",
+     "pct": 26.49
+    },
+    {
+     "name": "Utilities",
+     "pct": 3.16
+    },
+    {
+     "name": "Technology",
+     "pct": 1.08
+    },
+    {
+     "name": "Consumer Cyclicals",
+     "pct": 0.47
+    },
+    {
+     "name": "Business Services",
+     "pct": 0.3
+    },
+    {
+     "name": "Other",
+     "pct": 0.07
+    }
+   ],
+   "top": [
+    {
+     "name": "CSX",
+     "isin": "US1264081035",
+     "pct": 4.21
+    },
+    {
+     "name": "Quanta Services Inc",
+     "isin": "US74762E1029",
+     "pct": 3.91
+    },
+    {
+     "name": "Union Pacific",
+     "isin": "US9078181081",
+     "pct": 3.76
+    },
+    {
+     "name": "Deere & Co",
+     "isin": "US2441991054",
+     "pct": 3.65
+    },
+    {
+     "name": "United Rentals Inc",
+     "isin": "US9113631090",
+     "pct": 3.62
+    },
+    {
+     "name": "Nucor",
+     "isin": "US6703461052",
+     "pct": 3.58
+    },
+    {
+     "name": "Norfolk Southern",
+     "isin": "US6558441084",
+     "pct": 3.42
+    },
+    {
+     "name": "Eaton Corp. Plc",
+     "isin": "IE00B8KQN827",
+     "pct": 3.4
+    },
+    {
+     "name": "Fastenal",
+     "isin": "US3119001044",
+     "pct": 3.39
+    },
+    {
+     "name": "Emerson Electric",
+     "isin": "US2910111044",
+     "pct": 3.28
+    }
+   ],
+   "anzahlPositionen": 97,
+   "top10Pct": 36.22,
+   "stand": "29.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE00BLCHJ534",
+   "abgerufen": "07.12.2026"
+  },
+  "DFNS": {
+   "laender": [
+    {
+     "name": "United States",
+     "pct": 47.97
+    },
+    {
+     "name": "France",
+     "pct": 9.54
+    },
+    {
+     "name": "South Korea",
+     "pct": 8.38
+    },
+    {
+     "name": "Israel",
+     "pct": 7.16
+    },
+    {
+     "name": "Sweden",
+     "pct": 6.36
+    },
+    {
+     "name": "Italy",
+     "pct": 5.89
+    },
+    {
+     "name": "Norway",
+     "pct": 4.84
+    },
+    {
+     "name": "Singapore",
+     "pct": 3.52
+    },
+    {
+     "name": "Germany",
+     "pct": 3.15
+    },
+    {
+     "name": "United Kingdom",
+     "pct": 2.49
+    },
+    {
+     "name": "Other",
+     "pct": 0.7
+    }
+   ],
+   "branchen": [
+    {
+     "name": "Industrials",
+     "pct": 81.49
+    },
+    {
+     "name": "Business Services",
+     "pct": 14.03
+    },
+    {
+     "name": "Technology",
+     "pct": 4.48
+    }
+   ],
+   "top": [
+    {
+     "name": "Palantir Technologies, Inc.",
+     "isin": "US69608A1088",
+     "pct": 8.77
+    },
+    {
+     "name": "RTX",
+     "isin": "US75513E1010",
+     "pct": 8.17
+    },
+    {
+     "name": "Thales SA",
+     "isin": "FR0000121329",
+     "pct": 7.25
+    },
+    {
+     "name": "SAAB",
+     "isin": "SE0021921269",
+     "pct": 6.36
+    },
+    {
+     "name": "Elbit Systems",
+     "isin": "IL0010811243",
+     "pct": 6.13
+    },
+    {
+     "name": "Leonardo SpA",
+     "isin": "IT0003856405",
+     "pct": 5.89
+    },
+    {
+     "name": "HANWHA AEROSPACE Co., Ltd.",
+     "isin": "KR7012450003",
+     "pct": 5.05
+    },
+    {
+     "name": "Kongsberg Gruppen",
+     "isin": "NO0013536151",
+     "pct": 4.84
+    },
+    {
+     "name": "Leidos Holdings",
+     "isin": "US5253271028",
+     "pct": 4.14
+    },
+    {
+     "name": "Curtiss-Wright",
+     "isin": "US2315611010",
+     "pct": 3.9
+    }
+   ],
+   "anzahlPositionen": 44,
+   "top10Pct": 60.5,
+   "stand": "30.10.2026",
+   "quelle": "justETF (justetf.com), Profilseite IE000YYE6WK5",
    "abgerufen": "07.12.2026"
   }
  }
