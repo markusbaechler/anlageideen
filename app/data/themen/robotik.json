@@ -3,7 +3,7 @@
  "id": "robotik",
  "name": "Robotik & Automatisierung",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:52:25+01:00",
+ "erstellt": "2026-12-07T12:34:16+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,13 +17,16 @@
  },
  "fx": {
   "CHF": 1.0,
-  "CNY": 0.1273,
-  "EUR": 0.92534,
-  "HKD": 0.1087,
-  "JPY": 0.00531,
-  "NOK": 0.086308,
-  "SEK": 0.082485,
-  "USD": 0.85167
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -67,7 +70,7 @@
    "website": "https://www.tesla.com",
    "beschreibungEn": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems in the United States, China, and internationally. The company operates in two segments, Automotive; and Energy Generation and Storage. The company offers electric vehicles, as well as sells automotive regulatory credits; and non-warranty maintenance services and collision, automotive insurance s…",
    "ch": false,
-   "boersenwertChfMrd": 1382.43,
+   "boersenwertChfMrd": 1381.23,
    "boersenwert": 1623200104448,
    "kurs": {
     "preis": 410.65,
@@ -449,7 +452,7 @@
    "website": "https://www.siemens.com",
    "beschreibungEn": "Siemens Aktiengesellschaft, a technology company, focuses in the areas of automation and digitalization across the world. The company operates through Digital Industries, Smart Infrastructure, Mobility, Siemens Healthineers, and Siemens Financial Services (SFS) segments. The Digital Industries segment provides automation systems and software for factories, numerical control systems, servo motors, drives and inverters…",
    "ch": false,
-   "boersenwertChfMrd": 189.38,
+   "boersenwertChfMrd": 189.39,
    "boersenwert": 204656705536,
    "kurs": {
     "preis": 267.8,
@@ -610,28 +613,6 @@
     ],
     "x": [
      {
-      "id": "2129502355309625456",
-      "datum": "2026-12-06",
-      "autor": "Finanzbert",
-      "verifiziert": false,
-      "follower": 215,
-      "likes": 4,
-      "text": "DAX 🇩🇪 - Gewinner & Verlierer der Woche 30.11. - 06.12.26 im Überblick\n\nTop:\nSiemens Energy +9,11%\nInfineon Technologies +8,14%\nDaimler Truck Holding +6,95%\nRWE +6,46%\nSiemens +6,02%\n\nFlop:\nVolkswagen VZ -6,71%\nZalando -5,03%\nPorsche SE -4,49%\nMercedes-Benz Group -3,77%\nCommerzbank -3,76%\n\nWelche Aktie hat dich diese Woche am meisten überrascht? 👀\nFolgt mir gerne für mehr! 🙂",
-      "url": "https://x.com/Finanzbert/status/2129502355309625456",
-      "src": "X"
-     },
-     {
-      "id": "2129455540078047674",
-      "datum": "2026-12-06",
-      "autor": "iamajaybki",
-      "verifiziert": false,
-      "follower": 1444,
-      "likes": 2,
-      "text": "📊 INDIAN STOCKS TO TRACK – SECTOR-WISE WATCHLIST 🇮🇳\n\nA curated list of companies across emerging industries, high-growth sectors and India's next potential investment themes.\n\n🔹 1. OPTICAL FIBRE\nSterlite Technologies | HFCL\n\n🔹 2. AI, GPUs & SUPERCOMPUTERS\nESDS | E2E Networks | Netweb Technologies\n\n🔹 3. CAPITAL MARKETS\nMCX | BSE | NSE | CDSL\n\n🔹 4. PHARMA & CDMO\nLaurus Labs | Acutaas | Shilpa Medica…",
-      "url": "https://x.com/iamajaybki/status/2129455540078047674",
-      "src": "X"
-     },
-     {
       "id": "2128328553200800086",
       "datum": "2026-12-03",
       "autor": "sandhujaspal50",
@@ -640,6 +621,39 @@
       "likes": 56,
       "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
       "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
+      "src": "X"
+     },
+     {
+      "id": "2128470470626246846",
+      "datum": "2026-12-03",
+      "autor": "Dymox121",
+      "verifiziert": false,
+      "follower": 347,
+      "likes": 5,
+      "text": "𝐱𝐒𝐭𝐨𝐜𝐤𝐬: 𝐁𝐫𝐢𝐧𝐠𝐢𝐧𝐠 𝐄𝐮𝐫𝐨𝐩𝐞’𝐬 𝐁𝐢𝐠𝐠𝐞𝐬𝐭 𝐂𝐨𝐦𝐩𝐚𝐧𝐢𝐞𝐬 𝐭𝐨 𝐭𝐡𝐞 𝐁𝐥𝐨𝐜𝐤𝐜𝐡𝐚𝐢𝐧\n\n@xStocksFi is taking tokenized stocks beyond the U.S. by adding more than 200 companies listed across major European markets, including the UK, Germany, France, Italy, Spain, and the Netherlands. \n\nThis means eligible users can now get exposure to companies such as SAP, Siemens, Airbus, Rolls-Royce, HSBC, and LVMH through tokens that …",
+      "url": "https://x.com/Dymox121/status/2128470470626246846",
+      "src": "X"
+     },
+     {
+      "id": "2128101932774682965",
+      "datum": "2026-12-02",
+      "autor": "manager_magazin",
+      "verifiziert": false,
+      "follower": 110038,
+      "likes": 0,
+      "text": "Siemens-Chef Roland Busch gehört zu den bestbezahlten Dax-Chefs. Die gute Performance der Siemens-Aktie beschert ihm noch einen ordentlichen Bonus obendrauf. Link in X-Bio. https://t.co/39znI0OxT4",
+      "url": "https://x.com/manager_magazin/status/2128101932774682965",
+      "src": "X"
+     },
+     {
+      "id": "2128118167490728128",
+      "datum": "2026-12-02",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 11,
+      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
+      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
       "src": "X"
      },
      {
@@ -681,7 +695,7 @@
    "website": "https://www.keyence.com",
    "beschreibungEn": "Keyence Corporation, together with its subsidiaries, manufactures and sells electronic application equipment in Japan and internationally. The company offers photoelectric, fiber optic, laser, inductive proximity, positioning, vision, and specific solution sensors, as well as network communication units; laser profiler/3D laser snapshot sensor, laser displacement sensors, optical micrometer/laser micrometer, spectral…",
    "ch": false,
-   "boersenwertChfMrd": 98.73,
+   "boersenwertChfMrd": 98.6,
    "boersenwert": 18593227997184,
    "kurs": {
     "preis": 15290.0,
@@ -880,7 +894,7 @@
    "website": "https://www.emerson.com",
    "beschreibungEn": "Emerson Electric Co., an automation company, provides various solutions in the Americas, Asia, the Middle East, Africa, and Europe. It operates through five segments: Control Systems & Software; Test & Measurement; Sensors; Final Control; and Safety & Productivity. The Control Systems & Software segment provides automation systems, intelligent software, and industrial AI solutions for industrial organizations under t…",
    "ch": false,
-   "boersenwertChfMrd": 78.02,
+   "boersenwertChfMrd": 77.95,
    "boersenwert": 91605229568,
    "kurs": {
     "preis": 166.98,
@@ -1216,7 +1230,7 @@
    "website": "https://www.ametek.com",
    "beschreibungEn": "AMETEK, Inc. manufactures and sells electronic instruments (EIG) and electromechanical (EMG) devices in the United States and internationally. It operates through EIG and EMG segments. The company offers advanced instruments for the process, aerospace, power, and industrial markets; process and analytical instruments for the oil and gas, petrochemical, pharmaceutical, semiconductor, automation, and food and beverage …",
    "ch": false,
-   "boersenwertChfMrd": 47.17,
+   "boersenwertChfMrd": 47.13,
    "boersenwert": 55384883200,
    "kurs": {
     "preis": 241.52,
@@ -1429,7 +1443,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128182205457240241",
+      "datum": "2026-12-02",
+      "autor": "WealthBranch",
+      "verifiziert": false,
+      "follower": 2651,
+      "likes": 0,
+      "text": "200 charts match $PLTR (Palantir Technologies) today. The closest: $JCI $ZBRA $AME\n\n197 more like these in the app. Our pinned post shows you how. https://t.co/kRA6nEMW0D",
+      "url": "https://x.com/WealthBranch/status/2128182205457240241",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -1503,7 +1529,7 @@
    "website": "https://www.rockwellautomation.com",
    "beschreibungEn": "Rockwell Automation, Inc., together with its subsidiaries, provides industrial automation and digital transformation solutions in North America, Europe, the Middle East, Africa, the Asia Pacific, and Latin America. It operates in three segments: Intelligent Devices, Software & Control, and Lifecycle Services. The company offers drives, motion, material handling, safety, sensing, industrial components, hardware, softw…",
    "ch": false,
-   "boersenwertChfMrd": 37.64,
+   "boersenwertChfMrd": 37.6,
    "boersenwert": 44191035392,
    "kurs": {
     "preis": 402.62,
@@ -1735,7 +1761,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129700663642689663",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📊 Interested in the growing demand for industrial automation?\n👉 https://t.co/Lk4QRk1S70\nDiscover companies and market trends worth researching.\n\n$ROK $CGNX $ZBRA $TER $KEYS #Investing https://t.co/6n6sby3xC5",
+      "url": "https://x.com/SaudiMarketPro/status/2129700663642689663",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -1847,7 +1885,7 @@
    "website": "https://www.teradyne.com",
    "beschreibungEn": "Teradyne, Inc. engages in the design, development, manufacture, and sale of automated test systems and robotics products in the United States, Asia Pacific, Europe, the Middle East, and Africa. The company operates through Semiconductor Test, Robotics, and Other segments. The Semiconductor Test segment offers products and services for wafer level and device package testing, and system level testing of semiconductor d…",
    "ch": false,
-   "boersenwertChfMrd": 31.33,
+   "boersenwertChfMrd": 31.3,
    "boersenwert": 36782993408,
    "kurs": {
     "preis": 235.6,
@@ -2034,7 +2072,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129700663642689663",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📊 Interested in the growing demand for industrial automation?\n👉 https://t.co/Lk4QRk1S70\nDiscover companies and market trends worth researching.\n\n$ROK $CGNX $ZBRA $TER $KEYS #Investing https://t.co/6n6sby3xC5",
+      "url": "https://x.com/SaudiMarketPro/status/2129700663642689663",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2154,7 +2204,7 @@
    "website": "https://www.fanuc.co.jp",
    "beschreibungEn": "Fanuc Corporation engages in the development, manufacture, sale, and maintenance services of products used in automated production systems in Japan, the United States, Europe, China, the rest of Asia, and internationally. It offers CNC series, robots, and robomachine products, such as, compact machining centers, electric injection molding machines, wire electrical discharge machines; and field system basic package, a…",
    "ch": false,
-   "boersenwertChfMrd": 27.06,
+   "boersenwertChfMrd": 27.03,
    "boersenwert": 5096272297984,
    "kurs": {
     "preis": 5510.0,
@@ -2349,7 +2399,7 @@
    "website": "https://www.hexagon.com",
    "beschreibungEn": "Hexagon AB (publ) provides geospatial and industrial enterprise solutions worldwide. It operates in Manufacturing Intelligence, Geosystems, Autonomous Solutions and Octave segments. The company provides autonomy and perception, enterprise software for farms, GNSS positioning, and machine control; airborne and mobile mapping, geospatial content, laser scanning, ERIDAA imagin, lucaid, and M.app enterprise; and asset li…",
    "ch": false,
-   "boersenwertChfMrd": 24.52,
+   "boersenwertChfMrd": 24.55,
    "boersenwert": 297294856192,
    "kurs": {
     "preis": 110.75,
@@ -2548,7 +2598,7 @@
    "website": "https://www.smcworld.com",
    "beschreibungEn": "SMC Corporation manufactures and sells automatic control equipment in Japan, the United States, China, rest of Asia, Europe, and internationally. The company offers air management system, directional control valves, air cylinders, rotary actuators/air grippers/magnet grippers, electric actuators/cylinders, vacuum equipment, air grippers for collaborative robots, compact compressor, air preparation equipment, modular …",
    "ch": false,
-   "boersenwertChfMrd": 20.02,
+   "boersenwertChfMrd": 19.99,
    "boersenwert": 3770336149504,
    "kurs": {
     "preis": 60510.0,
@@ -2726,7 +2776,7 @@
    "website": "https://www.autostoresystem.com",
    "beschreibungEn": "AutoStore Holdings Ltd. provides robotic and software technology in Norway, Germany, rest of Europe, the United States, Asia, and internationally. The company offers robots, including R5, R5+, R5 Pro, and R5+ Pro under the Red Line names; AutoStore Bin Liftk Grid-to-Grid configuration; AutoStore Grid; AutoStore Multi-Temperature Solution, a storage solution for frozen and chilled environments; Grid Bracer; and bin pr…",
    "ch": false,
-   "boersenwertChfMrd": 4.69,
+   "boersenwertChfMrd": 4.7,
    "boersenwert": 54394478592,
    "kurs": {
     "preis": 16.33,
@@ -3412,6 +3462,28 @@
       "src": "X"
      },
      {
+      "id": "2128540453649698933",
+      "datum": "2026-12-03",
+      "autor": "JC_ResearchEU",
+      "verifiziert": false,
+      "follower": 11,
+      "likes": 3,
+      "text": "🔔 EUROPA HEUTE: DAX +0,0 %, Bitcoin auf Zweijahrestief, Banken unter Druck. Der Recap:\n\n1. DAX +0,0 % (25.813 Punkte), MDAX +0,4 % (30.436), EuroStoxx 50 +0,2 % (6.221), CAC 40 +0,1 % (8.366), FTSE 100 +0,0 % (10.927), SMI -0,3 % (15.119). Der DAX gab frühe Gewinne ab, weil die Anleger vor dem US-Arbeitsmarktbericht vorsichtig blieben.\n\n2. Der Treiber: Die NSA mahnte eine bessere Verschlüsselung a…",
+      "url": "https://x.com/JC_ResearchEU/status/2128540453649698933",
+      "src": "X"
+     },
+     {
+      "id": "2128177161571832241",
+      "datum": "2026-12-02",
+      "autor": "l_m_s15",
+      "verifiziert": false,
+      "follower": 4143,
+      "likes": 4,
+      "text": "An interesting development ahead of Jenoptik’s Capital Markets Day tomorrow:\n\nYesterday, Lombardi Capital, whose funds own approximately 2% of the company, has published an open letter to Jenoptik’s Supervisory and Executive Boards.\n\nThis is not simply a call for short-term cost cutting. Lombardi argues that Jenoptik’s strong positions in semiconductor equipment, biophotonics, optical data communi…",
+      "url": "https://x.com/l_m_s15/status/2128177161571832241",
+      "src": "X"
+     },
+     {
       "id": "2127798891995078868",
       "datum": "2026-12-01",
       "autor": "LuxOpesResearch",
@@ -3766,7 +3838,7 @@
    "website": "https://www.zebra.com",
    "beschreibungEn": "Zebra Technologies Corporation, together with its subsidiaries, operates in the automatic identification and data capture solutions industry worldwide. It operates in two segments, Connected Frontline, and Asset Visibility and Automation. The company designs, manufactures, and sells printers that produce labels, wristbands, tickets, receipts, and plastic cards; dye-sublimination thermal card printers that produce ima…",
    "ch": false,
-   "boersenwertChfMrd": 13.32,
+   "boersenwertChfMrd": 13.31,
    "boersenwert": 15640097792,
    "kurs": {
     "preis": 332.15,
@@ -3997,7 +4069,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129700663642689663",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📊 Interested in the growing demand for industrial automation?\n👉 https://t.co/Lk4QRk1S70\nDiscover companies and market trends worth researching.\n\n$ROK $CGNX $ZBRA $TER $KEYS #Investing https://t.co/6n6sby3xC5",
+      "url": "https://x.com/SaudiMarketPro/status/2129700663642689663",
+      "src": "X"
+     },
+     {
+      "id": "2128182205457240241",
+      "datum": "2026-12-02",
+      "autor": "WealthBranch",
+      "verifiziert": false,
+      "follower": 2651,
+      "likes": 0,
+      "text": "200 charts match $PLTR (Palantir Technologies) today. The closest: $JCI $ZBRA $AME\n\n197 more like these in the app. Our pinned post shows you how. https://t.co/kRA6nEMW0D",
+      "url": "https://x.com/WealthBranch/status/2128182205457240241",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -4258,7 +4353,7 @@
    "website": "https://www.cognex.com",
    "beschreibungEn": "Cognex Corporation provides machine vision products that capture and analyze visual information to automate manufacturing and distribution tasks in the United States, Europe, Greater China, and internationally. Its machine vision products are used to automate the manufacture and distribution of discrete items, such as mobile phones, automotive components, and e-commerce packages, by locating, identifying, inspecting,…",
    "ch": false,
-   "boersenwertChfMrd": 7.17,
+   "boersenwertChfMrd": 7.16,
    "boersenwert": 8417219584,
    "kurs": {
     "preis": 49.99,
@@ -4490,7 +4585,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129700663642689663",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📊 Interested in the growing demand for industrial automation?\n👉 https://t.co/Lk4QRk1S70\nDiscover companies and market trends worth researching.\n\n$ROK $CGNX $ZBRA $TER $KEYS #Investing https://t.co/6n6sby3xC5",
+      "url": "https://x.com/SaudiMarketPro/status/2129700663642689663",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -4602,7 +4709,7 @@
    "website": "https://www.nordson.com",
    "beschreibungEn": "Nordson Corporation engineers, manufactures, and markets products and systems to dispense, apply, and control adhesives, coatings, polymers, sealants, biomaterials, medical components, and other fluids. The Industrial Precision Solutions segment provides dispensing, coating, and laminating systems for adhesives, lotions, liquids, and fibers to disposable products and roll goods; automated adhesive dispensing systems;…",
    "ch": false,
-   "boersenwertChfMrd": 15.95,
+   "boersenwertChfMrd": 15.94,
    "boersenwert": 18727798784,
    "kurs": {
     "preis": 336.23,
@@ -4918,7 +5025,7 @@
    "website": "https://www.daifuku.com",
    "beschreibungEn": "Daifuku Co., Ltd., together with its subsidiaries, provides consulting, engineering, design, manufacture, installation, and after-sales services for material handling systems, car wash machines, and other related equipment in Japan and internationally. The company offers storage, transport, sorting, and picking systems to distributors and manufacturers, including e-commerce, retailers, wholesalers, transportation, an…",
    "ch": false,
-   "boersenwertChfMrd": 8.9,
+   "boersenwertChfMrd": 8.88,
    "boersenwert": 1675335041024,
    "kurs": {
     "preis": 4501.0,
@@ -5105,7 +5212,7 @@
    "website": "https://www.omron.com",
    "beschreibungEn": "OMRON Corporation engages in industrial automation, data solutions, social systems, and healthcare businesses in Japan and internationally. It provides sensors, switches, safety and control components, relays, motion and drives, robotics, energy conservation, power supplies, and automation system products. The company also offers environmental mobility, digital devices, food and daily necessities, logistics and wareh…",
    "ch": false,
-   "boersenwertChfMrd": 5.16,
+   "boersenwertChfMrd": 5.15,
    "boersenwert": 971349164032,
    "kurs": {
     "preis": 4940.0,
@@ -7164,7 +7271,7 @@
    "website": "https://www.symbotic.com",
    "beschreibungEn": "Symbotic Inc., an automation technology company, develops technologies to enhance operating efficiencies in modern warehouses. The company automates the processing of pallets, cases, and individual items in warehouses. Its systems enhance operations at the front end of the supply chain. It serves food and beverage, retail grocery, healthcare, apparel, retail general merchandise, and consumer packaged goods industries…",
    "ch": false,
-   "boersenwertChfMrd": 20.29,
+   "boersenwertChfMrd": 20.28,
    "boersenwert": 23826900992,
    "kurs": {
     "preis": 39.3,
@@ -7505,7 +7612,7 @@
    "website": "https://www.intuitive.com",
    "beschreibungEn": "Intuitive Surgical, Inc. develops, manufactures, and markets products that enable physicians and healthcare providers to enhance the quality of and access to minimally invasive care in the United States and internationally. It offers the da Vinci Surgical System that enables surgical procedures using a minimally invasive approach; and Ion endoluminal system, which extends its commercial offerings beyond surgery into …",
    "ch": false,
-   "boersenwertChfMrd": 124.48,
+   "boersenwertChfMrd": 124.37,
    "boersenwert": 146155388928,
    "kurs": {
     "preis": 421.63,
@@ -7738,7 +7845,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129702245357044037",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Looking for more names in the medical technology market?\n👉 https://t.co/Lk4QRk2pWy\nExplore daily stock picks and follow healthcare developments.\n\n$BSX $SYK $MDT $ISRG $EW #StockMarket https://t.co/d8tDa0nCLd",
+      "url": "https://x.com/SaudiMarketPro/status/2129702245357044037",
+      "src": "X"
+     },
+     {
+      "id": "2127492868428148765",
+      "datum": "2026-11-30",
+      "autor": "TheSFInvestor",
+      "verifiziert": false,
+      "follower": 210,
+      "likes": 1,
+      "text": "Intuitive ($ISRG) will spend $88 million over five years on its first India factory. It booked $3.05 billion in revenue in a single quarter.\n\nMy pick: the India factory is a long-term bet on volume, not a near-term earnings driver for Intuitive.\n\nWHAT HAPPENED\nIntuitive signed a deal to invest more than 8.2 billion rupees, about $88.2 million, over five years in a plant near Chennai, according to …",
+      "url": "https://x.com/TheSFInvestor/status/2127492868428148765",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7850,7 +7980,7 @@
    "website": "https://www.yaskawa.co.jp",
    "beschreibungEn": "YASKAWA Electric Corporation engages in manufacturing and sales of servo motors, AC drives and industrial robots. It also provides installation, maintenance, modification and update, and recovery support services. In addition, the company develops, designs, and produces industrial system electrical products for steel-making and other large plants; offers PV inverters, control equipment for small-scale power generatio…",
    "ch": false,
-   "boersenwertChfMrd": 4.98,
+   "boersenwertChfMrd": 4.97,
    "boersenwert": 937354330112,
    "kurs": {
     "preis": 3613.0,
@@ -8595,7 +8725,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -8917,7 +9059,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -9411,7 +9565,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

@@ -146,11 +146,11 @@ function themeCard(t) {
   const gesehen = titelGesehen(t.id).length;
   const inner = `
     <div class="tc-top"><span class="tico">${icon(t.icon)}</span><div><h3>${esc(t.name)}</h3>
-    <div class="kv" style="margin-top:4px">${soon ? `<span class="pill warn">Folgt bald</span>` : `<span class="pill pos">40 Titel</span>`}${!soon && gesehen ? `<span class="pill info">${gesehen} angesehen</span>` : ""}</div></div></div>
+    <div class="kv" style="margin-top:4px">${soon ? `<span class="pill warn">Folgt bald</span>` : `<span class="pill pos">${t.anzahl || 40} Titel</span>`}${!soon && gesehen ? `<span class="pill info">${gesehen} angesehen</span>` : ""}</div></div></div>
     <p>${esc(t.kurz)}</p>
     ${e ? `<div class="kv"><span class="pill">Bewertung: ${esc(e.bewertungsniveau || "–")}</span><span class="pill">Momentum: ${esc(e.momentum || "–")}</span><span class="pill">Wachstum: ${esc(e.wachstum || "–")}</span></div>
     <div class="tc-foot"><span style="font-size:12.5px">Attraktivität (Modell)</span>${gauge(e.attraktivitaet, 5, { size: 56, label: "Attraktivität", sub: "von 5" })}</div>` : `<p style="font-size:12.5px"><em>Einschätzung und Titelauswahl folgen in einer nächsten Runde.</em></p>`}
-    ${!soon ? `<div class="tc-foot" style="margin-top:8px">${ring(gesehen, 40, { size: 48, label: `${gesehen} von 40 Titeln angesehen` })}<span style="font-size:12.5px;color:var(--muted)">${gesehen ? `${gesehen} von 40 Titeln angesehen` : "Noch kein Titel angesehen"}</span></div>` : ""}`;
+    ${!soon ? `<div class="tc-foot" style="margin-top:8px">${ring(gesehen, t.anzahl || 40, { size: 48, label: `${gesehen} von ${t.anzahl || 40} Titeln angesehen` })}<span style="font-size:12.5px;color:var(--muted)">${gesehen ? `${gesehen} von ${t.anzahl || 40} Titeln angesehen` : "Noch kein Titel angesehen"}</span></div>` : ""}`;
   return soon
     ? `<div class="card theme-card soon reveal" style="--tc:${t.farbe}" aria-label="${esc(t.name)}, folgt bald">${inner}</div>`
     : `<a class="card theme-card reveal" style="--tc:${t.farbe}" href="#/thema/${t.id}">${inner}</a>`;
@@ -164,13 +164,14 @@ async function viewThemen() {
   if (f === "neu" || f === "bae") f = "alle";
   const filt = { alle: () => true, fertig: (x) => x.status === "vollstaendig", folgt: (x) => x.status !== "vollstaendig" };
   const n = (k) => themen.filter(filt[k]).length;
+  if (f === "folgt" && !n("folgt")) f = "alle";
   set(`<div class="wrap">
     <section class="sec">
       <p class="eyebrow">Ebene 2</p><h1>Megathemen</h1>
-      <p style="max-width:720px">18 Themen in einer Liste – von KI und Robotik über Gesundheit und Energie bis zu Schwellenländern. Drei sind vollständig ausgearbeitet, die übrigen folgen bald.</p>
+      <p style="max-width:720px">18 Themen in einer Liste – von KI und Robotik über Gesundheit und Energie bis zu Schwellenländern. ${n("folgt") ? `${n("fertig")} sind vollständig ausgearbeitet, die übrigen folgen bald.` : "Alle sind vollständig ausgearbeitet, je mit Leadern, Rising Stars, Loosers und CH-Aktien."}</p>
       ${htmlFortschritt(idx)}
       <div class="chips" role="group" aria-label="Filter" style="margin-top:18px">
-        ${[["alle", "Alle"], ["fertig", "Ausgearbeitet"], ["folgt", "Folgt bald"]].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${f === k}">${l}<span class="n">${n(k)}</span></button>`).join("")}
+        ${[["alle", "Alle"], ["fertig", "Ausgearbeitet"], ["folgt", "Folgt bald"]].filter(([k]) => k !== "folgt" || n("folgt") > 0).map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${f === k}">${l}<span class="n">${n(k)}</span></button>`).join("")}
       </div>
       <div class="grid g3" id="tgrid" style="margin-top:10px">${themen.filter(filt[f]).map(themeCard).join("")}</div>
     </section></div>${DISCLAIMER}`, "Megathemen");
@@ -229,7 +230,7 @@ async function viewThema(id, kat = "leader") {
       </div>
       <div class="card white" style="margin-top:12px;display:flex;align-items:center;gap:12px">
         ${ring(titelGesehen(id).length, 40, { size: 56, label: "Titel angesehen" })}
-        <div><b>Dein Entdecken in diesem Thema</b><p style="margin:0;font-size:13.5px;color:var(--muted)">${titelGesehen(id).length} von 40 Titeln angesehen.</p></div>
+        <div><b>Dein Entdecken in diesem Thema</b><p style="margin:0;font-size:13.5px;color:var(--muted)">${titelGesehen(id).length} von ${(th.titel || []).length || 40} Titeln angesehen.</p></div>
       </div>
     </section>
     <div class="tabs" role="tablist" aria-label="Kategorien">

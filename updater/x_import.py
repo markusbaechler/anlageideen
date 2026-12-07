@@ -73,8 +73,11 @@ def main():
             print("Datei nicht lesbar:", f, e)
             continue
         users = {u["id"]: u for u in (d.get("includes") or {}).get("users", [])}
-        for p in d.get("data") or []:
-            if p["id"] in seen:
+        daten = d.get("data")
+        if not isinstance(daten, list):
+            continue
+        for p in daten:
+            if not isinstance(p, dict) or "id" not in p or p["id"] in seen:
                 continue
             text = ((p.get("note_tweet") or {}).get("text")) or p.get("text") or ""
             ents = (p.get("note_tweet") or {}).get("entities") or p.get("entities") or {}

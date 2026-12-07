@@ -3,7 +3,7 @@
  "id": "qualitaet",
  "name": "Solide Titel (Qualität)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:52:22+01:00",
+ "erstellt": "2026-12-07T12:34:20+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,14 +17,25 @@
  },
  "fx": {
   "CHF": 1.0,
-  "CAD": 0.59906,
-  "DKK": 0.123816,
-  "EUR": 0.92532,
-  "GBP": 1.10687,
-  "GBp": 0.011069,
-  "JPY": 0.005305,
-  "SEK": 0.08249,
-  "USD": 0.85157
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576,
+  "DKK": 0.123828,
+  "GBP": 1.10639,
+  "GBp": 0.011064,
+  "AUD": 0.56185,
+  "BRL": 0.14904,
+  "PLN": 0.2085,
+  "IDR": 4.6e-05,
+  "INR": 0.00913,
+  "SGD": 0.6583
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -68,7 +79,7 @@
    "website": "https://www.apple.com",
    "beschreibungEn": "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories. The company offers iPhone, a line of smartphones; Mac, a line of personal computers; iPad, a line of multi-purpose tablets; and wearables, home, and accessories, including Apple Watch, AirPods, Beats products, Apple Vision Pro, Apple TV 4K, HomePod, and Apple HomeView, as well as Apple branded and third…",
    "ch": false,
-   "boersenwertChfMrd": 4280.2,
+   "boersenwertChfMrd": 4276.98,
    "boersenwert": 5026245771264,
    "kurs": {
     "preis": 345.87,
@@ -396,7 +407,7 @@
    "website": "https://abc.xyz",
    "beschreibungEn": "Alphabet Inc. offers various products and platforms in the United States, Europe, the Middle East, Africa, the Asia-Pacific, Canada, and Latin America. It operates through Google Services, Google Cloud, and Other Bets segments. The Google Services segment provides products and services, including ads, Android, Chrome, devices, Gmail, Google Drive, Google Maps, Google Photos, Google Play, Search, and YouTube. It is al…",
    "ch": false,
-   "boersenwertChfMrd": 2987.81,
+   "boersenwertChfMrd": 2985.56,
    "boersenwert": 3508584841216,
    "kurs": {
     "preis": 285.39,
@@ -628,7 +639,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128459239303647608",
+      "datum": "2026-12-03",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 5,
+      "text": "🛰️ WHAT IF SOME OF THE WORLD’S MOST VALUABLE INFORMATION COMES FROM PHOTOGRAPHING THE EARTH?\n\nSATELLITE DATA AND GEOSPATIAL INTELLIGENCE.\n\nSatellites can collect information about activity occurring across the planet.\n\nThat information can support:\n\n🌾 Agricultural monitoring.\n\n🚢 Maritime activity tracking.\n\n🏗️ Infrastructure development.\n\n🌍 Environmental analysis.\n\n🛡️ National security application…",
+      "url": "https://x.com/BacklogAlpha/status/2128459239303647608",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -688,7 +711,7 @@
    "website": "https://www.microsoft.com",
    "beschreibungEn": "Microsoft Corporation, a technology company, develops and supports a portfolio of technology solutions for individuals and businesses worldwide. Its products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games; and devices, such as PCs, tablets, gaming and entertainment consoles, other intelligent devices, and…",
    "ch": false,
-   "boersenwertChfMrd": 2845.77,
+   "boersenwertChfMrd": 2843.63,
    "boersenwert": 3341787594752,
    "kurs": {
     "preis": 450.0,
@@ -1024,7 +1047,7 @@
    "website": "https://corporate.visa.com",
    "beschreibungEn": "Visa Inc. operates as a payments technology company in the United States and internationally. It operates VisaNet, a transaction processing network that enables authorization, clearing, and settlement of payment transactions. The company also offers credit, debit, and prepaid card products; tap to pay, tokenization, and click to pay services; Visa Direct, a platform which facilitates money movement, enabling clients …",
    "ch": false,
-   "boersenwertChfMrd": 684.75,
+   "boersenwertChfMrd": 684.24,
    "boersenwert": 804103847936,
    "kurs": {
     "preis": 430.97,
@@ -1368,7 +1391,7 @@
    "website": "https://www.jnj.com",
    "beschreibungEn": "Johnson & Johnson, together with its subsidiaries, engages in the research and development, manufacture, and sale of a range of products in the healthcare field worldwide. It operates in two segments, Innovative Medicine and MedTech. The Innovative Medicine segment offers products for various therapeutic areas, such as oncology, immunology, neuroscience, pulmonary hypertension, infectious diseases, and cardiovascular…",
    "ch": false,
-   "boersenwertChfMrd": 549.99,
+   "boersenwertChfMrd": 549.58,
    "boersenwert": 645857280000,
    "kurs": {
     "preis": 268.29,
@@ -1704,7 +1727,7 @@
    "website": "https://www.mastercard.com",
    "beschreibungEn": "Mastercard Incorporated, a technology company, provides transaction processing and other payment-related products and services in the United States and internationally. The company offers products and services for account holders, merchants, financial institutions, digital partners, businesses, governments, and other organizations, such as programs that enable issuers to provide consumers with credits to defer paymen…",
    "ch": false,
-   "boersenwertChfMrd": 495.61,
+   "boersenwertChfMrd": 495.24,
    "boersenwert": 581997953024,
    "kurs": {
     "preis": 668.06,
@@ -2032,7 +2055,7 @@
    "website": "https://www.asml.com",
    "beschreibungEn": "ASML Holding N.V. provides lithography solutions for the development, production, marketing, sales, upgrading, and servicing of advanced semiconductor equipment systems. The company offers lithography, metrology, and inspection systems. It also provides extreme ultraviolet lithography systems; and deep ultraviolet lithography systems comprising immersion and dry lithography systems solutions to manufacture various ra…",
    "ch": false,
-   "boersenwertChfMrd": 434.34,
+   "boersenwertChfMrd": 434.01,
    "boersenwert": 510042537984,
    "kurs": {
     "preis": 1323.35,
@@ -2201,7 +2224,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     },
+     {
+      "id": "2128313697542279304",
+      "datum": "2026-12-03",
+      "autor": "davidhudspeth21",
+      "verifiziert": false,
+      "follower": 3412,
+      "likes": 1,
+      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
+      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -2269,7 +2315,7 @@
    "website": "https://www.costco.com",
    "beschreibungEn": "Costco Wholesale Corporation, together with its subsidiaries, engages in the operation of membership warehouses in the United States, Puerto Rico, Canada, Mexico, Japan, the United Kingdom, Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, and New Zealand. It offers merchandise, including sundries, dry groceries, candies, coolers, freezers, liquor, and tobacco; non-food merchandise comprising consumer …",
    "ch": false,
-   "boersenwertChfMrd": 416.99,
+   "boersenwertChfMrd": 416.68,
    "boersenwert": 489675653120,
    "kurs": {
     "preis": 1105.04,
@@ -2500,7 +2546,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129514675016499307",
+      "datum": "2026-12-06",
+      "autor": "JC_ResearchEU",
+      "verifiziert": false,
+      "follower": 11,
+      "likes": 3,
+      "text": "🗓️ DIE WOCHE VORAUS (KW 50): Fed-Entscheid, US-Inflation, $AVGO. Der Ausblick:\n\n1. Das Wichtigste der Woche: Mi 20:00 Uhr Fed-Zinsentscheid mit neuen Projektionen, Pressekonferenz 20:30 Uhr. Die Spanne liegt bei 3,75 bis 4,00 %. In einer Reuters-Umfrage erwarten alle 93 befragten Ökonomen eine Anhebung um 25 Basispunkte. Do 14:30 Uhr folgt die US-Inflation für November, der erste Preisbericht nach…",
+      "url": "https://x.com/JC_ResearchEU/status/2129514675016499307",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2596,7 +2654,7 @@
    "website": "https://www.coca-colacompany.com",
    "beschreibungEn": "The Coca-Cola Company, a beverage company, manufactures and sells various nonalcoholic beverages in the United States and internationally. The company provides Trademark Coca-Cola, sparkling soft drinks and flavors; water, sports, coffee, and tea; juice, value-added dairy, and plant-based beverages; and emerging beverages. It also offers beverage concentrates and syrups, as well as fountain syrups to fountain retaile…",
    "ch": false,
-   "boersenwertChfMrd": 350.66,
+   "boersenwertChfMrd": 350.39,
    "boersenwert": 411778088960,
    "kurs": {
     "preis": 95.72,
@@ -2828,7 +2886,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127425009953968242",
+      "datum": "2026-11-30",
+      "autor": "Finansspanaren",
+      "verifiziert": false,
+      "follower": 3006,
+      "likes": 24,
+      "text": "Hade lite ”ledigt” utrymme i krediten efter förra veckans försäljning i $TIGO 🔄💰\n\nSå den låsta portföljen till 2030 fick 2 st nya aktier i $KO och 1 st ny aktie i Schneider Electric till väskan, trevligt! 😍💰📈\n\nNågon mer som köpt något idag? 🤔👇\n\n#finanstwitter #portföljen2030",
+      "url": "https://x.com/Finansspanaren/status/2127425009953968242",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2948,7 +3018,7 @@
    "website": "https://www.pginvestor.com",
    "beschreibungEn": "The Procter & Gamble Company provides branded consumer packaged goods worldwide. It operates through five segments: Beauty; Grooming; Health Care; Fabric & Home Care; and Baby, Feminine & Family Care. The company offers conditioners, shampoos, styling aids, and treatments under the Head & Shoulders, Herbal Essences, Pantene, and Rejoice brands; antiperspirants, deodorants, and personal cleansing products under the Na…",
    "ch": false,
-   "boersenwertChfMrd": 347.14,
+   "boersenwertChfMrd": 346.88,
    "boersenwert": 407651680256,
    "kurs": {
     "preis": 175.88,
@@ -3435,7 +3505,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129841296160211261",
+      "datum": "2026-12-07",
+      "autor": "DirectorsTalk",
+      "verifiziert": false,
+      "follower": 50653,
+      "likes": 0,
+      "text": "Diploma Plc reports 45% earnings growth as revenue rises 21% https://t.co/jiaGMn5zSu \n\n#DiplomaPlc #FTSE100 #Investing",
+      "url": "https://x.com/DirectorsTalk/status/2129841296160211261",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -3524,7 +3606,7 @@
    "website": "https://www.westpharma.com",
    "beschreibungEn": "West Pharmaceutical Services, Inc. designs, manufactures, and sells containment and delivery systems for injectable drugs and healthcare products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates in two segments, Proprietary Products and Contract-Manufactured Products. The Proprietary Products segment offers stoppers and seals for injectable packaging systems; syringe and cartridge c…",
    "ch": false,
-   "boersenwertChfMrd": 21.76,
+   "boersenwertChfMrd": 21.74,
    "boersenwert": 25553758208,
    "kurs": {
     "preis": 366.83,
@@ -3866,7 +3948,7 @@
    "website": "https://www.msci.com",
    "beschreibungEn": "MSCI Inc., together with its subsidiaries, provides research-based data, analytics, and indexes, supported by advanced technology worldwide. The Index segment provides indexes for use in various areas of the investment process, including indexed financial products, such as ETFs, mutual funds, annuities, futures, options, structured products, and over-the-counter derivatives; performance benchmarking; portfolio constr…",
    "ch": false,
-   "boersenwertChfMrd": 40.23,
+   "boersenwertChfMrd": 40.2,
    "boersenwert": 47241478144,
    "kurs": {
     "preis": 660.72,
@@ -4218,7 +4300,7 @@
    "website": "https://www.odfl.com",
    "beschreibungEn": "Old Dominion Freight Line, Inc. operates as a less-than-truckload motor carrier in the United States and North America. The company offers regional, inter-regional, and national less-than-truckload services, as well as expedited transportation services. It also provides various value-added services, including container drayage, truckload brokerage, and supply chain consulting. In addition, the company operates fleet …",
    "ch": false,
-   "boersenwertChfMrd": 31.92,
+   "boersenwertChfMrd": 31.9,
    "boersenwert": 37482774528,
    "kurs": {
     "preis": 181.92,
@@ -4570,7 +4652,7 @@
    "website": "https://www.csisoftware.com",
    "beschreibungEn": "Constellation Software Inc., together with its subsidiaries, acquires, builds, and manages vertical market software businesses to develop mission-critical software solutions for public and private sector markets. It is involved in the software licensing; and sale of hardware activities. The company also offers professional services consist of implementation services, custom programming, product training, managed serv…",
    "ch": false,
-   "boersenwertChfMrd": 39.71,
+   "boersenwertChfMrd": 39.7,
    "boersenwert": 66292191232,
    "kurs": {
     "preis": 3128.24,
@@ -4729,7 +4811,41 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128972623845441747",
+      "datum": "2026-12-04",
+      "autor": "calvinblissett",
+      "verifiziert": false,
+      "follower": 12238,
+      "likes": 14,
+      "text": "The most honest sentence I've read in a shareholder letter is about temptation.\n\nMark Leonard, Constellation Software, 2017: \"My only significant concern regarding investment discipline, is that we'll be tempted to drop our hurdle rates as our cash balances climb.\"\n\nAt that point Constellation had spent a decade buying small vertical-market software companies at high returns, and the cash kept pil…",
+      "url": "https://x.com/calvinblissett/status/2128972623845441747",
+      "src": "X"
+     },
+     {
+      "id": "2128260994908717553",
+      "datum": "2026-12-02",
+      "autor": "martinhurtadocc",
+      "verifiziert": false,
+      "follower": 1238,
+      "likes": 4,
+      "text": "The beauty of Constellation Software $CSU\n\n0 dilution for acquisitions\n0 Stock based compensation",
+      "url": "https://x.com/martinhurtadocc/status/2128260994908717553",
+      "src": "X"
+     },
+     {
+      "id": "2127747567530520800",
+      "datum": "2026-12-01",
+      "autor": "Ignis_Rex",
+      "verifiziert": false,
+      "follower": 19310,
+      "likes": 1,
+      "text": "SpaceX tapped out voluntarily of Golden Dome due to High Risk to its Operations as it will become a target for China, Russia and N Korea in a war with the US.\n\nAs SpaceX’s greatest asset is its closed, vertically integrated commercial software stack (Starlink/Starshield), which already functions as an orbital sensor and communications backbone.\n- The Intellectual Property Risk: Advancing in the we…",
+      "url": "https://x.com/Ignis_Rex/status/2127747567530520800",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -4866,7 +4982,7 @@
    "website": "https://www.idexx.com",
    "beschreibungEn": "IDEXX Laboratories, Inc. develops, manufactures, and distributes products for the companion animal veterinary, livestock and poultry, dairy, and water testing industries in the United States and internationally. It operates through three segments: Companion Animal Group; Water Quality Products; and Livestock, Poultry and Dairy. The company offers point-of-care diagnostic solutions, blood and urine chemistry, hematolo…",
    "ch": false,
-   "boersenwertChfMrd": 48.37,
+   "boersenwertChfMrd": 48.34,
    "boersenwert": 56806473728,
    "kurs": {
     "preis": 721.02,
@@ -5200,7 +5316,7 @@
    "website": "https://www.experianplc.com",
    "beschreibungEn": "Experian plc, together with its subsidiaries, operates as a data and technology company in North America, Latin America, the United Kingdom, Ireland, Europe, the Middle East, Africa, and the Asia Pacific. It operates through two segments: Business-to-Business and Consumer Services. The company provides data, software, and AI-enabled analytics integrate directly into client workflows to support decisioning, risk manag…",
    "ch": false,
-   "boersenwertChfMrd": 31.42,
+   "boersenwertChfMrd": 31.41,
    "boersenwert": 28385703936,
    "kurs": {
     "preis": 3245.0,
@@ -5359,7 +5475,52 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128173720946831666",
+      "datum": "2026-12-02",
+      "autor": "ctillsr07",
+      "verifiziert": false,
+      "follower": 13,
+      "likes": 1,
+      "text": "@Experian Im Plaintiff n FCRA Case # 24-cv-12587 Tillman v Experian Transunion Equifax &amp; Citi IL Federal Judge Cummings 1st litigated against Citi now Owns 250K Citi Stock as presiding Judge against Citi &amp; rules unevenly n my case I filed a Disqualification motion &amp; CFPB failedme https://t.co/ZJNpMsdhnt",
+      "url": "https://x.com/ctillsr07/status/2128173720946831666",
+      "src": "X"
+     },
+     {
+      "id": "2127574678214684861",
+      "datum": "2026-12-01",
+      "autor": "ctillsr07",
+      "verifiziert": false,
+      "follower": 13,
+      "likes": 1,
+      "text": "@FOX29philly Credit Reporting Agencies Experian,Transunion, Equifax &amp; furnisher Citibank need 2B dismantled 4extreme FCRA violations c my FCRA Case Tillman v Experian Transunion Equifax &amp; Citibank Case # 24-cv-12587 IL Fed Judge Cummings Own250K Citi Stock ruling unevenly incase",
+      "url": "https://x.com/ctillsr07/status/2127574678214684861",
+      "src": "X"
+     },
+     {
+      "id": "2127500913413644339",
+      "datum": "2026-11-30",
+      "autor": "ctillsr07",
+      "verifiziert": false,
+      "follower": 13,
+      "likes": 1,
+      "text": "USA Credit Reporting Agencies Experian,Transunion, Equifax &amp; furnisher Citibank need 2B dismantled 4extreme FCRA violations c my FCRA Case Tillman v Experian Transunion Equifax &amp; Citibank Case # 24-cv-12587 IL Fed Judge Cummings Own 250K Citi Stock ruling unevenly inmy case share",
+      "url": "https://x.com/ctillsr07/status/2127500913413644339",
+      "src": "X"
+     },
+     {
+      "id": "2127500147848597695",
+      "datum": "2026-11-30",
+      "autor": "ctillsr07",
+      "verifiziert": false,
+      "follower": 13,
+      "likes": 1,
+      "text": "@LeeCamp USA Credit Reporting Agencies Experian,Transunion, Equifax &amp; furnisher Citibank need 2B dismantled 4extreme FCRA violations c FCRA Case Tillman v Experian Transunion Equifax &amp;FurnisherCiti Case #24-cv-12587 IL Fed Judge Cummings Own250K Citi Stock rulin uneven in my case",
+      "url": "https://x.com/ctillsr07/status/2127500147848597695",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -5456,7 +5617,7 @@
    "website": "https://www.addtech.com",
    "beschreibungEn": "Addtech AB (publ.) provides technical products and solutions for the manufacturing and infrastructure sectors in Sweden, Denmark, Finland, Norway, Germany, the United Kingdom, the rest of Europe, and internationally. The company operates through six segments: Automation, Electrification, Energy, Industry, Process, and Safety. It produces and sells solutions for industrial IT and communications, such as control system…",
    "ch": false,
-   "boersenwertChfMrd": 7.46,
+   "boersenwertChfMrd": 7.47,
    "boersenwert": 90478149632,
    "kurs": {
     "preis": 335.0,
@@ -5553,7 +5714,7 @@
    "website": "https://www.tylertech.com",
    "beschreibungEn": "Tyler Technologies, Inc. provides integrated software and technology management solutions for the public sector in the United States. It operates in two segments, Enterprise Software and Platform Technologies. The company designs, develops, markets, and supports a range of software solutions to serve mission-critical back-office functions. It also offers platform and transformative technology solutions, such as cyber…",
    "ch": false,
-   "boersenwertChfMrd": 14.43,
+   "boersenwertChfMrd": 14.42,
    "boersenwert": 16945112064,
    "kurs": {
     "preis": 426.19,
@@ -5928,7 +6089,7 @@
    "website": "https://www.verisk.com",
    "beschreibungEn": "Verisk Analytics, Inc. engages in the provision of data analytics and technology solutions to the insurance industry in the United States and internationally. The company offers underwriting solutions, including forms, rules, and loss costs services that provides policy language, prospective loss costs, policy writing and rating rules, and underwriting solutions for risk selection and segmentation, pricing, and workf…",
    "ch": false,
-   "boersenwertChfMrd": 22.12,
+   "boersenwertChfMrd": 22.11,
    "boersenwert": 25980565504,
    "kurs": {
     "preis": 202.52,
@@ -6268,7 +6429,7 @@
    "website": "https://www.rollins.com",
    "beschreibungEn": "Rollins, Inc., through its subsidiaries, provides pest and wildlife control services and protection to residential and commercial customers in the United States and internationally. The company offers pest control services to residential properties protecting from common pests, including rodents, insects, and wildlife. It also provides workplace pest control solutions for customers across various end markets, such as…",
    "ch": false,
-   "boersenwertChfMrd": 15.13,
+   "boersenwertChfMrd": 15.12,
    "boersenwert": 17764161536,
    "kurs": {
     "preis": 37.16,
@@ -6602,7 +6763,7 @@
    "website": "https://www.adobe.com",
    "beschreibungEn": "Adobe Inc. operates as a technology company worldwide. The Digital Media segment offers products and services that enable individuals, teams, and enterprises to create, publish, and promote content. This segment serves photographers, video editors, graphic and experience designers, game developers, content creators, students, marketers, business owners, knowledge workers, and consumers. The Digital Experience segment…",
    "ch": false,
-   "boersenwertChfMrd": 72.45,
+   "boersenwertChfMrd": 72.4,
    "boersenwert": 85079121920,
    "kurs": {
     "preis": 218.6,
@@ -6835,7 +6996,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129514675016499307",
+      "datum": "2026-12-06",
+      "autor": "JC_ResearchEU",
+      "verifiziert": false,
+      "follower": 11,
+      "likes": 3,
+      "text": "🗓️ DIE WOCHE VORAUS (KW 50): Fed-Entscheid, US-Inflation, $AVGO. Der Ausblick:\n\n1. Das Wichtigste der Woche: Mi 20:00 Uhr Fed-Zinsentscheid mit neuen Projektionen, Pressekonferenz 20:30 Uhr. Die Spanne liegt bei 3,75 bis 4,00 %. In einer Reuters-Umfrage erwarten alle 93 befragten Ökonomen eine Anhebung um 25 Basispunkte. Do 14:30 Uhr folgt die US-Inflation für November, der erste Preisbericht nach…",
+      "url": "https://x.com/JC_ResearchEU/status/2129514675016499307",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -6939,7 +7112,7 @@
    "website": "https://www.lvmh.com",
    "beschreibungEn": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne, together with its subsidiaries, operates as a luxury goods company worldwide. It offers wine and spirit products under the Ao Yun, Ardbeg, Armand de Brignac, Belvedere, Bodega Numanthia, Chandon, Cheval des Andes, Château Cheval Blanc, Château Galoupet, Château d'Yquem, Château d'Esclans, Cloudy Bay, Colgin Cellars, Dom Pérignon, Domaine des Lambrays, Eminente, …",
    "ch": false,
-   "boersenwertChfMrd": 180.62,
+   "boersenwertChfMrd": 180.63,
    "boersenwert": 195197222912,
    "kurs": {
     "preis": 397.85,
@@ -7073,7 +7246,7 @@
    "website": "https://www.lifco.se",
    "beschreibungEn": "Lifco AB (publ) engages in the dental, demolition and tools, and systems solutions businesses in Sweden, Norway, Finland, Germany, rest of Europe, the United Kingdom, Asia, Australia, Italy, North America, and internationally. It is involved in the distribution of dental equipment, such as denture attachments, disinfectants, saliva ejectors, bite registration and dental impression materials, bonding agents, and other…",
    "ch": false,
-   "boersenwertChfMrd": 11.0,
+   "boersenwertChfMrd": 11.01,
    "boersenwert": 133357903872,
    "kurs": {
     "preis": 293.6,
@@ -7251,7 +7424,7 @@
    "website": "https://www.novonordisk.com",
    "beschreibungEn": "Novo Nordisk A/S, together with its subsidiaries, engages in the research and development, manufacture, and distribution of pharmaceutical products. It operates through two segments, Obesity and Diabetes Care, and Rare Disease. The Obesity and Diabetes care segment provides products for diabetes, obesity, cardiovascular, and other emerging therapy areas. The Rare Disease segment offers products in the areas of rare b…",
    "ch": false,
-   "boersenwertChfMrd": 154.67,
+   "boersenwertChfMrd": 154.55,
    "boersenwert": 181624193024,
    "kurs": {
     "preis": 41.23,
@@ -7430,7 +7603,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127816370783932602",
+      "datum": "2026-12-01",
+      "autor": "investseekers",
+      "verifiziert": false,
+      "follower": 8484,
+      "likes": 7,
+      "text": "More details on Bank of America's downgrade of $NVO \n\n$BAC  cites uncertain growth prospects as the main reason for its downgrade from Neutral to Underperform.\n\nThe bank highlights several concerns:\n\n• Uncertainty surrounding U.S. obesity medication sales volumes and the pace of international expansion.\n\n• The obesity market has not developed as favorably for Novo Nordisk as many investors had exp…",
+      "url": "https://x.com/investseekers/status/2127816370783932602",
+      "src": "X"
+     },
+     {
+      "id": "2127901621229437426",
+      "datum": "2026-12-01",
+      "autor": "MarcJacksonLA",
+      "verifiziert": false,
+      "follower": 8964,
+      "likes": 0,
+      "text": "$NVO\n-Bank of America downgrades Novo to Underperform from Neutral\n\n-Analyst Sachin Jain notes continued mid-term pricing uncertainty for GLP-1 drugs, competition from AstraZeneca $AZN and Roche $RHHBY, unclear M&A strategy and other factors as reasons for downgrade\n\n-Lowers target to $41.85 from $55.23\nhttps://t.co/2ps6qNVMyr",
+      "url": "https://x.com/MarcJacksonLA/status/2127901621229437426",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -7482,7 +7678,7 @@
    "website": "https://www.fico.com",
    "beschreibungEn": "Fair Isaac Corporation provides analytics software in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates through two segments, Scores and Software. The Scores segment offers business-to-business scoring solutions and services that give clients access to predictive credit and other scores that can be integrated into their transaction streams and decision-making processes, as well as busin…",
    "ch": false,
-   "boersenwertChfMrd": 11.9,
+   "boersenwertChfMrd": 11.89,
    "boersenwert": 13971581952,
    "kurs": {
     "preis": 653.46,
@@ -7843,7 +8039,7 @@
    "website": "https://www.intuit.com",
    "beschreibungEn": "Intuit Inc. provides financial management, payments and capital, compliance, and marketing products and services in the United States. The company operates in two segments: Global Business Solutions and Consumer. Its Global Business Solutions segment provides QuickBooks services, which include financial and business management online services, desktop software, payroll solutions, time tracking, merchant payment proce…",
    "ch": false,
-   "boersenwertChfMrd": 62.07,
+   "boersenwertChfMrd": 62.02,
    "boersenwert": 72888795136,
    "kurs": {
     "preis": 276.65,
@@ -8220,7 +8416,7 @@
    "website": "https://finance.hermes.com",
    "beschreibungEn": "Hermès International Société en commandite par actions engages in the production, wholesale, and retail of various goods. The company offers leather goods and saddlery, such as bags for men and women, travel articles, small leather goods and accessories, saddles, bridles, and various equestrian products and clothing; ready-to-wear garments for men and women; and accessories, including jewelry, belts, hats, gloves, in…",
    "ch": false,
-   "boersenwertChfMrd": 124.57,
+   "boersenwertChfMrd": 124.58,
    "boersenwert": 134624043008,
    "kurs": {
     "preis": 1287.0,
@@ -8379,7 +8575,7 @@
    "website": "https://www.copart.com",
    "beschreibungEn": "Copart, Inc. provides online auctions and vehicle remarketing services in the United States, the United Kingdom, Germany, Brazil, Canada, the United Arab Emirates, Spain, Finland, Oman, the Republic of Ireland, and Bahrain. The company provides a range of services to process and sell vehicles over the internet through its virtual bidding third generation internet auction-style sales technology. It offers services, su…",
    "ch": false,
-   "boersenwertChfMrd": 22.39,
+   "boersenwertChfMrd": 22.37,
    "boersenwert": 26290606080,
    "kurs": {
     "preis": 28.38,
@@ -8708,7 +8904,7 @@
    "website": "https://www.autozone.com",
    "beschreibungEn": "AutoZone, Inc. operates as a retailer and distributor of automotive replacement parts and accessories in the Americas. The company offers a product line for cars, sport utility vehicles, vans, and light duty trucks, including new and remanufactured automotive hard parts, maintenance items, accessories, and non-automotive products. It also provides failure products, such as A/C compressors, batteries and accessories, …",
    "ch": false,
-   "boersenwertChfMrd": 43.12,
+   "boersenwertChfMrd": 43.08,
    "boersenwert": 50632634368,
    "kurs": {
     "preis": 3145.99,
@@ -9214,6 +9410,39 @@
     ],
     "x": [
      {
+      "id": "2129546294301458724",
+      "datum": "2026-12-06",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 12,
+      "text": "Börsen News\n\nNVIDIA verschiebt Quartalsbericht wegen Schwächen bei internen Kontrollen\n\nRoche erhält US-Zulassung für Gazyva bei Lupus\n\nARK reduziert Positionen in Amazon und Shopify und kauft Beam Therapeutics\n\nBabyboomer-Ruhestand soll Welltower Wachstum bringen\n\nMercedes-Benz sichert deutsche Werke mit Investitionen und Mehrarbeit\n\nOpenAI und Anthropic beschleunigen Umstellung auf Post-Quanten-…",
+      "url": "https://x.com/FinanzKroko/status/2129546294301458724",
+      "src": "X"
+     },
+     {
+      "id": "2128930586995851462",
+      "datum": "2026-12-04",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 27,
+      "text": "Börsen News\n\nAlphabet-Aktie fällt wegen KI-Sorgen und geplanter YouTube-Werbeöffnung\n\nMicrosoft-Aktie unter Druck wegen OpenAI-Umsatzlücke und hoher KI-Ausgaben\n\nBASF und Aether Industries planen HALS-Joint-Venture in Indien\n\nRoche untersucht möglichen Cyberangriff und Datendiebstahl\n\n3M weitet KI-Partnerschaft mit AWS auf 30.000 Beschäftigte aus\n\nJohnson & Johnson meldet Studienerfolg für Blasenk…",
+      "url": "https://x.com/FinanzKroko/status/2128930586995851462",
+      "src": "X"
+     },
+     {
+      "id": "2128509483248685213",
+      "datum": "2026-12-03",
+      "autor": "DailyDarkWeb",
+      "verifiziert": false,
+      "follower": 223135,
+      "likes": 13,
+      "text": "🇨🇭 🚨 INCEPTION EXTORTION GROUP CLAIMS ROCHE DATA, 169 GB\n\nThe Inception data-extortion group has listed F. Hoffmann-La Roche AG (Roche), the Swiss pharmaceutical company, on its leak site. The listing is marked \"warning\" with a Dec 4 deadline.\n\nThe group claims 169 GB across 406,147 files, covering about 3.06M unique individuals, including roughly 2.89M records it classes as patient data.\n\n⚠️ Anal…",
+      "url": "https://x.com/DailyDarkWeb/status/2128509483248685213",
+      "src": "X"
+     },
+     {
       "id": "2128410242677453001",
       "datum": "2026-12-03",
       "autor": "CataPaul2",
@@ -9233,39 +9462,6 @@
       "likes": 155,
       "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
       "url": "https://x.com/gabcasla/status/2128032239657115889",
-      "src": "X"
-     },
-     {
-      "id": "2128030794408997151",
-      "datum": "2026-12-02",
-      "autor": "gabcasla",
-      "verifiziert": false,
-      "follower": 25609,
-      "likes": 1,
-      "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
-      "url": "https://x.com/gabcasla/status/2128030794408997151",
-      "src": "X"
-     },
-     {
-      "id": "2127873199710867711",
-      "datum": "2026-12-01",
-      "autor": "the_franchute",
-      "verifiziert": false,
-      "follower": 379,
-      "likes": 13,
-      "text": "$CGEM at $11.5. Market cap $765M, $313.8M cash at 9/30, EV $450-475M. A positive Ph3, a 1L NDA filed, the first company-sponsored CD19 TCE data in lupus and RA, BCMA renal responses. Stock up only 11% on the year, -50% from the August high\n\nDecember is the CLN-978 multi-dose readout. What matters, and what the headline numbers skip\n\nCLN-978 in one line: picomolar CD19 arm, weaker CD3 arm, albumin …",
-      "url": "https://x.com/the_franchute/status/2127873199710867711",
-      "src": "X"
-     },
-     {
-      "id": "2127816236494963193",
-      "datum": "2026-12-01",
-      "autor": "JC_ResearchEU",
-      "verifiziert": false,
-      "follower": 11,
-      "likes": 3,
-      "text": "🔔 EUROPA HEUTE: DAX +0,7 %, Inflation im Euroraum sinkt auf 3,7 %, Bund-Rendite steigt auf 3,33 %. Der Recap:\n\n1. DAX +0,7 % (25.559 Punkte), MDAX +1,1 % (29.994), EuroStoxx 50 +0,7 % (6.137), CAC 40 +0,8 % (8.218), FTSE 100 +0,8 % (10.785), SMI +0,8 % (14.976).\n\n2. Der Treiber: Die Inflation im Euroraum fiel im November auf 3,7 % nach 4,0 % im Oktober, erwartet waren 3,8 %. Zugleich stieg der Ind…",
-      "url": "https://x.com/JC_ResearchEU/status/2127816236494963193",
       "src": "X"
      }
     ],
@@ -9468,6 +9664,17 @@
       "src": "X"
      },
      {
+      "id": "2128118167490728128",
+      "datum": "2026-12-02",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 11,
+      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
+      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
+      "src": "X"
+     },
+     {
       "id": "2127873199710867711",
       "datum": "2026-12-01",
       "autor": "the_franchute",
@@ -9498,17 +9705,6 @@
       "likes": 2,
       "text": "Tesla rose, SpaceX slipped on merger talk\n\nWSJ said Tesla and SpaceX are closing in on an all-stock merger that could land by year-end. Monday Tesla ran as much as 4.3% then settled near 1.8%; SpaceX was the name that leaked. Combined they're around $3.4 trillion. Special committees still don't have an exchange ratio. Tesla holders want something like a 20% premium.\n\nThat's the whole trade. A fat …",
       "url": "https://x.com/Tesla_Optimus_K/status/2127544398200385707",
-      "src": "X"
-     },
-     {
-      "id": "2127453655074853279",
-      "datum": "2026-11-30",
-      "autor": "JC_ResearchEU",
-      "verifiziert": false,
-      "follower": 11,
-      "likes": 3,
-      "text": "🔔 EUROPA HEUTE: DAX -0,3 %, MTU -5,1 % nach Kapitalmarkttag, Inflation in Deutschland sinkt auf 2,6 %. Der Recap:\n\n1. DAX -0,3 % (25.374 Punkte), MDAX -0,1 % (29.677), SDAX -0,2 % (17.387), EuroStoxx 50 +0,1 % (6.092), CAC 40 -0,1 % (8.150), FTSE 100 -0,0 % (10.695), SMI -0,1 % (14.862).\n\n2. Der Treiber: Die Importpreise lagen im Oktober 12,2 % über dem Vorjahr, erwartet waren 11,7 %. Der Einzelha…",
-      "url": "https://x.com/JC_ResearchEU/status/2127453655074853279",
       "src": "X"
      }
     ],
@@ -9706,7 +9902,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129108547644313989",
+      "datum": "2026-12-05",
+      "autor": "TradeBrainsGrp",
+      "verifiziert": false,
+      "follower": 59643,
+      "likes": 4,
+      "text": "₹10,000 in Nestlé India in 2005. Then what?\n\nIt would have grown to around ₹4.06 lakh, excluding dividends.\nThe 2015 MAGGI crisis tested holders.\nAt about 60.5x earnings, can investors look away?\n\nRead the full article: https://t.co/Md6ljXgils https://t.co/iVQydkzqrI",
+      "url": "https://x.com/TradeBrainsGrp/status/2129108547644313989",
+      "src": "X"
+     },
+     {
+      "id": "2128582572754292821",
+      "datum": "2026-12-03",
+      "autor": "AktienmitFlow",
+      "verifiziert": false,
+      "follower": 3872,
+      "likes": 5,
+      "text": "Börsennotiertes Unternehmen in Frankfurt gesichtet! 👀📈\n\nAuch unterwegs habe ich als Anleger immer einen Blick für börsennotierte Unternehmen. Heute: Nestlé. 🇨🇭\n\nWie steht ihr zur Nestlé-Aktie $NESN?\n\nKaufkandidat, bereits im Depot oder bewusst kein Investment? https://t.co/ChEDVPBBZr",
+      "url": "https://x.com/AktienmitFlow/status/2128582572754292821",
+      "src": "X"
+     },
+     {
+      "id": "2128118167490728128",
+      "datum": "2026-12-02",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 11,
+      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
+      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
+      "src": "X"
+     },
+     {
+      "id": "2128028215784423923",
+      "datum": "2026-12-02",
+      "autor": "cashInsider",
+      "verifiziert": false,
+      "follower": 14183,
+      "likes": 1,
+      "text": "Dividendenstarke Bankaktie: Londoner Analyst verliert die Geduld! Diese und weitere kursrelevante Informationen zum Schweizer Börsengeschehen, etwa zu #Nestlé, #ABB oder #SwissRe, finden Sie im brandaktuellen Insider Briefing unter: https://t.co/IREhyBoUK0",
+      "url": "https://x.com/cashInsider/status/2128028215784423923",
+      "src": "X"
+     },
+     {
+      "id": "2128072178184638552",
+      "datum": "2026-12-02",
+      "autor": "Apex__Invest",
+      "verifiziert": false,
+      "follower": 2063,
+      "likes": 2,
+      "text": "RESEARCH INSIGHT #3 | NESTLÉ NIGERIA Q3 2026 🇳🇬\n\nNestlé Nigeria's earnings growth is not yet translating into stronger cash generation. Despite a 42.62% increase in net profit, operating cash flow declined 15.22% to ₦210.62bn, while free cash flow fell 17.22% to ₦148.08bn.",
+      "url": "https://x.com/Apex__Invest/status/2128072178184638552",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -10582,7 +10834,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127779760839299472",
+      "datum": "2026-12-01",
+      "autor": "TheManufacturer",
+      "verifiziert": false,
+      "follower": 37732,
+      "likes": 0,
+      "text": "From a bold deal with Schindler to global success, CEDES shows how innovation can scale.\n\nGrisons’ Economic Development and Tourism Agency shares what makes the region attractive to high-tech manufacturers.\n\nRead more on The Manufacturer: https://t.co/hXBfHfnMUE https://t.co/C36LTYC21r",
+      "url": "https://x.com/TheManufacturer/status/2127779760839299472",
+      "src": "X"
+     },
+     {
+      "id": "2127606187764093078",
+      "datum": "2026-12-01",
+      "autor": "theCaspiansea",
+      "verifiziert": false,
+      "follower": 2413,
+      "likes": 3,
+      "text": "Alphabet SVP and Chief Business Officer Philipp Schindler completed a stock transaction on 11/25/2026. He disposed of 4,013 shares, including 1,997 Class C Google Stock Units and 2,016 shares withheld at $276.58 to cover exercise price or tax liability, totaling approximately",
+      "url": "https://x.com/theCaspiansea/status/2127606187764093078",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -10760,7 +11035,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129851991472128402",
+      "datum": "2026-12-07",
+      "autor": "stockkscreener",
+      "verifiziert": false,
+      "follower": 11326,
+      "likes": 6,
+      "text": "🚀 15 AEROSPACE & AVIATION STOCKS TO TRACK IN INDIA!\n\n1. Azad Engineering\n2. Hindustan Aeronautics (HAL)\n3. Unimech Aerospace\n4. Bharat Forge\n5. Aequs\n6. Data Patterns\n7. Dynamatic Technologies\n8. Bharat Electronics (BEL)\n9. MTAR Technologies\n10. Sansera Engineering\n11. Paras Defence\n12. Bharat Dynamics (BDL)\n13. Sika Interplant Systems\n14. Astra Microwave Products\n15. Samvardhana Motherson\n\n📌 A pr…",
+      "url": "https://x.com/stockkscreener/status/2129851991472128402",
+      "src": "X"
+     },
+     {
+      "id": "2129482859132178762",
+      "datum": "2026-12-06",
+      "autor": "11th_April__",
+      "verifiziert": false,
+      "follower": 6605,
+      "likes": 70,
+      "text": "Sika mp3 dede ooo\nYou di3 go and put your 20-30k on same stock next year\nYou go cry pass new born baby 😂😂 https://t.co/IV06z4P7Yj",
+      "url": "https://x.com/11th_April__/status/2129482859132178762",
+      "src": "X"
+     },
+     {
+      "id": "2129565821412467155",
+      "datum": "2026-12-06",
+      "autor": "BREAKOUTSWING",
+      "verifiziert": false,
+      "follower": 502,
+      "likes": 22,
+      "text": "15 AEROSPACE & AVIATION R ELATED STOCKS ✈️\n\n1. HAL\n2. Bharat Forge\n3. MTAR Technologies\n4. Azad Engineering\n5. Data Patterns\n6. Paras Defence\n7. Astra Microwave\n8. Dynamatic Technologies\n9. Unimech Aerospace\n10. Aequs\n11. BEL\n12. BDL\n13. Sika Interplant Systems\n14. Sansera Engineering\n15. Samvardhana Motherson\n\nWhich aerospace stock has the strongest growth potential?\n\n#Aerospace #DefenceStocks #S…",
+      "url": "https://x.com/BREAKOUTSWING/status/2129565821412467155",
+      "src": "X"
+     },
+     {
+      "id": "2129095287197384727",
+      "datum": "2026-12-05",
+      "autor": "utvghana",
+      "verifiziert": false,
+      "follower": 1496337,
+      "likes": 1281,
+      "text": "The moment King Paluta shares the stage with KiDi at the Crazy World Concert for a thrilling performance of their hit song “Sika,” sending fans into excitement.\n\n#UTVGhana https://t.co/2Mh3jIVlnW",
+      "url": "https://x.com/utvghana/status/2129095287197384727",
+      "src": "X"
+     },
+     {
+      "id": "2128695438564061442",
+      "datum": "2026-12-04",
+      "autor": "NiftyBhaskar",
+      "verifiziert": false,
+      "follower": 6174,
+      "likes": 30,
+      "text": "🇮🇳 TOP 15 SMALL & MICRO-CAP DEFENCE STOCKS\n\nIndia's defence manufacturing sector is expanding rapidly. Keep these companies on your radar! 🚀\n\n✅ Paras Defence – ₹11,528 Cr\n✅ Unimech Aerospace – ₹9,722 Cr\n✅ Tonbo Imaging – ₹8,641 Cr\n✅ MIDHANI – ₹7,368 Cr\n✅ Cyient DLM – ₹6,955 Cr\n✅ Centum Electronics – ₹6,333 Cr\n✅ Rossell Techsys – ₹6,295 Cr\n✅ ideaForge – ₹4,399 Cr\n✅ Avantel – ₹4,264 Cr\n✅ Jaykay Ente…",
+      "url": "https://x.com/NiftyBhaskar/status/2128695438564061442",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

@@ -1021,7 +1021,7 @@
    "id": "kupfer",
    "name": "Kritische Metalle (Kupfer)",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "wuerfel",
    "farbe": "#E07A2F",
    "reihe": 13,
@@ -1036,13 +1036,77 @@
     "Rohstoffpreise schwanken stark",
     "Politische Risiken in Förderländern"
    ],
-   "etf": "rohstoffe-wisdomtree"
+   "etf": "rohstoffe-wisdomtree",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 12.1,
+     "umsatzWachstumMedian": 25.6,
+     "opMargeMedian": 19.1,
+     "r1jMedian": 6.2,
+     "r1mMedian": -9.1,
+     "potenzialMedian": 42.8,
+     "anteilKaufen": 61,
+     "anzahlTitel": 36
+    },
+    "bewertungsniveau": "günstig",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "hoch",
+    "attraktivitaet": 4.6,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 36,
+   "top": [
+    {
+     "symbol": "BHP",
+     "name": "BHP Group Limited",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "RIO",
+     "name": "Rio Tinto Plc",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "HBM",
+     "name": "Hudbay Minerals Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "5711.T",
+     "name": "Mitsubishi Materials Corporation",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "LAC",
+     "name": "Lithium Americas Corp.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "0358.HK",
+     "name": "Jiangxi Copper Company Limited",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "HUBN.SW",
+     "name": "Huber+Suhner AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "infrastruktur",
    "name": "Infrastruktur & Reshoring",
    "quelle": "neu",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "bruecke",
    "farbe": "#6470FF",
    "reihe": 14,
@@ -1058,13 +1122,77 @@
     "Politische Unsicherheit über Förderprogramme"
    ],
    "warumNeu": "Profitiert von Konjunkturprogrammen und Lieferketten-Umbau, unabhängig vom Technologie-Zyklus.",
-   "etf": "infra-ishares"
+   "etf": "infra-ishares",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 17.6,
+     "umsatzWachstumMedian": 10.3,
+     "opMargeMedian": 11.7,
+     "r1jMedian": 0.8,
+     "r1mMedian": 3.0,
+     "potenzialMedian": 13.6,
+     "anteilKaufen": 62,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "verhalten",
+    "analystenpotenzial": "solide",
+    "wachstum": "solide",
+    "attraktivitaet": 3.5,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "CAT",
+     "name": "Caterpillar, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "UNP",
+     "name": "Union Pacific Corporation",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "STLD",
+     "name": "Steel Dynamics, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "FIX",
+     "name": "Comfort Systems USA, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "PRIM",
+     "name": "Primoris Services Corporation",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "1812.T",
+     "name": "Kajima Corporation",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "HOLN.SW",
+     "name": "Holcim AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "SCHP.SW",
+     "name": "Schindler Holding AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "fintech",
    "name": "Digitale Finanzen & Zahlungsverkehr",
    "quelle": "neu",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "karte",
    "farbe": "#00B894",
    "reihe": 15,
@@ -1079,13 +1207,77 @@
     "Krypto-Schwankungen bei einzelnen Titeln",
     "Kreditrisiken bei Konsumkredit-Anbietern"
    ],
-   "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste."
+   "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste.",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 18.7,
+     "umsatzWachstumMedian": 13.0,
+     "opMargeMedian": 36.4,
+     "r1jMedian": 3.0,
+     "r1mMedian": -2.6,
+     "potenzialMedian": 15.0,
+     "anteilKaufen": 72,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "verhalten",
+    "analystenpotenzial": "solide",
+    "wachstum": "hoch",
+    "attraktivitaet": 3.7,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "V",
+     "name": "Visa Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "MA",
+     "name": "Mastercard Incorporated",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "8697.T",
+     "name": "Japan Exchange Group, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "CBOE",
+     "name": "Cboe Global Markets, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "COIN",
+     "name": "Coinbase Global, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "FIS",
+     "name": "Fidelity National Information Services, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "UBSG.SW",
+     "name": "UBS Group AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "BAER.SW",
+     "name": "Julius Bär Gruppe AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "schwellenlaender",
    "name": "Indien & Konsum in Schwellenländern",
    "quelle": "neu",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "globus",
    "farbe": "#FF8C42",
    "reihe": 16,
@@ -1101,13 +1293,77 @@
     "Politische und regulatorische Risiken"
    ],
    "warumNeu": "Die Megathemen waren bisher auf Industrieländer konzentriert; Indien ist die am schnellsten wachsende grosse Volkswirtschaft.",
-   "etf": "em-ishares-imi"
+   "etf": "em-ishares-imi",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 22.8,
+     "umsatzWachstumMedian": 15.7,
+     "opMargeMedian": 15.7,
+     "r1jMedian": 5.0,
+     "r1mMedian": 3.3,
+     "potenzialMedian": 8.4,
+     "anteilKaufen": 74,
+     "anzahlTitel": 39
+    },
+    "bewertungsniveau": "erhöht",
+    "momentum": "positiv",
+    "analystenpotenzial": "moderat",
+    "wachstum": "hoch",
+    "attraktivitaet": 3.5,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 39,
+   "top": [
+    {
+     "symbol": "D05.SI",
+     "name": "DBS Group Holdings Ltd",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "HDFCBANK.NS",
+     "name": "HDFC Bank Limited",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "ETERNAL.NS",
+     "name": "Eternal Limited",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "NYKAA.NS",
+     "name": "FSN E-Commerce Ventures Limited",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "MMYT",
+     "name": "MakeMyTrip Limited",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ITC.NS",
+     "name": "ITC Limited",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "NESN.SW",
+     "name": "Nestlé S.A.",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "sicherheit",
    "name": "Sicherheit & Verteidigung",
    "quelle": "neu",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "radar",
    "farbe": "#4B6B8A",
    "reihe": 17,
@@ -1122,7 +1378,71 @@
     "Abhängigkeit von Politik und Budgets",
     "Nach starkem Lauf hohe Bewertungen"
    ],
-   "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste."
+   "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste.",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 20.8,
+     "umsatzWachstumMedian": 11.3,
+     "opMargeMedian": 10.2,
+     "r1jMedian": 6.9,
+     "r1mMedian": 4.3,
+     "potenzialMedian": 20.0,
+     "anteilKaufen": 84,
+     "anzahlTitel": 38
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "solide",
+    "attraktivitaet": 3.8,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 38,
+   "top": [
+    {
+     "symbol": "PLTR",
+     "name": "Palantir Technologies Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "RTX",
+     "name": "RTX Corporation",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "KOG.OL",
+     "name": "Kongsberg Gruppen ASA",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "SAAB-B.ST",
+     "name": "SAAB AB ser. B",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "AVAV",
+     "name": "AeroVironment, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "FCT.MI",
+     "name": "Fincantieri S.p.A.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "SFSN.SW",
+     "name": "SFS Group AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "HUBN.SW",
+     "name": "Huber+Suhner AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "qualitaet",

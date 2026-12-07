@@ -3,7 +3,7 @@
  "id": "stromnetze",
  "name": "Stromnetze & Elektrifizierung",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:52:29+01:00",
+ "erstellt": "2026-12-07T12:34:18+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,13 +17,21 @@
  },
  "fx": {
   "CHF": 1.0,
-  "DKK": 0.123813,
-  "EUR": 0.92535,
-  "GBP": 1.10687,
-  "GBp": 0.011069,
-  "JPY": 0.00531,
+  "EUR": 0.92539,
+  "JPY": 0.005303,
   "KRW": 0.000643,
-  "USD": 0.85165
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576,
+  "DKK": 0.123828,
+  "GBP": 1.10639,
+  "GBp": 0.011064,
+  "AUD": 0.56185,
+  "BRL": 0.14904
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -67,7 +75,7 @@
    "website": "https://www.siemens.com",
    "beschreibungEn": "Siemens Aktiengesellschaft, a technology company, focuses in the areas of automation and digitalization across the world. The company operates through Digital Industries, Smart Infrastructure, Mobility, Siemens Healthineers, and Siemens Financial Services (SFS) segments. The Digital Industries segment provides automation systems and software for factories, numerical control systems, servo motors, drives and inverters…",
    "ch": false,
-   "boersenwertChfMrd": 189.38,
+   "boersenwertChfMrd": 189.39,
    "boersenwert": 204656705536,
    "kurs": {
     "preis": 267.8,
@@ -228,28 +236,6 @@
     ],
     "x": [
      {
-      "id": "2129502355309625456",
-      "datum": "2026-12-06",
-      "autor": "Finanzbert",
-      "verifiziert": false,
-      "follower": 215,
-      "likes": 4,
-      "text": "DAX 🇩🇪 - Gewinner & Verlierer der Woche 30.11. - 06.12.26 im Überblick\n\nTop:\nSiemens Energy +9,11%\nInfineon Technologies +8,14%\nDaimler Truck Holding +6,95%\nRWE +6,46%\nSiemens +6,02%\n\nFlop:\nVolkswagen VZ -6,71%\nZalando -5,03%\nPorsche SE -4,49%\nMercedes-Benz Group -3,77%\nCommerzbank -3,76%\n\nWelche Aktie hat dich diese Woche am meisten überrascht? 👀\nFolgt mir gerne für mehr! 🙂",
-      "url": "https://x.com/Finanzbert/status/2129502355309625456",
-      "src": "X"
-     },
-     {
-      "id": "2129455540078047674",
-      "datum": "2026-12-06",
-      "autor": "iamajaybki",
-      "verifiziert": false,
-      "follower": 1444,
-      "likes": 2,
-      "text": "📊 INDIAN STOCKS TO TRACK – SECTOR-WISE WATCHLIST 🇮🇳\n\nA curated list of companies across emerging industries, high-growth sectors and India's next potential investment themes.\n\n🔹 1. OPTICAL FIBRE\nSterlite Technologies | HFCL\n\n🔹 2. AI, GPUs & SUPERCOMPUTERS\nESDS | E2E Networks | Netweb Technologies\n\n🔹 3. CAPITAL MARKETS\nMCX | BSE | NSE | CDSL\n\n🔹 4. PHARMA & CDMO\nLaurus Labs | Acutaas | Shilpa Medica…",
-      "url": "https://x.com/iamajaybki/status/2129455540078047674",
-      "src": "X"
-     },
-     {
       "id": "2128328553200800086",
       "datum": "2026-12-03",
       "autor": "sandhujaspal50",
@@ -258,6 +244,39 @@
       "likes": 56,
       "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
       "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
+      "src": "X"
+     },
+     {
+      "id": "2128470470626246846",
+      "datum": "2026-12-03",
+      "autor": "Dymox121",
+      "verifiziert": false,
+      "follower": 347,
+      "likes": 5,
+      "text": "𝐱𝐒𝐭𝐨𝐜𝐤𝐬: 𝐁𝐫𝐢𝐧𝐠𝐢𝐧𝐠 𝐄𝐮𝐫𝐨𝐩𝐞’𝐬 𝐁𝐢𝐠𝐠𝐞𝐬𝐭 𝐂𝐨𝐦𝐩𝐚𝐧𝐢𝐞𝐬 𝐭𝐨 𝐭𝐡𝐞 𝐁𝐥𝐨𝐜𝐤𝐜𝐡𝐚𝐢𝐧\n\n@xStocksFi is taking tokenized stocks beyond the U.S. by adding more than 200 companies listed across major European markets, including the UK, Germany, France, Italy, Spain, and the Netherlands. \n\nThis means eligible users can now get exposure to companies such as SAP, Siemens, Airbus, Rolls-Royce, HSBC, and LVMH through tokens that …",
+      "url": "https://x.com/Dymox121/status/2128470470626246846",
+      "src": "X"
+     },
+     {
+      "id": "2128101932774682965",
+      "datum": "2026-12-02",
+      "autor": "manager_magazin",
+      "verifiziert": false,
+      "follower": 110038,
+      "likes": 0,
+      "text": "Siemens-Chef Roland Busch gehört zu den bestbezahlten Dax-Chefs. Die gute Performance der Siemens-Aktie beschert ihm noch einen ordentlichen Bonus obendrauf. Link in X-Bio. https://t.co/39znI0OxT4",
+      "url": "https://x.com/manager_magazin/status/2128101932774682965",
+      "src": "X"
+     },
+     {
+      "id": "2128118167490728128",
+      "datum": "2026-12-02",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 11,
+      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
+      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
       "src": "X"
      },
      {
@@ -299,7 +318,7 @@
    "website": "https://www.gevernova.com",
    "beschreibungEn": "GE Vernova Inc., an energy company, engages in the provision of various products and services that generate, transfer, orchestrate, convert, and store electricity in the United States, Europe, Asia, the Middle East, and Africa. The company operates through three segments: Power, Wind, and Electrification. The Power segment designs, manufactures, and services gas, nuclear, hydro, and steam technologies. It serves indu…",
    "ch": false,
-   "boersenwertChfMrd": 176.99,
+   "boersenwertChfMrd": 176.84,
    "boersenwert": 207816491008,
    "kurs": {
     "preis": 785.17,
@@ -606,7 +625,7 @@
    "website": "https://www.nexteraenergy.com",
    "beschreibungEn": "NextEra Energy, Inc., through its subsidiaries, generates, stores, transmits, distributes, and sells electric power to retail and wholesale customers in North America. It operates through Florida Power & Light Company (FPL) and NEER segments. The company generates electricity from wind, solar, nuclear, natural gas, and other clean energy assets. It also invests in generation, storage, transmission, and distribution f…",
    "ch": false,
-   "boersenwertChfMrd": 156.18,
+   "boersenwertChfMrd": 156.05,
    "boersenwert": 183388454912,
    "kurs": {
     "preis": 87.44,
@@ -1080,7 +1099,7 @@
    "website": "https://www.hitachi.com/ja-jp",
    "beschreibungEn": "Hitachi, Ltd. provides digital system and services, green energy and mobility, and connective industry solutions in Japan and internationally. It operates through Digital Systems & Services, Energy, Mobility, Connective Industries, and Others segments. The company offers system integration, consulting, cloud services, storage, servers, software, and ATMs; finance solutions, social infrastructure information systems, …",
    "ch": false,
-   "boersenwertChfMrd": 133.16,
+   "boersenwertChfMrd": 132.98,
    "boersenwert": 25076957184000,
    "kurs": {
     "preis": 5655.0,
@@ -1260,6 +1279,17 @@
       "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
       "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
       "src": "X"
+     },
+     {
+      "id": "2127721003518460074",
+      "datum": "2026-12-01",
+      "autor": "wegro_app",
+      "verifiziert": false,
+      "follower": 14827,
+      "likes": 2,
+      "text": "Hitachi Energy India Limited has been assigned an ESG rating of '75' for 2026 by NSE Sustainability Ratings &amp; Analytics Ltd, an improvement from '71' in 2025. The rating agency independently evaluated the company using publicly available information, without prior engagement from",
+      "url": "https://x.com/wegro_app/status/2127721003518460074",
+      "src": "X"
      }
     ],
     "insider": [],
@@ -1289,7 +1319,7 @@
    "website": "https://www.se.com",
    "beschreibungEn": "Schneider Electric S.E. engages in the energy management and industrial automation businesses worldwide. The company offers inverters, mounting frames, solar panels, other solar equipment, wind farm microgrid, and others; building management systems; power metering systems for buildings; smart monitoring and regulation of electricity or heat in buildings, such as thermostats and controls for lighting systems; cooling…",
    "ch": false,
-   "boersenwertChfMrd": 125.77,
+   "boersenwertChfMrd": 125.78,
    "boersenwert": 135919550464,
    "kurs": {
     "preis": 231.3,
@@ -1450,14 +1480,25 @@
     ],
     "x": [
      {
-      "id": "2129455540078047674",
+      "id": "2129623151378096446",
       "datum": "2026-12-06",
-      "autor": "iamajaybki",
+      "autor": "Marco_Fees",
       "verifiziert": false,
-      "follower": 1444,
-      "likes": 2,
-      "text": "📊 INDIAN STOCKS TO TRACK – SECTOR-WISE WATCHLIST 🇮🇳\n\nA curated list of companies across emerging industries, high-growth sectors and India's next potential investment themes.\n\n🔹 1. OPTICAL FIBRE\nSterlite Technologies | HFCL\n\n🔹 2. AI, GPUs & SUPERCOMPUTERS\nESDS | E2E Networks | Netweb Technologies\n\n🔹 3. CAPITAL MARKETS\nMCX | BSE | NSE | CDSL\n\n🔹 4. PHARMA & CDMO\nLaurus Labs | Acutaas | Shilpa Medica…",
-      "url": "https://x.com/iamajaybki/status/2129455540078047674",
+      "follower": 1822,
+      "likes": 17,
+      "text": "Schneider Electric ist nach der Ankündigung der PTC-Übernahme rund 27 % unter sein 52-Wochen-Hoch gefallen.\n\nOperativ zeigt sich allerdings das genaue Gegenteil einer Schwäche: Im dritten Quartal meldete der Weltmarktführer für digitales Energiemanagement und Rechenzentrums-Infrastruktur einen Rekordumsatz von 11,46 Mrd. EUR (+16,9 % organisches Wachstum) und hob die Jahresprognose erneut an.\n\nDaz…",
+      "url": "https://x.com/Marco_Fees/status/2129623151378096446",
+      "src": "X"
+     },
+     {
+      "id": "2128885540590412190",
+      "datum": "2026-12-04",
+      "autor": "Barbxio",
+      "verifiziert": false,
+      "follower": 1307,
+      "likes": 14,
+      "text": "$SU.PA \n\nI think Schneider Electric is a BUY for the long term, although its recent acquisition deal adds some uncertainty.\n\nThe French company is growing fast, but its stock is up only around 3.5% over the past year.\n\nAnd it's currently trading at around 20x forward earnings.\n\nIn Q3 2026, Schneider Electric reported:\n\n• Record revenue of €11.46 billion\n• 16.9% organic revenue growth\n• Triple-digi…",
+      "url": "https://x.com/Barbxio/status/2128885540590412190",
       "src": "X"
      },
      {
@@ -1469,6 +1510,28 @@
       "likes": 56,
       "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
       "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
+      "src": "X"
+     },
+     {
+      "id": "2127749916990861511",
+      "datum": "2026-12-01",
+      "autor": "eegemirates",
+      "verifiziert": false,
+      "follower": 3654,
+      "likes": 0,
+      "text": "🌿 EEG welcomes Schneider Electric as its newest Associate Member! A global energy technology leader advancing electrification, automation and digitalisation, Schneider Electric shares our commitment to energy efficiency, decarbonisation and a sustainable future. Welcome aboard! https://t.co/DsztkWOZlm",
+      "url": "https://x.com/eegemirates/status/2127749916990861511",
+      "src": "X"
+     },
+     {
+      "id": "2127425009953968242",
+      "datum": "2026-11-30",
+      "autor": "Finansspanaren",
+      "verifiziert": false,
+      "follower": 3006,
+      "likes": 24,
+      "text": "Hade lite ”ledigt” utrymme i krediten efter förra veckans försäljning i $TIGO 🔄💰\n\nSå den låsta portföljen till 2030 fick 2 st nya aktier i $KO och 1 st ny aktie i Schneider Electric till väskan, trevligt! 😍💰📈\n\nNågon mer som köpt något idag? 🤔👇\n\n#finanstwitter #portföljen2030",
+      "url": "https://x.com/Finansspanaren/status/2127425009953968242",
       "src": "X"
      }
     ],
@@ -1499,7 +1562,7 @@
    "website": "https://www.eaton.com",
    "beschreibungEn": "Eaton Corporation plc operates as a power management company in the United States, Canada, Latin America, Europe, and the Asia Pacific. It operates through Electrical Americas, Electrical Global, Aerospace, Vehicle, and eMobility segments. The company offers electrical and industrial components, power distribution and assemblies, residential products, single- and three-phase power quality and connectivity products, w…",
    "ch": false,
-   "boersenwertChfMrd": 113.41,
+   "boersenwertChfMrd": 113.32,
    "boersenwert": 133170028544,
    "kurs": {
     "preis": 342.78,
@@ -1855,7 +1918,7 @@
    "website": "https://www.siemens-energy.com",
    "beschreibungEn": "Siemens Energy AG operates as an energy technology company worldwide. It operates through Gas Services, Grid Technologies, Transformation of Industry, and Siemens Gamesa segments. The company provides gas and steam turbines, generators, and heat pumps, as well as performance enhancement, maintenance, digitalization, and consulting services for central and distributed power generation; and high voltage direct current …",
    "ch": false,
-   "boersenwertChfMrd": 102.38,
+   "boersenwertChfMrd": 102.39,
    "boersenwert": 110644346880,
    "kurs": {
     "preis": 130.04,
@@ -2105,7 +2168,7 @@
    "website": "https://www.quantaservices.com",
    "beschreibungEn": "Quanta Services, Inc. offers infrastructure solutions for the electric and gas utility, power generation, load center, manufacturing, communications, pipeline, and energy industries. The company's Electric Infrastructure Solutions segment engages in the design, procurement, construction, upgrade, repair, and maintenance of electric power transmission and distribution infrastructure and substation facilities; installa…",
    "ch": false,
-   "boersenwertChfMrd": 84.03,
+   "boersenwertChfMrd": 83.96,
    "boersenwert": 98670927872,
    "kurs": {
     "preis": 654.85,
@@ -2450,7 +2513,7 @@
    "website": "https://www.nationalgrid.com",
    "beschreibungEn": "National Grid plc engages in the transmission and distribution of electricity and gas. It operates through UK Electricity Transmission, UK Electricity Distribution, New England, New York, National Grid Ventures, and Other segments. The UK Electricity Transmission segment provides electricity transmission networks in England and Wales. The UK Electricity Distribution segment offers electricity distribution services in…",
    "ch": false,
-   "boersenwertChfMrd": 71.33,
+   "boersenwertChfMrd": 71.3,
    "boersenwert": 64445923328,
    "kurs": {
     "preis": 1282.0,
@@ -2609,7 +2672,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127713380395823299",
+      "datum": "2026-12-01",
+      "autor": "DavidNStocks1",
+      "verifiziert": false,
+      "follower": 1219,
+      "likes": 2,
+      "text": "On the Beach shares jump 12% as holiday group launches £15 million buyback\nUBS keeps 'sell' rating on National Grid, warning valuation prices in peak returns\nPennon Group shares surge 8% to intraday high as underlying profit jumps\nhttps://t.co/QjnSV6TMvw",
+      "url": "https://x.com/DavidNStocks1/status/2127713380395823299",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2846,6 +2921,17 @@
      }
     ],
     "x": [
+     {
+      "id": "2128713290088173613",
+      "datum": "2026-12-04",
+      "autor": "Morpheu5Watcher",
+      "verifiziert": false,
+      "follower": 969,
+      "likes": 2,
+      "text": "BLOOM $BE ORDERS FROM LS ELECTRIC REACH $500M:\n\nThe Hypergrowth Len5 is watching Bloom Energy (BE) at $227.18, +$1.39 / +0.62% on Thursday. Bloom sells natural-gas fuel cells that power data centers and factories on site. This week South Korea's LS Electric (010120.KS) put a https://t.co/5ikiLgVHbi",
+      "url": "https://x.com/Morpheu5Watcher/status/2128713290088173613",
+      "src": "X"
+     },
      {
       "id": "2128359240578498615",
       "datum": "2026-12-03",
@@ -3503,7 +3589,7 @@
    "website": "https://www.furukawa.co.jp",
    "beschreibungEn": "Furukawa Electric Co., Ltd. provides a wide range of products in the business fields of Optical Solutions, Digital Infrastructure Components, Energy Infrastructure, Automotive Systems and Metal Solutions worldwide. It operates through Infrastructure; Electrical and Electronic; Functional Products; and Services and Developments segments. The company offers optical fiber/optical active components, optical fiber cable, …",
    "ch": false,
-   "boersenwertChfMrd": 7.49,
+   "boersenwertChfMrd": 7.48,
    "boersenwert": 1410190540800,
    "kurs": {
     "preis": 2004.0,
@@ -4316,7 +4402,7 @@
    "website": "https://emcorgroup.com",
    "beschreibungEn": "EMCOR Group, Inc. provides electrical and mechanical construction and facilities, building, and industrial services in the United States and the United Kingdom. It offers design, integration, installation, startup, operation, and maintenance services related to power transmission, distribution, and generation systems; energy solutions; premises electrical and lighting systems; process instrumentation; low-voltage sys…",
    "ch": false,
-   "boersenwertChfMrd": 24.98,
+   "boersenwertChfMrd": 24.95,
    "boersenwert": 29326061568,
    "kurs": {
     "preis": 669.82,
@@ -4755,7 +4841,7 @@
    "website": "https://www.nvent.com",
    "beschreibungEn": "nVent Electric plc designs, manufactures, markets, installs, and services electrical connection and protection solutions in the America, Europe, the Middle East, India, Africa, the Asia Pacific, and internationally. It operates in two segments, Systems Protection and Electrical Connections. The company provides solutions to protect electronics, systems, and data in mission critical applications, including data center…",
    "ch": false,
-   "boersenwertChfMrd": 15.43,
+   "boersenwertChfMrd": 15.41,
    "boersenwert": 18113525760,
    "kurs": {
     "preis": 112.09,
@@ -5840,7 +5926,7 @@
    "website": "https://www.firstsolar.com",
    "beschreibungEn": "First Solar, Inc., a solar technology company, provides photovoltaic (PV) solar energy solutions in the United States, France, India, Chile, and internationally. The company manufactures and sells PV solar modules with thin film semiconductor technology that provides conventional crystalline silicon PV solar modules. It also designs, manufactures, and sells cadmium telluride solar modules that convert sunlight into e…",
    "ch": false,
-   "boersenwertChfMrd": 13.7,
+   "boersenwertChfMrd": 13.69,
    "boersenwert": 16085629952,
    "kurs": {
     "preis": 149.66,
@@ -6197,7 +6283,7 @@
    "website": "https://www.enphase.com",
    "beschreibungEn": "Enphase Energy, Inc., together with its subsidiaries, designs, develops, manufactures, and sells home energy solutions for the solar photovoltaic industry in the United States and internationally. The company offers semiconductor-based microinverter that converts energy at the individual solar module level and combines with its proprietary networking and software technologies to provide energy monitoring and control.…",
    "ch": false,
-   "boersenwertChfMrd": 2.47,
+   "boersenwertChfMrd": 2.46,
    "boersenwert": 2895036416,
    "kurs": {
     "preis": 21.88,
@@ -6554,7 +6640,7 @@
    "website": "https://www.solaredge.com",
    "beschreibungEn": "SolarEdge Technologies, Inc., together with its subsidiaries, operates as an energy technology company in the United States, Europe, and internationally. The company offers power optimizers and DC-to-AC inverters; Storage Solutions, such as home battery 400V and CSS-OD solution; EV chargers for residential and commercial applications; SolarEdge ONE, an energy optimization system; and cloud-based monitoring platform. …",
    "ch": false,
-   "boersenwertChfMrd": 1.12,
+   "boersenwertChfMrd": 1.11,
    "boersenwert": 1310108672,
    "kurs": {
     "preis": 21.16,
@@ -7427,7 +7513,7 @@
    "website": "https://www.constellationenergy.com",
    "beschreibungEn": "Constellation Energy Corporation produces and sells energy products and services in the United States. The company operates through five segments: Mid-Atlantic, Midwest, New York, ERCOT, and Other Power Regions. It offers electricity, natural gas, energy-related products, and sustainable solutions. The company has approximately 31,676 megawatts of generating capacity consisting of nuclear, wind, solar, natural gas, a…",
    "ch": false,
-   "boersenwertChfMrd": 74.28,
+   "boersenwertChfMrd": 74.22,
    "boersenwert": 87216488448,
    "kurs": {
     "preis": 248.05,
@@ -7725,7 +7811,7 @@
    "website": "https://vistracorp.com",
    "beschreibungEn": "Vistra Corp., together with its subsidiaries, operates as an integrated retail electricity and power generation company in the United States. The company operates through five segments: Retail, Texas, East, West, and Asset Closure. The company retails electricity and natural gas to residential, commercial, and industrial customers across states in the United States and the District of Columbia. It is also involved in…",
    "ch": false,
-   "boersenwertChfMrd": 37.3,
+   "boersenwertChfMrd": 37.27,
    "boersenwert": 43798884352,
    "kurs": {
     "preis": 129.05,
@@ -8078,7 +8164,7 @@
    "website": "https://sumitomoelectric.com",
    "beschreibungEn": "Sumitomo Electric Industries, Ltd. manufactures and sells various materials in Japan and internationally. It operates in Environment and Energy, Infocommunications, Automotive, Electronics, and Industrial Materials and Others segments. It offers vanadium redox flow battery, high voltage cable, sEMSA, industrial electric wires and cables, traveling cable, railway and transport machinery products, aluminum materials, h…",
    "ch": false,
-   "boersenwertChfMrd": 24.07,
+   "boersenwertChfMrd": 24.03,
    "boersenwert": 4532202373120,
    "kurs": {
     "preis": 1452.5,

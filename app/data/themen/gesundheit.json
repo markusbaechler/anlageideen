@@ -3,7 +3,7 @@
  "id": "gesundheit",
  "name": "Gesundheit & Medizin",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:52:26+01:00",
+ "erstellt": "2026-12-07T12:34:17+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,11 +17,18 @@
  },
  "fx": {
   "CHF": 1.0,
-  "DKK": 0.123813,
-  "EUR": 0.92533,
-  "GBP": 1.10687,
-  "JPY": 0.00531,
-  "USD": 0.85166
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576,
+  "DKK": 0.123828,
+  "GBP": 1.10639
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -65,7 +72,7 @@
    "website": "https://www.lilly.com",
    "beschreibungEn": "Eli Lilly and Company discovers, develops, manufactures, and markets human pharmaceutical products in the United States, Europe, China, Japan, and internationally. The company offers cardiometabolic health products, including Basaglar, Humalog, Humalog Mix 75/25, Humalog U-100, Humalog U-200, Humalog Mix 50/50, insulin lispro, insulin lispro protamine, insulin lispro mix 75/25, Humulin, Humulin 70/30, Humulin N, Humu…",
    "ch": false,
-   "boersenwertChfMrd": 1080.32,
+   "boersenwertChfMrd": 1079.39,
    "boersenwert": 1268483227648,
    "kurs": {
     "preis": 1424.07,
@@ -297,7 +304,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128282802839851173",
+      "datum": "2026-12-03",
+      "autor": "moneymaker7723",
+      "verifiziert": false,
+      "follower": 3262,
+      "likes": 4,
+      "text": "CNBC “Halftime Report” final trades 12/2\n\nSteve Weiss  - Celestica $CLS \nJenny Harrington - Charles Schwab $SCHW \nKaren Firestone - Thermo Fisher $TMO \nJoe Terranova - Eli Lilly $LLY https://t.co/mkBqlqrKR1",
+      "url": "https://x.com/moneymaker7723/status/2128282802839851173",
+      "src": "X"
+     },
+     {
+      "id": "2128189209466773537",
+      "datum": "2026-12-02",
+      "autor": "Flower_Power_67",
+      "verifiziert": false,
+      "follower": 1922,
+      "likes": 17,
+      "text": "#FastMoneyEspresso\nFINAL CALLS:\nKari Firestone —&gt; buy $TMO\nJenny Harrington —&gt; buy $SCHW\nSteve Weiss —&gt; buy $CLS\nJoe Terranova —&gt; buy $LLY https://t.co/cLsAfcX3Y6",
+      "url": "https://x.com/Flower_Power_67/status/2128189209466773537",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -401,7 +431,7 @@
    "website": "https://www.jnj.com",
    "beschreibungEn": "Johnson & Johnson, together with its subsidiaries, engages in the research and development, manufacture, and sale of a range of products in the healthcare field worldwide. It operates in two segments, Innovative Medicine and MedTech. The Innovative Medicine segment offers products for various therapeutic areas, such as oncology, immunology, neuroscience, pulmonary hypertension, infectious diseases, and cardiovascular…",
    "ch": false,
-   "boersenwertChfMrd": 550.05,
+   "boersenwertChfMrd": 549.58,
    "boersenwert": 645857280000,
    "kurs": {
     "preis": 268.29,
@@ -737,7 +767,7 @@
    "website": "https://www.abbvie.com",
    "beschreibungEn": "AbbVie Inc., a research-based biopharmaceutical company, engages in the research and development, manufacturing, commercializing, and sale of medicines and therapies worldwide. The company offers Skyrizi to treat autoimmune diseases; Rinvoq to treat inflammatory diseases; Imbruvica for the treatment of adult patients with blood cancers; Venclexta to treat blood cancers; Elahere to treat various cancer; and Epkinly to…",
    "ch": false,
-   "boersenwertChfMrd": 435.89,
+   "boersenwertChfMrd": 435.52,
    "boersenwert": 511813255168,
    "kurs": {
     "preis": 289.55,
@@ -1073,7 +1103,7 @@
    "website": "https://www.merck.com",
    "beschreibungEn": "Merck & Co., Inc. operates as a healthcare company worldwide. It offers human health pharmaceutical for various areas under the Keytruda, Keytruda Qlex, Welireg, Gardasil, ProQuad, M-M-R II, Varivax, Vaxneuvance, Capvaxive, RotaTeq, Pneumovax 23, Bridion, Prevymis, Dificid, Zerbaxa, Winrevair, Adempas/ Verquvo, Ohtuvayre, Lagevrio, Isentress/Isentress HD, Delstrigo, Pifeltro, Belsomra, Januvia, and Janumet brands. Th…",
    "ch": false,
-   "boersenwertChfMrd": 303.51,
+   "boersenwertChfMrd": 303.25,
    "boersenwert": 356375920640,
    "kurs": {
     "preis": 144.56,
@@ -1409,7 +1439,7 @@
    "website": "https://www.unitedhealthgroup.com",
    "beschreibungEn": "UnitedHealth Group Incorporated operates as a health care company in the United States and internationally. It operates through four segments: Optum Health, Optum Insight, Optum Rx; and UnitedHealthcare. The Optum Health segment provides care delivery, care management, wellness and consumer engagement, and health financial services with patients, consumers, care delivery systems, providers, employers, payers, and pub…",
    "ch": false,
-   "boersenwertChfMrd": 276.37,
+   "boersenwertChfMrd": 276.13,
    "boersenwert": 324503535616,
    "kurs": {
     "preis": 362.16,
@@ -1745,7 +1775,7 @@
    "website": "https://www.astrazeneca.com",
    "beschreibungEn": "AstraZeneca PLC, a biopharmaceutical company, focuses on the discovery, development, manufacture, and commercialization of prescription medicines. The company offers Imjudo, Datroway, Iressa, Tagrisso, Imfinzi, Lynparza, Calquence, Enhertu, Orpathys, Truqap, Zoladex, Faslodex, Crestor, Andexxa, Onglyza, Symlin, XIGDUO XR, Atacand, Atacand HCT, Atacand Plus, Farxiga/Forxiga, Plendil, Modip, Splendil, Munobal, Flodil, …",
    "ch": false,
-   "boersenwertChfMrd": 249.81,
+   "boersenwertChfMrd": 249.6,
    "boersenwert": 293326389248,
    "kurs": {
     "preis": 189.13,
@@ -1914,7 +1944,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127901621229437426",
+      "datum": "2026-12-01",
+      "autor": "MarcJacksonLA",
+      "verifiziert": false,
+      "follower": 8964,
+      "likes": 0,
+      "text": "$NVO\n-Bank of America downgrades Novo to Underperform from Neutral\n\n-Analyst Sachin Jain notes continued mid-term pricing uncertainty for GLP-1 drugs, competition from AstraZeneca $AZN and Roche $RHHBY, unclear M&A strategy and other factors as reasons for downgrade\n\n-Lowers target to $41.85 from $55.23\nhttps://t.co/2ps6qNVMyr",
+      "url": "https://x.com/MarcJacksonLA/status/2127901621229437426",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2017,7 +2059,7 @@
    "website": "https://www.amgen.com",
    "beschreibungEn": "Amgen Inc. discovers, develops, manufactures, and delivers human therapeutics worldwide. The company's principal products include Enbrel for the treatment of rheumatoid arthritis, plaque psoriasis, and psoriatic arthritis; Otezla for the treatment of adult patients with plaque psoriasis, psoriatic arthritis, and oral ulcers associated with Behçet's disease; Prolia to treat postmenopausal women with osteoporosis; XGEV…",
    "ch": false,
-   "boersenwertChfMrd": 223.59,
+   "boersenwertChfMrd": 223.4,
    "boersenwert": 262531399680,
    "kurs": {
     "preis": 485.35,
@@ -2365,7 +2407,7 @@
    "website": "https://www.thermofisher.com",
    "beschreibungEn": "Thermo Fisher Scientific Inc. provides life sciences solutions, analytical instruments, specialty diagnostics, and laboratory products and biopharma services internationally. It operates through four segments: Life Sciences Solutions, Analytical Instruments, Specialty Diagnostics, and Laboratory Products and Biopharma Services. The Life Sciences Solutions segment includes reagents, instruments, and consumables for bi…",
    "ch": false,
-   "boersenwertChfMrd": 222.76,
+   "boersenwertChfMrd": 222.56,
    "boersenwert": 261554552832,
    "kurs": {
     "preis": 705.92,
@@ -2597,7 +2639,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128806523568881951",
+      "datum": "2026-12-04",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 7,
+      "text": "🩸 WHAT IF CANCER COULD SOMETIMES BE DETECTED THROUGH A SIMPLE BLOOD TEST?\n\nLIQUID BIOPSY.\n\nResearchers are developing technologies that analyze tumor-related material circulating in the bloodstream.\n\nPotential applications include:\n\n🔍 Earlier cancer detection.\n\n🧬 Identifying genetic mutations.\n\n📊 Monitoring treatment responses.\n\n🏥 Detecting possible recurrence.\n\nCompanies exposed to relevant techn…",
+      "url": "https://x.com/BacklogAlpha/status/2128806523568881951",
+      "src": "X"
+     },
+     {
+      "id": "2128503911656947916",
+      "datum": "2026-12-03",
+      "autor": "cyberprince_rwo",
+      "verifiziert": false,
+      "follower": 20005,
+      "likes": 6,
+      "text": "There’s an important distinction in the emerging protein technology revolution that I think investors should understand.\n\nNot all protein technologies are trying to solve the same problem.\n\nMass spectrometry is extraordinarily powerful for identifying proteins, peptides and chemical modifications.\n\nOlink from $TMO uses paired antibody recognition.\n\nSomaScan from $ILMN uses modified aptamers.\n\n$QSI…",
+      "url": "https://x.com/cyberprince_rwo/status/2128503911656947916",
+      "src": "X"
+     },
+     {
+      "id": "2128501918888579472",
+      "datum": "2026-12-03",
+      "autor": "cyberprince_rwo",
+      "verifiziert": false,
+      "follower": 20005,
+      "likes": 1,
+      "text": "There’s an important distinction in the emerging protein technology revolution that I think investors should understand.\n\nNot all protein technologies are trying to solve the same problem.\n\nMass spectrometry is extraordinarily powerful for identifying proteins, peptides and chemical modifications.\n\nOlink from $TMO uses paired antibody recognition.\n\nSomaScan from $ILMN uses modified aptamers.\n\n$QSI…",
+      "url": "https://x.com/cyberprince_rwo/status/2128501918888579472",
+      "src": "X"
+     },
+     {
+      "id": "2128282802839851173",
+      "datum": "2026-12-03",
+      "autor": "moneymaker7723",
+      "verifiziert": false,
+      "follower": 3262,
+      "likes": 4,
+      "text": "CNBC “Halftime Report” final trades 12/2\n\nSteve Weiss  - Celestica $CLS \nJenny Harrington - Charles Schwab $SCHW \nKaren Firestone - Thermo Fisher $TMO \nJoe Terranova - Eli Lilly $LLY https://t.co/mkBqlqrKR1",
+      "url": "https://x.com/moneymaker7723/status/2128282802839851173",
+      "src": "X"
+     },
+     {
+      "id": "2128189209466773537",
+      "datum": "2026-12-02",
+      "autor": "Flower_Power_67",
+      "verifiziert": false,
+      "follower": 1922,
+      "likes": 17,
+      "text": "#FastMoneyEspresso\nFINAL CALLS:\nKari Firestone —&gt; buy $TMO\nJenny Harrington —&gt; buy $SCHW\nSteve Weiss —&gt; buy $CLS\nJoe Terranova —&gt; buy $LLY https://t.co/cLsAfcX3Y6",
+      "url": "https://x.com/Flower_Power_67/status/2128189209466773537",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2709,7 +2807,7 @@
    "website": "https://www.gilead.com",
    "beschreibungEn": "Gilead Sciences, Inc., a biopharmaceutical company, discovers, develops, and commercializes medicines in the areas of unmet medical need in the United States, Europe, and internationally. The company provides Biktarvy, Descovy, Genvoya, Odefsey, Sunlenca, Symtuza, and YeztugoFor the treatment of HIV-1 infection in patients. It also provides Epclusa, Livdelzi, and Vemlidy to treat chronic hepatitis C virus, primary bi…",
    "ch": false,
-   "boersenwertChfMrd": 184.78,
+   "boersenwertChfMrd": 184.62,
    "boersenwert": 216960024576,
    "kurs": {
     "preis": 174.92,
@@ -3073,7 +3171,7 @@
    "website": "https://www.novonordisk.com",
    "beschreibungEn": "Novo Nordisk A/S, together with its subsidiaries, engages in the research and development, manufacture, and distribution of pharmaceutical products. It operates through two segments, Obesity and Diabetes Care, and Rare Disease. The Obesity and Diabetes care segment provides products for diabetes, obesity, cardiovascular, and other emerging therapy areas. The Rare Disease segment offers products in the areas of rare b…",
    "ch": false,
-   "boersenwertChfMrd": 154.68,
+   "boersenwertChfMrd": 154.55,
    "boersenwert": 181624193024,
    "kurs": {
     "preis": 41.23,
@@ -3251,7 +3349,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127816370783932602",
+      "datum": "2026-12-01",
+      "autor": "investseekers",
+      "verifiziert": false,
+      "follower": 8484,
+      "likes": 7,
+      "text": "More details on Bank of America's downgrade of $NVO \n\n$BAC  cites uncertain growth prospects as the main reason for its downgrade from Neutral to Underperform.\n\nThe bank highlights several concerns:\n\n• Uncertainty surrounding U.S. obesity medication sales volumes and the pace of international expansion.\n\n• The obesity market has not developed as favorably for Novo Nordisk as many investors had exp…",
+      "url": "https://x.com/investseekers/status/2127816370783932602",
+      "src": "X"
+     },
+     {
+      "id": "2127901621229437426",
+      "datum": "2026-12-01",
+      "autor": "MarcJacksonLA",
+      "verifiziert": false,
+      "follower": 8964,
+      "likes": 0,
+      "text": "$NVO\n-Bank of America downgrades Novo to Underperform from Neutral\n\n-Analyst Sachin Jain notes continued mid-term pricing uncertainty for GLP-1 drugs, competition from AstraZeneca $AZN and Roche $RHHBY, unclear M&A strategy and other factors as reasons for downgrade\n\n-Lowers target to $41.85 from $55.23\nhttps://t.co/2ps6qNVMyr",
+      "url": "https://x.com/MarcJacksonLA/status/2127901621229437426",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -3303,7 +3424,7 @@
    "website": "https://roivant.com",
    "beschreibungEn": "Roivant Sciences Ltd., a clinical-stage biopharmaceutical company, focuses on the discovery, development, and commercialization of medicines and technologies. Its clinical product candidates include IMVT-1402, a fully human monoclonal antibody targeting FcRn in development across several IgG-mediated autoimmune indications; mosliciguat, an inhaled sGC activator in development for pulmonary hypertension associated wit…",
    "ch": false,
-   "boersenwertChfMrd": 29.12,
+   "boersenwertChfMrd": 29.1,
    "boersenwert": 34192054272,
    "kurs": {
     "preis": 47.19,
@@ -3690,7 +3811,7 @@
    "website": "https://guardanthealth.com",
    "beschreibungEn": "Guardant Health, Inc., a precision oncology company, provides blood and tissue tests, and data sets in the United States and internationally. The company offers Guardant360 CDx test, a liquid biopsy test for tumor mutation profiling; Guardant360 Liquid test, which measures 740+ genes and supports all guideline-recommended biomarkers; Guardant Reveal test, a blood test that utilizes circulating tumor DNA to detect can…",
    "ch": false,
-   "boersenwertChfMrd": 18.94,
+   "boersenwertChfMrd": 18.92,
    "boersenwert": 22235600896,
    "kurs": {
     "preis": 164.36,
@@ -3922,7 +4043,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128806523568881951",
+      "datum": "2026-12-04",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 7,
+      "text": "🩸 WHAT IF CANCER COULD SOMETIMES BE DETECTED THROUGH A SIMPLE BLOOD TEST?\n\nLIQUID BIOPSY.\n\nResearchers are developing technologies that analyze tumor-related material circulating in the bloodstream.\n\nPotential applications include:\n\n🔍 Earlier cancer detection.\n\n🧬 Identifying genetic mutations.\n\n📊 Monitoring treatment responses.\n\n🏥 Detecting possible recurrence.\n\nCompanies exposed to relevant techn…",
+      "url": "https://x.com/BacklogAlpha/status/2128806523568881951",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -4058,7 +4191,7 @@
    "website": "https://www.astellas.com",
    "beschreibungEn": "Astellas Pharma Inc. engages in the research, development, manufacture, sale, and supply of pharmaceuticals in Japan and internationally. The company offers XTANDI, a treatment for prostate cancer; XOSPATA, a treatment for acute myeloid leukemia; VYLOY, a treatment for gastric adenocarcinoma and esophagogastric junction adenocarcinoma; and PADCEV, a treatment for patients with metastatic urothelial carcinoma. It also…",
    "ch": false,
-   "boersenwertChfMrd": 28.58,
+   "boersenwertChfMrd": 28.55,
    "boersenwert": 5382954549248,
    "kurs": {
     "preis": 3002.0,
@@ -4245,7 +4378,7 @@
    "website": "https://www.biogen.com",
    "beschreibungEn": "Biogen Inc. discovers, develops, manufactures, and delivers therapies in the United States, Europe, Germany, Asia, and internationally. The company provides TECFIDERA, VUMERITY, AVONEX, PLEGRIDY, and TYSABRI for multiple sclerosis (MS); SPINRAZA for spinal muscular atrophy; SKYCLARYS to treat Friedreich's Ataxia; QALSODY for treating amyotrophic lateral sclerosis; FUMADERM to treat plaque psoriasis; BENEPALI, an etan…",
    "ch": false,
-   "boersenwertChfMrd": 37.96,
+   "boersenwertChfMrd": 37.93,
    "boersenwert": 44573712384,
    "kurs": {
     "preis": 301.54,
@@ -4593,7 +4726,7 @@
    "website": "https://www.otsuka.com",
    "beschreibungEn": "Otsuka Holdings Co., Ltd. engages in the pharmaceuticals, nutraceuticals, consumer products, and other businesses worldwide. It develops pharmaceutical products in the fields of psychiatry, neurology, oncology, cardiovascular and renal system, autoimmune space digestive system, ophthalmology, and diagnostics, as well as intravenous solutions and medical devices. It also provides clinical testing, medical equipment an…",
    "ch": false,
-   "boersenwertChfMrd": 37.43,
+   "boersenwertChfMrd": 37.38,
    "boersenwert": 7048378449920,
    "kurs": {
     "preis": 13460.0,
@@ -4786,7 +4919,7 @@
    "website": "https://www.natera.com",
    "beschreibungEn": "Natera, Inc., a diagnostics company, engages in the development and commercialization of molecular testing services worldwide. It offers Signatera, a personalized ctDNA blood test for MRD assessment, early recurrence monitoring, and evaluation of treatment response in patients previously diagnosed with cancer; Latitude, a blood-based MRD test for colorectal cancer; Altera, a tissue based comprehensive genomic profili…",
    "ch": false,
-   "boersenwertChfMrd": 37.85,
+   "boersenwertChfMrd": 37.82,
    "boersenwert": 44448239616,
    "kurs": {
     "preis": 306.53,
@@ -5018,7 +5151,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128806523568881951",
+      "datum": "2026-12-04",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 7,
+      "text": "🩸 WHAT IF CANCER COULD SOMETIMES BE DETECTED THROUGH A SIMPLE BLOOD TEST?\n\nLIQUID BIOPSY.\n\nResearchers are developing technologies that analyze tumor-related material circulating in the bloodstream.\n\nPotential applications include:\n\n🔍 Earlier cancer detection.\n\n🧬 Identifying genetic mutations.\n\n📊 Monitoring treatment responses.\n\n🏥 Detecting possible recurrence.\n\nCompanies exposed to relevant techn…",
+      "url": "https://x.com/BacklogAlpha/status/2128806523568881951",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -5474,7 +5619,7 @@
    "website": "https://www.neurocrine.com",
    "beschreibungEn": "Neurocrine Biosciences, Inc. discovers, develops, and commercialize pharmaceuticals for neurological, psychiatric, endocrine, and immunological disorders in the United States and internationally. The company's products include INGREZZA for tardive dyskinesia and chorea associated with Huntington's disease; Orilissa tablets for endometriosis; Oriahnn capsules to treat uterine fibroids; and CRENESSITY to treat congenit…",
    "ch": false,
-   "boersenwertChfMrd": 15.06,
+   "boersenwertChfMrd": 15.04,
    "boersenwert": 17678848000,
    "kurs": {
     "preis": 174.66,
@@ -5834,7 +5979,7 @@
    "website": "https://www.westpharma.com",
    "beschreibungEn": "West Pharmaceutical Services, Inc. designs, manufactures, and sells containment and delivery systems for injectable drugs and healthcare products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates in two segments, Proprietary Products and Contract-Manufactured Products. The Proprietary Products segment offers stoppers and seals for injectable packaging systems; syringe and cartridge c…",
    "ch": false,
-   "boersenwertChfMrd": 21.76,
+   "boersenwertChfMrd": 21.74,
    "boersenwert": 25553758208,
    "kurs": {
     "preis": 366.83,
@@ -6176,7 +6321,7 @@
    "website": "https://www.baxter.com",
    "beschreibungEn": "Baxter International Inc., through its subsidiaries, provides a portfolio of healthcare products in the United States. The company operates through three segments: Medical Products & Therapies, Healthcare Systems & Technologies, and Pharmaceuticals. It offers sterile intravenous (IV) solutions; infusion systems and devices; parenteral nutrition therapies; inhaled anesthetics; generic injectable pharmaceuticals; surgi…",
    "ch": false,
-   "boersenwertChfMrd": 11.71,
+   "boersenwertChfMrd": 11.7,
    "boersenwert": 13745941504,
    "kurs": {
     "preis": 26.57,
@@ -6788,7 +6933,7 @@
    "website": "https://www.zoetis.com",
    "beschreibungEn": "Zoetis Inc. engages in the discovery, development, manufacture, and commercialization of medicines, vaccines, diagnostic products and services, biodevices, genetic tests, and precision animal health solutions for the animal health industry in the United States and internationally. The company commercializes products primarily across companion animals comprising dogs, cats, and horses; and species, including livestock…",
    "ch": false,
-   "boersenwertChfMrd": 28.2,
+   "boersenwertChfMrd": 28.18,
    "boersenwert": 33114767360,
    "kurs": {
     "preis": 81.5,
@@ -7021,7 +7166,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127745277654114397",
+      "datum": "2026-12-01",
+      "autor": "BrandonVanZee",
+      "verifiziert": false,
+      "follower": 21984,
+      "likes": 19,
+      "text": "📬 The following Dividend Growth stocks have dividend Pay Dates on 12/01/26:\n\n$AFL $TGT $ZTS AWK CHD CMS COP CSL ETR GWW HTO HZN KLAC KR MSEX PNW PSX SJM V WEC WMG\n\n📮 Will you receive any #MailboxMoney today?\n\nhttps://t.co/4rjegPpkyE\n\n@MarketScholars #Dividends #Yield #IncomeInvesting #DividendInvesting #DGI #FIRE #DivTwit #FinTwit #FinX #DivX #PayDay",
+      "url": "https://x.com/BrandonVanZee/status/2127745277654114397",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7106,7 +7263,7 @@
    "website": "https://www.madrigalpharma.com",
    "beschreibungEn": "Madrigal Pharmaceuticals, Inc., a biopharmaceutical company, focuses on delivering novel therapeutics for metabolic dysfunction-associated steatohepatitis (MASH) in the United States. It offers Rezdiffra, a liver-directed thyroid hormone receptor beta agonist for treating MASH. The company was founded in 2016 and is headquartered in West Conshohocken, Pennsylvania.",
    "ch": false,
-   "boersenwertChfMrd": 8.98,
+   "boersenwertChfMrd": 8.97,
    "boersenwert": 10542736384,
    "kurs": {
     "preis": 453.85,
@@ -7303,7 +7460,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129704209507328015",
+      "datum": "2026-12-06",
+      "autor": "Andre_AGTC",
+      "verifiziert": false,
+      "follower": 7699,
+      "likes": 18,
+      "text": "$MDGL \nGood points about company value. \nWhether 41B aquisition of $INSM translates to any BO premium of MDGL is different story\nBut the real story is as SAI said\n- Revenue growth is real\n- Pipeline is real\n- Competition is not\nYTD -22% is not bc of anything of the above but mainly bc the market currently discount BO premium",
+      "url": "https://x.com/Andre_AGTC/status/2129704209507328015",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7646,7 +7815,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129254559646372114",
+      "datum": "2026-12-05",
+      "autor": "maritreiss",
+      "verifiziert": false,
+      "follower": 2114,
+      "likes": 0,
+      "text": "$BNTX\n$ALNY\n$CRSP\nIf you hold any of the aforementioned stocks, you should definitely pay attention to him; I made $80,000 by following his tradesdes . An outstanding stock analyst\n\n 🔗@_shebeenpaid\n\nHe is an excellent stock analyst—be sure to follow him.",
+      "url": "https://x.com/maritreiss/status/2129254559646372114",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7766,7 +7947,7 @@
    "website": "https://www.tempus.com",
    "beschreibungEn": "Tempus AI, Inc. operates as a healthcare technology company in the United States. It offers the Tempus platform, a closed-loop, full-stack, bi-directional integrations between a clinician's desktop and its laboratory diagnostic capabilities, analytics platform, and repository of multimodal data; and Hub, a clinical application for physicians and other healthcare providers for use in the diagnostics product line as an…",
    "ch": false,
-   "boersenwertChfMrd": 10.74,
+   "boersenwertChfMrd": 10.73,
    "boersenwert": 12615540736,
    "kurs": {
     "preis": 63.09,
@@ -7999,7 +8180,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127762418415616372",
+      "datum": "2026-12-01",
+      "autor": "Quantumup1",
+      "verifiziert": false,
+      "follower": 4798,
+      "likes": 2,
+      "text": "Stifel⬆️ $TEM to Buy-$80 from Hold and said--The recent sell-off of Al-related names has brought about a nice entry point on TEM.\n[ $PSNL [ GH CAI NTRA ABT NEO VCYT MYGN RHHBY LH ILMN]]\nTempus' data business is, in our view, best-in-class and having a strong year, while the oncology franchise is accelerating (3Q volume growth was the company's highest) and picking up share within our survey work.\n…",
+      "url": "https://x.com/Quantumup1/status/2127762418415616372",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8143,7 +8336,7 @@
    "website": "https://www.insmed.com",
    "beschreibungEn": "Insmed Incorporated develops and commercializes therapies for patients with serious and rare diseases in the United States, Europe, Japan, and internationally. The company offers ARIKAYCE for the treatment of refractory nontuberculous mycobacterial lung infections, as well as is in phase 3 clinical trial for the treatment of mycobacterium avium complex lung disease as part of a combination antibacterial drug regimen …",
    "ch": false,
-   "boersenwertChfMrd": 31.91,
+   "boersenwertChfMrd": 31.88,
    "boersenwert": 37467504640,
    "kurs": {
     "preis": 170.5,
@@ -8376,7 +8569,52 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129704209507328015",
+      "datum": "2026-12-06",
+      "autor": "Andre_AGTC",
+      "verifiziert": false,
+      "follower": 7699,
+      "likes": 18,
+      "text": "$MDGL \nGood points about company value. \nWhether 41B aquisition of $INSM translates to any BO premium of MDGL is different story\nBut the real story is as SAI said\n- Revenue growth is real\n- Pipeline is real\n- Competition is not\nYTD -22% is not bc of anything of the above but mainly bc the market currently discount BO premium",
+      "url": "https://x.com/Andre_AGTC/status/2129704209507328015",
+      "src": "X"
+     },
+     {
+      "id": "2128828874469290367",
+      "datum": "2026-12-04",
+      "autor": "Tickeron",
+      "verifiziert": false,
+      "follower": 20151,
+      "likes": 0,
+      "text": "$INSM https://t.co/A4fQs5J2hd",
+      "url": "https://x.com/Tickeron/status/2128828874469290367",
+      "src": "X"
+     },
+     {
+      "id": "2128444266137473112",
+      "datum": "2026-12-03",
+      "autor": "PharmaWireNews",
+      "verifiziert": false,
+      "follower": 487,
+      "likes": 20,
+      "text": "Sanofi $SNY is weighing an acquisition of US drugmaker Insmed $INSM. Insmed shares rose 14%, giving the company a market valuation of $26.28 billion according to LSEG data. Sanofi is speaking with advisers as it studies a potential deal, and deliberations are ongoing, with any agreement possibly still weeks away.\nhttps://t.co/KXxWyWnRAP",
+      "url": "https://x.com/PharmaWireNews/status/2128444266137473112",
+      "src": "X"
+     },
+     {
+      "id": "2127399211033411881",
+      "datum": "2026-11-30",
+      "autor": "newsinvesting",
+      "verifiziert": false,
+      "follower": 246730,
+      "likes": 3,
+      "text": "Citi upgraded Sanofi $SNY to \"buy\" with a €120 price target, noting that its $41 billion acquisition of Insmed $INSM will help offset Dupixent's upcoming 2031 patent cliff. Analysts project Insmed's respiratory portfolio could generate $12 billion in combined peak sales, driving a 27.5% total return for Sanofi despite near-term earnings dilution. https://t.co/Fbq2LXlV6J",
+      "url": "https://x.com/newsinvesting/status/2127399211033411881",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8488,7 +8726,7 @@
    "website": "https://www.alnylam.com",
    "beschreibungEn": "Alnylam Pharmaceuticals, Inc. discovers, develops, manufactures, and commercializes therapeutics based on ribonucleic acid interference in the United States, Europe, and internationally. The company offers ONPATTRO for hereditary transthyretin-mediated (hATTR) amyloidosis; AMVUTTRA for ATTR and hATTR amyloidosis; Leqvio for hypercholesterolemia; Qfitlia for hemophilia A or B; GIVLAARI for acute hepatic porphyria; and…",
    "ch": false,
-   "boersenwertChfMrd": 20.15,
+   "boersenwertChfMrd": 20.14,
    "boersenwert": 23664089088,
    "kurs": {
     "preis": 176.68,
@@ -8721,7 +8959,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129254559646372114",
+      "datum": "2026-12-05",
+      "autor": "maritreiss",
+      "verifiziert": false,
+      "follower": 2114,
+      "likes": 0,
+      "text": "$BNTX\n$ALNY\n$CRSP\nIf you hold any of the aforementioned stocks, you should definitely pay attention to him; I made $80,000 by following his tradesdes . An outstanding stock analyst\n\n 🔗@_shebeenpaid\n\nHe is an excellent stock analyst—be sure to follow him.",
+      "url": "https://x.com/maritreiss/status/2129254559646372114",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -9235,7 +9485,7 @@
    "website": "https://www.bostonscientific.com",
    "beschreibungEn": "Boston Scientific Corporation develops, manufactures, and markets medical devices for use in various interventional medical specialties worldwide. The company operates in two segments, MedSurg and Cardiovascular. It offers devices to diagnose and treat a range of gastrointestinal conditions, such as resolution clips, biliary stent systems, stents and electrocautery enhanced delivery systems, SpyGlass, single-use scop…",
    "ch": false,
-   "boersenwertChfMrd": 55.51,
+   "boersenwertChfMrd": 55.47,
    "boersenwert": 65182814208,
    "kurs": {
     "preis": 44.97,
@@ -9468,7 +9718,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129702245357044037",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Looking for more names in the medical technology market?\n👉 https://t.co/Lk4QRk2pWy\nExplore daily stock picks and follow healthcare developments.\n\n$BSX $SYK $MDT $ISRG $EW #StockMarket https://t.co/d8tDa0nCLd",
+      "url": "https://x.com/SaudiMarketPro/status/2129702245357044037",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -9597,7 +9859,7 @@
    "website": "https://www.abbott.com",
    "beschreibungEn": "Abbott Laboratories, together with its subsidiaries, discovers, develops, manufactures, and sells health care products worldwide. It operates in four segments: Established Pharmaceutical Products, Diagnostic Products, Nutritional Products, and Medical Devices. The company offers generic pharmaceuticals for the treatment of pancreatic exocrine insufficiency, irritable bowel syndrome or biliary spasm, intrahepatic chol…",
    "ch": false,
-   "boersenwertChfMrd": 153.12,
+   "boersenwertChfMrd": 152.99,
    "boersenwert": 179792855040,
    "kurs": {
     "preis": 103.81,
@@ -9830,7 +10092,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128945056547840273",
+      "datum": "2026-12-04",
+      "autor": "denipezi",
+      "verifiziert": false,
+      "follower": 2466,
+      "likes": 0,
+      "text": "🚨 Big players are shifting their strategies too! What should individual investors do?\n\n$PFE $DIS $ABT $BUD $TMO\n\nEssential pre-market read: A pressing breakdown of market movements!\n\nTap here👉 https://t.co/iBezORC5oV\n\nSend \"Join\" to enter the group at no cost—final opportunity!\n\n#Stocks #StockMarket #Investing #Trading #WallStreet*",
+      "url": "https://x.com/denipezi/status/2128945056547840273",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -10083,6 +10357,39 @@
     ],
     "x": [
      {
+      "id": "2129546294301458724",
+      "datum": "2026-12-06",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 12,
+      "text": "Börsen News\n\nNVIDIA verschiebt Quartalsbericht wegen Schwächen bei internen Kontrollen\n\nRoche erhält US-Zulassung für Gazyva bei Lupus\n\nARK reduziert Positionen in Amazon und Shopify und kauft Beam Therapeutics\n\nBabyboomer-Ruhestand soll Welltower Wachstum bringen\n\nMercedes-Benz sichert deutsche Werke mit Investitionen und Mehrarbeit\n\nOpenAI und Anthropic beschleunigen Umstellung auf Post-Quanten-…",
+      "url": "https://x.com/FinanzKroko/status/2129546294301458724",
+      "src": "X"
+     },
+     {
+      "id": "2128930586995851462",
+      "datum": "2026-12-04",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 27,
+      "text": "Börsen News\n\nAlphabet-Aktie fällt wegen KI-Sorgen und geplanter YouTube-Werbeöffnung\n\nMicrosoft-Aktie unter Druck wegen OpenAI-Umsatzlücke und hoher KI-Ausgaben\n\nBASF und Aether Industries planen HALS-Joint-Venture in Indien\n\nRoche untersucht möglichen Cyberangriff und Datendiebstahl\n\n3M weitet KI-Partnerschaft mit AWS auf 30.000 Beschäftigte aus\n\nJohnson & Johnson meldet Studienerfolg für Blasenk…",
+      "url": "https://x.com/FinanzKroko/status/2128930586995851462",
+      "src": "X"
+     },
+     {
+      "id": "2128509483248685213",
+      "datum": "2026-12-03",
+      "autor": "DailyDarkWeb",
+      "verifiziert": false,
+      "follower": 223135,
+      "likes": 13,
+      "text": "🇨🇭 🚨 INCEPTION EXTORTION GROUP CLAIMS ROCHE DATA, 169 GB\n\nThe Inception data-extortion group has listed F. Hoffmann-La Roche AG (Roche), the Swiss pharmaceutical company, on its leak site. The listing is marked \"warning\" with a Dec 4 deadline.\n\nThe group claims 169 GB across 406,147 files, covering about 3.06M unique individuals, including roughly 2.89M records it classes as patient data.\n\n⚠️ Anal…",
+      "url": "https://x.com/DailyDarkWeb/status/2128509483248685213",
+      "src": "X"
+     },
+     {
       "id": "2128410242677453001",
       "datum": "2026-12-03",
       "autor": "CataPaul2",
@@ -10102,39 +10409,6 @@
       "likes": 155,
       "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
       "url": "https://x.com/gabcasla/status/2128032239657115889",
-      "src": "X"
-     },
-     {
-      "id": "2128030794408997151",
-      "datum": "2026-12-02",
-      "autor": "gabcasla",
-      "verifiziert": false,
-      "follower": 25609,
-      "likes": 1,
-      "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
-      "url": "https://x.com/gabcasla/status/2128030794408997151",
-      "src": "X"
-     },
-     {
-      "id": "2127873199710867711",
-      "datum": "2026-12-01",
-      "autor": "the_franchute",
-      "verifiziert": false,
-      "follower": 379,
-      "likes": 13,
-      "text": "$CGEM at $11.5. Market cap $765M, $313.8M cash at 9/30, EV $450-475M. A positive Ph3, a 1L NDA filed, the first company-sponsored CD19 TCE data in lupus and RA, BCMA renal responses. Stock up only 11% on the year, -50% from the August high\n\nDecember is the CLN-978 multi-dose readout. What matters, and what the headline numbers skip\n\nCLN-978 in one line: picomolar CD19 arm, weaker CD3 arm, albumin …",
-      "url": "https://x.com/the_franchute/status/2127873199710867711",
-      "src": "X"
-     },
-     {
-      "id": "2127816236494963193",
-      "datum": "2026-12-01",
-      "autor": "JC_ResearchEU",
-      "verifiziert": false,
-      "follower": 11,
-      "likes": 3,
-      "text": "🔔 EUROPA HEUTE: DAX +0,7 %, Inflation im Euroraum sinkt auf 3,7 %, Bund-Rendite steigt auf 3,33 %. Der Recap:\n\n1. DAX +0,7 % (25.559 Punkte), MDAX +1,1 % (29.994), EuroStoxx 50 +0,7 % (6.137), CAC 40 +0,8 % (8.218), FTSE 100 +0,8 % (10.785), SMI +0,8 % (14.976).\n\n2. Der Treiber: Die Inflation im Euroraum fiel im November auf 3,7 % nach 4,0 % im Oktober, erwartet waren 3,8 %. Zugleich stieg der Ind…",
-      "url": "https://x.com/JC_ResearchEU/status/2127816236494963193",
       "src": "X"
      }
     ],
@@ -10337,6 +10611,17 @@
       "src": "X"
      },
      {
+      "id": "2128118167490728128",
+      "datum": "2026-12-02",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 11,
+      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
+      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
+      "src": "X"
+     },
+     {
       "id": "2127873199710867711",
       "datum": "2026-12-01",
       "autor": "the_franchute",
@@ -10367,17 +10652,6 @@
       "likes": 2,
       "text": "Tesla rose, SpaceX slipped on merger talk\n\nWSJ said Tesla and SpaceX are closing in on an all-stock merger that could land by year-end. Monday Tesla ran as much as 4.3% then settled near 1.8%; SpaceX was the name that leaked. Combined they're around $3.4 trillion. Special committees still don't have an exchange ratio. Tesla holders want something like a 20% premium.\n\nThat's the whole trade. A fat …",
       "url": "https://x.com/Tesla_Optimus_K/status/2127544398200385707",
-      "src": "X"
-     },
-     {
-      "id": "2127453655074853279",
-      "datum": "2026-11-30",
-      "autor": "JC_ResearchEU",
-      "verifiziert": false,
-      "follower": 11,
-      "likes": 3,
-      "text": "🔔 EUROPA HEUTE: DAX -0,3 %, MTU -5,1 % nach Kapitalmarkttag, Inflation in Deutschland sinkt auf 2,6 %. Der Recap:\n\n1. DAX -0,3 % (25.374 Punkte), MDAX -0,1 % (29.677), SDAX -0,2 % (17.387), EuroStoxx 50 +0,1 % (6.092), CAC 40 -0,1 % (8.150), FTSE 100 -0,0 % (10.695), SMI -0,1 % (14.862).\n\n2. Der Treiber: Die Importpreise lagen im Oktober 12,2 % über dem Vorjahr, erwartet waren 11,7 %. Der Einzelha…",
-      "url": "https://x.com/JC_ResearchEU/status/2127453655074853279",
       "src": "X"
      }
     ],

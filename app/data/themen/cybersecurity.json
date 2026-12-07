@@ -3,7 +3,7 @@
  "id": "cybersecurity",
  "name": "Cybersicherheit",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:52:30+01:00",
+ "erstellt": "2026-12-07T12:34:16+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,9 +17,16 @@
  },
  "fx": {
   "CHF": 1.0,
-  "EUR": 0.92533,
-  "JPY": 0.00531,
-  "USD": 0.85167
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -63,7 +70,7 @@
    "website": "https://www.cisco.com",
    "beschreibungEn": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China. The company provides data center switching; network security, identity and access management, and secure access service edge; identity and agentic security solutions; interconnects public and private wireline and…",
    "ch": false,
-   "boersenwertChfMrd": 367.53,
+   "boersenwertChfMrd": 367.21,
    "boersenwert": 431540371456,
    "kurs": {
     "preis": 109.46,
@@ -406,7 +413,7 @@
    "website": "https://www.paloaltonetworks.com",
    "beschreibungEn": "Palo Alto Networks, Inc. provides cybersecurity solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. It offers Prisma Access, a secure access service edge solution; Strata Cloud Manager, a network security management solution; and Prisma AIRS to protect customers' entire AI ecosystem. It provides a comprehensive cloud native application protection platform; and Code to Cloud platfo…",
    "ch": false,
-   "boersenwertChfMrd": 326.26,
+   "boersenwertChfMrd": 325.98,
    "boersenwert": 383086788608,
    "kurs": {
     "preis": 466.61,
@@ -766,7 +773,7 @@
    "website": "https://www.crowdstrike.com",
    "beschreibungEn": "CrowdStrike Holdings, Inc. provides cybersecurity solutions in the United States and internationally. Its unified platform provides cloud-delivered protection of endpoints, cloud workloads, identity, and data through a software as a service (SaaS) subscription-based model. The company offers corporate endpoint and cloud workload security, managed security, security and vulnerability management, IT operations manageme…",
    "ch": false,
-   "boersenwertChfMrd": 234.63,
+   "boersenwertChfMrd": 234.42,
    "boersenwert": 275488768000,
    "kurs": {
     "preis": 267.31,
@@ -1166,7 +1173,7 @@
    "website": "https://www.cloudflare.com",
    "beschreibungEn": "Cloudflare, Inc. operates as a cloud services provider that delivers a range of services to businesses worldwide. The company provides a cloud-based security solution to secure a range of combination of platforms, including public and private cloud, on-premises, software-as-a-service applications, and Internet of things (IoT) devices; and application security products comprising web application firewall, bot manageme…",
    "ch": false,
-   "boersenwertChfMrd": 117.21,
+   "boersenwertChfMrd": 117.11,
    "boersenwert": 137626206208,
    "kurs": {
     "preis": 384.01,
@@ -1506,7 +1513,7 @@
    "website": "https://www.fortinet.com",
    "beschreibungEn": "Fortinet, Inc. provides cybersecurity and convergence of networking and security solutions worldwide. The company offers FortiOS, a unified operating system designed to address cybersecurity threats; FortiASIC application-specific integrated circuit (ASIC)-based security processing units; FortiCloud, a private cloud software as a service platform; FortiAI, which provides a dual-layered defense across the Fortinet Sec…",
    "ch": false,
-   "boersenwertChfMrd": 111.54,
+   "boersenwertChfMrd": 111.44,
    "boersenwert": 130962014208,
    "kurs": {
     "preis": 178.25,
@@ -1858,7 +1865,7 @@
    "website": "https://www.okta.com",
    "beschreibungEn": "Okta, Inc. operates as an identity partner in the United States and internationally. It offers Single Sign-on to secure access to cloud and on-premises applications from any device; Adaptive MFA for a risk-based layer of security for an organization's cloud, mobile, and web applications; API Access Management, which enables organizations to secure APIs as systems; Access Gateway, which extends the Okta platform to hy…",
    "ch": false,
-   "boersenwertChfMrd": 34.04,
+   "boersenwertChfMrd": 34.01,
    "boersenwert": 39963697152,
    "kurs": {
     "preis": 228.41,
@@ -2218,7 +2225,7 @@
    "website": "https://www.verisign.com",
    "beschreibungEn": "VeriSign, Inc., together with its subsidiaries, provides internet infrastructure and domain name registry services that enable internet navigation for various recognized domain names worldwide. The company provides root zone maintainer services operating two of thirteen internet root servers; and registration services and authoritative resolution for the .com and .net domains, which support global e-commerce. It also…",
    "ch": false,
-   "boersenwertChfMrd": 25.78,
+   "boersenwertChfMrd": 25.75,
    "boersenwert": 30266574848,
    "kurs": {
     "preis": 337.42,
@@ -2534,7 +2541,7 @@
    "website": "https://www.rubrik.com",
    "beschreibungEn": "Rubrik, Inc. provides data security solutions to individuals and businesses worldwide. The company offers enterprise data protection, unstructured data protection, cloud data protection, SaaS data protection solutions, and identity provider services protection; data threat analytics; data security posture; identity recovery and resilience services; and cyber recovery solutions. It also provides RUBY, an AI agent for …",
    "ch": false,
-   "boersenwertChfMrd": 21.85,
+   "boersenwertChfMrd": 21.83,
    "boersenwert": 25655162880,
    "kurs": {
     "preis": 122.65,
@@ -2878,7 +2885,7 @@
    "website": "https://www.f5.com",
    "beschreibungEn": "F5, Inc. provides multi-cloud application security and delivery solutions in the United States, Europe, the Middle East, Africa, and the Asia Pacific region. The company's distributed cloud services enable its customers to deploy, secure, and operate applications in architecture, from on-premises to the public cloud. It also offers unified, security, networking, and application management solutions, such as web app a…",
    "ch": false,
-   "boersenwertChfMrd": 19.2,
+   "boersenwertChfMrd": 19.18,
    "boersenwert": 22540996608,
    "kurs": {
     "preis": 395.9,
@@ -3236,7 +3243,7 @@
    "website": "https://www.akamai.com",
    "beschreibungEn": "Akamai Technologies, Inc. engages in the provision of security, delivery, and cloud computing solutions in the United States and internationally. It offers security solutions that include web application and application programming interfaces (API) protection solutions, which protect web, API, and mobile app traffic from attacks; Bot & Abuse portfolio, which provides solutions to help customers protect against threat…",
    "ch": false,
-   "boersenwertChfMrd": 13.37,
+   "boersenwertChfMrd": 13.36,
    "boersenwert": 15695017984,
    "kurs": {
     "preis": 108.82,
@@ -3596,7 +3603,7 @@
    "website": "https://www.blackberry.com",
    "beschreibungEn": "BlackBerry Limited provides intelligent software and services to enterprises and governments worldwide. The company operates through three segments: Secure Communications, QNX, and Licensing. The company offers BlackBerry Dynamics, a development platform and secure container for mobile applications; BlackBerry Workspaces a secure Enterprise File Sync and Share (EFSS) solution; BlackBerry Messenger (BBM) Enterprise, a…",
    "ch": false,
-   "boersenwertChfMrd": 5.36,
+   "boersenwertChfMrd": 5.35,
    "boersenwert": 6292985856,
    "kurs": {
     "preis": 10.72,
@@ -3937,7 +3944,7 @@
    "website": "https://www.sentinelone.com",
    "beschreibungEn": "SentinelOne, Inc. operates as a cybersecurity provider in the United States and internationally. The company's Singularity Platform delivers an artificial intelligence-powered autonomous threat prevention, detection, and response capabilities across an organization's endpoints, cloud workloads, and identify credentials, which enables seamless and autonomous protection against a spectrum of cyber threats. It also offe…",
    "ch": false,
-   "boersenwertChfMrd": 9.42,
+   "boersenwertChfMrd": 9.41,
    "boersenwert": 11063170048,
    "kurs": {
     "preis": 31.89,
@@ -4321,7 +4328,7 @@
    "website": "https://www.netskope.com",
    "beschreibungEn": "Netskope, Inc., a cybersecurity company, provides security, networking, and analytics solutions to largest enterprises to mid-sized companies worldwide. The company develops Netskope One platform, a cloud-native platform for securing and accelerating the digital interactions of enterprises. Its platform offers security products comprising cloud inline security, cloud access security broker, data loss prevention, thre…",
    "ch": false,
-   "boersenwertChfMrd": 13.1,
+   "boersenwertChfMrd": 13.08,
    "boersenwert": 15375919104,
    "kurs": {
     "preis": 36.91,
@@ -5690,7 +5697,7 @@
    "website": "https://www.varonis.com",
    "beschreibungEn": "Varonis Systems, Inc. provides software products and services that continuously discover and classify critical data, remediate exposures, and detect advanced threats with AI-powered technology in North America, Europe, APAC, and rest of worlds. The company offers Varonis Data Security Platform, a Software-as-a-Service solution which includes Data security posture management, Data access intelligence, Data discovery &…",
    "ch": false,
-   "boersenwertChfMrd": 4.89,
+   "boersenwertChfMrd": 4.88,
    "boersenwert": 5739562496,
    "kurs": {
     "preis": 49.78,
@@ -6326,7 +6333,7 @@
    "website": "https://www.qualys.com",
    "beschreibungEn": "Qualys, Inc. provides cloud-based platform delivering information technology (IT), security, and compliance solutions in the United States and internationally. The company provides Qualys Cloud Apps, which include cybersecurity asset management; enterprise TruRisk management; vulnerability management, detection, and response; total application security; patch management; custom assessment and remediation; multi-vecto…",
    "ch": false,
-   "boersenwertChfMrd": 7.25,
+   "boersenwertChfMrd": 7.24,
    "boersenwert": 8511264768,
    "kurs": {
     "preis": 243.81,
@@ -6997,7 +7004,7 @@
    "website": "https://www.leidos.com",
    "beschreibungEn": "Leidos Holdings, Inc., together with its subsidiaries, provides services and solutions for government and commercial customers in the United States and internationally. The National Security & Digital segment provides national security software; services by using artificial intelligence and machine learning to coordinate sea, ground, air, and space to help warfighters; offensive, defensive, and physical cyber operati…",
    "ch": false,
-   "boersenwertChfMrd": 14.62,
+   "boersenwertChfMrd": 14.6,
    "boersenwert": 17160993792,
    "kurs": {
     "preis": 140.67,
@@ -7350,7 +7357,7 @@
    "website": "https://www.checkpoint.com",
    "beschreibungEn": "Check Point Software Technologies Ltd. develops, markets, and supports a range of products and services for IT security worldwide. It provides a multilevel security architecture that defends enterprises' cloud, network, mobile devices, endpoints information, and IOT solutions. The company offers Mesh Network Security, which comprises Firewall, Maestro Hyperscale Firewall, Firewall Software R82.10, Spark Firewall, and…",
    "ch": false,
-   "boersenwertChfMrd": 15.8,
+   "boersenwertChfMrd": 15.79,
    "boersenwert": 18556790784,
    "kurs": {
     "preis": 181.75,
@@ -8096,7 +8103,7 @@
    "website": "https://www.boozallen.com",
    "beschreibungEn": "Booz Allen Hamilton Holding Corporation, a technology company, provides technology solutions using artificial intelligence, cyber, and other technologies for government's cabinet-level departments and commercial customers in the United States and internationally. The company offers artificial intelligence (AI) which creates purpose-built AI solutions that adapt commercial and technology to the needs of the federal go…",
    "ch": false,
-   "boersenwertChfMrd": 10.35,
+   "boersenwertChfMrd": 10.34,
    "boersenwert": 12155584512,
    "kurs": {
     "preis": 102.49,
@@ -8624,7 +8631,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128472020539043975",
+      "datum": "2026-12-03",
+      "autor": "AmsFinCoach",
+      "verifiziert": false,
+      "follower": 308,
+      "likes": 2,
+      "text": "My stock went UP. My take-profit triggered. I still LOST money.\n\nToday, one of my Thales (https://t.co/0wJFjJQAud) positions closed automatically.\n\nEntry price: €249.90\nExit price: €255.20\nShare price gain: +2.12%\nActual investment return: -5.31%\n\nHow is that possible? https://t.co/nwchfl4bc2",
+      "url": "https://x.com/AmsFinCoach/status/2128472020539043975",
+      "src": "X"
+     },
+     {
+      "id": "2128539160671567993",
+      "datum": "2026-12-03",
+      "autor": "JustoneFr",
+      "verifiziert": false,
+      "follower": 4,
+      "likes": 1,
+      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
+      "url": "https://x.com/JustoneFr/status/2128539160671567993",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -8652,7 +8682,7 @@
    "website": "https://www.gendigital.com",
    "beschreibungEn": "Gen Digital Inc. engages in the provision of cyber safety and trust-based solutions for individuals, families, and small businesses. The company offers security and performance management, identity protection, and online privacy, as well as technology platforms. It also provides restoration support services, digital reputation, and secure financial wellness. The company offers its products under the Norton, Avast, Li…",
    "ch": false,
-   "boersenwertChfMrd": 16.31,
+   "boersenwertChfMrd": 16.29,
    "boersenwert": 19145019392,
    "kurs": {
     "preis": 32.27,
@@ -8970,7 +9000,7 @@
    "website": "https://www.zscaler.com",
    "beschreibungEn": "Zscaler, Inc. operates as a cloud security company worldwide. The company offers cyberthreat protection products, including Zero Trust SASE, a solution that securely connects workforces, AI agents, workloads, and IoT/OT devices to cloud apps and AI services; Zscaler Internet Access, which provides advanced threat protection, sandbox, and zero trust firewall; Zscaler Private Access solution that includes cyberthreat a…",
    "ch": false,
-   "boersenwertChfMrd": 41.51,
+   "boersenwertChfMrd": 41.47,
    "boersenwert": 48736378880,
    "kurs": {
     "preis": 296.94,
@@ -9331,7 +9361,7 @@
    "website": "https://www.trendmicro.com",
    "beschreibungEn": "Trend Micro Incorporated develops and sells security-related software for computers and the internet in Japan, the Americas, Europe, and the Asia Pacific. It offers platforms, such as vision one platform, cyber risk exposure management, security operations, cloud security, endpoint security, network security, email and collaboration security, threat intelligence, identity, AI, data security. The company also provides…",
    "ch": false,
-   "boersenwertChfMrd": 6.02,
+   "boersenwertChfMrd": 6.01,
    "boersenwert": 1133995622400,
    "kurs": {
     "preis": 8737.0,
@@ -9490,7 +9520,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128705875380666844",
+      "datum": "2026-12-04",
+      "autor": "StockTickerZone",
+      "verifiziert": false,
+      "follower": 5503,
+      "likes": 0,
+      "text": "$T Trend Micro Incorporated (4704.T) stock price, news, quote and history - Yahoo Finance Singapore #stocks #news https://t.co/46PdozCOc5",
+      "url": "https://x.com/StockTickerZone/status/2128705875380666844",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -9518,7 +9560,7 @@
    "website": "https://www.sailpoint.com",
    "beschreibungEn": "SailPoint, Inc. delivers solutions to enable identity security for the enterprise in the Americas, Europe, the Middle East, Africa, the Asia-Pacific, and internationally. Its solutions enable organizations to establish, control, and automate policies that help define and maintain a robust security posture and achieve regulatory compliance; and address various types of systems and identities, including data and applic…",
    "ch": false,
-   "boersenwertChfMrd": 12.77,
+   "boersenwertChfMrd": 12.76,
    "boersenwert": 14997848064,
    "kurs": {
     "preis": 26.27,
@@ -9895,7 +9937,7 @@
    "website": "https://www.microsoft.com",
    "beschreibungEn": "Microsoft Corporation, a technology company, develops and supports a portfolio of technology solutions for individuals and businesses worldwide. Its products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games; and devices, such as PCs, tablets, gaming and entertainment consoles, other intelligent devices, and…",
    "ch": false,
-   "boersenwertChfMrd": 2846.1,
+   "boersenwertChfMrd": 2843.63,
    "boersenwert": 3341787594752,
    "kurs": {
     "preis": 450.0,
@@ -10577,7 +10619,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128201285992407516",
+      "datum": "2026-12-02",
+      "autor": "newsinvesting",
+      "verifiziert": false,
+      "follower": 246730,
+      "likes": 6,
+      "text": "JPMorgan named $SAP its top European software and IT pick for 2027, alongside Amadeus, Sage and Temenos, citing AI monetization, recurring revenue and forecast earnings growth.\nhttps://t.co/G34Ivrjn0D",
+      "url": "https://x.com/newsinvesting/status/2128201285992407516",
+      "src": "X"
+     },
+     {
+      "id": "2127656939622629767",
+      "datum": "2026-12-01",
+      "autor": "TheAsianBanker",
+      "verifiziert": false,
+      "follower": 6574,
+      "likes": 0,
+      "text": "Can banks adopt agentic AI and modernise core systems without increasing risk? Temenos' Cormac Flanagan shares insights on AI governance, core modernisation and operational resilience.\nRead more: https://t.co/Yfu77GOdLH\n#Temenos #AgenticAI #CoreBanking https://t.co/SN6u4pGwAX",
+      "url": "https://x.com/TheAsianBanker/status/2127656939622629767",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -10744,7 +10809,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128032239657115889",
+      "datum": "2026-12-02",
+      "autor": "gabcasla",
+      "verifiziert": false,
+      "follower": 25609,
+      "likes": 155,
+      "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
+      "url": "https://x.com/gabcasla/status/2128032239657115889",
+      "src": "X"
+     },
+     {
+      "id": "2128155681366962559",
+      "datum": "2026-12-02",
+      "autor": "nettermike",
+      "verifiziert": false,
+      "follower": 117906,
+      "likes": 55,
+      "text": "Before Warren Buffett became one of the richest investors in history, he was a teenager with an unusual business idea: buy old pinball machines, make money from barbershops, and turn the profits into a vintage Rolls-Royce.\n\nThis photograph captures a little-known chapter from the early life of the man who would eventually become known as the \"Oracle of Omaha.\"\n\nWhile attending high school in Washi…",
+      "url": "https://x.com/nettermike/status/2128155681366962559",
+      "src": "X"
+     },
+     {
+      "id": "2128248110497599609",
+      "datum": "2026-12-02",
+      "autor": "cfromhertz",
+      "verifiziert": false,
+      "follower": 94366,
+      "likes": 13,
+      "text": "CF's Stock Market Recap\n\n🔹What to watch in $SPY $QQQ $IWM , levels &amp; scenarios \n🔹 Do we have leadership in $IBB? Let's review $AMGN $BIIB $GILD $MRNA $HNGE $CDNA $EXEL $TGTX $NTRA  \n🔹 Cons Discretionary $XLY also a must watch \n\n https://t.co/xpRHEP3MC7",
+      "url": "https://x.com/cfromhertz/status/2128248110497599609",
+      "src": "X"
+     },
+     {
+      "id": "2127380714496606627",
+      "datum": "2026-11-30",
+      "autor": "CoinTalk_Daily",
+      "verifiziert": false,
+      "follower": 458602,
+      "likes": 2,
+      "text": "NOW: Japan Exchange Group (JPX) is reportedly considering extending stock market trading hours as global exchanges move toward longer trading sessions. \n\nThe discussions come as US markets prepare to introduce nearly 23-hour-a-day trading. The potential shift could give investors greater flexibility and improve access to international markets. \n\nIt also highlights growing competition among major e…",
+      "url": "https://x.com/CoinTalk_Daily/status/2127380714496606627",
+      "src": "X"
+     },
+     {
+      "id": "2127420283682189734",
+      "datum": "2026-11-30",
+      "autor": "mining",
+      "verifiziert": false,
+      "follower": 95389,
+      "likes": 14,
+      "text": "UBS upgraded Antofagasta to buy from neutral today while cutting its price target 9.5% to 3,800 pence, after lowering its 2027 copper price forecast by 6%.\n\nThe bank puts the shares at 7 times 2028 EBITDA at spot prices, against a five-year average of 9.5 times.\n\nUBS also moved Rio Tinto and Boliden to buy from neutral.\n\nSource: Investing",
+      "url": "https://x.com/mining/status/2127420283682189734",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

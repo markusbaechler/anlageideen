@@ -3,7 +3,7 @@
  "id": "energie",
  "name": "Energie (Kernbrennstoff & Gasinfrastruktur)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T12:05:11+01:00",
+ "erstellt": "2026-12-07T12:34:18+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,15 +17,21 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56233,
-  "CAD": 0.59915,
-  "DKK": 0.123828,
-  "EUR": 0.92542,
-  "GBP": 1.10708,
-  "GBp": 0.011071,
-  "JPY": 0.005311,
+  "EUR": 0.92539,
+  "JPY": 0.005303,
   "KRW": 0.000643,
-  "USD": 0.85176
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576,
+  "DKK": 0.123828,
+  "GBP": 1.10639,
+  "GBp": 0.011064,
+  "AUD": 0.56185,
+  "BRL": 0.14904
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -265,7 +271,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127904331823239592",
+      "datum": "2026-12-01",
+      "autor": "13F_Pro",
+      "verifiziert": false,
+      "follower": 1082,
+      "likes": 1,
+      "text": "🔴 Form 144: filed to sell · Dec 1\n\n🔴 $ROIV · Roivant Sciences · Mayukh Sukhatme +2 · $81.5M\n🔴 ALAB · Astera Labs · Mar 2011 Childrens +2 · $77.4M\n🔴 KSPI · Joint Stock Co https://t.co/kNGTe5kbpn · Kim Vyacheslav, Director · $69.1M\n🔴 WHD · Cactus · Bender Investment, 10% holder · $63.0M\n🔴 STX · Seagate Technology · William D. Mosley, Officer/Dir · $50.7M\n🔴 ABNB · Airbnb · Chesky Brian, Officer/Dir ·…",
+      "url": "https://x.com/13F_Pro/status/2127904331823239592",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -352,7 +370,7 @@
    "website": "https://www.rolls-royce.com",
    "beschreibungEn": "Rolls-Royce Holdings plc designs and manages mission-critical power systems in the United Kingdom and internationally. The company operates through three segments: Civil Aerospace, Defence, and Power Systems. The Civil Aerospace segment develops, manufactures, markets, and sells aero engines for large commercial aircraft, regional jet, and business aviation markets, as well as provides aftermarket services. The Defen…",
    "ch": false,
-   "boersenwertChfMrd": 125.18,
+   "boersenwertChfMrd": 125.1,
    "boersenwert": 113068261376,
    "kurs": {
     "preis": 1385.6,
@@ -600,7 +618,7 @@
    "website": "https://www.williams.com",
    "beschreibungEn": "The Williams Companies, Inc., together with its subsidiaries, operates as an energy infrastructure company primarily in the United States. It operates through Transmission, Power & Gulf, Northeast G&P, West, and Gas & NGL Marketing Services segments. The Transmission, Power & Gulf segment comprises Transco, NWP, and Mountain West interstate natural gas pipelines, and their related natural gas storage facilities, as w…",
    "ch": false,
-   "boersenwertChfMrd": 77.84,
+   "boersenwertChfMrd": 77.77,
    "boersenwert": 91389804544,
    "kurs": {
     "preis": 73.1,
@@ -926,7 +944,7 @@
    "website": "https://www.kindermorgan.com",
    "beschreibungEn": "Kinder Morgan, Inc. operates as an energy infrastructure company primarily in North America. It operates through Natural Gas Pipelines, Products Pipelines, Terminals, and CO2 segments. The Natural Gas Pipelines segment owns and operates interstate and intrastate natural gas pipeline, and storage systems; natural gas gathering systems and natural gas processing and treating facilities; natural gas liquids fractionatio…",
    "ch": false,
-   "boersenwertChfMrd": 63.05,
+   "boersenwertChfMrd": 62.99,
    "boersenwert": 74026983424,
    "kurs": {
     "preis": 33.23,
@@ -1270,7 +1288,7 @@
    "website": "https://www.targaresources.com",
    "beschreibungEn": "Targa Resources Corp., together with its subsidiaries, owns, operates, acquires, and develops a portfolio of complementary domestic infrastructure assets in North America. It operates in two segments, Gathering and Processing, and Logistics and Transportation. The company is involved in gathering, compressing, treating, processing, transporting, and selling natural gas; storing, fractionating, treating, transporting,…",
    "ch": false,
-   "boersenwertChfMrd": 57.01,
+   "boersenwertChfMrd": 56.95,
    "boersenwert": 66932199424,
    "kurs": {
     "preis": 312.09,
@@ -1501,7 +1519,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127376345982542168",
+      "datum": "2026-11-30",
+      "autor": "hi2morrow_x",
+      "verifiziert": true,
+      "follower": 216,
+      "likes": 1,
+      "text": "STOCKS MOVING ON COMPANY NEWS\n• $KNTK Kinetik — $TRGP Targa to buy it in a ~$13.3B cash-and-stock deal incl. ~$4.1B net debt: $56.00/share ($26.25 cash + 0.1042 Targa shares). Kinetik rose 9.25% Friday.\n• $NVS Novartis — Rhapsido met the primary endpoint in only one of two Phase III hidradenitis suppurativa trials.\n• $RIO Rio Tinto — UBS upgrade after steep share price falls.",
+      "url": "https://x.com/hi2morrow_x/status/2127376345982542168",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -1637,7 +1667,7 @@
    "website": "https://www.cheniere.com",
    "beschreibungEn": "Cheniere Energy, Inc., an energy infrastructure company, primarily engages in the liquefied natural gas (LNG) related businesses in the United States. The company owns and operates the Sabine Pass LNG terminal in Cameron Parish, Louisiana; and the Corpus Christi LNG terminal near Corpus Christi, Texas. It also owns and operates the Creole Trail pipeline, a 94-mile natural gas supply pipeline that interconnects the Sa…",
    "ch": false,
-   "boersenwertChfMrd": 56.46,
+   "boersenwertChfMrd": 56.41,
    "boersenwert": 66286632960,
    "kurs": {
     "preis": 324.61,
@@ -1942,7 +1972,7 @@
    "website": "https://energytransfer.com",
    "beschreibungEn": "Energy Transfer LP, together with its subsidiaries, provides energy-related services in the United States. It operates through Intrastate Transportation and Storage; Interstate Transportation and Storage; Midstream; Natural Gas Liquid (NGL) and Refined Products Transportation and Services; Crude Oil Transportation and Services; Investment in Sunoco LP; Investment in USA Compression Partners, LP (USAC); and All Other …",
    "ch": false,
-   "boersenwertChfMrd": 56.39,
+   "boersenwertChfMrd": 56.33,
    "boersenwert": 66198532096,
    "kurs": {
     "preis": 19.22,
@@ -2255,7 +2285,7 @@
    "website": "https://www.bloomenergy.com",
    "beschreibungEn": "Bloom Energy Corporation designs, manufactures, sells, and installs solid oxide fuel cell systems for on-site power generation in the United States and internationally. It offers Bloom Energy Server, an energy server platform to convert fuel, such as natural gas, biogas, hydrogen, or a blend of these fuels, into electricity through a non-combustion electrochemical process. The company also provides Bloom Electrolyzer…",
    "ch": false,
-   "boersenwertChfMrd": 54.27,
+   "boersenwertChfMrd": 54.22,
    "boersenwert": 63716974592,
    "kurs": {
     "preis": 215.51,
@@ -2487,7 +2517,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127584063116427403",
+      "datum": "2026-12-01",
+      "autor": "quantaipicks",
+      "verifiziert": false,
+      "follower": 17,
+      "likes": 1,
+      "text": "$BE (Bloom Energy): a B grade, yet only a Hold in our quant model. One thing holds it back.\n\nhttps://t.co/dXNHYHi9Gc\n\nContinue reading for the detailed report 👇\n\nWhy Hold with a B grade? Its score alone would be a Buy, but our model does not take the score at face value: a valuation grade of F- caps the rating at Hold. One weak spot can hold a rating back.\n\nBloom Energy (BE) makes fuel cell power …",
+      "url": "https://x.com/quantaipicks/status/2127584063116427403",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2639,7 +2681,7 @@
    "website": "https://www.mhi.com",
    "beschreibungEn": "Mitsubishi Heavy Industries, Ltd. engages in the development, manufacture, and sale of energy systems in Japan, the United States, Asia, Europe, Central and South America, Africa, the Middle East, and internationally. It operates through Energy Systems; Plants & Infrastructure Systems; Logistics, Thermal & Drive Systems; and Aircraft, Defense & Space segments. The company offers thermal power generation systems, such…",
    "ch": false,
-   "boersenwertChfMrd": 53.92,
+   "boersenwertChfMrd": 53.83,
    "boersenwert": 10151682637824,
    "kurs": {
     "preis": 3020.0,
@@ -2798,7 +2840,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127804691837030628",
+      "datum": "2026-12-01",
+      "autor": "DTradingAcademy",
+      "verifiziert": false,
+      "follower": 11114,
+      "likes": 1,
+      "text": "Japan’s Nikkei 225 stock market rose +0.47% on Tuesday 12/01 at 60,355.85, up +19.90% in 2026, with the Topix +0.68% at 3,905.01, up +14.55% in 2026. Ibiden +5.50%, Softbank Group +4.73%, Kawasaki Heavy Industries +3.59%, Toyota Motor +1.00% &amp; Mitsubishi Heavy Industries +2.60%.",
+      "url": "https://x.com/DTradingAcademy/status/2127804691837030628",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -2817,7 +2871,7 @@
    "website": "https://www.oneok.com",
    "beschreibungEn": "ONEOK, Inc. operates as a midstream service provider of gathering, processing, fractionation, transportation, storage, and marine export services in the United States. It operates in four segments: Natural Gas Gathering and Processing; Natural Gas Liquids; Natural Gas Pipelines; and Refined Products and Crude. The company owns natural gas gathering pipelines and processing plants in the Mid-Continent, Permian Basin, …",
    "ch": false,
-   "boersenwertChfMrd": 49.49,
+   "boersenwertChfMrd": 49.44,
    "boersenwert": 58102312960,
    "kurs": {
     "preis": 92.16,
@@ -3120,7 +3174,7 @@
    "website": "https://www.talenenergy.com",
    "beschreibungEn": "Talen Energy Corporation, an independent power producer and infrastructure company, produces and sells electricity, capacity, and ancillary services into wholesale power markets in the United States. The company's plants generate power using a variety of fuels, such as nuclear, fossil, oil, natural gas, and coal power plants. It owns and operates approximately 13.1 GW of power infrastructure. Talen Energy Corporation…",
    "ch": false,
-   "boersenwertChfMrd": 14.11,
+   "boersenwertChfMrd": 14.1,
    "boersenwert": 16565952512,
    "kurs": {
     "preis": 380.78,
@@ -4070,7 +4124,7 @@
    "website": "https://www.fluor.com",
    "beschreibungEn": "Fluor Corporation provides engineering, procurement, and construction (EPC); fabrication and modularization; and project management services worldwide. The company operates through three segments: Urban Solutions, Energy Solutions, and Mission Solutions. The Urban Solutions segment offers EPC and project management services to the advanced technologies and manufacturing, life sciences, mining and metals, and infrastr…",
    "ch": false,
-   "boersenwertChfMrd": 5.71,
+   "boersenwertChfMrd": 5.7,
    "boersenwert": 6704036352,
    "kurs": {
     "preis": 52.3,
@@ -4781,7 +4835,7 @@
    "website": "https://www.nextpower.com",
    "beschreibungEn": "Nextpower Inc. provides solar and energy technology solutions for utility-scale power plants in the United States and internationally. It offers tracking solutions, including NX Horizon, a solar tracking solution; NX Horizon-XTR, a terrain-following tracker to expand the addressable market for trackers on sites with sloped, uneven, and challenging terrain; NX Horizon Hail Pro adds automatic stowing using weather serv…",
    "ch": false,
-   "boersenwertChfMrd": 9.63,
+   "boersenwertChfMrd": 9.62,
    "boersenwert": 11300616192,
    "kurs": {
     "preis": 74.11,
@@ -5149,7 +5203,7 @@
    "website": "https://vistracorp.com",
    "beschreibungEn": "Vistra Corp., together with its subsidiaries, operates as an integrated retail electricity and power generation company in the United States. The company operates through five segments: Retail, Texas, East, West, and Asset Closure. The company retails electricity and natural gas to residential, commercial, and industrial customers across states in the United States and the District of Columbia. It is also involved in…",
    "ch": false,
-   "boersenwertChfMrd": 37.31,
+   "boersenwertChfMrd": 37.27,
    "boersenwert": 43798884352,
    "kurs": {
     "preis": 129.05,
@@ -5501,7 +5555,7 @@
    "website": "https://www.curtisswright.com",
    "beschreibungEn": "Curtiss-Wright Corporation, together with its subsidiaries, provides engineered products, solutions, and services mainly to aerospace and defense, commercial nuclear power, process, and industrial markets worldwide. It operates through three segments: Aerospace & Industrial, Defense Electronics, and Naval & Power. The Aerospace & Industrial segment offers industrial and specialty vehicle products, such as power manag…",
    "ch": false,
-   "boersenwertChfMrd": 14.56,
+   "boersenwertChfMrd": 14.55,
    "boersenwert": 17098017792,
    "kurs": {
     "preis": 471.38,
@@ -6237,7 +6291,7 @@
    "website": "https://www.oklo.com",
    "beschreibungEn": "Oklo Inc. develops fission power plants to provide energy at scale to customers in the United States. The company offers Aurora Powerhouse, which is designed to produce between 15 and up to 75 megawatts of electricity. It is also commercializing nuclear fuel recycling and fuel fabrication technology that can convert used nuclear fuel into usable fuel for its reactors. The company was formerly known as AltC Acquisitio…",
    "ch": false,
-   "boersenwertChfMrd": 3.29,
+   "boersenwertChfMrd": 3.28,
    "boersenwert": 3858922496,
    "kurs": {
     "preis": 19.76,
@@ -6950,7 +7004,7 @@
    "website": "https://www.centrusenergy.com",
    "beschreibungEn": "Centrus Energy Corp. supplies nuclear fuel components for the nuclear power industry in the United States, Japan, the Netherlands, and internationally. The company operates through two segments: Low-Enriched Uranium (LEU) and Technical Solutions. The LEU segment sells separative work units (SWU) components of LEU; natural uranium hexafluoride, uranium concentrates, and uranium conversion; and enriched uranium product…",
    "ch": false,
-   "boersenwertChfMrd": 1.47,
+   "boersenwertChfMrd": 1.46,
    "boersenwert": 1721640576,
    "kurs": {
     "preis": 83.5,
@@ -7655,7 +7709,7 @@
    "website": "https://www.uraniumenergy.com",
    "beschreibungEn": "Uranium Energy Corp., together with its subsidiaries, engages in the exploration, pre-extraction, extraction, and processing of uranium and titanium concentrates properties in the United States, Canada, and the Republic of Paraguay. Its principal projects are located in Wyoming and Texas in the United States, as well as in Saskatchewan, Canada. The company was formerly known as Carlin Gold Inc. and changed its name t…",
    "ch": false,
-   "boersenwertChfMrd": 2.57,
+   "boersenwertChfMrd": 2.56,
    "boersenwert": 3013154816,
    "kurs": {
     "preis": 6.08,
@@ -7963,7 +8017,7 @@
    "website": "https://www.firstsolar.com",
    "beschreibungEn": "First Solar, Inc., a solar technology company, provides photovoltaic (PV) solar energy solutions in the United States, France, India, Chile, and internationally. The company manufactures and sells PV solar modules with thin film semiconductor technology that provides conventional crystalline silicon PV solar modules. It also designs, manufactures, and sells cadmium telluride solar modules that convert sunlight into e…",
    "ch": false,
-   "boersenwertChfMrd": 13.7,
+   "boersenwertChfMrd": 13.69,
    "boersenwert": 16085629952,
    "kurs": {
     "preis": 149.66,
@@ -8320,7 +8374,7 @@
    "website": "https://www.nrg.com",
    "beschreibungEn": "NRG Energy, Inc., together with its subsidiaries, operates as an energy and home services company in the United States and Canada. It operates through the Texas, East, West/Other, Vivint Smart Home, and Corporate Activities segments. The company offers retail electricity, energy management, demand response and virtual power plant programs, carbon offsets, smart home security, and automation services. It also offers s…",
    "ch": false,
-   "boersenwertChfMrd": 17.78,
+   "boersenwertChfMrd": 17.76,
    "boersenwert": 20874014720,
    "kurs": {
     "preis": 99.39,
@@ -8840,7 +8894,7 @@
    "website": "https://www.constellationenergy.com",
    "beschreibungEn": "Constellation Energy Corporation produces and sells energy products and services in the United States. The company operates through five segments: Mid-Atlantic, Midwest, New York, ERCOT, and Other Power Regions. It offers electricity, natural gas, energy-related products, and sustainable solutions. The company has approximately 31,676 megawatts of generating capacity consisting of nuclear, wind, solar, natural gas, a…",
    "ch": false,
-   "boersenwertChfMrd": 74.29,
+   "boersenwertChfMrd": 74.22,
    "boersenwert": 87216488448,
    "kurs": {
     "preis": 248.05,

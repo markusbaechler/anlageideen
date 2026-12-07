@@ -44,7 +44,7 @@ Gesamtrating 0–100 = gewichteter Mittelwert der bewerteten Bereiche (nicht bew
 
 Struktur-Bereiche (Anlageklassen bis Megathemen) messen die **Nähe zum Muster** (Abweichung ist nicht automatisch schlecht, zeigt aber den Unterschied zum Modell für das Profil; Anzeige «Nah am Muster / Leicht anders / Deutlich anders / Weit weg»: ab 85 / 65 / 40 Punkten). Kosten, Konzentration und Anzahl werden **direkt verglichen** («Besser / Gleichwertig / Schlechter als Muster»). Jeder Bereich erklärt das «Warum» (grösste Über- und Untergewichte mit Zahlen) und liefert konkrete Hinweise; die Top-4-Hebel stehen priorisiert oben (Gewicht × fehlende Punkte). Ohne Daten wird nichts geschätzt: «keine Daten» wird herausgerechnet, unter 50 % Abdeckung (bzw. unter 50 % bekannter TER bei den ETFs) gibt es für den Bereich keine Bewertung. Schwellen und Gewichte sind Faustregeln dieses Modells, keine Grenzwerte; Courtagen, Depotgebühren und Spreads sind in den Kosten nicht enthalten. Rechentest: `node tests/portfolio.test.mjs`.
 
-**Ebene 2 · Megathemen.** 18 Themen in einer gemeinsamen, thematisch sortierten Liste (ohne Herkunftskennzeichnung). In dieser Version vollständig: **Robotik & Automatisierung, Gesundheit & Medizin, Stromnetze & Elektrifizierung** (je 4 × 10 Titel). Die übrigen sind als «Folgt bald» markiert. Pro Thema: Einschätzung (Bewertungsniveau, Momentum, Wachstum, Analystenpotenzial, Attraktivität 1–5, Treiber, Risiken). Pro Titel: Fundamentalanalyse, Kurs (Chart 1M/1J/5J), Analysten (Konsens, Verteilung, Kursziele, Änderungen), Gerüchte (Medien, X, Insider, Grossanleger, je mit Quelle und Datum), regelbasiertes Gesamtfazit mit Score.
+**Ebene 2 · Megathemen.** 18 Themen in einer gemeinsamen, thematisch sortierten Liste (ohne Herkunftskennzeichnung), **alle vollständig ausgearbeitet** (Stand 07.12.2026, 694 Titel). Je Thema bis zu 4 × 10 Titel (Leader, Rising Stars, Loosers getrennt in «Meiden/Verkaufen» und «Erholungskandidaten», CH-Aktien). Wo es an der SIX weniger als 10 themenrelevante Titel gibt, zeigt die App weniger CH-Titel statt sachfremde Firmen (Wasser, Energie, Kupfer 6; Cybersecurity 7; Quantencomputing, Raumfahrt, Nahrung, Sicherheit 8); bei Quantencomputing (8) und Schwellenländer (9) erfüllen nicht 10 Titel die Rising-Star-Regel. Pro Thema: Einschätzung (Bewertungsniveau, Momentum, Wachstum, Analystenpotenzial, Attraktivität 1–5, Treiber, Risiken). Pro Titel: Fundamentalanalyse, Kurs (Chart 1M/1J/5J), Analysten (Konsens, Verteilung, Kursziele, Änderungen), Gerüchte (Medien, X, Insider, Grossanleger, je mit Quelle und Datum), regelbasiertes Gesamtfazit mit Score. Fehlende Werte (z. B. KGV bei Verlust, Insider bei Nicht-US-Titeln) stehen als «keine Daten».
 
 ### Kategorie-Regeln (wöchentlich, `updater/analysen.py`)
 
@@ -83,7 +83,16 @@ Jede Kennzahl trägt Quelle und Datum. Fehlt ein Wert, zeigt die App «keine Dat
 1. `python3 updater/x_import.py --abfragen` zeigt die X-Suchabfragen (US-Titel per Cashtag, übrige per Firmenname, letzte 7 Tage).
 2. Die Routine führt jede Abfrage mit dem X-Werkzeug aus (Suche `search_posts_all`, Felder `created_at, public_metrics, author_id, entities`, Erweiterung `author_id`, `user.fields` `username, verified, public_metrics`) und speichert jede rohe JSON-Antwort als Datei in `updater/x-raw/`.
 3. `python3 updater/x_import.py updater/x-raw/*.json` – ordnet zu, filtert Spam (ohne Retweets/Antworten, ≥ 1 Like oder ≥ 2'000 Follower, ≤ 5 Cashtags).
-4. `python3 updater/analysen.py --ohne-cache --push`.
+4. `python3 updater/analysen.py --ohne-cache --push` – rechnet alle 18 Themen neu (ca. 45–60 Min., Yahoo-Pausen), schreibt Themen, Index, Kurse und Titelindex und pusht.
+5. Optional: `python3 updater/etf_details.py` (ETF-Zusammensetzung), danach `git add app/data && git commit -m "ETF-Details" && git pull --rebase && git push`.
+
+Als eine Befehlszeile für die Routine (nach Schritt 2):
+
+```
+cd anlageideen && git pull --rebase && python3 updater/x_import.py updater/x-raw/*.json && python3 updater/analysen.py --ohne-cache --push
+```
+
+Alte Rohdateien in `updater/x-raw/` vor Schritt 2 in einen Unterordner verschieben (z. B. `updater/x-raw/alt/`), damit nur die Posts der letzten 7 Tage zählen. Die X-Suche liefert höchstens 25 Posts pro Abfrage; bei 75 Abfragen reicht das Tageskontingent (1000 Lesezugriffe) gut.
 
 Quellen: Yahoo Finance (inoffizielle API: quoteSummary, Chart, Fundamentals-Zeitreihe, News-Suche, insiderTransactions, institutionOwnership), Google News RSS (deutsch, Schweiz), X-API v2. ETF-Universum: justETF (06.12.2026) via Advisor Bae. Hausmeinung: MSCI, Research Affiliates, Vanguard, J.P. Morgan, BlackRock (siehe `hausmeinung.json`).
 

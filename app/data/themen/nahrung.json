@@ -3,7 +3,7 @@
  "id": "nahrung",
  "name": "Nahrung (Boden, Dünger, Mechanisierung)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T12:04:45+01:00",
+ "erstellt": "2026-12-07T12:34:18+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,13 +17,20 @@
  },
  "fx": {
   "CHF": 1.0,
-  "AUD": 0.56229,
-  "CAD": 0.59918,
-  "DKK": 0.123808,
-  "EUR": 0.92535,
-  "JPY": 0.005311,
-  "NOK": 0.086289,
-  "USD": 0.85172
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576,
+  "DKK": 0.123828,
+  "GBP": 1.10639,
+  "GBp": 0.011064,
+  "AUD": 0.56185
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -67,7 +74,7 @@
    "website": "https://www.deere.com",
    "beschreibungEn": "Deere & Company manufactures and distributes various equipment worldwide. It operates through four segments: Production and Precision Agriculture, Small Agriculture and Turf, Construction and Forestry, and Financial Services. The Production and Precision Agriculture segment provides track and row crop tractors, harvesters, cotton pickers and strippers, sugarcane harvesters and loaders, soil preparation, tillage, seed…",
    "ch": false,
-   "boersenwertChfMrd": 153.9,
+   "boersenwertChfMrd": 153.76,
    "boersenwert": 180692156416,
    "kurs": {
     "preis": 670.16,
@@ -586,7 +593,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129546294301458724",
+      "datum": "2026-12-06",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 12,
+      "text": "Börsen News\n\nNVIDIA verschiebt Quartalsbericht wegen Schwächen bei internen Kontrollen\n\nRoche erhält US-Zulassung für Gazyva bei Lupus\n\nARK reduziert Positionen in Amazon und Shopify und kauft Beam Therapeutics\n\nBabyboomer-Ruhestand soll Welltower Wachstum bringen\n\nMercedes-Benz sichert deutsche Werke mit Investitionen und Mehrarbeit\n\nOpenAI und Anthropic beschleunigen Umstellung auf Post-Quanten-…",
+      "url": "https://x.com/FinanzKroko/status/2129546294301458724",
+      "src": "X"
+     },
+     {
+      "id": "2129531308506329353",
+      "datum": "2026-12-06",
+      "autor": "sven_brostmeyer",
+      "verifiziert": false,
+      "follower": 985,
+      "likes": 23,
+      "text": "Welche DAX-Aktie hat gerade den stärksten MEQIRI Score ? 🇩🇪\n\nWir haben alle 40 DAX Konzerne bewertet\nStand 3. Dezember\n\n💪 Ganz oben\nMünchener Rück 86\nHannover Rück 85\nScout24 82\nAllianz 78\nGEA 77\n\n⚠️ Ganz unten\nVolkswagen 41\nRWE 42\nVonovia 49\nBASF 50\nBayer 53\n\nDrei Versicherer unter den Top 5. Langweilig gewinnt mal wieder 😅\n\nWelche DAX Aktie hast du im Depot ? 👇\n🔖 Speichern und mit deinem Depot v…",
+      "url": "https://x.com/sven_brostmeyer/status/2129531308506329353",
+      "src": "X"
+     },
+     {
+      "id": "2128988967588741244",
+      "datum": "2026-12-04",
+      "autor": "InvestorSMS",
+      "verifiziert": false,
+      "follower": 5182,
+      "likes": 0,
+      "text": "Bayer Aktie: Eylea HD dehnt die Abstände aus dlvr.​it/TWbXrW https://t.co/5iAS2NwMIR",
+      "url": "https://x.com/InvestorSMS/status/2128988967588741244",
+      "src": "X"
+     },
+     {
+      "id": "2128433105170026961",
+      "datum": "2026-12-03",
+      "autor": "wikifolio",
+      "verifiziert": false,
+      "follower": 6023,
+      "likes": 3,
+      "text": "Ordentlich Bewegung im November, mit Novo Nordisk und Bayer unterbrechen zwei Aktien die Tech-Herrschaft der meistgekauften Aktien.\n\nBei welcher Aktie hast du im November zugegriffen?\n\n#wikifolio https://t.co/TbBFgodKv3",
+      "url": "https://x.com/wikifolio/status/2128433105170026961",
+      "src": "X"
+     },
+     {
+      "id": "2127397277056544849",
+      "datum": "2026-11-30",
+      "autor": "cworldreport",
+      "verifiziert": false,
+      "follower": 14967,
+      "likes": 1,
+      "text": "“The idea that a reference to belief, or referencing God, is per se unconstitutional is just wrong,” legal analyst Andrea Picciotti-Bayer told EWTN News.https://t.co/0eaR9Gd8KZ",
+      "url": "https://x.com/cworldreport/status/2127397277056544849",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -614,7 +677,7 @@
    "website": "https://www.nutrien.com",
    "beschreibungEn": "Nutrien Ltd. provides crop inputs and services. The company operates through four segments: Retail, Potash, Nitrogen, and Phosphate. The Retail segment markets crop nutrients, crop protection products, seed, and merchandise, as well as provides agronomic application and financing services and solutions; and produces proprietary products, including proprietary crop nutrient, crop protection, and seed products. The Pot…",
    "ch": false,
-   "boersenwertChfMrd": 27.71,
+   "boersenwertChfMrd": 27.69,
    "boersenwert": 32539588608,
    "kurs": {
     "preis": 68.63,
@@ -967,7 +1030,7 @@
    "website": "https://www.adm.com",
    "beschreibungEn": "Archer-Daniels-Midland Company provides human and animal nutrition ingredients and solutions in the United States, Switzerland, the Cayman Islands, Brazil, Mexico, Canada, the United Kingdom, Germany, and internationally. It operates in three segments: Ag Services and Oilseeds; Carbohydrate Solutions; and Nutrition. The company engages in the origination, merchandising, transportation, and storage of agricultural raw…",
    "ch": false,
-   "boersenwertChfMrd": 26.76,
+   "boersenwertChfMrd": 26.74,
    "boersenwert": 31420184576,
    "kurs": {
     "preis": 66.02,
@@ -1142,7 +1205,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129676957763711045",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
+      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -1614,7 +1689,7 @@
    "website": "https://www.cnh.com",
    "beschreibungEn": "CNH Industrial N.V., an equipment company, engages in the develops, manufacture, and sale agricultural and construction equipment in North America, Europe, the Middle East, Africa, South America, and the Asia Pacific. The company operates through three segments: Agriculture, Construction, and Financial Services. The Agriculture segment develops, manufactures, distributes, and supports agriculture equipment, implement…",
    "ch": false,
-   "boersenwertChfMrd": 16.99,
+   "boersenwertChfMrd": 16.97,
    "boersenwert": 19944613888,
    "kurs": {
     "preis": 12.42,
@@ -1925,7 +2000,7 @@
    "website": "https://www.cfindustries.com",
    "beschreibungEn": "CF Industries Holdings, Inc., together with its subsidiaries, engages in the production of ammonia in North America, Europe, and internationally. It operates through Ammonia, Granular Urea, UAN, AN, and Other segments. The company offers ammonia products; nitrogen products, such as granular urea, urea ammonium nitrate solution, and ammonium nitrate; diesel exhaust fluid, urea liquor, and nitric acid products. It serv…",
    "ch": false,
-   "boersenwertChfMrd": 14.99,
+   "boersenwertChfMrd": 14.98,
    "boersenwert": 17599537152,
    "kurs": {
     "preis": 120.31,
@@ -2157,7 +2232,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129676957763711045",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
+      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2220,7 +2307,7 @@
    "website": "https://www.bunge.com",
    "beschreibungEn": "Bunge Global SA operates as an agribusiness and food company worldwide. It operates through four segments: Soybean Processing and Refining, Softseed Processing and Refining, Other Oilseeds Processing and Refining, and Grain Merchandising and Milling. The Soybean Processing and Refining segment is involved in the purchase, storage, transportation, processing, distribution, refining, marketing, and sale of soybeans and…",
    "ch": false,
-   "boersenwertChfMrd": 14.89,
+   "boersenwertChfMrd": 14.88,
    "boersenwert": 17486874624,
    "kurs": {
     "preis": 91.01,
@@ -2398,7 +2485,19 @@
       "geruecht": true
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129676957763711045",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
+      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2519,7 +2618,7 @@
    "website": "https://www.kubota.co.jp",
    "beschreibungEn": "Kubota Corporation engages in the manufacture and sale of agricultural and construction machinery in Japan, North America, Europe, Asia, and internationally. The company offers tractors, power tillers, combine harvesters, rice transplanters, turf equipment, utility vehicles, other agricultural machineries, implements, attachments, post-harvest machineries, vegetable production equipment, intermediate management machi…",
    "ch": false,
-   "boersenwertChfMrd": 14.83,
+   "boersenwertChfMrd": 14.8,
    "boersenwert": 2791763345408,
    "kurs": {
     "preis": 2478.5,
@@ -2678,7 +2777,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129249322956935180",
+      "datum": "2026-12-05",
+      "autor": "Glynwebman",
+      "verifiziert": false,
+      "follower": 48716,
+      "likes": 1,
+      "text": "Tip for dealers: put a price on your stock where you can.\n\nA buyer comparing three Kubota KX057s will often ring the one with a price first. POA still has its place on rare kit, but on everyday machines it just adds a step.\n\n#PlantDealers",
+      "url": "https://x.com/Glynwebman/status/2129249322956935180",
+      "src": "X"
+     },
+     {
+      "id": "2128799053253148852",
+      "datum": "2026-12-04",
+      "autor": "Glynwebman",
+      "verifiziert": false,
+      "follower": 48716,
+      "likes": 0,
+      "text": "New at Plant And Tractor Trader: browse used machinery by brand, model and region, with 1,000+ new pages from Kubota and JCB to Scotland and Northern Ireland. Plus an Auctions page to register for and new dealer stock.\n\nhttps://t.co/469G63h8xk",
+      "url": "https://x.com/Glynwebman/status/2128799053253148852",
+      "src": "X"
+     },
+     {
+      "id": "2128097001153634699",
+      "datum": "2026-12-02",
+      "autor": "Equipment_World",
+      "verifiziert": false,
+      "follower": 15280,
+      "likes": 0,
+      "text": "Data centers are driving equipment demand — and the latest earnings prove it. Cat, Komatsu, Kubota, Deere and CNH all reported construction revenue gains in their most recent reports.\n\nHere's how they stacked up: https://t.co/91CtkGhCPC",
+      "url": "https://x.com/Equipment_World/status/2128097001153634699",
+      "src": "X"
+     },
+     {
+      "id": "2128269396259090927",
+      "datum": "2026-12-02",
+      "autor": "redoakcapitals",
+      "verifiziert": false,
+      "follower": 1362,
+      "likes": 1,
+      "text": "KUBOTA BX25 LOADER BACKHOE\n•2014 Kubota BX25 Loader Backhoe\n◦Stock #: T110-28\n◦Serial #: 27463\n◦Approximate Hours: 400\n◦Make: Kubota\n◦Model: BX25\n◦Year: 2014\n◦25 HP Kubota engine\n◦Front boom with buckets\n◦Rear backhoe attachment\n◦PTO for mower deck\n◦ROPS roll bar\n◦Good condition",
+      "url": "https://x.com/redoakcapitals/status/2128269396259090927",
+      "src": "X"
+     },
+     {
+      "id": "2127613897465016559",
+      "datum": "2026-12-01",
+      "autor": "Ipo_lens",
+      "verifiziert": false,
+      "follower": 6398,
+      "likes": 0,
+      "text": "Indian Stock Market Live News (14 New)\n\n1. Delhi may tighten liquor excise policy norms 🟢\n────────────────────\n2. Dr. Agrawals Eye Hospital shares flag large trade 🟢\n────────────────────\n3. Escorts Kubota November sales dip to 10,393 units 🔴\n────────────────────\n4. Govt cuts windfall tax on diesel, ATF exports 🔴\n────────────────────\n5. ABB eyes India as third largest market soon 🟢\n────────────────…",
+      "url": "https://x.com/Ipo_lens/status/2127613897465016559",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -3012,7 +3167,7 @@
    "website": "https://www.thetorocompany.com",
    "beschreibungEn": "The Toro Company provides professional turf maintenance equipment and services. It operates through Professional and Residential segments. It offers riding and walking mowers, greens rollers, all-wheel drive articulating tractors, turf sprayer, utility vehicles, aeration, bunker maintenance, and other turf equipment; sprinkler heads, controllers, turf sensors, valves, and operating software; and riding rotary and ree…",
    "ch": false,
-   "boersenwertChfMrd": 8.74,
+   "boersenwertChfMrd": 8.73,
    "boersenwert": 10262457344,
    "kurs": {
     "preis": 108.41,
@@ -3318,7 +3473,7 @@
    "website": "https://www.elanco.com",
    "beschreibungEn": "Elanco Animal Health Incorporated, an animal health company, innovates, develops, manufactures, and markets products for pets and farm animals worldwide. The company offers pet health products, such as parasiticides, vaccines, and therapeutics that protect pets from fleas, ticks, and internal parasites under the Seresto, K-9 Advantage, Advantix, and Advocate trademarks; prescription parasiticide products, an over-the…",
    "ch": false,
-   "boersenwertChfMrd": 11.75,
+   "boersenwertChfMrd": 11.74,
    "boersenwert": 13800225792,
    "kurs": {
     "preis": 27.61,
@@ -4138,7 +4293,7 @@
    "website": "https://www.valmont.com",
    "beschreibungEn": "Valmont Industries, Inc. operates as a manufacturer of products and services for infrastructure and agriculture markets in the United States, Australia, Brazil, and internationally. The company operates in two segments, Infrastructure and Agriculture. It manufactures and distributes steel, pre-stressed concrete, composite structures for electrical transmission, substation, and distribution applications; and designs, …",
    "ch": false,
-   "boersenwertChfMrd": 7.05,
+   "boersenwertChfMrd": 7.04,
    "boersenwert": 8272656384,
    "kurs": {
     "preis": 432.22,
@@ -4397,7 +4552,7 @@
    "website": "https://www.sumitomo-chem.co.jp",
    "beschreibungEn": "Sumitomo Chemical Company, Limited engages in Agro & Life Solutions, ICT & Mobility Solutions, Advanced Medical Solutions, Essential & Green Materials, and Sumitomo Pharma. The Agro & Life Solutions segment offers crop protection chemicals, fertilizers, agricultural materials, household insecticides, products for control of infectious diseases, and feed additives, etc. The ICT & Mobility Solutions segment provides op…",
    "ch": false,
-   "boersenwertChfMrd": 4.15,
+   "boersenwertChfMrd": 4.14,
    "boersenwert": 780863275008,
    "kurs": {
     "preis": 469.7,
@@ -4556,7 +4711,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129213800201228727",
+      "datum": "2026-12-05",
+      "autor": "eduinvestingin",
+      "verifiziert": false,
+      "follower": 7790,
+      "likes": 0,
+      "text": "Sumitomo Chemical India Q2 FY27: Profit Down 11%, 115 Days of Stock, and More Money Lent Out Than Pesticide on Shelves\n\n#SUMICHEM #Q2FY27 https://t.co/7xjPg1wH5k",
+      "url": "https://x.com/eduinvestingin/status/2129213800201228727",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -6698,7 +6865,7 @@
    "website": "https://www.calmainefoods.com",
    "beschreibungEn": "Cal-Maine Foods, Inc., together with its subsidiaries, engages in the production, grading, packaging, marketing, and distribution of shell eggs, egg products, and prepared foods in the United Sates. It operates through Conventional Shell Eggs, Specialty Shell Eggs, and Prepared Foods segments. The company offers specialty shell eggs, including cage-free, organic, brown, free-range, and pasture-raised and nutritionall…",
    "ch": false,
-   "boersenwertChfMrd": 2.71,
+   "boersenwertChfMrd": 2.7,
    "boersenwert": 3176321536,
    "kurs": {
     "preis": 68.0,
@@ -7470,7 +7637,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129676957763711045",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Interested in companies connected to food and agriculture?\n👉 https://t.co/Lk4QRk1S70\nGet daily stock ideas and discover more businesses worth researching.\n\n$ADM $BG $MOS $CF $CTVA #Investing https://t.co/s8HNcVP8hs",
+      "url": "https://x.com/SaudiMarketPro/status/2129676957763711045",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7888,7 +8067,7 @@
    "website": "https://www.sqm.com",
    "beschreibungEn": "Sociedad Química y Minera de Chile S.A. produces and sells specialty plant nutrients, and iodine and its derivatives in Chile, Latin America, the Caribbean, Europe, North America, Asia, and internationally. It offers potassium nitrate, sodium nitrate, specialty blends, and other specialty fertilizers under the Ultrasol, Qrop, Speedfol, Allganic, Ultrasoline, Prop, and Prohydric brands. The company also provides iodin…",
    "ch": false,
-   "boersenwertChfMrd": 11.86,
+   "boersenwertChfMrd": 11.85,
    "boersenwert": 13924843520,
    "kurs": {
     "preis": 48.75,
@@ -8317,7 +8496,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129108547644313989",
+      "datum": "2026-12-05",
+      "autor": "TradeBrainsGrp",
+      "verifiziert": false,
+      "follower": 59643,
+      "likes": 4,
+      "text": "₹10,000 in Nestlé India in 2005. Then what?\n\nIt would have grown to around ₹4.06 lakh, excluding dividends.\nThe 2015 MAGGI crisis tested holders.\nAt about 60.5x earnings, can investors look away?\n\nRead the full article: https://t.co/Md6ljXgils https://t.co/iVQydkzqrI",
+      "url": "https://x.com/TradeBrainsGrp/status/2129108547644313989",
+      "src": "X"
+     },
+     {
+      "id": "2128582572754292821",
+      "datum": "2026-12-03",
+      "autor": "AktienmitFlow",
+      "verifiziert": false,
+      "follower": 3872,
+      "likes": 5,
+      "text": "Börsennotiertes Unternehmen in Frankfurt gesichtet! 👀📈\n\nAuch unterwegs habe ich als Anleger immer einen Blick für börsennotierte Unternehmen. Heute: Nestlé. 🇨🇭\n\nWie steht ihr zur Nestlé-Aktie $NESN?\n\nKaufkandidat, bereits im Depot oder bewusst kein Investment? https://t.co/ChEDVPBBZr",
+      "url": "https://x.com/AktienmitFlow/status/2128582572754292821",
+      "src": "X"
+     },
+     {
+      "id": "2128118167490728128",
+      "datum": "2026-12-02",
+      "autor": "FinanzKroko",
+      "verifiziert": false,
+      "follower": 29026,
+      "likes": 11,
+      "text": "Börsen News\n\nNovartis-Aktie erholt sich nach gemischten Rhapsido-Studienergebnissen\n\nAmazon baut KI-Chipgeschäft mit Trainium4 aus und fordert Nvidia heraus\n\nNestlé schließt Verkauf seiner Supplements-Sparte vorzeitig ab\n\nSiemens und ALSO schließen Partnerschaft für Industrietechnologie\n\nJohnson & Johnson senkt Gewinnprognose wegen Ollin-Übernahme\n\nARK kauft Alphabet-Aktien und reduziert Palantir-…",
+      "url": "https://x.com/FinanzKroko/status/2128118167490728128",
+      "src": "X"
+     },
+     {
+      "id": "2128028215784423923",
+      "datum": "2026-12-02",
+      "autor": "cashInsider",
+      "verifiziert": false,
+      "follower": 14183,
+      "likes": 1,
+      "text": "Dividendenstarke Bankaktie: Londoner Analyst verliert die Geduld! Diese und weitere kursrelevante Informationen zum Schweizer Börsengeschehen, etwa zu #Nestlé, #ABB oder #SwissRe, finden Sie im brandaktuellen Insider Briefing unter: https://t.co/IREhyBoUK0",
+      "url": "https://x.com/cashInsider/status/2128028215784423923",
+      "src": "X"
+     },
+     {
+      "id": "2128072178184638552",
+      "datum": "2026-12-02",
+      "autor": "Apex__Invest",
+      "verifiziert": false,
+      "follower": 2063,
+      "likes": 2,
+      "text": "RESEARCH INSIGHT #3 | NESTLÉ NIGERIA Q3 2026 🇳🇬\n\nNestlé Nigeria's earnings growth is not yet translating into stronger cash generation. Despite a 42.62% increase in net profit, operating cash flow declined 15.22% to ₦210.62bn, while free cash flow fell 17.22% to ₦148.08bn.",
+      "url": "https://x.com/Apex__Invest/status/2128072178184638552",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {

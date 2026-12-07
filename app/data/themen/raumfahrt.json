@@ -3,7 +3,7 @@
  "id": "raumfahrt",
  "name": "Raumfahrt & Satelliten",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:52:31+01:00",
+ "erstellt": "2026-12-07T12:34:16+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,10 +17,16 @@
  },
  "fx": {
   "CHF": 1.0,
-  "CAD": 0.59914,
-  "EUR": 0.92532,
-  "JPY": 0.00531,
-  "USD": 0.85167
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -64,7 +70,7 @@
    "website": "https://www.rtx.com",
    "beschreibungEn": "RTX Corporation, an aerospace and defense company, provides systems and services for commercial, military, and government customers worldwide. It operates through three segments: Collins Aerospace (Collins), Pratt & Whitney, and Raytheon. The Collins segment offers aerospace and defense products, and aftermarket services for civil and military aircraft manufacturers and commercial airlines, as well as regional, busin…",
    "ch": false,
-   "boersenwertChfMrd": 237.05,
+   "boersenwertChfMrd": 236.84,
    "boersenwert": 278335586304,
    "kurs": {
     "preis": 206.26,
@@ -287,7 +293,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129029765046690166",
+      "datum": "2026-12-05",
+      "autor": "fa8d23b62df44c1",
+      "verifiziert": false,
+      "follower": 2471,
+      "likes": 0,
+      "text": "$PFE $WMT $TMUS $RTX $TMO\n\n💰 The \"$1,000 → $100,000\" Challenge!\n\nLast month: $1,000 turned into more than $158,000 within 20 trading days. Anyone who followed me could have become a millionaire!\n\nToday, I'm launching a brand-new challenge. Would you like to take part?\n\nClick here to get started \n\n👉 https://t.co/MDhMu3wsOA\n\n#Stocks #StockMarket #Investing #Trading #WallStreet",
+      "url": "https://x.com/fa8d23b62df44c1/status/2129029765046690166",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -391,7 +409,7 @@
    "website": "https://www.airbus.com",
    "beschreibungEn": "Airbus SE, together with its subsidiaries, engages in the design, manufacture, and delivery of aeronautics and aerospace products, services, and solutions worldwide. It operates through three segments: Airbus, Airbus Helicopters, and Airbus Defence and Space. The Airbus segment develops, manufactures, markets, and sells commercial jet passenger aircraft, freighter aircraft, regional turboprop aircraft, and aircraft c…",
    "ch": false,
-   "boersenwertChfMrd": 145.94,
+   "boersenwertChfMrd": 145.95,
    "boersenwert": 157717757952,
    "kurs": {
     "preis": 199.86,
@@ -550,7 +568,41 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128815333007868056",
+      "datum": "2026-12-04",
+      "autor": "dreamthatworks",
+      "verifiziert": false,
+      "follower": 10274,
+      "likes": 0,
+      "text": "Paras Defence shares jump 14% after Airbus partnership sends stock to 52-week high\n\n#Defence https://t.co/EWpaPASjyR",
+      "url": "https://x.com/dreamthatworks/status/2128815333007868056",
+      "src": "X"
+     },
+     {
+      "id": "2128470470626246846",
+      "datum": "2026-12-03",
+      "autor": "Dymox121",
+      "verifiziert": false,
+      "follower": 347,
+      "likes": 5,
+      "text": "𝐱𝐒𝐭𝐨𝐜𝐤𝐬: 𝐁𝐫𝐢𝐧𝐠𝐢𝐧𝐠 𝐄𝐮𝐫𝐨𝐩𝐞’𝐬 𝐁𝐢𝐠𝐠𝐞𝐬𝐭 𝐂𝐨𝐦𝐩𝐚𝐧𝐢𝐞𝐬 𝐭𝐨 𝐭𝐡𝐞 𝐁𝐥𝐨𝐜𝐤𝐜𝐡𝐚𝐢𝐧\n\n@xStocksFi is taking tokenized stocks beyond the U.S. by adding more than 200 companies listed across major European markets, including the UK, Germany, France, Italy, Spain, and the Netherlands. \n\nThis means eligible users can now get exposure to companies such as SAP, Siemens, Airbus, Rolls-Royce, HSBC, and LVMH through tokens that …",
+      "url": "https://x.com/Dymox121/status/2128470470626246846",
+      "src": "X"
+     },
+     {
+      "id": "2128211610196169090",
+      "datum": "2026-12-02",
+      "autor": "JC_ResearchEU",
+      "verifiziert": false,
+      "follower": 11,
+      "likes": 3,
+      "text": "🔔 EUROPA HEUTE: DAX über der 50-Tage-Linie, EuroStoxx 50 auf Zweiwochenhoch, Airbus +6,1 %. Der Recap:\n\n1. DAX +0,9 % (25.801 Punkte), MDAX +1,1 % (30.312), EuroStoxx 50 +1,2 % (6.211), CAC 40 +1,7 % (8.359), FTSE 100 +1,3 % (10.924), SMI +1,2 % (15.157).\n\n2. Der Treiber: Die Erholung vom Novemberrückschlag ging weiter, weil feste US-Standardwerte stützten und schwache US-Jobdaten die Zinssorgen d…",
+      "url": "https://x.com/JC_ResearchEU/status/2128211610196169090",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -569,7 +621,7 @@
    "website": "https://www.lockheedmartin.com",
    "beschreibungEn": "Lockheed Martin Corporation, an aerospace and defense company, engages in the research, design, development, manufacture, integration, and sustainment of technology systems, products, and services in the United States, Europe, Asia, the Middle East, and internationally. The company operates through four segments: Aeronautics; Missiles and Fire Control (MFC); Rotary and Mission Systems (RMS); and Space. The Aeronautic…",
    "ch": false,
-   "boersenwertChfMrd": 123.38,
+   "boersenwertChfMrd": 123.27,
    "boersenwert": 144865312768,
    "kurs": {
     "preis": 627.11,
@@ -903,7 +955,7 @@
    "website": "https://www.safran-group.com",
    "beschreibungEn": "Safran SA, together with its subsidiaries, engages in the aerospace and defense businesses in France, rest of Europe, the Americas, the Asia-Pacific, Africa, and the Middle East. The company operates through three segments: Aerospace Propulsion; Aircraft Equipment, Defense and Aerosystems; and Aircraft Interiors. The Aerospace Propulsion segment designs, develops, produces, and markets propulsion and mechanical power…",
    "ch": false,
-   "boersenwertChfMrd": 118.02,
+   "boersenwertChfMrd": 118.03,
    "boersenwert": 127541043200,
    "kurs": {
     "preis": 308.7,
@@ -1062,7 +1114,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128549859401548039",
+      "datum": "2026-12-03",
+      "autor": "aktiennews_com",
+      "verifiziert": true,
+      "follower": 6098,
+      "likes": 1,
+      "text": "Safran übernimmt 70,1% an Theon International für 3,7 Mrd. Euro, Angebot 47 Euro je Aktie. #Rüstung https://t.co/ftMDpfZbxR",
+      "url": "https://x.com/aktiennews_com/status/2128549859401548039",
+      "src": "X"
+     },
+     {
+      "id": "2128443921768288659",
+      "datum": "2026-12-03",
+      "autor": "BMInsiderDE",
+      "verifiziert": false,
+      "follower": 16,
+      "likes": 2,
+      "text": "Safran kauft Theon für 3,7 Mrd. Euro, gezahlt werden 47 Euro je Aktie. Nach dem 44-Prozent-Sprung auf 41,92 Euro ist das nur ein kleines Aufgeld: Der Markt hatte den Deal also fast schon eingepreist, viel Fantasie für weitere Bieter bleibt da nicht.",
+      "url": "https://x.com/BMInsiderDE/status/2128443921768288659",
+      "src": "X"
+     },
+     {
+      "id": "2128428677205500233",
+      "datum": "2026-12-03",
+      "autor": "clarifinai",
+      "verifiziert": false,
+      "follower": 65,
+      "likes": 1,
+      "text": "𝗦𝗔𝗙𝗥𝗔𝗡 𝗞𝗔𝗨𝗙𝗧 𝗡𝗔𝗖𝗛𝗧𝗦𝗜𝗖𝗛𝗧-𝗦𝗣𝗘𝗭𝗜𝗔𝗟𝗜𝗦𝗧𝗘𝗡 𝗧𝗛𝗘𝗢𝗡\n\nDer französische Rüstungs- und Triebwerkskonzern Safran übernimmt 70,1 % des griechischen Nachtsichtgeräte-Herstellers Theon für 47 Euro je Aktie, zusammen 2,59 Mrd. Euro. Die restlichen Aktien will https://t.co/eN4gvOtjAd",
+      "url": "https://x.com/clarifinai/status/2128428677205500233",
+      "src": "X"
+     },
+     {
+      "id": "2128078187192332489",
+      "datum": "2026-12-02",
+      "autor": "FirstSquawk",
+      "verifiziert": false,
+      "follower": 583259,
+      "likes": 3,
+      "text": "SAFRAN - THEON AND SAFRAN ARE ENGAGED IN ADVANCED DISCUSSIONS FOR THE MANDATORY PUBLIC OFFER THAT WOULD BE REQUIRED TO BE MADE BY SAFRAN FOR ALL REMAINING SHARES IN THEON IF SUCH TRANSACTION IS COMPLETED",
+      "url": "https://x.com/FirstSquawk/status/2128078187192332489",
+      "src": "X"
+     },
+     {
+      "id": "2128086580241854707",
+      "datum": "2026-12-02",
+      "autor": "ZackEiseman",
+      "verifiziert": false,
+      "follower": 6623,
+      "likes": 11,
+      "text": "ICYMI O/N\n\nNVIDIA:\n\nTencent, Alibaba and ByteDance are shifting parts of their 2027 Nvidia budgets to domestic chips after US remote-compute restrictions, Reuters sources say. Tencent may redirect up to half its planned Nvidia-related spending, originally at least RMB30bn ($4.2bn); allocations remain undecided, domestic capacity is constrained and overall spending is expected to fall. (RTRS)\n\nNvid…",
+      "url": "https://x.com/ZackEiseman/status/2128086580241854707",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -1122,7 +1230,7 @@
    "website": "https://www.gd.com",
    "beschreibungEn": "General Dynamics Corporation operates as an aerospace and defense company worldwide. It operates through four segments: Aerospace, Marine Systems, Combat Systems, and Technologies. The Aerospace segment produces and sells business jets; and offers aircraft maintenance and repair, management, aircraft-on-ground support, customer support and custom completion services, modifications, upgrades, and lifecycle sustainment…",
    "ch": false,
-   "boersenwertChfMrd": 86.79,
+   "boersenwertChfMrd": 86.71,
    "boersenwert": 101904056320,
    "kurs": {
     "preis": 377.11,
@@ -1466,7 +1574,7 @@
    "website": "https://www.northropgrumman.com",
    "beschreibungEn": "Northrop Grumman Corporation operates as an aerospace and defense technology company in the United States, Asia/Pacific, Europe, and internationally. It operates through four segments: Aeronautics Systems, Defense Systems, Mission Systems and Space Systems. The Aeronautics Systems segment designs, develops, produces, integrates, sustains, and modernizes aircraft systems. This segment also offers unmanned autonomous a…",
    "ch": false,
-   "boersenwertChfMrd": 71.0,
+   "boersenwertChfMrd": 70.94,
    "boersenwert": 83363446784,
    "kurs": {
     "preis": 586.8,
@@ -1818,7 +1926,7 @@
    "website": "https://www.honeywell.com",
    "beschreibungEn": "Honeywell International Inc. engages in the industrial automation, building automation, and energy and sustainability solutions businesses in the United States, Europe, and internationally. The Industrial Automation segment provides automation control and instrumentation products and services; smart energy products; sensing technologies, including custom-engineered sensors and related services; gas detection technolo…",
    "ch": false,
-   "boersenwertChfMrd": 62.91,
+   "boersenwertChfMrd": 62.85,
    "boersenwert": 73862029312,
    "kurs": {
     "preis": 232.74,
@@ -2353,7 +2461,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128472020539043975",
+      "datum": "2026-12-03",
+      "autor": "AmsFinCoach",
+      "verifiziert": false,
+      "follower": 308,
+      "likes": 2,
+      "text": "My stock went UP. My take-profit triggered. I still LOST money.\n\nToday, one of my Thales (https://t.co/0wJFjJQAud) positions closed automatically.\n\nEntry price: €249.90\nExit price: €255.20\nShare price gain: +2.12%\nActual investment return: -5.31%\n\nHow is that possible? https://t.co/nwchfl4bc2",
+      "url": "https://x.com/AmsFinCoach/status/2128472020539043975",
+      "src": "X"
+     },
+     {
+      "id": "2128539160671567993",
+      "datum": "2026-12-03",
+      "autor": "JustoneFr",
+      "verifiziert": false,
+      "follower": 4,
+      "likes": 1,
+      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
+      "url": "https://x.com/JustoneFr/status/2128539160671567993",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -2381,7 +2512,7 @@
    "website": "https://www.garmin.com",
    "beschreibungEn": "Garmin Ltd. designs, develops, manufactures, markets, and distributes a diverse range of GPS-enabled products and navigation, communications, sensor-based, and information products and services worldwide. It offers running; cycling products; smartwatch devices; scales and monitors; and sports timing and performance analysis; Garmin Connect and Garmin Connect Mobile, which are web and mobile platforms where users can …",
    "ch": false,
-   "boersenwertChfMrd": 47.6,
+   "boersenwertChfMrd": 47.55,
    "boersenwert": 55885488128,
    "kurs": {
     "preis": 290.02,
@@ -2568,7 +2699,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128459239303647608",
+      "datum": "2026-12-03",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 5,
+      "text": "🛰️ WHAT IF SOME OF THE WORLD’S MOST VALUABLE INFORMATION COMES FROM PHOTOGRAPHING THE EARTH?\n\nSATELLITE DATA AND GEOSPATIAL INTELLIGENCE.\n\nSatellites can collect information about activity occurring across the planet.\n\nThat information can support:\n\n🌾 Agricultural monitoring.\n\n🚢 Maritime activity tracking.\n\n🏗️ Infrastructure development.\n\n🌍 Environmental analysis.\n\n🛡️ National security application…",
+      "url": "https://x.com/BacklogAlpha/status/2128459239303647608",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2672,7 +2815,7 @@
    "website": "https://www.heico.com",
    "beschreibungEn": "HEICO Corporation provides aerospace, defense, and electronic related products and services in the United States and internationally. Its Flight Support Group segment offers jet engine and aircraft component replacement parts; thermal insulation blankets and parts; renewable/reusable insulation systems; and specialty components and assemblies. This segment also distributes hydraulic, pneumatic, structural, interconne…",
    "ch": false,
-   "boersenwertChfMrd": 43.63,
+   "boersenwertChfMrd": 43.59,
    "boersenwert": 51223883776,
    "kurs": {
     "preis": 366.52,
@@ -2987,7 +3130,7 @@
    "website": "https://mda.space",
    "beschreibungEn": "MDA Space Ltd. provides space technology solutions and services in Canada, the United States, Europe, Asia, the Middle East, and internationally. It offers satellite communications solutions, such as space-based broadband Internet, direct-to-device satellite communication, and IoT connectivity; MDA AURORA, a software-defined digital satellite product line; and autonomous robotics systems and services used to operate …",
    "ch": false,
-   "boersenwertChfMrd": 4.38,
+   "boersenwertChfMrd": 4.37,
    "boersenwert": 7302728704,
    "kurs": {
     "preis": 45.03,
@@ -3183,7 +3326,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128618088258310582",
+      "datum": "2026-12-03",
+      "autor": "keeithsimple31",
+      "verifiziert": false,
+      "follower": 1181,
+      "likes": 11,
+      "text": "MDA Space Ltd. (TSX: $MDA.TO ) is trading at $45.44 CAD on the Toronto Stock Exchange, up 3.25% today, with a market capitalization of approximately $7.37 billion CAD.\n\nCompany Overview &amp; Core Segments\n\nHeadquartered in Brampton, Ontario, MDA Space is a major Canadian space",
+      "url": "https://x.com/keeithsimple31/status/2128618088258310582",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -3336,7 +3491,7 @@
    "website": "https://www.iridium.com",
    "beschreibungEn": "Iridium Communications Inc. provides mobile voice and data communications services and products to businesses, the United States and foreign governments, non-governmental organizations, and consumers in the United States, Canada, and internationally. The company offers mobile satellite communications services for land mobile end users and aviation sectors; broadband terminals, embedded devices, and handsets for merch…",
    "ch": false,
-   "boersenwertChfMrd": 4.13,
+   "boersenwertChfMrd": 4.12,
    "boersenwert": 4845476864,
    "kurs": {
     "preis": 45.72,
@@ -3808,7 +3963,7 @@
    "website": "https://rocketlabcorp.com",
    "beschreibungEn": "Rocket Lab Corporation, a space company, provides launch services and space systems solutions in the United States, Canada, Japan, and internationally. The company operates through launch services and space systems segments. The company provides launch services, spacecraft design services, spacecraft components, spacecraft manufacturing, optical systems, and other spacecraft and on-orbit management solutions and cons…",
    "ch": false,
-   "boersenwertChfMrd": 32.06,
+   "boersenwertChfMrd": 32.03,
    "boersenwert": 37639331840,
    "kurs": {
     "preis": 55.93,
@@ -4152,7 +4307,7 @@
    "website": "https://www.fireflyspace.com",
    "beschreibungEn": "Firefly Aerospace Inc. operates as a space and defense technology company and provides mission solutions for national security, government, and commercial customers in United States. The company offers integrated launch and space services technology that is committed to enabling launch, transit, and operations in space. It also provides Launch solutions, such as Alpha, a responsive launch services; and Eclipse, a med…",
    "ch": false,
-   "boersenwertChfMrd": 3.14,
+   "boersenwertChfMrd": 3.13,
    "boersenwert": 3684162816,
    "kurs": {
     "preis": 21.45,
@@ -5080,7 +5235,41 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129788911547490432",
+      "datum": "2026-12-07",
+      "autor": "KimY1770",
+      "verifiziert": false,
+      "follower": 226,
+      "likes": 1,
+      "text": "\"The Madonna of the Goldfinch\" is an oil on wood painting by Raphael, from c. 1505–06. It currently hangs in the Uffizi in Florence. \n\nRaphael is considered to be a “master” of the High Renaissance, a title he shares with Michelangelo and Leonardo da Vinci. He was born in 1483 and died in 1520, living a mere thirty-seven years. Despite his relatively short lifespan, his influence was significant. …",
+      "url": "https://x.com/KimY1770/status/2129788911547490432",
+      "src": "X"
+     },
+     {
+      "id": "2129396260117303769",
+      "datum": "2026-12-06",
+      "autor": "Paysferemart",
+      "verifiziert": false,
+      "follower": 635,
+      "likes": 1,
+      "text": "Little Black Classics Box Set\n\nby Various\n\nIn stock December 8\n\nA stunning collection of all 80 exquisite Little Black Classics from Penguin\n\nThis spectacular box set of the 80 books in the Little Black Classics series showcases the many wonderful and varied writers in Penguin Black Classics. From India to Greece, Denmark to Iran, the United States to Britain, this assortment of books will transpo…",
+      "url": "https://x.com/Paysferemart/status/2129396260117303769",
+      "src": "X"
+     },
+     {
+      "id": "2128539160671567993",
+      "datum": "2026-12-03",
+      "autor": "JustoneFr",
+      "verifiziert": false,
+      "follower": 4,
+      "likes": 1,
+      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
+      "url": "https://x.com/JustoneFr/status/2128539160671567993",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -5099,7 +5288,7 @@
    "website": "https://www.teledyne.com",
    "beschreibungEn": "Teledyne Technologies Incorporated provides enabling technologies for industrial growth markets in the United States, Europe, Asia, and internationally. The Digital Imaging segment provides visible spectrum sensors and digital cameras; and infrared, ultraviolet, visible, and X-ray spectrum products, as well as micro-electromechanical systems and semiconductors, such as analog-to-digital and digital-to-analog converte…",
    "ch": false,
-   "boersenwertChfMrd": 26.42,
+   "boersenwertChfMrd": 26.4,
    "boersenwert": 31019335680,
    "kurs": {
     "preis": 673.8,
@@ -5572,7 +5761,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129698522098209171",
+      "datum": "2026-12-06",
+      "autor": "spacecasetayl0r",
+      "verifiziert": false,
+      "follower": 8263,
+      "likes": 9,
+      "text": "Our November 2026 Space Stock Review is live\n\n2 words for you:\n- Vertical Integration\n- Rockets + Satellites\n- Bold Moves\n\nWe focused on $AVIO / ICEYE + $ASTS / $FLY in the space stock commentary section this month given ICEYE and $ASTS' Nov announcements to vertically integrate https://t.co/lg8BkJTrJS https://t.co/YewssKezHQ",
+      "url": "https://x.com/spacecasetayl0r/status/2129698522098209171",
+      "src": "X"
+     },
+     {
+      "id": "2128155003810435436",
+      "datum": "2026-12-02",
+      "autor": "BMInsiderDE",
+      "verifiziert": false,
+      "follower": 16,
+      "likes": 2,
+      "text": "ICEYE bietet zwei Milliarden Euro fuer den Raketenhersteller Avio. Das Angebot mit 41 Euro je Aktie ist ein mutiger Vorstoss, doch der Erfolg steht und faellt mit der notwendigen Zustimmung der italienischen Regierung, die Ruestungsguter als nationale Kerninteressen schuetzt.",
+      "url": "https://x.com/BMInsiderDE/status/2128155003810435436",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -5881,7 +6093,7 @@
    "website": "https://ast-science.com",
    "beschreibungEn": "AST SpaceMobile, Inc., together with its subsidiaries, designs and develops the constellation of BlueBird satellites in the United States. The company provides a cellular broadband network in space to be accessible directly by smartphones for commercial use and other applications, as well as for government use. Its SpaceMobile service provides cellular broadband services to end-users who are out of terrestrial cellul…",
    "ch": false,
-   "boersenwertChfMrd": 9.54,
+   "boersenwertChfMrd": 9.53,
    "boersenwert": 11196340224,
    "kurs": {
     "preis": 27.94,
@@ -6527,7 +6739,7 @@
    "website": "https://www.mhi.com",
    "beschreibungEn": "Mitsubishi Heavy Industries, Ltd. engages in the development, manufacture, and sale of energy systems in Japan, the United States, Asia, Europe, Central and South America, Africa, the Middle East, and internationally. It operates through Energy Systems; Plants & Infrastructure Systems; Logistics, Thermal & Drive Systems; and Aircraft, Defense & Space segments. The company offers thermal power generation systems, such…",
    "ch": false,
-   "boersenwertChfMrd": 53.91,
+   "boersenwertChfMrd": 53.83,
    "boersenwert": 10151682637824,
    "kurs": {
     "preis": 3020.0,
@@ -6687,7 +6899,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127804691837030628",
+      "datum": "2026-12-01",
+      "autor": "DTradingAcademy",
+      "verifiziert": false,
+      "follower": 11114,
+      "likes": 1,
+      "text": "Japan’s Nikkei 225 stock market rose +0.47% on Tuesday 12/01 at 60,355.85, up +19.90% in 2026, with the Topix +0.68% at 3,905.01, up +14.55% in 2026. Ibiden +5.50%, Softbank Group +4.73%, Kawasaki Heavy Industries +3.59%, Toyota Motor +1.00% &amp; Mitsubishi Heavy Industries +2.60%.",
+      "url": "https://x.com/DTradingAcademy/status/2127804691837030628",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -7043,7 +7267,7 @@
    "website": "https://www.boeing.com",
    "beschreibungEn": "The Boeing Company, together with its subsidiaries, designs, develops, manufactures, sells, services, and supports commercial jetliners, military aircraft, satellites, missile defense, human space flight and launch systems, and services worldwide. The company operates through three segments: Commercial Airplanes; Defense, Space & Security; and Global Services. The Commercial Airplanes segment develops, produces, and …",
    "ch": false,
-   "boersenwertChfMrd": 114.39,
+   "boersenwertChfMrd": 114.29,
    "boersenwert": 134312337408,
    "kurs": {
     "preis": 169.49,
@@ -7530,7 +7754,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128459239303647608",
+      "datum": "2026-12-03",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 5,
+      "text": "🛰️ WHAT IF SOME OF THE WORLD’S MOST VALUABLE INFORMATION COMES FROM PHOTOGRAPHING THE EARTH?\n\nSATELLITE DATA AND GEOSPATIAL INTELLIGENCE.\n\nSatellites can collect information about activity occurring across the planet.\n\nThat information can support:\n\n🌾 Agricultural monitoring.\n\n🚢 Maritime activity tracking.\n\n🏗️ Infrastructure development.\n\n🌍 Environmental analysis.\n\n🛡️ National security application…",
+      "url": "https://x.com/BacklogAlpha/status/2128459239303647608",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8240,7 +8476,7 @@
    "website": "https://www.trimble.com",
    "beschreibungEn": "Trimble Inc. offers technology solutions and platform that enable office professionals and field workers to connect workflows and industry lifecycles in North America, Europe, the Asia Pacific, and internationally. The company provides architecture and interior design; building information modeling, engineering, and virtual design and construction; and construction and owner software products. It also offers field an…",
    "ch": false,
-   "boersenwertChfMrd": 10.62,
+   "boersenwertChfMrd": 10.61,
    "boersenwert": 12470819840,
    "kurs": {
     "preis": 54.4,
@@ -8473,7 +8709,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128459239303647608",
+      "datum": "2026-12-03",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 5,
+      "text": "🛰️ WHAT IF SOME OF THE WORLD’S MOST VALUABLE INFORMATION COMES FROM PHOTOGRAPHING THE EARTH?\n\nSATELLITE DATA AND GEOSPATIAL INTELLIGENCE.\n\nSatellites can collect information about activity occurring across the planet.\n\nThat information can support:\n\n🌾 Agricultural monitoring.\n\n🚢 Maritime activity tracking.\n\n🏗️ Infrastructure development.\n\n🌍 Environmental analysis.\n\n🛡️ National security application…",
+      "url": "https://x.com/BacklogAlpha/status/2128459239303647608",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8776,7 +9024,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -9245,7 +9505,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

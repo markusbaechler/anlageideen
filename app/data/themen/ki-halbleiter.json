@@ -3,7 +3,7 @@
  "id": "ki-halbleiter",
  "name": "KI & Halbleiter",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:51:47+01:00",
+ "erstellt": "2026-12-07T12:34:14+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,11 +17,11 @@
  },
  "fx": {
   "CHF": 1.0,
-  "EUR": 0.92525,
-  "JPY": 0.005309,
+  "EUR": 0.92539,
+  "JPY": 0.005303,
   "KRW": 0.000643,
-  "TWD": 0.02574,
-  "USD": 0.85161
+  "TWD": 0.02573,
+  "USD": 0.85093
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -65,7 +65,7 @@
    "website": "https://www.tsmc.com",
    "beschreibungEn": "Taiwan Semiconductor Manufacturing Company Limited, together with its subsidiaries, manufactures, packages, tests, and sells integrated circuits and other semiconductor devices in Taiwan, China, Europe, the Middle East, Africa, Japan, the United States, and internationally. It provides various wafer fabrication processes, such as processes to manufacture complementary metal- oxide-semiconductor (CMOS) logic, mixed-si…",
    "ch": false,
-   "boersenwertChfMrd": 1583.04,
+   "boersenwertChfMrd": 1581.78,
    "boersenwert": 1858883813376,
    "kurs": {
     "preis": 358.41,
@@ -287,7 +287,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128313697542279304",
+      "datum": "2026-12-03",
+      "autor": "davidhudspeth21",
+      "verifiziert": false,
+      "follower": 3412,
+      "likes": 1,
+      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
+      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -547,7 +559,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129280644106600709",
+      "datum": "2026-12-05",
+      "autor": "TheETFTracker",
+      "verifiziert": false,
+      "follower": 69604,
+      "likes": 17,
+      "text": "Here is every stock currently inside the KraneShares Asia AI Technology ETF $KAIT:\n\n🥇 Taiwan Semiconductor 9.18% weighting\n🥈 Samsung Electronics 6.42%\n🥉 SK Hynix 5.93%\n4. Advantest 3.18%\n5. Shin-Etsu Chemical 2.87%\n6. Tokyo Electron 2.87%\n7. Murata Manufacturing 2.50%\n8. https://t.co/yTJQUG9dcS",
+      "url": "https://x.com/TheETFTracker/status/2129280644106600709",
+      "src": "X"
+     },
+     {
+      "id": "2128703339735269665",
+      "datum": "2026-12-04",
+      "autor": "ETMarkets",
+      "verifiziert": false,
+      "follower": 653494,
+      "likes": 3,
+      "text": "#SouthKorean shares extended their rally for a seventh consecutive session on Friday, led by gains in chipmakers Samsung Electronics and SK Hynix, putting the benchmark index on track for its biggest weekly advance since late 2008.\n\nRead more here \nhttps://t.co/EPgCxfUOwf",
+      "url": "https://x.com/ETMarkets/status/2128703339735269665",
+      "src": "X"
+     },
+     {
+      "id": "2128792043468325137",
+      "datum": "2026-12-04",
+      "autor": "Alaouicapital",
+      "verifiziert": false,
+      "follower": 52502,
+      "likes": 75,
+      "text": "🇰🇷 KOSPI got absolutely cooked.\n\ndown 5.01%, with over ₩210 trillion wiped out in market value.\n\nKOSPI: -5.01%\nSamsung Electronics: -6.07%\nSK Hynix: -6.28%\n\nThe market spent months rewarding AI expectations. \n\nToday it reminded everyone that expectations are not earnings. \n\nPainful lesson for anyone who confused the two.",
+      "url": "https://x.com/Alaouicapital/status/2128792043468325137",
+      "src": "X"
+     },
+     {
+      "id": "2128464427816976799",
+      "datum": "2026-12-03",
+      "autor": "ArkkDaily",
+      "verifiziert": false,
+      "follower": 136895,
+      "likes": 8,
+      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF  $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Ind…",
+      "url": "https://x.com/ArkkDaily/status/2128464427816976799",
+      "src": "X"
+     },
+     {
+      "id": "2128275700507705415",
+      "datum": "2026-12-02",
+      "autor": "TheETFTracker",
+      "verifiziert": false,
+      "follower": 69604,
+      "likes": 29,
+      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Indu…",
+      "url": "https://x.com/TheETFTracker/status/2128275700507705415",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -607,7 +675,7 @@
    "website": "https://www.micron.com",
    "beschreibungEn": "Micron Technology, Inc. engages in the provision of semiconductor memory and storage products in the United States, Taiwan, Mainland China, other Asia Pacific countries, Japan, Europe, and internationally. It operates through Cloud Memory Business Unit, Core Data Center Business Unit, Mobile and Client Business Unit, and Automotive and Embedded Business Unit segments. The company provides dynamic random access memory…",
    "ch": false,
-   "boersenwertChfMrd": 702.74,
+   "boersenwertChfMrd": 702.18,
    "boersenwert": 825188024320,
    "kurs": {
     "preis": 727.08,
@@ -839,7 +907,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128748241361805396",
+      "datum": "2026-12-04",
+      "autor": "SEC__Tracker",
+      "verifiziert": false,
+      "follower": 7,
+      "likes": 1,
+      "text": "10 MEMORY STOCKS RANKED BY YTD RETURN\n\nMost still trade under 13x earnings.\n\n$SNDK Sandisk\n$MU Micron\n$WDC Western Digital\n$STX Seagate\nSamsung Electronics\nSK hynix\nKioxia\n$SIMO Silicon Motion\nNanya Tech\nWinbond\n\nWhy $SNDK is just getting started?\n🚀 Follow for the next one. https://t.co/ufAN0Cpo2s",
+      "url": "https://x.com/SEC__Tracker/status/2128748241361805396",
+      "src": "X"
+     },
+     {
+      "id": "2128387010146779265",
+      "datum": "2026-12-03",
+      "autor": "J2Wick",
+      "verifiziert": false,
+      "follower": 1354,
+      "likes": 9,
+      "text": "CXMT STILL TRADES AT 3.5 TIMES SK HYNIX'S FORWARD P/E\n\nSK Securities' latest memory sector valuation update shows significant multiple compression across all four major memory manufacturers since August 6.\n\n12-month forward P/E (Aug. 6 → Dec. 3):\n\n• Samsung Electronics: 4.0x → 3.2x\n• SK hynix: 3.7x → 3.0x\n• $MU: 6.2x → 4.1x\n• CXMT: 21.3x → 10.5x\n\nCXMT's forward multiple has more than halved, yet i…",
+      "url": "https://x.com/J2Wick/status/2128387010146779265",
+      "src": "X"
+     },
+     {
+      "id": "2128313697542279304",
+      "datum": "2026-12-03",
+      "autor": "davidhudspeth21",
+      "verifiziert": false,
+      "follower": 3412,
+      "likes": 1,
+      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
+      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
+      "src": "X"
+     },
+     {
+      "id": "2128024757945909527",
+      "datum": "2026-12-02",
+      "autor": "J2Wick",
+      "verifiziert": false,
+      "follower": 1354,
+      "likes": 5,
+      "text": "SK HYNIX AT 2.9X, MICRON AT 4.2X, CXMT AT 10.7X\n\nSK Securities' latest global memory valuation update (Dec. 2):\n\n12-month forward P/E:\n\n• Samsung Electronics: 3.1x\n• SK hynix: 2.9x\n• $MU ($MU): 4.2x\n• CXMT: 10.7x\n\nSK hynix is trading at a 31% discount to Micron on these estimates.\n\nSK Securities also reports a 36.7% pricing gap between $SKHY hynix's domestic shares and its ADR.\n\nThe valuation disp…",
+      "url": "https://x.com/J2Wick/status/2128024757945909527",
+      "src": "X"
+     },
+     {
+      "id": "2127673957356839162",
+      "datum": "2026-12-01",
+      "autor": "J2Wick",
+      "verifiziert": false,
+      "follower": 1354,
+      "likes": 11,
+      "text": "SK HYNIX AT 2.8x, MICRON AT 4x, CXMT AT 10.6x\n\nSK Securities' latest global memory valuation update (Dec. 1):\n\n12-month forward P/E:\n\n• SK hynix: 2.8x\n• Samsung Electronics: 3.0x\n• Micron ( $MU ): 4.0x\n• CXMT: 10.6x\n\nSK hynix trades at a 30% discount to Micron, while CXMT commands nearly 3.8 times SK hynix's forward earnings multiple.\n\nMeanwhile, the reported valuation gap between SK hynix's Korea…",
+      "url": "https://x.com/J2Wick/status/2127673957356839162",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -951,7 +1075,7 @@
    "website": "https://www.amd.com",
    "beschreibungEn": "Advanced Micro Devices, Inc. operates as a semiconductor company internationally. It operates in three segments: Data Center, Client and Gaming, and Embedded. The company offers artificial intelligence (AI) accelerators, microprocessors, and graphics processing units (GPUs) as standalone devices or as incorporated into accelerated processing units, chipsets, and data center and professional GPUs; and embedded process…",
    "ch": false,
-   "boersenwertChfMrd": 635.87,
+   "boersenwertChfMrd": 635.36,
    "boersenwert": 746666328064,
    "kurs": {
     "preis": 451.14,
@@ -1183,7 +1307,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128313697542279304",
+      "datum": "2026-12-03",
+      "autor": "davidhudspeth21",
+      "verifiziert": false,
+      "follower": 3412,
+      "likes": 1,
+      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
+      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -1446,7 +1582,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129280644106600709",
+      "datum": "2026-12-05",
+      "autor": "TheETFTracker",
+      "verifiziert": false,
+      "follower": 69604,
+      "likes": 17,
+      "text": "Here is every stock currently inside the KraneShares Asia AI Technology ETF $KAIT:\n\n🥇 Taiwan Semiconductor 9.18% weighting\n🥈 Samsung Electronics 6.42%\n🥉 SK Hynix 5.93%\n4. Advantest 3.18%\n5. Shin-Etsu Chemical 2.87%\n6. Tokyo Electron 2.87%\n7. Murata Manufacturing 2.50%\n8. https://t.co/yTJQUG9dcS",
+      "url": "https://x.com/TheETFTracker/status/2129280644106600709",
+      "src": "X"
+     },
+     {
+      "id": "2128703339735269665",
+      "datum": "2026-12-04",
+      "autor": "ETMarkets",
+      "verifiziert": false,
+      "follower": 653494,
+      "likes": 3,
+      "text": "#SouthKorean shares extended their rally for a seventh consecutive session on Friday, led by gains in chipmakers Samsung Electronics and SK Hynix, putting the benchmark index on track for its biggest weekly advance since late 2008.\n\nRead more here \nhttps://t.co/EPgCxfUOwf",
+      "url": "https://x.com/ETMarkets/status/2128703339735269665",
+      "src": "X"
+     },
+     {
+      "id": "2128792043468325137",
+      "datum": "2026-12-04",
+      "autor": "Alaouicapital",
+      "verifiziert": false,
+      "follower": 52502,
+      "likes": 75,
+      "text": "🇰🇷 KOSPI got absolutely cooked.\n\ndown 5.01%, with over ₩210 trillion wiped out in market value.\n\nKOSPI: -5.01%\nSamsung Electronics: -6.07%\nSK Hynix: -6.28%\n\nThe market spent months rewarding AI expectations. \n\nToday it reminded everyone that expectations are not earnings. \n\nPainful lesson for anyone who confused the two.",
+      "url": "https://x.com/Alaouicapital/status/2128792043468325137",
+      "src": "X"
+     },
+     {
+      "id": "2128464427816976799",
+      "datum": "2026-12-03",
+      "autor": "ArkkDaily",
+      "verifiziert": false,
+      "follower": 136895,
+      "likes": 8,
+      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF  $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Ind…",
+      "url": "https://x.com/ArkkDaily/status/2128464427816976799",
+      "src": "X"
+     },
+     {
+      "id": "2128275700507705415",
+      "datum": "2026-12-02",
+      "autor": "TheETFTracker",
+      "verifiziert": false,
+      "follower": 69604,
+      "likes": 29,
+      "text": "Here are the top holdings in the iShares Core MSCI Emerging Markets ETF $IEMG:\n\n🥇 Taiwan Semiconductor 13.70% weighting\n🥈 Samsung Electronics 5.46%\n🥉 SK hynix 4.18%\n4. Tencent 2.22%\n5. Alibaba Group 1.48%\n6. MediaTek 1.41%\n7. China Construction Bank 0.87%\n8. HDFC Bank 0.87%\n9. ICICI Bank 0.77%\n10. Samsung Electronics (preferred shares) 0.76%\n11. Reliance Industries 0.69%\n12. Hon Hai Precision Indu…",
+      "url": "https://x.com/TheETFTracker/status/2128275700507705415",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -1465,7 +1657,7 @@
    "website": "https://www.asml.com",
    "beschreibungEn": "ASML Holding N.V. provides lithography solutions for the development, production, marketing, sales, upgrading, and servicing of advanced semiconductor equipment systems. The company offers lithography, metrology, and inspection systems. It also provides extreme ultraviolet lithography systems; and deep ultraviolet lithography systems comprising immersion and dry lithography systems solutions to manufacture various ra…",
    "ch": false,
-   "boersenwertChfMrd": 434.36,
+   "boersenwertChfMrd": 434.01,
    "boersenwert": 510042537984,
    "kurs": {
     "preis": 1323.35,
@@ -1634,7 +1826,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     },
+     {
+      "id": "2128313697542279304",
+      "datum": "2026-12-03",
+      "autor": "davidhudspeth21",
+      "verifiziert": false,
+      "follower": 3412,
+      "likes": 1,
+      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
+      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -1702,7 +1917,7 @@
    "website": "https://www.intel.com",
    "beschreibungEn": "Intel Corporation designs, develops, manufactures, markets, sells, and services computing and related end products and services in the United States, Ireland, Israel, and internationally. It operates through three segments: CCG, DCAI, and Intel Foundry. The company offers client computing group products, including client and commercial CPUs, discrete client GPUs, edge computing, and connectivity products; data center…",
    "ch": false,
-   "boersenwertChfMrd": 264.83,
+   "boersenwertChfMrd": 264.62,
    "boersenwert": 310980640768,
    "kurs": {
     "preis": 58.51,
@@ -2079,7 +2294,7 @@
    "website": "https://www.ti.com",
    "beschreibungEn": "Texas Instruments Incorporated designs, manufactures, and sells semiconductors to electronics designers and manufacturers in the United States, China, the rest of Asia, Europe, the Middle East, Africa, Japan, and internationally. It operates through Analog and Embedded Processing segments. The Analog segment offers power products to manage power requirements across various voltage levels, including battery-management…",
    "ch": false,
-   "boersenwertChfMrd": 219.59,
+   "boersenwertChfMrd": 219.42,
    "boersenwert": 257856847872,
    "kurs": {
     "preis": 282.19,
@@ -2423,7 +2638,7 @@
    "website": "https://www.appliedmaterials.com",
    "beschreibungEn": "Applied Materials, Inc. provides materials engineering solutions, equipment, services, and software to the semiconductor and related industries in the United States, China, Korea, Taiwan, Japan, Southeast Asia, Europe, and internationally. The company operates through Semiconductor Systems and Applied Global Services (AGS) segments. The Semiconductor Systems segment includes semiconductor capital equipment to enable …",
    "ch": false,
-   "boersenwertChfMrd": 217.35,
+   "boersenwertChfMrd": 217.18,
    "boersenwert": 255220940800,
    "kurs": {
     "preis": 321.6,
@@ -2767,7 +2982,7 @@
    "website": "https://www.arista.com",
    "beschreibungEn": "Arista Networks, Inc. engages in the development, marketing, and sale of data-driven, client to cloud networking solutions for AI, data center, campus, and routing environments in the Americas, Europe, the Middle East, Africa, and the Asia-Pacific. Its cloud networking solutions consist of Extensible Operating System (EOS), a publish-subscribe state-sharing networking operating system offered in combination with a se…",
    "ch": false,
-   "boersenwertChfMrd": 210.94,
+   "boersenwertChfMrd": 210.77,
    "boersenwert": 247690035200,
    "kurs": {
     "preis": 196.05,
@@ -3119,7 +3334,7 @@
    "website": "https://www.latticesemi.com",
    "beschreibungEn": "Lattice Semiconductor Corporation, together with its subsidiaries, develops and sells semiconductor, silicon-based and silicon-enabling, evaluation boards, and development hardware products in Asia, Europe, and the Americas. It offers field programmable gate arrays (FPGA), which are regular arrays of logic that can be custom-configured by the user through software. The company's products include small FPGA platforms,…",
    "ch": false,
-   "boersenwertChfMrd": 17.45,
+   "boersenwertChfMrd": 17.43,
    "boersenwert": 20484767744,
    "kurs": {
     "preis": 144.03,
@@ -3459,7 +3674,7 @@
    "website": "https://www.asteralabs.com",
    "beschreibungEn": "Astera Labs, Inc. designs, manufactures, and sells semiconductor-based connectivity solutions for cloud and AI infrastructure in Taiwan and the United States. It offers an intelligent connectivity platform, comprised of semiconductor-based, high-speed, mixed-signal connectivity products that integrate a matrix of microcontrollers and sensors, and COSMOS. The company provides COSMOS software suite, a connectivity syst…",
    "ch": false,
-   "boersenwertChfMrd": 29.98,
+   "boersenwertChfMrd": 29.96,
    "boersenwert": 35206352896,
    "kurs": {
     "preis": 201.43,
@@ -4022,7 +4237,7 @@
    "website": "https://www.macom.com",
    "beschreibungEn": "MACOM Technology Solutions Holdings, Inc., together with its subsidiaries, provides analog semiconductor solutions for use in wireless and wireline applications across the radio frequency (RF), microwave, millimeter wave, and lightwave spectrum. The company offers a portfolio of standard and custom devices, including integrated circuits, multi-chip modules, diodes, amplifiers, switches and switch limiters, passive an…",
    "ch": false,
-   "boersenwertChfMrd": 14.8,
+   "boersenwertChfMrd": 14.79,
    "boersenwert": 17380864000,
    "kurs": {
     "preis": 226.35,
@@ -4414,7 +4629,7 @@
    "website": "https://www.coherent.com",
    "beschreibungEn": "Coherent Corp. develops, manufactures, and markets lasers, transceivers, other optical and optoelectronic devices, modules, and systems worldwide. Its products include critical components consisting of detectors, passive optics, thermal solutions, and PICS; silicon photonics and other advanced optical technologies; and coherent transmission components, transport products, optical amplifiers, passive optical component…",
    "ch": false,
-   "boersenwertChfMrd": 40.98,
+   "boersenwertChfMrd": 40.94,
    "boersenwert": 48117002240,
    "kurs": {
     "preis": 244.3,
@@ -4646,7 +4861,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129537020120944788",
+      "datum": "2026-12-06",
+      "autor": "Schulz_Research",
+      "verifiziert": false,
+      "follower": 3739,
+      "likes": 5,
+      "text": "$AXTI $COHR $GLW 5802 JP 5713 JP\n\nOwning an irreplaceable optical monopoly produces zero stock alpha when legacy commodity divisions dilute 90% of revenue.\n\nThe biggest trap in upstream AI hardware is confusing physical scarcity with equity torque. Sumitomo Electric controls roughly 40% of global InP substrates. Sumitomo Metal Mining and Mitsubishi Gas Chemical run GRANOPT, half of the global Fara…",
+      "url": "https://x.com/Schulz_Research/status/2129537020120944788",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -5086,7 +5313,7 @@
    "website": "https://www.entegris.com",
    "beschreibungEn": "Entegris, Inc. provides advanced materials and process solutions for the semiconductor and other high-technology industries in North America, Taiwan, South Korea, Japan, China, Europe, and Southeast Asia. It operates in two segments, Materials Solutions (MS) and Advanced Purity Solutions (APS). The MS segment provides materials-based solutions, such as chemical vapor and atomic layer deposition materials, chemical me…",
    "ch": false,
-   "boersenwertChfMrd": 20.74,
+   "boersenwertChfMrd": 20.72,
    "boersenwert": 24348680192,
    "kurs": {
     "preis": 159.35,
@@ -5438,7 +5665,7 @@
    "website": "https://www.st.com/content/st_com/en.html",
    "beschreibungEn": "STMicroelectronics N.V., together with its subsidiaries, designs, develops, manufactures, and sells semiconductor products in Europe, the Middle East, Africa, the Americas, and the Asia Pacific. The company operates through Analog products, MEMS and Sensors Group (AM&S); Power and Discrete products (P&D); Embedded Processing (EMP); and RF Products (D&RF) segments. It offers industrial application-specific integrate…",
    "ch": false,
-   "boersenwertChfMrd": 32.09,
+   "boersenwertChfMrd": 32.1,
    "boersenwert": 34685841408,
    "kurs": {
     "preis": 38.88,
@@ -5597,7 +5824,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128539160671567993",
+      "datum": "2026-12-03",
+      "autor": "JustoneFr",
+      "verifiziert": false,
+      "follower": 4,
+      "likes": 1,
+      "text": "🔔 Clôture Europe du jeudi 3 décembre\n\n🚨 Jensen Huang interrogé pendant des heures au Sénat américain… et pourtant le Nasdaq repasse dans le vert (+1,12%) !\n\nEn Europe, encéphalogramme presque plat : le Stoxx 600 finit à +0,11 %, l'Euro Stoxx 50 à +0,17 %. Sous la surface, ça divisait : la tech et l'industrie portent le marché, les banques, l'assurance et l'auto plombent Milan et Madrid.\n\nUne journ…",
+      "url": "https://x.com/JustoneFr/status/2128539160671567993",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -6023,7 +6262,7 @@
    "website": "https://www.supermicro.com",
    "beschreibungEn": "Super Micro Computer, Inc., together with its subsidiaries, develops and sells server and storage solutions based on modular and open-standard architecture in the United States, Asia, Europe, and internationally. The company offers liquid and air-cooled AI servers for training and inferencing with integrated graphics processing units (GPUs) or PCIe based architectures; SuperBlade, MicroBlade, FlexTwin, GrandTwin, and…",
    "ch": false,
-   "boersenwertChfMrd": 13.77,
+   "boersenwertChfMrd": 13.76,
    "boersenwert": 16170848256,
    "kurs": {
     "preis": 24.53,
@@ -6392,7 +6631,7 @@
    "website": "https://www.qualcomm.com",
    "beschreibungEn": "QUALCOMM Incorporated engages in the development and commercialization of foundational technologies for the wireless industry in China, the United States, South Korea, and internationally. It operates through three segments: Qualcomm CDMA Technologies (QCT); Qualcomm Technology Licensing (QTL); and Qualcomm Strategic Initiatives (QSI). The QCT segment develops and supplies integrated circuits and system software with…",
    "ch": false,
-   "boersenwertChfMrd": 147.59,
+   "boersenwertChfMrd": 147.47,
    "boersenwert": 173307904000,
    "kurs": {
     "preis": 161.97,
@@ -6753,7 +6992,7 @@
    "website": "https://www.oracle.com",
    "beschreibungEn": "Oracle Corporation offers products and services that build, run and support enterprise information technology frameworks worldwide. Its Oracle cloud software as a service offering includes various cloud software applications, including Oracle Fusion cloud enterprise resource planning ERP, Oracle Fusion cloud enterprise performance management EPM, Oracle Fusion cloud supply chain and manufacturing management SCM, Orac…",
    "ch": false,
-   "boersenwertChfMrd": 258.92,
+   "boersenwertChfMrd": 258.72,
    "boersenwert": 304038871040,
    "kurs": {
     "preis": 97.52,
@@ -7098,7 +7337,7 @@
    "website": "https://credosemi.com",
    "beschreibungEn": "Credo Technology Group Holding Ltd provides various high-speed connectivity solutions for optical and electrical Ethernet and PCIe applications in the United States, Taiwan, Mainland China, Hong Kong, and other international markets. The company offers ZeroFlap (ZF) active electrical cables and ZF optical transceivers, OmniConnect memory solutions, and a suite of retimers and DSPs for optical and copper Ethernet and …",
    "ch": false,
-   "boersenwertChfMrd": 16.47,
+   "boersenwertChfMrd": 16.45,
    "boersenwert": 19334653952,
    "kurs": {
     "preis": 102.25,
@@ -7467,7 +7706,7 @@
    "website": "https://www.nvidia.com",
    "beschreibungEn": "NVIDIA Corporation operates as a data center scale AI infrastructure company in the United States, Taiwan, China, Hong Kong, Europe, and internationally. It operates through Compute & Networking, and Graphics segments. The Compute & Networking segment provides data center accelerated computing and networking platforms and artificial intelligence solutions and software, and automotive platforms and autonomous and elec…",
    "ch": false,
-   "boersenwertChfMrd": 2854.46,
+   "boersenwertChfMrd": 2852.19,
    "boersenwert": 3351845011456,
    "kurs": {
     "preis": 138.81,
@@ -7680,7 +7919,41 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128070121218249020",
+      "datum": "2026-12-02",
+      "autor": "QuantAlphaXXX",
+      "verifiziert": false,
+      "follower": 2867,
+      "likes": 4,
+      "text": "European stocks linked to AI infrastructure have surged since ChatGPT's launch, outperforming broader European indices despite trailing US tech giants.\n\nNVIDIA ($NVDA) shares dropped 2.53% in pre-market trading to $152.71. The chipmaker's US peers have seen much steeper gains, with the Nasdaq 100 rising 128.8% since November 2022, compared to a 47.4% gain for the STOXX Europe 600.\n\nEuropean invest…",
+      "url": "https://x.com/QuantAlphaXXX/status/2128070121218249020",
+      "src": "X"
+     },
+     {
+      "id": "2128211610196169090",
+      "datum": "2026-12-02",
+      "autor": "JC_ResearchEU",
+      "verifiziert": false,
+      "follower": 11,
+      "likes": 3,
+      "text": "🔔 EUROPA HEUTE: DAX über der 50-Tage-Linie, EuroStoxx 50 auf Zweiwochenhoch, Airbus +6,1 %. Der Recap:\n\n1. DAX +0,9 % (25.801 Punkte), MDAX +1,1 % (30.312), EuroStoxx 50 +1,2 % (6.211), CAC 40 +1,7 % (8.359), FTSE 100 +1,3 % (10.924), SMI +1,2 % (15.157).\n\n2. Der Treiber: Die Erholung vom Novemberrückschlag ging weiter, weil feste US-Standardwerte stützten und schwache US-Jobdaten die Zinssorgen d…",
+      "url": "https://x.com/JC_ResearchEU/status/2128211610196169090",
+      "src": "X"
+     },
+     {
+      "id": "2127425068997423171",
+      "datum": "2026-11-30",
+      "autor": "BurakTheScalper",
+      "verifiziert": false,
+      "follower": 5202,
+      "likes": 1,
+      "text": "$TSLA (Tesla)\n•Price/change: ~$408.33 (+2.08% / +$8.33 from $400 close). Volume ~11.5M shares so far.\n•News driving move: Wall Street Journal report that Tesla and SpaceX are nearing an all-stock merger (potentially the largest corporate deal ever, ~$3.4T combined; agreement possible by year-end or soon after; Tesla holders may need a ~20%+ premium). CLSA upgraded with a $520 target. Offset by ong…",
+      "url": "https://x.com/BurakTheScalper/status/2127425068997423171",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7776,7 +8049,7 @@
    "website": "https://www.rambus.com",
    "beschreibungEn": "Rambus Inc. manufactures and sells semiconductor products in the United States, South Korea, Singapore, and internationally. It offers memory interface chips comprising DDR5 memory interface chips which include registering clock driver, multiplexed registering clock driver, multiplexed data buffer, power management integrated circuits, serial presence detect hubs, temperature sensors, and client clock driver products…",
    "ch": false,
-   "boersenwertChfMrd": 7.08,
+   "boersenwertChfMrd": 7.07,
    "boersenwert": 8312790528,
    "kurs": {
     "preis": 77.62,
@@ -8092,7 +8365,7 @@
    "website": "https://www.broadcom.com",
    "beschreibungEn": "Broadcom Inc. designs, develops, and supplies various semiconductor devices and infrastructure software solutions internationally. The company operates in two segments: Semiconductor Solutions and Infrastructure Software. The company offers networking connectivity, such as custom silicon solutions, ethernet switching & routing, ethernet NIC controllers, physical layer devices, and fiber optic components; wireless dev…",
    "ch": false,
-   "boersenwertChfMrd": 1289.42,
+   "boersenwertChfMrd": 1288.39,
    "boersenwert": 1514099965952,
    "kurs": {
     "preis": 317.18,
@@ -8325,7 +8598,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129514675016499307",
+      "datum": "2026-12-06",
+      "autor": "JC_ResearchEU",
+      "verifiziert": false,
+      "follower": 11,
+      "likes": 3,
+      "text": "🗓️ DIE WOCHE VORAUS (KW 50): Fed-Entscheid, US-Inflation, $AVGO. Der Ausblick:\n\n1. Das Wichtigste der Woche: Mi 20:00 Uhr Fed-Zinsentscheid mit neuen Projektionen, Pressekonferenz 20:30 Uhr. Die Spanne liegt bei 3,75 bis 4,00 %. In einer Reuters-Umfrage erwarten alle 93 befragten Ökonomen eine Anhebung um 25 Basispunkte. Do 14:30 Uhr folgt die US-Inflation für November, der erste Preisbericht nach…",
+      "url": "https://x.com/JC_ResearchEU/status/2129514675016499307",
+      "src": "X"
+     },
+     {
+      "id": "2128313697542279304",
+      "datum": "2026-12-03",
+      "autor": "davidhudspeth21",
+      "verifiziert": false,
+      "follower": 3412,
+      "likes": 1,
+      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
+      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8429,7 +8725,7 @@
    "website": "https://www.camtek.com",
    "beschreibungEn": "Camtek Ltd., together with its subsidiaries, develops, manufactures, and sells inspection and metrology equipment for semiconductor industry in the United States, China, Korea, Europe, and the Asia Pacific. The company offers Hawk, a platform engineered for advanced packaging; Eagle G5 for enhanced detection and metrology; Eagle-i/Plus, a system that delivers 2D inspection and metrology capabilities; Eagle-AP/Plus, w…",
    "ch": false,
-   "boersenwertChfMrd": 3.95,
+   "boersenwertChfMrd": 3.94,
    "boersenwert": 4635611136,
    "kurs": {
     "preis": 99.21,
@@ -8806,7 +9102,7 @@
    "website": "https://www.cadence.com",
    "beschreibungEn": "Cadence Design Systems, Inc. develops computational, AI-driven software, hardware, and silicon intellectual property products and solutions. The company offers functional verification services, such as Jasper, a formal verification platform; Xcelium, a parallel logic simulation platform; Verisium, a generative AI solution; Palladium, an enterprise emulation platform; and Protium, a prototyping platform for chip verif…",
    "ch": false,
-   "boersenwertChfMrd": 68.37,
+   "boersenwertChfMrd": 68.32,
    "boersenwert": 80288784384,
    "kurs": {
     "preis": 292.62,
@@ -9116,7 +9412,7 @@
    "website": "https://www.synopsys.com",
    "beschreibungEn": "Synopsys, Inc. provides design IP solutions in the semiconductor and electronics industries. It operates in two segments, Design Automation and Design IP. The company offers Digital and Custom IC Design solution that provides digital design implementation solutions; Verification solution that offers virtual prototyping, static and formal verification, simulation, emulation, field programmable gate array (FPGA)-based …",
    "ch": false,
-   "boersenwertChfMrd": 66.33,
+   "boersenwertChfMrd": 66.28,
    "boersenwert": 77890715648,
    "kurs": {
     "preis": 406.45,
@@ -9823,7 +10119,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -10055,7 +10363,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127731057466462592",
+      "datum": "2026-12-01",
+      "autor": "StockTickerZone",
+      "verifiziert": false,
+      "follower": 5503,
+      "likes": 0,
+      "text": "$LOGI Logitech International S.A. (LOGI) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada #stocks #news https://t.co/i5WKT2ddPx",
+      "url": "https://x.com/StockTickerZone/status/2127731057466462592",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -10521,7 +10841,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -10846,7 +11178,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128032239657115889",
+      "datum": "2026-12-02",
+      "autor": "gabcasla",
+      "verifiziert": false,
+      "follower": 25609,
+      "likes": 155,
+      "text": "$GRF.MC $GRFS AT yesterday’s close, the board unanimously decided not to renew CEO Nacho Abia’s contract, which ends in March 2027. This is quite unexpected, as Nacho was seen as a strong candidate: independent of the family and with a solid background. I’d say he successfully stabilized the company during difficult times following the Gotham headache. However, it’s fair to say the company was beh…",
+      "url": "https://x.com/gabcasla/status/2128032239657115889",
+      "src": "X"
+     },
+     {
+      "id": "2128155681366962559",
+      "datum": "2026-12-02",
+      "autor": "nettermike",
+      "verifiziert": false,
+      "follower": 117906,
+      "likes": 55,
+      "text": "Before Warren Buffett became one of the richest investors in history, he was a teenager with an unusual business idea: buy old pinball machines, make money from barbershops, and turn the profits into a vintage Rolls-Royce.\n\nThis photograph captures a little-known chapter from the early life of the man who would eventually become known as the \"Oracle of Omaha.\"\n\nWhile attending high school in Washi…",
+      "url": "https://x.com/nettermike/status/2128155681366962559",
+      "src": "X"
+     },
+     {
+      "id": "2128248110497599609",
+      "datum": "2026-12-02",
+      "autor": "cfromhertz",
+      "verifiziert": false,
+      "follower": 94366,
+      "likes": 13,
+      "text": "CF's Stock Market Recap\n\n🔹What to watch in $SPY $QQQ $IWM , levels &amp; scenarios \n🔹 Do we have leadership in $IBB? Let's review $AMGN $BIIB $GILD $MRNA $HNGE $CDNA $EXEL $TGTX $NTRA  \n🔹 Cons Discretionary $XLY also a must watch \n\n https://t.co/xpRHEP3MC7",
+      "url": "https://x.com/cfromhertz/status/2128248110497599609",
+      "src": "X"
+     },
+     {
+      "id": "2127380714496606627",
+      "datum": "2026-11-30",
+      "autor": "CoinTalk_Daily",
+      "verifiziert": false,
+      "follower": 458602,
+      "likes": 2,
+      "text": "NOW: Japan Exchange Group (JPX) is reportedly considering extending stock market trading hours as global exchanges move toward longer trading sessions. \n\nThe discussions come as US markets prepare to introduce nearly 23-hour-a-day trading. The potential shift could give investors greater flexibility and improve access to international markets. \n\nIt also highlights growing competition among major e…",
+      "url": "https://x.com/CoinTalk_Daily/status/2127380714496606627",
+      "src": "X"
+     },
+     {
+      "id": "2127420283682189734",
+      "datum": "2026-11-30",
+      "autor": "mining",
+      "verifiziert": false,
+      "follower": 95389,
+      "likes": 14,
+      "text": "UBS upgraded Antofagasta to buy from neutral today while cutting its price target 9.5% to 3,800 pence, after lowering its 2027 copper price forecast by 6%.\n\nThe bank puts the shares at 7 times 2028 EBITDA at spot prices, against a five-year average of 9.5 times.\n\nUBS also moved Rio Tinto and Boliden to buy from neutral.\n\nSource: Investing",
+      "url": "https://x.com/mining/status/2127420283682189734",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -11004,7 +11392,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

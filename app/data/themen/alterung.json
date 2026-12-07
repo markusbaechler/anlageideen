@@ -3,7 +3,7 @@
  "id": "alterung",
  "name": "Alternde Gesellschaft & Langlebigkeit",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:59:05+01:00",
+ "erstellt": "2026-12-07T12:34:17+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,11 +17,19 @@
  },
  "fx": {
   "CHF": 1.0,
-  "DKK": 0.123796,
-  "EUR": 0.92521,
-  "GBp": 0.011065,
-  "JPY": 0.00531,
-  "USD": 0.85123
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576,
+  "DKK": 0.123828,
+  "GBP": 1.10639,
+  "GBp": 0.011064
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -65,7 +73,7 @@
    "website": "https://www.lilly.com",
    "beschreibungEn": "Eli Lilly and Company discovers, develops, manufactures, and markets human pharmaceutical products in the United States, Europe, China, Japan, and internationally. The company offers cardiometabolic health products, including Basaglar, Humalog, Humalog Mix 75/25, Humalog U-100, Humalog U-200, Humalog Mix 50/50, insulin lispro, insulin lispro protamine, insulin lispro mix 75/25, Humulin, Humulin 70/30, Humulin N, Humu…",
    "ch": false,
-   "boersenwertChfMrd": 1079.77,
+   "boersenwertChfMrd": 1079.39,
    "boersenwert": 1268483227648,
    "kurs": {
     "preis": 1424.07,
@@ -297,7 +305,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128282802839851173",
+      "datum": "2026-12-03",
+      "autor": "moneymaker7723",
+      "verifiziert": false,
+      "follower": 3262,
+      "likes": 4,
+      "text": "CNBC “Halftime Report” final trades 12/2\n\nSteve Weiss  - Celestica $CLS \nJenny Harrington - Charles Schwab $SCHW \nKaren Firestone - Thermo Fisher $TMO \nJoe Terranova - Eli Lilly $LLY https://t.co/mkBqlqrKR1",
+      "url": "https://x.com/moneymaker7723/status/2128282802839851173",
+      "src": "X"
+     },
+     {
+      "id": "2128189209466773537",
+      "datum": "2026-12-02",
+      "autor": "Flower_Power_67",
+      "verifiziert": false,
+      "follower": 1922,
+      "likes": 17,
+      "text": "#FastMoneyEspresso\nFINAL CALLS:\nKari Firestone —&gt; buy $TMO\nJenny Harrington —&gt; buy $SCHW\nSteve Weiss —&gt; buy $CLS\nJoe Terranova —&gt; buy $LLY https://t.co/cLsAfcX3Y6",
+      "url": "https://x.com/Flower_Power_67/status/2128189209466773537",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -401,7 +432,7 @@
    "website": "https://www.unitedhealthgroup.com",
    "beschreibungEn": "UnitedHealth Group Incorporated operates as a health care company in the United States and internationally. It operates through four segments: Optum Health, Optum Insight, Optum Rx; and UnitedHealthcare. The Optum Health segment provides care delivery, care management, wellness and consumer engagement, and health financial services with patients, consumers, care delivery systems, providers, employers, payers, and pub…",
    "ch": false,
-   "boersenwertChfMrd": 276.23,
+   "boersenwertChfMrd": 276.13,
    "boersenwert": 324503535616,
    "kurs": {
     "preis": 362.16,
@@ -737,7 +768,7 @@
    "website": "https://www.welltower.com",
    "beschreibungEn": "Welltower Inc., an S&P 500 company, is positioned at the center of the silver economy, focusing on rental housing for aging seniors across the United States, United Kingdom, and Canada. Their portfolio of 2,500+ seniors and wellness housing communities are positioned at the intersection of housing and hospitality, creating vibrant communities for mature renters and older adults. They believe our real estate portfolio…",
    "ch": false,
-   "boersenwertChfMrd": 158.68,
+   "boersenwertChfMrd": 158.63,
    "boersenwert": 186417594368,
    "kurs": {
     "preis": 254.11,
@@ -1090,7 +1121,7 @@
    "website": "https://www.blackrock.com",
    "beschreibungEn": "BlackRock, Inc. is a publicly owned investment manager. The firm primarily provides its services to institutional, intermediary, and individual investors including corporate, public, union, and industry pension plans, insurance companies, third-party mutual funds, endowments, public institutions, governments, foundations, charities, sovereign wealth funds, corporations, official institutions, and banks. It also provi…",
    "ch": false,
-   "boersenwertChfMrd": 150.47,
+   "boersenwertChfMrd": 150.42,
    "boersenwert": 176768483328,
    "kurs": {
     "preis": 1144.7,
@@ -1426,7 +1457,7 @@
    "website": "https://www.aboutschwab.com",
    "beschreibungEn": "The Charles Schwab Corporation, together with its subsidiaries, operates as a savings and loan holding company that provides wealth management, securities brokerage, banking, asset management, custody, and financial advisory services in the United States and internationally. The company operates in two segments, Investor Services and Advisor Services. It offers brokerage accounts with equity and fixed income trading,…",
    "ch": false,
-   "boersenwertChfMrd": 132.07,
+   "boersenwertChfMrd": 132.02,
    "boersenwert": 155150827520,
    "kurs": {
     "preis": 89.89,
@@ -1657,7 +1688,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128282802839851173",
+      "datum": "2026-12-03",
+      "autor": "moneymaker7723",
+      "verifiziert": false,
+      "follower": 3262,
+      "likes": 4,
+      "text": "CNBC “Halftime Report” final trades 12/2\n\nSteve Weiss  - Celestica $CLS \nJenny Harrington - Charles Schwab $SCHW \nKaren Firestone - Thermo Fisher $TMO \nJoe Terranova - Eli Lilly $LLY https://t.co/mkBqlqrKR1",
+      "url": "https://x.com/moneymaker7723/status/2128282802839851173",
+      "src": "X"
+     },
+     {
+      "id": "2128189209466773537",
+      "datum": "2026-12-02",
+      "autor": "Flower_Power_67",
+      "verifiziert": false,
+      "follower": 1922,
+      "likes": 17,
+      "text": "#FastMoneyEspresso\nFINAL CALLS:\nKari Firestone —&gt; buy $TMO\nJenny Harrington —&gt; buy $SCHW\nSteve Weiss —&gt; buy $CLS\nJoe Terranova —&gt; buy $LLY https://t.co/cLsAfcX3Y6",
+      "url": "https://x.com/Flower_Power_67/status/2128189209466773537",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -1769,7 +1823,7 @@
    "website": "https://www.medtronic.com",
    "beschreibungEn": "Medtronic plc develops, manufactures, and sells device-based medical therapies to healthcare systems, physicians, clinicians, and patients in the United States, Ireland, and internationally. It operates through three segments: The Cardiovascular Portfolio, Neuroscience Portfolio, and Medical Surgical Portfolio. The Cardiovascular Portfolio segment offers implantable cardiac pacemakers, cardioverter defibrillators, an…",
    "ch": false,
-   "boersenwertChfMrd": 98.19,
+   "boersenwertChfMrd": 98.16,
    "boersenwert": 115354746880,
    "kurs": {
     "preis": 94.06,
@@ -2001,7 +2055,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129702245357044037",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Looking for more names in the medical technology market?\n👉 https://t.co/Lk4QRk2pWy\nExplore daily stock picks and follow healthcare developments.\n\n$BSX $SYK $MDT $ISRG $EW #StockMarket https://t.co/d8tDa0nCLd",
+      "url": "https://x.com/SaudiMarketPro/status/2129702245357044037",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -2105,7 +2171,7 @@
    "website": "https://www.hcahealthcare.com",
    "beschreibungEn": "HCA Healthcare, Inc., through its subsidiaries, provides health care services in the United States. The company owns, manages, and operates hospitals, ASCs, freestanding emergency care facilities, urgent care facilities, walk-in clinics, diagnostic and imaging centers, radiation and oncology therapy centers, as well as rehabilitation and physical therapy centers, physician practices, home health agencies, hospices, o…",
    "ch": false,
-   "boersenwertChfMrd": 83.69,
+   "boersenwertChfMrd": 83.66,
    "boersenwert": 98311077888,
    "kurs": {
     "preis": 470.63,
@@ -2465,7 +2531,7 @@
    "website": "https://www.metlife.com",
    "beschreibungEn": "MetLife, Inc., a financial services company, provides insurance, annuities, employee benefits, and asset management services worldwide. It operates in six segments: Group Benefits; Retirement and Income Solutions; Asia; Latin America; Europe, the Middle East and Africa; and MetLife Holdings. The company offers life, dental, group short-and long-term disability, paid family and medical leave, individual disability, ac…",
    "ch": false,
-   "boersenwertChfMrd": 53.24,
+   "boersenwertChfMrd": 53.22,
    "boersenwert": 62548844544,
    "kurs": {
     "preis": 99.53,
@@ -2816,7 +2882,7 @@
    "website": "https://www.edwards.com",
    "beschreibungEn": "Edwards Lifesciences Corporation provides products and technologies to treat advanced cardiovascular diseases in the United States, Europe, Japan, and internationally. It offers transcatheter heart valve replacement products for minimally invasive replacement of aortic heart valves under the Edwards SAPIEN family of valves system; and transcatheter heart valve repair and replacement products to treat mitral and tricu…",
    "ch": false,
-   "boersenwertChfMrd": 52.7,
+   "boersenwertChfMrd": 52.68,
    "boersenwert": 61910249472,
    "kurs": {
     "preis": 107.67,
@@ -3048,7 +3114,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129702245357044037",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Looking for more names in the medical technology market?\n👉 https://t.co/Lk4QRk2pWy\nExplore daily stock picks and follow healthcare developments.\n\n$BSX $SYK $MDT $ISRG $EW #StockMarket https://t.co/d8tDa0nCLd",
+      "url": "https://x.com/SaudiMarketPro/status/2129702245357044037",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -3160,7 +3238,7 @@
    "website": "https://www.aflac.com",
    "beschreibungEn": "Aflac Incorporated, through its subsidiaries, provides supplemental health and life insurance products. It operates in two segments, Aflac Japan and Aflac U.S. The Aflac Japan segment offers cancer, medical, nursing care, whole life, and GIFT insurance products, as well as WAYS and child endowment, and Tsumitasu insurance products in Japan. Its Aflac U.S. segment provides accident, disability, cancer, critical illnes…",
    "ch": false,
-   "boersenwertChfMrd": 52.16,
+   "boersenwertChfMrd": 52.15,
    "boersenwert": 61281816576,
    "kurs": {
     "preis": 123.9,
@@ -3392,7 +3470,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127745277654114397",
+      "datum": "2026-12-01",
+      "autor": "BrandonVanZee",
+      "verifiziert": false,
+      "follower": 21984,
+      "likes": 19,
+      "text": "📬 The following Dividend Growth stocks have dividend Pay Dates on 12/01/26:\n\n$AFL $TGT $ZTS AWK CHD CMS COP CSL ETR GWW HTO HZN KLAC KR MSEX PNW PSX SJM V WEC WMG\n\n📮 Will you receive any #MailboxMoney today?\n\nhttps://t.co/4rjegPpkyE\n\n@MarketScholars #Dividends #Yield #IncomeInvesting #DividendInvesting #DGI #FIRE #DivTwit #FinTwit #FinX #DivX #PayDay",
+      "url": "https://x.com/BrandonVanZee/status/2127745277654114397",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -3682,7 +3772,7 @@
    "website": "https://www.ventasreit.com",
    "beschreibungEn": "Ventas, Inc. is an S&P 500 company enabling exceptional environments that benefit a large and growing aging population. With approximately 1,450 properties in North America and the United Kingdom, Ventas occupies an essential role in the longevity economy. The Company's growth is fueled by its more than 900 senior housing communities, which provide valuable services to residents and enable them to thrive in supported…",
    "ch": false,
-   "boersenwertChfMrd": 40.85,
+   "boersenwertChfMrd": 40.83,
    "boersenwert": 47985127424,
    "kurs": {
     "preis": 90.74,
@@ -4043,7 +4133,7 @@
    "website": "https://ensigngroup.net",
    "beschreibungEn": "The Ensign Group, Inc. provides skilled nursing, senior living, and rehabilitative services. It operates through two segments: Skilled Services and Standard Bearer. The Skilled Services segment provides short and long-term nursing care services for patients with chronic conditions, prolonged illness, and the elderly; specialty care, such as on-site dialysis, ventilator care, cardiac, and pulmonary management; and sta…",
    "ch": false,
-   "boersenwertChfMrd": 9.61,
+   "boersenwertChfMrd": 9.6,
    "boersenwert": 11284250624,
    "kurs": {
     "preis": 193.42,
@@ -4382,7 +4472,7 @@
    "website": "https://www.dexcom.com",
    "beschreibungEn": "DexCom, Inc., a medical device company, focuses on the design, development, and commercialization of continuous glucose monitoring (CGM) systems for the management of diabetes and metabolic health in the United States and internationally. The company offers Dexcom G7 and G7 15 Day, an integrated continuous glucose monitoring system; Dexcom G6, a CGM system; Dexcom ONE+ to replace fingerstick blood glucose testing for…",
    "ch": false,
-   "boersenwertChfMrd": 23.02,
+   "boersenwertChfMrd": 23.01,
    "boersenwert": 27046397952,
    "kurs": {
     "preis": 72.52,
@@ -4726,7 +4816,7 @@
    "website": "https://www.terumo.com",
    "beschreibungEn": "Terumo Corporation engages in the manufacture and sale of medical products and equipment in Japan, Europe, China, the United States, Asia, and internationally. The company operates through four segments: Cardiac and Vascular Company, Medical Care Solutions Company, Blood and Cell Technologies Company, and Terumo Organ Technologies. The Cardiac and Vascular Company segment offers angiographic guidewires, angiographic …",
    "ch": false,
-   "boersenwertChfMrd": 19.96,
+   "boersenwertChfMrd": 19.94,
    "boersenwert": 3759632023552,
    "kurs": {
     "preis": 2548.5,
@@ -4903,7 +4993,7 @@
    "website": "https://www.hoya.com",
    "beschreibungEn": "HOYA Corporation, a med-tech company, provides high-tech and medical products in the Japan, Asia, the Americas, Europe, and internationally. The company operates through two segments: Life Care, and Information and Communications. It offers life care products, including eyeglasses; contact lenses; medical endoscopes; intraocular lenses; laparoscopic surgical instruments; automatic endoscope cleaning equipment; and ot…",
    "ch": false,
-   "boersenwertChfMrd": 44.94,
+   "boersenwertChfMrd": 44.88,
    "boersenwert": 8463249309696,
    "kurs": {
     "preis": 25520.0,
@@ -5062,7 +5152,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128855670539596188",
+      "datum": "2026-12-04",
+      "autor": "DailyREITBeat",
+      "verifiziert": false,
+      "follower": 4851,
+      "likes": 4,
+      "text": "🏘️ The Hoya Housing 100: Looking Beyond Homebuilders\n\nWhen most investors think about the U.S. housing market, they stop at homebuilders.\n\nIn reality, building and selling new homes is just 3.7% of U.S. GDP—while ongoing housing services account for another 12.1%, bringing housing’s total economic footprint to 15.8%.  This week, we completed the scheduled semi-annual rebalance of the @HoyaCapital …",
+      "url": "https://x.com/DailyREITBeat/status/2128855670539596188",
+      "src": "X"
+     },
+     {
+      "id": "2128266795832226287",
+      "datum": "2026-12-02",
+      "autor": "geofactsx",
+      "verifiziert": false,
+      "follower": 679,
+      "likes": 1,
+      "text": "🥊 100 Facts About Manny Pacquiao and Floyd Mayweather\n\n🇵🇭 MANNY PACQUIAO\n\n𝟏. Born on 17 December 1978 in Kibawe, Bukidnon, in the southern Philippines\n\n𝟐. He grew up poor and reportedly left home at 14, stowing away on a boat to Manila\n\n𝟑. He reportedly worked odd jobs and slept rough in Manila before boxing paid the bills\n\n𝟒. He turned pro in January 1995 at just 16, weighing about 106 lb (48 kg)…",
+      "url": "https://x.com/geofactsx/status/2128266795832226287",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -5257,7 +5370,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128969561240424475",
+      "datum": "2026-12-04",
+      "autor": "tpllaw",
+      "verifiziert": false,
+      "follower": 5746,
+      "likes": 2,
+      "text": "#troutmanpepperlocke advised GN Store Nord A/S in connection with the sale of its hearing business, GN Hearing, to Amplifon S.p.A., a global leader in hearing care, for €1.69 billion in cash and 56 million newly issued shares. #lifesciences #healthcare\nhttps://t.co/sHbyPJKo43",
+      "url": "https://x.com/tpllaw/status/2128969561240424475",
+      "src": "X"
+     },
+     {
+      "id": "2127849341033345110",
+      "datum": "2026-12-01",
+      "autor": "uctodaynews",
+      "verifiziert": false,
+      "follower": 16065,
+      "likes": 0,
+      "text": "DEAL CLOSED: Jabra Parent GN Closes Hearing Sale to Focus on Peripherals\n\nGN Store Nord has completed the sale of its Hearing business to Amplifon, receiving DKK 12.65 billion in net cash plus 56 million Amplifon shares. The Jabra parent now focuses on enterprise and gaming peripherals and expects to start a buyback of up to DKK 1 billion. It sets out strategy and long-term targets on Feb 24, 2027…",
+      "url": "https://x.com/uctodaynews/status/2127849341033345110",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -5276,7 +5412,7 @@
    "website": "https://www.siemens-healthineers.com",
    "beschreibungEn": "Siemens Healthineers AG, through its subsidiaries, develops, manufactures, and sells a range of diagnostic and therapeutic products and services to healthcare providers in Germany, the United States, rest of Europe, CIS, Africa, the Middle East, the Americas, the Asia Pacific, Japan, and China. It operates in four segments: Imaging, Diagnostics, Varian, and Advanced Therapies. The Imaging segment offers magnetic reso…",
    "ch": false,
-   "boersenwertChfMrd": 46.46,
+   "boersenwertChfMrd": 46.47,
    "boersenwert": 50219753472,
    "kurs": {
     "preis": 44.97,
@@ -5435,7 +5571,52 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128940842807349632",
+      "datum": "2026-12-04",
+      "autor": "InvestorSMS",
+      "verifiziert": false,
+      "follower": 5182,
+      "likes": 0,
+      "text": "Siemens Healthineers-Aktie: Spektakel zum Jahresende? dlvr.​it/TWbS5t https://t.co/uUDVTjJKgL",
+      "url": "https://x.com/InvestorSMS/status/2128940842807349632",
+      "src": "X"
+     },
+     {
+      "id": "2128820158957531432",
+      "datum": "2026-12-04",
+      "autor": "BMInsiderDE",
+      "verifiziert": false,
+      "follower": 16,
+      "likes": 2,
+      "text": "Siemens Healthineers startet nur leicht positiv in den Handelstermin. Die Reaktion ist ehrlich: Ein guter Morgen beweist nichts, solange die Marge unter der alten Medizintechnik-Erwartung bleibt, und genau daran wird die Aktie gemessen.",
+      "url": "https://x.com/BMInsiderDE/status/2128820158957531432",
+      "src": "X"
+     },
+     {
+      "id": "2127659071624925293",
+      "datum": "2026-12-01",
+      "autor": "brokertest",
+      "verifiziert": false,
+      "follower": 1729,
+      "likes": 1,
+      "text": "Aktie im Fokus: Siemens Healthineers – Deckelung droht Rücksetzer auszuweiten 👉 Mehr dazu auf BROKER-TEST 🎯",
+      "url": "https://x.com/brokertest/status/2127659071624925293",
+      "src": "X"
+     },
+     {
+      "id": "2127690600816300308",
+      "datum": "2026-12-01",
+      "autor": "brokertest",
+      "verifiziert": false,
+      "follower": 1729,
+      "likes": 1,
+      "text": "Aktie im Fokus: Siemens Healthineers – Analysten der RBC sehen 10% Kurspotential 👉 Mehr dazu auf BROKER-TEST 🎯",
+      "url": "https://x.com/brokertest/status/2127690600816300308",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -5454,7 +5635,7 @@
    "website": "https://www.zimmerbiomet.com",
    "beschreibungEn": "Zimmer Biomet Holdings, Inc., together with its subsidiaries, operates as a medical technology company worldwide. The company designs, manufactures, and markets orthopedic reconstructive products, such as knee and hip products; S.E.T. products, including sports medicine, biologics, foot and ankle, upper extremities, and trauma and CMFT products; sports medicine products for the repair of soft tissue injuries, used in…",
    "ch": false,
-   "boersenwertChfMrd": 17.59,
+   "boersenwertChfMrd": 17.58,
    "boersenwert": 20662738944,
    "kurs": {
     "preis": 109.18,
@@ -5790,7 +5971,7 @@
    "website": "https://www.olympus.co.jp",
    "beschreibungEn": "Olympus Corporation, together with its subsidiaries, engages in the manufacture and sale of medical equipment in Japan, America, the Middle East, Asia, and Oceania. It operates through two segments, Gastrointestinal Solutions and Surgical & Interventional Solutions. The company offers gastrointestinal Solutions products offer gastrointestinal endoscopes, gastroenterology devices, and medical services. The Surgical &…",
    "ch": false,
-   "boersenwertChfMrd": 11.35,
+   "boersenwertChfMrd": 11.33,
    "boersenwert": 2137396215808,
    "kurs": {
     "preis": 2011.0,
@@ -5949,7 +6130,41 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128829431439413392",
+      "datum": "2026-12-04",
+      "autor": "WINRProtocol",
+      "verifiziert": false,
+      "follower": 25723,
+      "likes": 25,
+      "text": "WINR Monthly Update - November 2026\n\nNovember was a big month for Game Markets.\n\nWe went from 3 to 14 live markets, opened new markets every few days, introduced Jackpot Poker in beta and added four new Blackjack side bets.\n\nHere's what shipped.\n\n📈 ECOSYSTEM GROWTH\n\n▸ 814 games published\n▸ 2.30M bets settled, up from 2.10M\n▸ 2.63B $WINR lifetime wagered, up from 1.72B\n▸ 30.82M $WINR revenue shared…",
+      "url": "https://x.com/WINRProtocol/status/2128829431439413392",
+      "src": "X"
+     },
+     {
+      "id": "2128599854859301351",
+      "datum": "2026-12-03",
+      "autor": "olympusappX",
+      "verifiziert": false,
+      "follower": 1294,
+      "likes": 1,
+      "text": "$455 on Fulham at 22¢ before kickoff turns into $2,053 if they beat Spurs.\n\n19:50 UTC: Fulham to win at Tottenham is 22¢.\n19:50 to 19:59: Olympus top wallet AgricultureSecretary (87.2% win rate) buys 2,053 Yes. $455 in.\n\n20:20 UTC: Muniz puts Fulham 1-0 up. 46¢.\n20:43 UTC: Berge thinks he's made it 2-0. Ruled offside.\n21:14 UTC: still 0-1 in the second half. 58¢.\n\n$100 at 22¢ = 455 shares. Fulham …",
+      "url": "https://x.com/olympusappX/status/2128599854859301351",
+      "src": "X"
+     },
+     {
+      "id": "2127508028035375302",
+      "datum": "2026-11-30",
+      "autor": "jugadon_arg",
+      "verifiziert": false,
+      "follower": 1017,
+      "likes": 1,
+      "text": "💸 15 giros gratis en Gates of Olympus 2500.⚡️\n¡Hoy lunes 30 de noviembre, de 18 a 23 hs. Se enciende la Carrera Recargada en Jugadón⚡️🏛️\n\n¡Son los primeros 500 usuarios hasta agotar stock!\n\nHacé tu JUGADON  📲 \n#CarreraRecargada #GirosGratis #GatesOfOlympus #CasinoOnline\nBases y condiciones en \"Promociones\"\n✅ Avalado por Lotería de San Luis, La Rioja, Córdoba y Ciudad Autónoma de Buenos Aires. \n#Ju…",
+      "url": "https://x.com/jugadon_arg/status/2127508028035375302",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -5977,7 +6192,7 @@
    "website": "https://www.blackstone.com",
    "beschreibungEn": "Blackstone Inc. is an alternative asset management firm specializing in private equity, venture capital, real estate, hedge fund solutions, credit, secondary funds of funds, public debt and equity and multi-asset class strategies. The firm typically invests in early-stage, seed, middle market, mature, late venture, growth capital, emerging growth, turnaround, and later stage companies. It also provide capital markets…",
    "ch": false,
-   "boersenwertChfMrd": 128.06,
+   "boersenwertChfMrd": 128.02,
    "boersenwert": 150445441024,
    "kurs": {
     "preis": 121.88,
@@ -6311,7 +6526,7 @@
    "website": "https://www.novonordisk.com",
    "beschreibungEn": "Novo Nordisk A/S, together with its subsidiaries, engages in the research and development, manufacture, and distribution of pharmaceutical products. It operates through two segments, Obesity and Diabetes Care, and Rare Disease. The Obesity and Diabetes care segment provides products for diabetes, obesity, cardiovascular, and other emerging therapy areas. The Rare Disease segment offers products in the areas of rare b…",
    "ch": false,
-   "boersenwertChfMrd": 154.6,
+   "boersenwertChfMrd": 154.55,
    "boersenwert": 181624193024,
    "kurs": {
     "preis": 41.23,
@@ -6490,7 +6705,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127816370783932602",
+      "datum": "2026-12-01",
+      "autor": "investseekers",
+      "verifiziert": false,
+      "follower": 8484,
+      "likes": 7,
+      "text": "More details on Bank of America's downgrade of $NVO \n\n$BAC  cites uncertain growth prospects as the main reason for its downgrade from Neutral to Underperform.\n\nThe bank highlights several concerns:\n\n• Uncertainty surrounding U.S. obesity medication sales volumes and the pace of international expansion.\n\n• The obesity market has not developed as favorably for Novo Nordisk as many investors had exp…",
+      "url": "https://x.com/investseekers/status/2127816370783932602",
+      "src": "X"
+     },
+     {
+      "id": "2127901621229437426",
+      "datum": "2026-12-01",
+      "autor": "MarcJacksonLA",
+      "verifiziert": false,
+      "follower": 8964,
+      "likes": 0,
+      "text": "$NVO\n-Bank of America downgrades Novo to Underperform from Neutral\n\n-Analyst Sachin Jain notes continued mid-term pricing uncertainty for GLP-1 drugs, competition from AstraZeneca $AZN and Roche $RHHBY, unclear M&A strategy and other factors as reasons for downgrade\n\n-Lowers target to $41.85 from $55.23\nhttps://t.co/2ps6qNVMyr",
+      "url": "https://x.com/MarcJacksonLA/status/2127901621229437426",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -6542,7 +6780,7 @@
    "website": "https://www.stryker.com",
    "beschreibungEn": "Stryker Corporation operates as a medical technology company in the United States and internationally. It operates through two segments, MedSurg and Neurotechnology, and Orthopaedics. The MedSurg and Neurotechnology segment offers surgical equipment, patient and caregiver safety technologies, navigation systems, endoscopic and communications systems, patient handling, emergency medical equipment and intensive care di…",
    "ch": false,
-   "boersenwertChfMrd": 102.5,
+   "boersenwertChfMrd": 102.46,
    "boersenwert": 120408760320,
    "kurs": {
     "preis": 316.29,
@@ -6775,7 +7013,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129702245357044037",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Looking for more names in the medical technology market?\n👉 https://t.co/Lk4QRk2pWy\nExplore daily stock picks and follow healthcare developments.\n\n$BSX $SYK $MDT $ISRG $EW #StockMarket https://t.co/d8tDa0nCLd",
+      "url": "https://x.com/SaudiMarketPro/status/2129702245357044037",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7452,7 +7702,7 @@
    "website": "https://www.bostonscientific.com",
    "beschreibungEn": "Boston Scientific Corporation develops, manufactures, and markets medical devices for use in various interventional medical specialties worldwide. The company operates in two segments, MedSurg and Cardiovascular. It offers devices to diagnose and treat a range of gastrointestinal conditions, such as resolution clips, biliary stent systems, stents and electrocautery enhanced delivery systems, SpyGlass, single-use scop…",
    "ch": false,
-   "boersenwertChfMrd": 55.49,
+   "boersenwertChfMrd": 55.47,
    "boersenwert": 65182814208,
    "kurs": {
     "preis": 44.97,
@@ -7685,7 +7935,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129702245357044037",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Looking for more names in the medical technology market?\n👉 https://t.co/Lk4QRk2pWy\nExplore daily stock picks and follow healthcare developments.\n\n$BSX $SYK $MDT $ISRG $EW #StockMarket https://t.co/d8tDa0nCLd",
+      "url": "https://x.com/SaudiMarketPro/status/2129702245357044037",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7814,7 +8076,7 @@
    "website": "https://www.essilorluxottica.com",
    "beschreibungEn": "EssilorLuxottica Société anonyme designs, manufactures, and distributes ophthalmic lenses, frames, sunglasses, and instruments and equipment in North America, the Middle East, Africa, Europe, Latin America, and the Asia-Pacific. It offers lens, eyewear, contact lenses, reading glasses under Essilor, Varilux, Crizal, Eyezen, Stellest, Xperio, Transitions, Ray-Ban, Oakley, Barberini, KODAK Lens, Nikon, Shamir Optical, …",
    "ch": false,
-   "boersenwertChfMrd": 73.83,
+   "boersenwertChfMrd": 73.85,
    "boersenwert": 79803285504,
    "kurs": {
     "preis": 174.1,
@@ -7912,7 +8174,7 @@
    "website": "https://www.intuitive.com",
    "beschreibungEn": "Intuitive Surgical, Inc. develops, manufactures, and markets products that enable physicians and healthcare providers to enhance the quality of and access to minimally invasive care in the United States and internationally. It offers the da Vinci Surgical System that enables surgical procedures using a minimally invasive approach; and Ion endoluminal system, which extends its commercial offerings beyond surgery into …",
    "ch": false,
-   "boersenwertChfMrd": 124.41,
+   "boersenwertChfMrd": 124.37,
    "boersenwert": 146155388928,
    "kurs": {
     "preis": 421.63,
@@ -8145,7 +8407,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129702245357044037",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📈 Looking for more names in the medical technology market?\n👉 https://t.co/Lk4QRk2pWy\nExplore daily stock picks and follow healthcare developments.\n\n$BSX $SYK $MDT $ISRG $EW #StockMarket https://t.co/d8tDa0nCLd",
+      "url": "https://x.com/SaudiMarketPro/status/2129702245357044037",
+      "src": "X"
+     },
+     {
+      "id": "2127492868428148765",
+      "datum": "2026-11-30",
+      "autor": "TheSFInvestor",
+      "verifiziert": false,
+      "follower": 210,
+      "likes": 1,
+      "text": "Intuitive ($ISRG) will spend $88 million over five years on its first India factory. It booked $3.05 billion in revenue in a single quarter.\n\nMy pick: the India factory is a long-term bet on volume, not a near-term earnings driver for Intuitive.\n\nWHAT HAPPENED\nIntuitive signed a deal to invest more than 8.2 billion rupees, about $88.2 million, over five years in a plant near Chennai, according to …",
+      "url": "https://x.com/TheSFInvestor/status/2127492868428148765",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8257,7 +8542,7 @@
    "website": "https://www.lpl.com",
    "beschreibungEn": "LPL Financial Holdings Inc., together with its subsidiaries, provides an integrated platform of brokerage and investment advisory services to independent financial advisors and financial advisors at institutions in the United States. The company's brokerage offerings include variable and fixed annuities, mutual funds, equities, fixed income, alternative investments, retirement and 529 education savings plans, and ins…",
    "ch": false,
-   "boersenwertChfMrd": 18.04,
+   "boersenwertChfMrd": 18.03,
    "boersenwert": 21188773888,
    "kurs": {
     "preis": 272.11,
@@ -8617,7 +8902,7 @@
    "website": "https://www.abbott.com",
    "beschreibungEn": "Abbott Laboratories, together with its subsidiaries, discovers, develops, manufactures, and sells health care products worldwide. It operates in four segments: Established Pharmaceutical Products, Diagnostic Products, Nutritional Products, and Medical Devices. The company offers generic pharmaceuticals for the treatment of pancreatic exocrine insufficiency, irritable bowel syndrome or biliary spasm, intrahepatic chol…",
    "ch": false,
-   "boersenwertChfMrd": 153.05,
+   "boersenwertChfMrd": 152.99,
    "boersenwert": 179792855040,
    "kurs": {
     "preis": 103.81,
@@ -8850,7 +9135,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128945056547840273",
+      "datum": "2026-12-04",
+      "autor": "denipezi",
+      "verifiziert": false,
+      "follower": 2466,
+      "likes": 0,
+      "text": "🚨 Big players are shifting their strategies too! What should individual investors do?\n\n$PFE $DIS $ABT $BUD $TMO\n\nEssential pre-market read: A pressing breakdown of market movements!\n\nTap here👉 https://t.co/iBezORC5oV\n\nSend \"Join\" to enter the group at no cost—final opportunity!\n\n#Stocks #StockMarket #Investing #Trading #WallStreet*",
+      "url": "https://x.com/denipezi/status/2128945056547840273",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -10130,7 +10427,41 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129851529851015241",
+      "datum": "2026-12-07",
+      "autor": "aarehman36",
+      "verifiziert": false,
+      "follower": 7,
+      "likes": 1,
+      "text": "Real-world assets are becoming more interesting in DeFi! \n\nIP Vault is bringing a new opportunity by allowing users to deposit ipUSD and hold shares in a tokenized royalties fund managed by Partners Group, with shares priced at NAV.@StartaleApp @StartaleGroup https://t.co/W9RxHOFGGM",
+      "url": "https://x.com/aarehman36/status/2129851529851015241",
+      "src": "X"
+     },
+     {
+      "id": "2128794777747374584",
+      "datum": "2026-12-04",
+      "autor": "cashch",
+      "verifiziert": false,
+      "follower": 10606,
+      "likes": 1,
+      "text": "Schweizer Aktie der Woche: Partners Group mit  Gegenwind von mehreren Seiten https://t.co/nzzUEMhtrK",
+      "url": "https://x.com/cashch/status/2128794777747374584",
+      "src": "X"
+     },
+     {
+      "id": "2128049911203614795",
+      "datum": "2026-12-02",
+      "autor": "cashch",
+      "verifiziert": false,
+      "follower": 10606,
+      "likes": 1,
+      "text": "Partners Group: ZKB stutzt Prognose erneut - Aktie fällt https://t.co/EHl4AKgH6O",
+      "url": "https://x.com/cashch/status/2128049911203614795",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -10610,7 +10941,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129849564798840867",
+      "datum": "2026-12-07",
+      "autor": "newsinvesting",
+      "verifiziert": false,
+      "follower": 246730,
+      "likes": 0,
+      "text": "Shares of Vontobel fell more than 3% in European premarket trading after Bloomberg reported that Switzerland’s FINMA opened a probe into the wealth manager’s Eastern European client book. $VONN https://t.co/eJVEkCQwBW",
+      "url": "https://x.com/newsinvesting/status/2129849564798840867",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

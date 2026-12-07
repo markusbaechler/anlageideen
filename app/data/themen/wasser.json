@@ -3,7 +3,7 @@
  "id": "wasser",
  "name": "Wasser (Aufbereitung, Reinstwasser)",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T12:05:00+01:00",
+ "erstellt": "2026-12-07T12:34:18+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,13 +17,21 @@
  },
  "fx": {
   "CHF": 1.0,
-  "BRL": 0.14929,
-  "EUR": 0.92534,
-  "GBP": 1.10698,
-  "GBp": 0.01107,
-  "JPY": 0.005311,
-  "SEK": 0.082514,
-  "USD": 0.8518
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885,
+  "CNY": 0.1271,
+  "HKD": 0.10862,
+  "NOK": 0.086328,
+  "SEK": 0.082576,
+  "DKK": 0.123828,
+  "GBP": 1.10639,
+  "GBp": 0.011064,
+  "AUD": 0.56185,
+  "BRL": 0.14904
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -67,7 +75,7 @@
    "website": "https://www.danaher.com",
    "beschreibungEn": "Danaher Corporation designs, manufactures, and markets professional, medical, research, and industrial products and services in the United States, China, and internationally. The company operates through Biotechnology, Life Sciences, and Diagnostics segments. The Biotechnology segment provides technologies, consumables, services, and solutions that advance, accelerate, and integrate the development and manufacture of…",
    "ch": false,
-   "boersenwertChfMrd": 139.39,
+   "boersenwertChfMrd": 139.25,
    "boersenwert": 163641278464,
    "kurs": {
     "preis": 232.6,
@@ -419,7 +427,7 @@
    "website": "https://www.ecolab.com",
    "beschreibungEn": "Ecolab Inc. provides water, hygiene, and infection prevention solutions and services in the United States and internationally. The company operates through four segments: Global Water, Global Institutional & Specialty, Global Pest Elimination, and Global Life Sciences. The Global Water segment offers water treatment and process applications, and cleaning and sanitizing solutions to manufacturing, food and beverage pr…",
    "ch": false,
-   "boersenwertChfMrd": 74.86,
+   "boersenwertChfMrd": 74.78,
    "boersenwert": 87878967296,
    "kurs": {
     "preis": 313.33,
@@ -624,7 +632,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129688811148038401",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "🔔 Interested in companies involved in water and environmental services?\n👉 https://t.co/Lk4QRk2pWy\nDiscover daily stock ideas across infrastructure and sustainability.\n\n$XYL $WTS $AWK $ECL $TTEK #Investing https://t.co/TTFxMzeKVi",
+      "url": "https://x.com/SaudiMarketPro/status/2129688811148038401",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -736,7 +756,7 @@
    "website": "https://www.corporate.ferguson.com",
    "beschreibungEn": "Ferguson Enterprises Inc. distributes essential water and air solutions to specialized professional in the United States and Canada. The company provides various products and services, including plumbing; pipe, valves, and fittings; heating, ventilation, and air conditioning; appliances; lighting; and water and wastewater solutions to residential and non-residential customers. It also supplies specialized water and w…",
    "ch": false,
-   "boersenwertChfMrd": 42.69,
+   "boersenwertChfMrd": 42.65,
    "boersenwert": 50122067968,
    "kurs": {
     "preis": 258.83,
@@ -1112,7 +1132,7 @@
    "website": "https://www.amwater.com",
    "beschreibungEn": "American Water Works Company, Inc., through its subsidiaries, provides water and wastewater services in the United States. It offers water and wastewater services on military installations; and undertakes contracts with municipal customers, primarily to operate and manage water and wastewater facilities, as well as offers other related services. The company also operates approximately 80 surface water treatment plant…",
    "ch": false,
-   "boersenwertChfMrd": 26.63,
+   "boersenwertChfMrd": 26.61,
    "boersenwert": 31267393536,
    "kurs": {
     "preis": 157.04,
@@ -1317,7 +1337,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129688811148038401",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "🔔 Interested in companies involved in water and environmental services?\n👉 https://t.co/Lk4QRk2pWy\nDiscover daily stock ideas across infrastructure and sustainability.\n\n$XYL $WTS $AWK $ECL $TTEK #Investing https://t.co/TTFxMzeKVi",
+      "url": "https://x.com/SaudiMarketPro/status/2129688811148038401",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -1377,7 +1409,7 @@
    "website": "https://www.veralto.com",
    "beschreibungEn": "Veralto Corporation provides water analytics, water treatment, marking and coding, and packaging and color solutions worldwide. It operates through two segments, Water Quality (WQ) and Product Quality & Innovation (PQI). The WQ segment offers precision instrumentation and water treatment technologies to measure, analyze, and treat water in residential, commercial, municipal, industrial, research, and natural resource…",
    "ch": false,
-   "boersenwertChfMrd": 24.92,
+   "boersenwertChfMrd": 24.9,
    "boersenwert": 29257256960,
    "kurs": {
     "preis": 120.33,
@@ -1897,7 +1929,7 @@
    "website": "https://www.alfalaval.com",
    "beschreibungEn": "Alfa Laval AB (publ) provides heat transfer, separation, and fluid handling products and solutions worldwide. The company operates through three divisions: Energy, Food & Pharma, and Ocean. It offers ballast water management systems; oil/gas-fired steam and composite steam boilers, exhaust gas economizers, electric steam boilers, and exhaust gas steam boilers; and exhaust gas cleaning products, as well as decanters a…",
    "ch": false,
-   "boersenwertChfMrd": 18.96,
+   "boersenwertChfMrd": 18.97,
    "boersenwert": 229726748672,
    "kurs": {
     "preis": 555.8,
@@ -2075,7 +2107,7 @@
    "website": "https://www.sabesp.com.br",
    "beschreibungEn": "Companhia de Saneamento Básico do Estado de São Paulo - SABESP provides basic and environmental sanitation services in the São Paulo State, Brazil. It supplies treated water and sewage services on a wholesale basis. Companhia de Saneamento Básico do Estado de São Paulo - SABESP was founded in 1954 and is headquartered in São Paulo, Brazil.",
    "ch": false,
-   "boersenwertChfMrd": 15.17,
+   "boersenwertChfMrd": 15.15,
    "boersenwert": 17808660480,
    "kurs": {
     "preis": 5.05,
@@ -2244,7 +2276,7 @@
    "website": "https://www.idexcorp.com",
    "beschreibungEn": "IDEX Corporation, together with its subsidiaries, provides applied solutions in the United States, North America, Europe, Asia, and internationally. It operates through three segments: Health & Science Technologies (HST), Fluid & Metering Technologies (FMT) and Fire & Safety/Diversified Products (FSDP). The HST segment designs, produces, and distributes a range of precision fluidics, positive displacement pumps, powd…",
    "ch": false,
-   "boersenwertChfMrd": 14.8,
+   "boersenwertChfMrd": 14.79,
    "boersenwert": 17375993856,
    "kurs": {
     "preis": 236.56,
@@ -2547,7 +2579,7 @@
    "website": "https://www.unitedutilities.com",
    "beschreibungEn": "United Utilities Group PLC provides water and wastewater services in the United Kingdom. It is also involved in the energy generation, corporate trustee, financing, and property management activities. The company operates approximately 122,000 kilometers of water and wastewater pipes. United Utilities Group PLC was incorporated in 2008 and is based in Warrington, the United Kingdom.",
    "ch": false,
-   "boersenwertChfMrd": 13.4,
+   "boersenwertChfMrd": 13.39,
    "boersenwert": 12101255168,
    "kurs": {
     "preis": 1629.0,
@@ -2786,7 +2818,7 @@
    "website": "https://www.watts.com",
    "beschreibungEn": "Watts Water Technologies, Inc., together with its subsidiaries, supplies products and solutions that manage and conserve the flow of fluids and energy into, through, and out of buildings in the commercial, industrial, and residential markets. The company offers residential and commercial flow control and protection products, including backflow preventers, water pressure regulators, temperature and pressure relief val…",
    "ch": false,
-   "boersenwertChfMrd": 10.62,
+   "boersenwertChfMrd": 10.61,
    "boersenwert": 12467362816,
    "kurs": {
     "preis": 373.55,
@@ -2972,7 +3004,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129688811148038401",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "🔔 Interested in companies involved in water and environmental services?\n👉 https://t.co/Lk4QRk2pWy\nDiscover daily stock ideas across infrastructure and sustainability.\n\n$XYL $WTS $AWK $ECL $TTEK #Investing https://t.co/TTFxMzeKVi",
+      "url": "https://x.com/SaudiMarketPro/status/2129688811148038401",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -3367,7 +3411,7 @@
    "website": "https://www.severntrent.com",
    "beschreibungEn": "Severn Trent PLC provides water and wastewater services in the United Kingdom. It operates in two segments, Regulated Water and Wastewater, and Infrastructure Services. It offers water and wastewater services. The company also generates renewable energy through solar, wind, hydro, and crop digestion, as well as through anaerobic digestion of sewage sludge and food waste. In addition, it engages in property developmen…",
    "ch": false,
-   "boersenwertChfMrd": 11.3,
+   "boersenwertChfMrd": 11.29,
    "boersenwert": 10208434176,
    "kurs": {
     "preis": 3379.0,
@@ -3999,7 +4043,7 @@
    "website": "https://www.essential.co",
    "beschreibungEn": "Essential Utilities, Inc., through its subsidiaries, operates regulated utilities that provide water, wastewater, and natural gas services in the United States. The company operates through Regulated Water; and Regulated Natural Gas segments. It also provides utility service line protection solutions and repair services to households; gas marketing and production activities; and natural gas distribution services. The…",
    "ch": false,
-   "boersenwertChfMrd": 11.6,
+   "boersenwertChfMrd": 11.59,
    "boersenwert": 13622907904,
    "kurs": {
     "preis": 47.57,
@@ -4603,7 +4647,7 @@
    "website": "https://www.aswater.com",
    "beschreibungEn": "American States Water Company, through its subsidiaries, engages in the provision of water and electric services to residential, commercial, industrial, and other customers in the United States. It operates through three segments: Water, Electric, and Contracted Services. The company purchases, produces, distributes, and sells water, as well as distributes electricity. It provides water service to approximately 265,1…",
    "ch": false,
-   "boersenwertChfMrd": 3.04,
+   "boersenwertChfMrd": 3.03,
    "boersenwert": 3564045056,
    "kurs": {
     "preis": 89.91,
@@ -5342,7 +5386,7 @@
    "website": "https://www.pentair.com",
    "beschreibungEn": "Pentair plc provides various water solutions in the United States, Western Europe, China, Latin America, the Middle East, Southeast Asia, Australia, and Canada. It operates through three segments: Flow, Water Solutions, and Pool. The Flow segment designs, manufactures, and sells fluid treatment and pump products and systems, including pressure vessels, gas recovery solutions, membrane bioreactors, wastewater reuse sy…",
    "ch": false,
-   "boersenwertChfMrd": 9.68,
+   "boersenwertChfMrd": 9.67,
    "boersenwert": 11367413760,
    "kurs": {
     "preis": 71.2,
@@ -5711,7 +5755,7 @@
    "website": "https://www.xylem.com",
    "beschreibungEn": "Xylem Inc., together with its subsidiaries, engages in the design, manufacture, and servicing of engineered products and solutions for utility, industrial, and residential and commercial building services settings worldwide. It operates through Water Infrastructure; Applied Water; Measurement and Control Solutions; and Water Solutions and Services segments. The company offers water, wastewater, and storm water pumps …",
    "ch": false,
-   "boersenwertChfMrd": 19.61,
+   "boersenwertChfMrd": 19.59,
    "boersenwert": 23018313728,
    "kurs": {
     "preis": 100.37,
@@ -5944,7 +5988,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129688811148038401",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "🔔 Interested in companies involved in water and environmental services?\n👉 https://t.co/Lk4QRk2pWy\nDiscover daily stock ideas across infrastructure and sustainability.\n\n$XYL $WTS $AWK $ECL $TTEK #Investing https://t.co/TTFxMzeKVi",
+      "url": "https://x.com/SaudiMarketPro/status/2129688811148038401",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -6653,7 +6709,30 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127674582161125591",
+      "datum": "2026-12-01",
+      "autor": "proactive_x",
+      "verifiziert": false,
+      "follower": 32640,
+      "likes": 0,
+      "text": "$PNN Pennon Group underlying profit jumps 68% but statutory earnings fall on £51 million charges https://t.co/KiPwmSWUQx @pennongroup #PNN #PEGRY",
+      "url": "https://x.com/proactive_x/status/2127674582161125591",
+      "src": "X"
+     },
+     {
+      "id": "2127713380395823299",
+      "datum": "2026-12-01",
+      "autor": "DavidNStocks1",
+      "verifiziert": false,
+      "follower": 1219,
+      "likes": 2,
+      "text": "On the Beach shares jump 12% as holiday group launches £15 million buyback\nUBS keeps 'sell' rating on National Grid, warning valuation prices in peak returns\nPennon Group shares surge 8% to intraday high as underlying profit jumps\nhttps://t.co/QjnSV6TMvw",
+      "url": "https://x.com/DavidNStocks1/status/2127713380395823299",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -6733,7 +6812,7 @@
    "website": "https://www.coreandmain.com",
    "beschreibungEn": "Core & Main, Inc. engages in the distribution of water, wastewater, storm drainage, and fire protection products and related services in the United States. The company's products portfolio include pipes, valves, hydrants, fittings, and other products and services used for service, repair and replacement of underground water infrastructure; storm drainage products, such as corrugated HDPE and metal piping systems, ret…",
    "ch": false,
-   "boersenwertChfMrd": 6.41,
+   "boersenwertChfMrd": 6.4,
    "boersenwert": 7526222336,
    "kurs": {
     "preis": 40.27,
@@ -6966,7 +7045,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128195462754947578",
+      "datum": "2026-12-02",
+      "autor": "FantasyInvRealm",
+      "verifiziert": false,
+      "follower": 1544,
+      "likes": 3,
+      "text": "📉💎 Wednesday 52 Week Low Report: Good Companies at a Low Price.\nWatchlist candidates this week:\n• $LII — Earnings miss and lowered guidance from competitive pricing pressure and inflation. Still attractive because of strong free cash flow and long-term residential HVAC replacement demand.\n• $WMS — Guidance cut as lower resin prices reversed the pricing tailwind amid softer residential demand. Stil…",
+      "url": "https://x.com/FantasyInvRealm/status/2128195462754947578",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7087,7 +7178,7 @@
    "website": "https://www.adspipe.com",
    "beschreibungEn": "Advanced Drainage Systems, Inc. designs, manufactures, and markets thermoplastic corrugated pipes and related water management products in the United States, Canada, and internationally. The company operates through Stormwater and Wastewater segments. The company offers single, double, and triple wall corrugated polypropylene and polyethylene pipes; plastic leachfield chambers and systems; EZflow synthetic aggregate …",
    "ch": false,
-   "boersenwertChfMrd": 7.56,
+   "boersenwertChfMrd": 7.55,
    "boersenwert": 8869888000,
    "kurs": {
     "preis": 120.14,
@@ -7320,7 +7411,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128195462754947578",
+      "datum": "2026-12-02",
+      "autor": "FantasyInvRealm",
+      "verifiziert": false,
+      "follower": 1544,
+      "likes": 3,
+      "text": "📉💎 Wednesday 52 Week Low Report: Good Companies at a Low Price.\nWatchlist candidates this week:\n• $LII — Earnings miss and lowered guidance from competitive pricing pressure and inflation. Still attractive because of strong free cash flow and long-term residential HVAC replacement demand.\n• $WMS — Guidance cut as lower resin prices reversed the pricing tailwind amid softer residential demand. Stil…",
+      "url": "https://x.com/FantasyInvRealm/status/2128195462754947578",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7456,7 +7559,7 @@
    "website": "https://www.kurita-water.com",
    "beschreibungEn": "Kurita Water Industries Ltd., together with its subsidiaries, provides water treatment chemicals and equipment in Japan, rest of Asia, North and South America, Europe, the Middle East, and Africa. The company operates through Electronics Market and General Water Treatment Market segments. The company offers boiler water, cooling water, and wastewater treatment chemicals; water and wastewater treatment systems; mainte…",
    "ch": false,
-   "boersenwertChfMrd": 3.1,
+   "boersenwertChfMrd": 3.09,
    "boersenwert": 582941802496,
    "kurs": {
     "preis": 5535.0,
@@ -7634,7 +7737,7 @@
    "website": "https://www.ebara.co.jp",
    "beschreibungEn": "Ebara Corporation manufactures and sells pumps, compressors, turbines, and chillers in Europe, the Middle East, Africa, Asia, Japan, Oceania, North America, and Central and South America. It operates through the Building Service & Industrial, Energy, Infrastructure, Environmental Solutions, and Precision Machinery segments. The company offers standard pumps such as, surface, submersible, and booster pumps; custom pum…",
    "ch": false,
-   "boersenwertChfMrd": 8.6,
+   "boersenwertChfMrd": 8.58,
    "boersenwert": 1618482561024,
    "kurs": {
     "preis": 3554.0,
@@ -7981,7 +8084,63 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129851991472128402",
+      "datum": "2026-12-07",
+      "autor": "stockkscreener",
+      "verifiziert": false,
+      "follower": 11326,
+      "likes": 6,
+      "text": "🚀 15 AEROSPACE & AVIATION STOCKS TO TRACK IN INDIA!\n\n1. Azad Engineering\n2. Hindustan Aeronautics (HAL)\n3. Unimech Aerospace\n4. Bharat Forge\n5. Aequs\n6. Data Patterns\n7. Dynamatic Technologies\n8. Bharat Electronics (BEL)\n9. MTAR Technologies\n10. Sansera Engineering\n11. Paras Defence\n12. Bharat Dynamics (BDL)\n13. Sika Interplant Systems\n14. Astra Microwave Products\n15. Samvardhana Motherson\n\n📌 A pr…",
+      "url": "https://x.com/stockkscreener/status/2129851991472128402",
+      "src": "X"
+     },
+     {
+      "id": "2129482859132178762",
+      "datum": "2026-12-06",
+      "autor": "11th_April__",
+      "verifiziert": false,
+      "follower": 6605,
+      "likes": 70,
+      "text": "Sika mp3 dede ooo\nYou di3 go and put your 20-30k on same stock next year\nYou go cry pass new born baby 😂😂 https://t.co/IV06z4P7Yj",
+      "url": "https://x.com/11th_April__/status/2129482859132178762",
+      "src": "X"
+     },
+     {
+      "id": "2129565821412467155",
+      "datum": "2026-12-06",
+      "autor": "BREAKOUTSWING",
+      "verifiziert": false,
+      "follower": 502,
+      "likes": 22,
+      "text": "15 AEROSPACE & AVIATION R ELATED STOCKS ✈️\n\n1. HAL\n2. Bharat Forge\n3. MTAR Technologies\n4. Azad Engineering\n5. Data Patterns\n6. Paras Defence\n7. Astra Microwave\n8. Dynamatic Technologies\n9. Unimech Aerospace\n10. Aequs\n11. BEL\n12. BDL\n13. Sika Interplant Systems\n14. Sansera Engineering\n15. Samvardhana Motherson\n\nWhich aerospace stock has the strongest growth potential?\n\n#Aerospace #DefenceStocks #S…",
+      "url": "https://x.com/BREAKOUTSWING/status/2129565821412467155",
+      "src": "X"
+     },
+     {
+      "id": "2129095287197384727",
+      "datum": "2026-12-05",
+      "autor": "utvghana",
+      "verifiziert": false,
+      "follower": 1496337,
+      "likes": 1281,
+      "text": "The moment King Paluta shares the stage with KiDi at the Crazy World Concert for a thrilling performance of their hit song “Sika,” sending fans into excitement.\n\n#UTVGhana https://t.co/2Mh3jIVlnW",
+      "url": "https://x.com/utvghana/status/2129095287197384727",
+      "src": "X"
+     },
+     {
+      "id": "2128695438564061442",
+      "datum": "2026-12-04",
+      "autor": "NiftyBhaskar",
+      "verifiziert": false,
+      "follower": 6174,
+      "likes": 30,
+      "text": "🇮🇳 TOP 15 SMALL & MICRO-CAP DEFENCE STOCKS\n\nIndia's defence manufacturing sector is expanding rapidly. Keep these companies on your radar! 🚀\n\n✅ Paras Defence – ₹11,528 Cr\n✅ Unimech Aerospace – ₹9,722 Cr\n✅ Tonbo Imaging – ₹8,641 Cr\n✅ MIDHANI – ₹7,368 Cr\n✅ Cyient DLM – ₹6,955 Cr\n✅ Centum Electronics – ₹6,333 Cr\n✅ Rossell Techsys – ₹6,295 Cr\n✅ ideaForge – ₹4,399 Cr\n✅ Avantel – ₹4,264 Cr\n✅ Jaykay Ente…",
+      "url": "https://x.com/NiftyBhaskar/status/2128695438564061442",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,

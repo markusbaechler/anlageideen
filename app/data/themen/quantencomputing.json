@@ -3,7 +3,7 @@
  "id": "quantencomputing",
  "name": "Quantencomputing",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T11:51:53+01:00",
+ "erstellt": "2026-12-07T12:34:15+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,10 +17,12 @@
  },
  "fx": {
   "CHF": 1.0,
-  "CAD": 0.59912,
-  "EUR": 0.92533,
-  "JPY": 0.00531,
-  "USD": 0.85159
+  "EUR": 0.92539,
+  "JPY": 0.005303,
+  "KRW": 0.000643,
+  "TWD": 0.02573,
+  "USD": 0.85093,
+  "CAD": 0.59885
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -64,7 +66,7 @@
    "website": "https://www.microsoft.com",
    "beschreibungEn": "Microsoft Corporation, a technology company, develops and supports a portfolio of technology solutions for individuals and businesses worldwide. Its products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games; and devices, such as PCs, tablets, gaming and entertainment consoles, other intelligent devices, and…",
    "ch": false,
-   "boersenwertChfMrd": 2845.83,
+   "boersenwertChfMrd": 2843.63,
    "boersenwert": 3341787594752,
    "kurs": {
     "preis": 450.0,
@@ -400,7 +402,7 @@
    "website": "https://www.amazon.com",
    "beschreibungEn": "Amazon.com, Inc. engages in the retail sale of consumer products, advertising, and subscriptions service through online and physical stores in North America and internationally. The company operates through three segments: North America, International, and Amazon Web Services (AWS). It also manufactures and sells electronic devices, including Kindle, fire tablets, fire TVs, echo, ring, blink, and eero; and develops a…",
    "ch": false,
-   "boersenwertChfMrd": 2343.71,
+   "boersenwertChfMrd": 2341.9,
    "boersenwert": 2752159940608,
    "kurs": {
     "preis": 254.52,
@@ -736,7 +738,7 @@
    "website": "https://www.amd.com",
    "beschreibungEn": "Advanced Micro Devices, Inc. operates as a semiconductor company internationally. It operates in three segments: Data Center, Client and Gaming, and Embedded. The company offers artificial intelligence (AI) accelerators, microprocessors, and graphics processing units (GPUs) as standalone devices or as incorporated into accelerated processing units, chipsets, and data center and professional GPUs; and embedded process…",
    "ch": false,
-   "boersenwertChfMrd": 635.85,
+   "boersenwertChfMrd": 635.36,
    "boersenwert": 746666328064,
    "kurs": {
     "preis": 451.14,
@@ -968,7 +970,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128313697542279304",
+      "datum": "2026-12-03",
+      "autor": "davidhudspeth21",
+      "verifiziert": false,
+      "follower": 3412,
+      "likes": 1,
+      "text": "After the recent AI pullback, which of these is the better buy at current levels and why? (Value + growth focus)\n\n$TSM $370\n$AVGO $340\n$ASML $1311\n$MU $719\n$AMD $457  \n\nFollow me for more real-time AI stock breakdowns and undervalued picks!",
+      "url": "https://x.com/davidhudspeth21/status/2128313697542279304",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -1072,7 +1086,7 @@
    "website": "https://www.cisco.com",
    "beschreibungEn": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China. The company provides data center switching; network security, identity and access management, and secure access service edge; identity and agentic security solutions; interconnects public and private wireline and…",
    "ch": false,
-   "boersenwertChfMrd": 367.5,
+   "boersenwertChfMrd": 367.21,
    "boersenwert": 431540371456,
    "kurs": {
     "preis": 109.46,
@@ -1415,7 +1429,7 @@
    "website": "https://www.intel.com",
    "beschreibungEn": "Intel Corporation designs, develops, manufactures, markets, sells, and services computing and related end products and services in the United States, Ireland, Israel, and internationally. It operates through three segments: CCG, DCAI, and Intel Foundry. The company offers client computing group products, including client and commercial CPUs, discrete client GPUs, edge computing, and connectivity products; data center…",
    "ch": false,
-   "boersenwertChfMrd": 264.83,
+   "boersenwertChfMrd": 264.62,
    "boersenwert": 310980640768,
    "kurs": {
     "preis": 58.51,
@@ -1792,7 +1806,7 @@
    "website": "https://www.qualcomm.com",
    "beschreibungEn": "QUALCOMM Incorporated engages in the development and commercialization of foundational technologies for the wireless industry in China, the United States, South Korea, and internationally. It operates through three segments: Qualcomm CDMA Technologies (QCT); Qualcomm Technology Licensing (QTL); and Qualcomm Strategic Initiatives (QSI). The QCT segment develops and supplies integrated circuits and system software with…",
    "ch": false,
-   "boersenwertChfMrd": 147.59,
+   "boersenwertChfMrd": 147.47,
    "boersenwert": 173307904000,
    "kurs": {
     "preis": 161.97,
@@ -2152,7 +2166,7 @@
    "website": "https://www.hitachi.com/ja-jp",
    "beschreibungEn": "Hitachi, Ltd. provides digital system and services, green energy and mobility, and connective industry solutions in Japan and internationally. It operates through Digital Systems & Services, Energy, Mobility, Connective Industries, and Others segments. The company offers system integration, consulting, cloud services, storage, servers, software, and ATMs; finance solutions, social infrastructure information systems, …",
    "ch": false,
-   "boersenwertChfMrd": 133.16,
+   "boersenwertChfMrd": 132.98,
    "boersenwert": 25076957184000,
    "kurs": {
     "preis": 5655.0,
@@ -2332,6 +2346,17 @@
       "text": "Optical Fiber - Sterlite Technologies and HFCL\n\nGPUs, Supercomputers- ESDS, E2E networks, Netweb \n\nCapital Market- MCX, BSE, NSE, CDSL\n\nPharma / CDMO - Laurus Lab, Acutaas, Shilpa Medicare, Sakar Healthcare , Morepen , Aarti Pahrma, Sai Life, Kwality Pharma, Gland Pharma, Divis lab, Beta Drugs, Neuland\n\nConsumption – Eternal, Cupid, Milky Mist, Shadowfax, Timex, Ethos, Paytm \n\nAuto and Auto ancill…",
       "url": "https://x.com/sandhujaspal50/status/2128328553200800086",
       "src": "X"
+     },
+     {
+      "id": "2127721003518460074",
+      "datum": "2026-12-01",
+      "autor": "wegro_app",
+      "verifiziert": false,
+      "follower": 14827,
+      "likes": 2,
+      "text": "Hitachi Energy India Limited has been assigned an ESG rating of '75' for 2026 by NSE Sustainability Ratings &amp; Analytics Ltd, an improvement from '71' in 2025. The rating agency independently evaluated the company using publicly available information, without prior engagement from",
+      "url": "https://x.com/wegro_app/status/2127721003518460074",
+      "src": "X"
      }
     ],
     "insider": [],
@@ -2361,7 +2386,7 @@
    "website": "https://www.accenture.com",
    "beschreibungEn": "Accenture plc provides consulting and managed services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It offers artificial intelligence and data; cloud consulting; cybersecurity consulting; digital engineering and manufacturing; ecosystem partners; emerging technology; finance and risk management consulting; infrastructure and capital projects; digital learning; supply chain consulting; techn…",
    "ch": false,
-   "boersenwertChfMrd": 129.1,
+   "boersenwertChfMrd": 129.0,
    "boersenwert": 151600955392,
    "kurs": {
     "preis": 256.63,
@@ -2721,7 +2746,7 @@
    "website": "https://www.lockheedmartin.com",
    "beschreibungEn": "Lockheed Martin Corporation, an aerospace and defense company, engages in the research, design, development, manufacture, integration, and sustainment of technology systems, products, and services in the United States, Europe, Asia, the Middle East, and internationally. The company operates through four segments: Aeronautics; Missiles and Fire Control (MFC); Rotary and Mission Systems (RMS); and Space. The Aeronautic…",
    "ch": false,
-   "boersenwertChfMrd": 123.37,
+   "boersenwertChfMrd": 123.27,
    "boersenwert": 144865312768,
    "kurs": {
     "preis": 627.11,
@@ -3055,7 +3080,7 @@
    "website": "https://www.honeywell.com",
    "beschreibungEn": "Honeywell International Inc. engages in the industrial automation, building automation, and energy and sustainability solutions businesses in the United States, Europe, and internationally. The Industrial Automation segment provides automation control and instrumentation products and services; smart energy products; sensing technologies, including custom-engineered sensors and related services; gas detection technolo…",
    "ch": false,
-   "boersenwertChfMrd": 62.9,
+   "boersenwertChfMrd": 62.85,
    "boersenwert": 73862029312,
    "kurs": {
     "preis": 232.74,
@@ -3431,7 +3456,7 @@
    "website": "https://www.coherent.com",
    "beschreibungEn": "Coherent Corp. develops, manufactures, and markets lasers, transceivers, other optical and optoelectronic devices, modules, and systems worldwide. Its products include critical components consisting of detectors, passive optics, thermal solutions, and PICS; silicon photonics and other advanced optical technologies; and coherent transmission components, transport products, optical amplifiers, passive optical component…",
    "ch": false,
-   "boersenwertChfMrd": 40.98,
+   "boersenwertChfMrd": 40.94,
    "boersenwert": 48117002240,
    "kurs": {
     "preis": 244.3,
@@ -3663,7 +3688,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129537020120944788",
+      "datum": "2026-12-06",
+      "autor": "Schulz_Research",
+      "verifiziert": false,
+      "follower": 3739,
+      "likes": 5,
+      "text": "$AXTI $COHR $GLW 5802 JP 5713 JP\n\nOwning an irreplaceable optical monopoly produces zero stock alpha when legacy commodity divisions dilute 90% of revenue.\n\nThe biggest trap in upstream AI hardware is confusing physical scarcity with equity torque. Sumitomo Electric controls roughly 40% of global InP substrates. Sumitomo Metal Mining and Mitsubishi Gas Chemical run GRANOPT, half of the global Fara…",
+      "url": "https://x.com/Schulz_Research/status/2129537020120944788",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -3783,7 +3820,7 @@
    "website": "https://www.formfactor.com",
    "beschreibungEn": "FormFactor, Inc. designs, manufactures, and sells probe cards, analytical probes, probe stations, thermal systems, cryogenic systems, and related services in the United States, South Korea, Taiwan, China, Japan, Singapore, Europe, Malaysia, and internationally. It operates in two segments: Probe Cards and Systems segments. The company provides probe cards to test various semiconductor device types, including systems-…",
    "ch": false,
-   "boersenwertChfMrd": 5.32,
+   "boersenwertChfMrd": 5.31,
    "boersenwert": 6245527552,
    "kurs": {
     "preis": 79.83,
@@ -4127,7 +4164,7 @@
    "website": "https://www.keysight.com",
    "beschreibungEn": "Keysight Technologies, Inc. provides electronic design and test solutions worldwide. The company operates through Communications Solutions Group and Electronic Industrial Solutions Group segments. It offers electronic design and test software, instrumentation, systems, and related services used in the design, simulation, validation, manufacturing, installation, and optimization of communication systems in wireless, d…",
    "ch": false,
-   "boersenwertChfMrd": 42.21,
+   "boersenwertChfMrd": 42.18,
    "boersenwert": 49566625792,
    "kurs": {
     "preis": 291.74,
@@ -4358,7 +4395,19 @@
       "geruecht": true
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129700663642689663",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📊 Interested in the growing demand for industrial automation?\n👉 https://t.co/Lk4QRk1S70\nDiscover companies and market trends worth researching.\n\n$ROK $CGNX $ZBRA $TER $KEYS #Investing https://t.co/6n6sby3xC5",
+      "url": "https://x.com/SaudiMarketPro/status/2129700663642689663",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -4828,7 +4877,7 @@
    "website": "https://www.teradyne.com",
    "beschreibungEn": "Teradyne, Inc. engages in the design, development, manufacture, and sale of automated test systems and robotics products in the United States, Asia Pacific, Europe, the Middle East, and Africa. The company operates through Semiconductor Test, Robotics, and Other segments. The Semiconductor Test segment offers products and services for wafer level and device package testing, and system level testing of semiconductor d…",
    "ch": false,
-   "boersenwertChfMrd": 31.32,
+   "boersenwertChfMrd": 31.3,
    "boersenwert": 36782993408,
    "kurs": {
     "preis": 235.6,
@@ -5015,7 +5064,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129700663642689663",
+      "datum": "2026-12-06",
+      "autor": "SaudiMarketPro",
+      "verifiziert": false,
+      "follower": 2757,
+      "likes": 0,
+      "text": "📊 Interested in the growing demand for industrial automation?\n👉 https://t.co/Lk4QRk1S70\nDiscover companies and market trends worth researching.\n\n$ROK $CGNX $ZBRA $TER $KEYS #Investing https://t.co/6n6sby3xC5",
+      "url": "https://x.com/SaudiMarketPro/status/2129700663642689663",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -5135,7 +5196,7 @@
    "website": "https://www.l3harris.com",
    "beschreibungEn": "L3Harris Technologies, Inc. provides mission-critical solutions for government and commercial customers worldwide. It operates through three segments: Space & Mission Systems (SMS), Communications & Spectrum Dominance (CSD), and Missile Solutions (MSL). The SMS segment integrates satellite and payload capabilities, including missile warning and defense, with maritime, air special missions, and other global defense an…",
    "ch": false,
-   "boersenwertChfMrd": 42.84,
+   "boersenwertChfMrd": 42.8,
    "boersenwert": 50302128128,
    "kurs": {
     "preis": 270.15,
@@ -5452,7 +5513,7 @@
    "website": "https://www.nec.com",
    "beschreibungEn": "NEC Corporation provides information technology services and social infrastructure in Japan and internationally. The company offers systems integration services, including system construction and consulting, maintenance support, and outsourcing, and cloud, system equipment, software services. It also provides core network equipment, mobile phone base stations, optical transmission systems, and marine systems, as well…",
    "ch": false,
-   "boersenwertChfMrd": 37.45,
+   "boersenwertChfMrd": 37.4,
    "boersenwert": 7052657688576,
    "kurs": {
     "preis": 5313.0,
@@ -5630,7 +5691,7 @@
    "website": "https://global.fujitsu",
    "beschreibungEn": "Fujitsu Limited provides digital services in Japan, Europe, the United States, the Asia Pacific, East Asia, and internationally. The company operates through three segments: Service Solutions, Hardware Solutions, and Ubiquitous Solutions. It offers consulting and cloud services; system integration; software support services; business process outsourcing; IT services; and managed services. The company also provides AI…",
    "ch": false,
-   "boersenwertChfMrd": 36.37,
+   "boersenwertChfMrd": 36.32,
    "boersenwert": 6848709132288,
    "kurs": {
     "preis": 3985.0,
@@ -5789,7 +5850,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2129682105638777104",
+      "datum": "2026-12-06",
+      "autor": "DTradingAcademy",
+      "verifiziert": false,
+      "follower": 11114,
+      "likes": 0,
+      "text": "Japan’s Nikkei 225 stock market +2.70% Friday, 12/04 at 59,944.73, up +19.08% in 2026, w/theTopix -1.73% at 3,916.37, +14.88% in 2026. SHIFT +7.61%, Fujitsu +5.36%, Kokusai Electric -11.22%, Sumco -10.02%, Resonac Holdings -9.99%, Mitsui Kinzoku -9.97%, JX Advanced Metals -8.55%.",
+      "url": "https://x.com/DTradingAcademy/status/2129682105638777104",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -6056,7 +6129,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128949676686856346",
+      "datum": "2026-12-04",
+      "autor": "ReadyfortheRun",
+      "verifiziert": false,
+      "follower": 475,
+      "likes": 3,
+      "text": "Since I personally can carve a turkey 🦃 then I can also perform open heart surgery! Anybody interested? @Grok \n\n$IONQ $RGTI $QBTS $BTQ $ARQQ https://t.co/YuTYgXKXqd",
+      "url": "https://x.com/ReadyfortheRun/status/2128949676686856346",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -6184,7 +6269,7 @@
    "website": "https://www.rigetti.com",
    "beschreibungEn": "Rigetti Computing, Inc., through its subsidiaries, builds and operates quantum computers and the superconducting quantum processors the United States, the United Kingdom, rest of Europe, Asia, and internationally. The company offers quantum processing units (QPUs) and quantum computing systems to provide access to quantum computing systems through the cloud in the form of quantum computing as a service (QCaaS). It pr…",
    "ch": false,
-   "boersenwertChfMrd": 3.12,
+   "boersenwertChfMrd": 3.11,
    "boersenwert": 3659208704,
    "kurs": {
     "preis": 10.675,
@@ -6389,7 +6474,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128949676686856346",
+      "datum": "2026-12-04",
+      "autor": "ReadyfortheRun",
+      "verifiziert": false,
+      "follower": 475,
+      "likes": 3,
+      "text": "Since I personally can carve a turkey 🦃 then I can also perform open heart surgery! Anybody interested? @Grok \n\n$IONQ $RGTI $QBTS $BTQ $ARQQ https://t.co/YuTYgXKXqd",
+      "url": "https://x.com/ReadyfortheRun/status/2128949676686856346",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -6673,7 +6770,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128949676686856346",
+      "datum": "2026-12-04",
+      "autor": "ReadyfortheRun",
+      "verifiziert": false,
+      "follower": 475,
+      "likes": 3,
+      "text": "Since I personally can carve a turkey 🦃 then I can also perform open heart surgery! Anybody interested? @Grok \n\n$IONQ $RGTI $QBTS $BTQ $ARQQ https://t.co/YuTYgXKXqd",
+      "url": "https://x.com/ReadyfortheRun/status/2128949676686856346",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7108,7 +7217,7 @@
    "website": "https://www.ionq.com",
    "beschreibungEn": "IonQ, Inc. develops quantum computing systems in the United States, Switzerland, and Internationally. It sells access to quantum computers of various qubit capacities. The company also makes access to its quantum computers through cloud platforms, such as Amazon Web Services (AWS), Braket, Microsoft's Azure Quantum, and Google's Cloud Marketplace, as well as through its cloud service. The company engages in quantum-s…",
    "ch": false,
-   "boersenwertChfMrd": 12.22,
+   "boersenwertChfMrd": 12.21,
    "boersenwert": 14344709120,
    "kurs": {
     "preis": 30.99,
@@ -7341,7 +7450,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128949676686856346",
+      "datum": "2026-12-04",
+      "autor": "ReadyfortheRun",
+      "verifiziert": false,
+      "follower": 475,
+      "likes": 3,
+      "text": "Since I personally can carve a turkey 🦃 then I can also perform open heart surgery! Anybody interested? @Grok \n\n$IONQ $RGTI $QBTS $BTQ $ARQQ https://t.co/YuTYgXKXqd",
+      "url": "https://x.com/ReadyfortheRun/status/2128949676686856346",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -7972,7 +8093,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128949676686856346",
+      "datum": "2026-12-04",
+      "autor": "ReadyfortheRun",
+      "verifiziert": false,
+      "follower": 475,
+      "likes": 3,
+      "text": "Since I personally can carve a turkey 🦃 then I can also perform open heart surgery! Anybody interested? @Grok \n\n$IONQ $RGTI $QBTS $BTQ $ARQQ https://t.co/YuTYgXKXqd",
+      "url": "https://x.com/ReadyfortheRun/status/2128949676686856346",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8124,7 +8257,7 @@
    "website": "https://www.ibm.com",
    "beschreibungEn": "International Business Machines Corporation, together with its subsidiaries, provides integrated solutions and services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates through Software, Consulting, Infrastructure, and Financing segments. The Software segment offers hybrid cloud and AI platforms that allow clients to realize their digital and AI transformations across the applicatio…",
    "ch": false,
-   "boersenwertChfMrd": 217.8,
+   "boersenwertChfMrd": 217.63,
    "boersenwert": 255759138816,
    "kurs": {
     "preis": 270.61,
@@ -8439,7 +8572,7 @@
    "website": "https://www.nvidia.com",
    "beschreibungEn": "NVIDIA Corporation operates as a data center scale AI infrastructure company in the United States, Taiwan, China, Hong Kong, Europe, and internationally. It operates through Compute & Networking, and Graphics segments. The Compute & Networking segment provides data center accelerated computing and networking platforms and artificial intelligence solutions and software, and automotive platforms and autonomous and elec…",
    "ch": false,
-   "boersenwertChfMrd": 2854.4,
+   "boersenwertChfMrd": 2852.19,
    "boersenwert": 3351845011456,
    "kurs": {
     "preis": 138.81,
@@ -8652,7 +8785,41 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128070121218249020",
+      "datum": "2026-12-02",
+      "autor": "QuantAlphaXXX",
+      "verifiziert": false,
+      "follower": 2867,
+      "likes": 4,
+      "text": "European stocks linked to AI infrastructure have surged since ChatGPT's launch, outperforming broader European indices despite trailing US tech giants.\n\nNVIDIA ($NVDA) shares dropped 2.53% in pre-market trading to $152.71. The chipmaker's US peers have seen much steeper gains, with the Nasdaq 100 rising 128.8% since November 2022, compared to a 47.4% gain for the STOXX Europe 600.\n\nEuropean invest…",
+      "url": "https://x.com/QuantAlphaXXX/status/2128070121218249020",
+      "src": "X"
+     },
+     {
+      "id": "2128211610196169090",
+      "datum": "2026-12-02",
+      "autor": "JC_ResearchEU",
+      "verifiziert": false,
+      "follower": 11,
+      "likes": 3,
+      "text": "🔔 EUROPA HEUTE: DAX über der 50-Tage-Linie, EuroStoxx 50 auf Zweiwochenhoch, Airbus +6,1 %. Der Recap:\n\n1. DAX +0,9 % (25.801 Punkte), MDAX +1,1 % (30.312), EuroStoxx 50 +1,2 % (6.211), CAC 40 +1,7 % (8.359), FTSE 100 +1,3 % (10.924), SMI +1,2 % (15.157).\n\n2. Der Treiber: Die Erholung vom Novemberrückschlag ging weiter, weil feste US-Standardwerte stützten und schwache US-Jobdaten die Zinssorgen d…",
+      "url": "https://x.com/JC_ResearchEU/status/2128211610196169090",
+      "src": "X"
+     },
+     {
+      "id": "2127425068997423171",
+      "datum": "2026-11-30",
+      "autor": "BurakTheScalper",
+      "verifiziert": false,
+      "follower": 5202,
+      "likes": 1,
+      "text": "$TSLA (Tesla)\n•Price/change: ~$408.33 (+2.08% / +$8.33 from $400 close). Volume ~11.5M shares so far.\n•News driving move: Wall Street Journal report that Tesla and SpaceX are nearing an all-stock merger (potentially the largest corporate deal ever, ~$3.4T combined; agreement possible by year-end or soon after; Tesla holders may need a ~20%+ premium). CLSA upgraded with a $520 target. Offset by ong…",
+      "url": "https://x.com/BurakTheScalper/status/2127425068997423171",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -8748,7 +8915,7 @@
    "website": "https://abc.xyz",
    "beschreibungEn": "Alphabet Inc. offers various products and platforms in the United States, Europe, the Middle East, Africa, the Asia-Pacific, Canada, and Latin America. It operates through Google Services, Google Cloud, and Other Bets segments. The Google Services segment provides products and services, including ads, Android, Chrome, devices, Gmail, Google Drive, Google Maps, Google Photos, Google Play, Search, and YouTube. It is al…",
    "ch": false,
-   "boersenwertChfMrd": 2987.88,
+   "boersenwertChfMrd": 2985.56,
    "boersenwert": 3508584841216,
    "kurs": {
     "preis": 285.39,
@@ -8981,7 +9148,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128459239303647608",
+      "datum": "2026-12-03",
+      "autor": "BacklogAlpha",
+      "verifiziert": false,
+      "follower": 5737,
+      "likes": 5,
+      "text": "🛰️ WHAT IF SOME OF THE WORLD’S MOST VALUABLE INFORMATION COMES FROM PHOTOGRAPHING THE EARTH?\n\nSATELLITE DATA AND GEOSPATIAL INTELLIGENCE.\n\nSatellites can collect information about activity occurring across the planet.\n\nThat information can support:\n\n🌾 Agricultural monitoring.\n\n🚢 Maritime activity tracking.\n\n🏗️ Infrastructure development.\n\n🌍 Environmental analysis.\n\n🛡️ National security application…",
+      "url": "https://x.com/BacklogAlpha/status/2128459239303647608",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
@@ -9387,7 +9566,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [
      {
@@ -9582,7 +9773,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
@@ -9907,7 +10110,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2128874181295034397",
+      "datum": "2026-12-04",
+      "autor": "TopStockAlerts1",
+      "verifiziert": false,
+      "follower": 125988,
+      "likes": 0,
+      "text": "Deutsche Bank cut price targets by up to 24% on eight European semiconductor and equipment stocks, including ASML, warning that AI-related uncertainty could push the sector into a &quot;digestion phase&quot; after an overheated 2026. Analyst Robert Sanders cited growing concerns about AI financing, profitability and unresolved questions surrounding the industry&#39;s long-term growth, triggering w…",
+      "url": "https://x.com/TopStockAlerts1/status/2128874181295034397",
+      "src": "X"
+     }
+    ],
     "insider": [],
     "grossanleger": [],
     "insiderNetto": null,
