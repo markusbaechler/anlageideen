@@ -1,0 +1,58 @@
+name: Wunschliste aufnehmen (Mein Portfolio)
+
+# Nimmt freie Ticker/ISIN aus «Mein Portfolio» in die tägliche Kursaktualisierung auf (updater/wunsch.py).
+# Auslöser: (1) Issue mit Titel «Wunschliste: …» vom Repo-Eigentümer (Link aus der App), (2) manuell mit Eingabe.
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      eintraege:
+        description: "Zeilen «Eingabe;Art», getrennt durch Komma oder Leerzeichen, z. B. ORCL;aktie, US0378331005"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: wunschliste
+  cancel-in-progress: false
+
+jobs:
+  aufnehmen:
+    if: github.event_name == 'workflow_dispatch' || (startsWith(github.event.issue.title, 'Wunschliste') && github.event.issue.author_association == 'OWNER')
+    runs-on: ubuntu-latest
+    env:
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      MANUELL: ${{ github.event.inputs.eintraege }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Eingaben auflösen, Kurse holen
+        run: |
+          # Manuelle Eingabe: Trennzeichen Komma/Leerzeichen in Zeilen umwandeln (Eingabe wird nur als Umgebungsvariable gelesen)
+          if [ -n "$MANUELL" ]; then export ISSUE_BODY="$(printf '%s' "$MANUELL" | tr ', ' '\n\n')"; fi
+          python3 updater/wunsch.py --text-env ISSUE_BODY
+      - name: Daten committen
+        run: |
+          git config user.name "anlageideen-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/data config/wunschliste.json
+          git diff --cached --quiet || (git commit -m "Daten: Wunschliste $(date -u +%F)" && git pull --rebase && git push)
+      - name: Veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Issue beantworten und schliessen
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body "Aufgenommen. Die Titel erscheinen in «Mein Portfolio» mit Daten, sobald die Seite neu veröffentlicht ist (wenige Minuten). Nicht auflösbare Eingaben stehen unter «offen» in app/data/extra.json."
+          gh issue close "${{ github.event.issue.number }}"

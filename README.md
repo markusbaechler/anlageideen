@@ -21,6 +21,29 @@ Output 1 (Einzeltitel): Kern-Satellit. Der Einzeltitel-Anteil der Aktien (aus de
 
 **Grafiken im Anlagevorschlag** (`app/js/portfolio.js`): Asset Allocation, Währungen, Länder, Branchen, je für Output 1 und Output 2, animiert, mit Textwerten und Tabelle; sie rechnen sofort mit, wenn «Markus' Sicht», die Regler oder der Einzeltitel-Anteil geändert werden. Datenbasis: Einzeltitel mit Sitzland, Sektor und Handelswährung (Yahoo Finance); ETFs mit der veröffentlichten Zusammensetzung (`app/data/etf-details.json`: Länder, Branchen, Top-10-Positionen, Stand und Quelle je ETF, erzeugt von `updater/etf_details.py` aus den justETF-Profilseiten). «Übrige» = vom Anbieter nicht einzeln ausgewiesen; ohne Daten steht «keine Daten». Länder und Branchen beziehen sich auf den Aktienteil. **Währungen sind eine gekennzeichnete Näherung** (Einzeltitel = Handelswährung, ETFs = Hauptwährung der enthaltenen Länder, CHF-gesicherte ETFs = CHF, Obligationen/Gold = Fondswährung). Branchen sind zwischen Anbietern (justETF/TRBC, Yahoo/Morningstar) vereinheitlicht und können leicht abweichen. Gold-ETFs haben keine Länder-/Branchenaufteilung.
 
+**Output 3 · Mein Portfolio (ab 1.4).** Routen: `#/portfolio` (Erfassen), `#/portfolio/vergleich` (Vergleich zum Muster), Detailseiten `#/portfolio/aktie/<thema>/<symbol>`, `#/portfolio/etf/<ticker>` (dieselben Detailseiten wie im Anlagevorschlag, Zurück-Link zum Portfolio) und `#/portfolio/extra/<symbol>` (Titel der Wunschliste: Kurs und Stammdaten).
+
+- **Freie Titelwahl:** Suche über alle Titel der ausgearbeiteten Megathemen (schmaler Index `app/data/titel-index.json`, erzeugt von `updater/suchindex.py`), alle ETFs des SIX-Universums (Name, Ticker oder ISIN) und nachgeführte Wunschlisten-Titel. Gewichte in **Prozent oder CHF-Betrag** (Umschalter rechnet um), bearbeiten, löschen, «Auf 100 % skalieren», «Rest als Liquidität», «Gleich gewichten», Liquiditätskonto. Gespeichert versioniert im `localStorage` (`anlageideen:portfolio`, Modul `app/js/pfstore.js`, Platzhalter `ladenRemote`/`speichernRemote` für Logins; Aufbau siehe Kopfkommentar).
+- **Freie Eingabe (Ticker/ISIN):** Börsendaten-Anbieter erlauben keinen Abruf aus dem Browser (kein CORS), die App ist statisch. Darum: Der Titel wird mit der gewählten Art (Aktie, ETF, Obligationen-ETF, Gold, Anderes) aufgenommen und als **«Daten folgen mit nächstem Update»** gekennzeichnet. Er zählt bei Anlageklasse, Konzentration und Anzahl mit, nie bei Ländern, Branchen und Währungen (keine erfundenen Daten). Die Wunschliste lässt sich in der App kopieren oder als GitHub-Issue («Wunschliste: …») einreichen; `config/wunschliste.json` + `python3 updater/wunsch.py` (oder der Workflow `wunschliste.yml`: Issue des Eigentümers oder «Run workflow» mit Eingabe) lösen Ticker/ISIN bei Yahoo Finance auf, schreiben `app/data/extra.json` (Name, Art, Land, Sektor, Währung, Börse, Kennzahlen, bei ETFs TER) und führen den Titel in `kurse.py` täglich mit. Danach erscheint der Eintrag in der App automatisch mit Daten (Abgleich über Symbol, ETF-Ticker, ISIN oder `zuordnung` in `extra.json`).
+- **Vergleich:** gegen das Musterportfolio des gespeicherten Profils, wählbar Output 1 (mit Einzeltiteln) oder Output 2 (nur ETFs; automatisch nach dem Einzeltitel-Anteil vorgewählt), inkl. «Markus' Sicht», falls im Anlagevorschlag eingeschaltet (Schalter auch im Vergleich). Das Muster wird mit derselben Funktion gerechnet wie im Anlagevorschlag (`app/js/muster.js`). Gegenüberstellung als gespiegelte Balken (links dein Portfolio, rechts Muster), Score-Ring, Note 1–6, Abzeichen, priorisierte Hinweise.
+
+### Bewertungslogik «Mein Portfolio» (`app/js/vergleich.js`)
+
+Gesamtrating 0–100 = gewichteter Mittelwert der bewerteten Bereiche (nicht bewertbare fallen heraus, Gewichte werden auf 100 hochgerechnet); Note = 1 + 5 × Rating / 100; Stufen ab 85 «Musterschüler», 70 «Sehr solide», 55 «Solide Basis», 40 «Mit Potenzial», darunter «Noch weit weg». Die Gewichte des Portfolios werden auf 100 % normiert.
+
+| Bereich | Gewicht | Messung | Punkte |
+| --- | --- | --- | --- |
+| Asset Allocation (Aktien, Obligationen, Gold, Liquidität, Übrige) | 25 | Abweichung A = ½ · Σ \|Anteil − Muster\| in Pp | 100 × (1 − A / 40) |
+| Währungen (**Näherung**) | 10 | A wie oben, auf bekannte Daten umgerechnet | 100 × (1 − A / 50) |
+| Länder (Aktienteil) | 15 | A wie oben | 100 × (1 − A / 60) |
+| Branchen (Aktienteil) | 10 | A wie oben | 100 × (1 − A / 50) |
+| Megathemen | 10 | A über Themen, «ohne Thema», «keine Einzeltitel» (Anteil am Gesamtportfolio); nur bei Muster Output 1 | 100 × (1 − A / 40) |
+| Kosten (TER) | 15 | laufende TER in % des Gesamtportfolios (Einzeltitel, Liquidität = 0) gegen Muster; gleichwertig bis ±0.03 Pp | 100, wenn nicht teurer; sonst 100 − 100 × Mehrkosten / 0.30 Pp |
+| Konzentration | 10 | grösster Einzeltitel und Top 3 (in % des Portfolios); ETFs gelten als breit | 100 − bis 60 (5 % → 25 %) − bis 40 (Top 3: 15 % → 50 %) |
+| Anzahl Titel | 5 | effektive Anzahl 1 / Σ Anteil² (ohne Liquidität) gegen Muster | 100 × min(1, eigene / Muster), −10 bei über 40 Positionen |
+
+Struktur-Bereiche (Anlageklassen bis Megathemen) messen die **Nähe zum Muster** (Abweichung ist nicht automatisch schlecht, zeigt aber den Unterschied zum Modell für das Profil; Anzeige «Nah am Muster / Leicht anders / Deutlich anders / Weit weg»: ab 85 / 65 / 40 Punkten). Kosten, Konzentration und Anzahl werden **direkt verglichen** («Besser / Gleichwertig / Schlechter als Muster»). Jeder Bereich erklärt das «Warum» (grösste Über- und Untergewichte mit Zahlen) und liefert konkrete Hinweise; die Top-4-Hebel stehen priorisiert oben (Gewicht × fehlende Punkte). Ohne Daten wird nichts geschätzt: «keine Daten» wird herausgerechnet, unter 50 % Abdeckung (bzw. unter 50 % bekannter TER bei den ETFs) gibt es für den Bereich keine Bewertung. Schwellen und Gewichte sind Faustregeln dieses Modells, keine Grenzwerte; Courtagen, Depotgebühren und Spreads sind in den Kosten nicht enthalten. Rechentest: `node tests/portfolio.test.mjs`.
+
 **Ebene 2 · Megathemen.** 18 Themen in einer gemeinsamen, thematisch sortierten Liste (ohne Herkunftskennzeichnung). In dieser Version vollständig: **Robotik & Automatisierung, Gesundheit & Medizin, Stromnetze & Elektrifizierung** (je 4 × 10 Titel). Die übrigen sind als «Folgt bald» markiert. Pro Thema: Einschätzung (Bewertungsniveau, Momentum, Wachstum, Analystenpotenzial, Attraktivität 1–5, Treiber, Risiken). Pro Titel: Fundamentalanalyse, Kurs (Chart 1M/1J/5J), Analysten (Konsens, Verteilung, Kursziele, Änderungen), Gerüchte (Medien, X, Insider, Grossanleger, je mit Quelle und Datum), regelbasiertes Gesamtfazit mit Score.
 
 ### Kategorie-Regeln (wöchentlich, `updater/analysen.py`)
@@ -45,6 +68,8 @@ Jede Kennzahl trägt Quelle und Datum. Fehlt ein Wert, zeigt die App «keine Dat
 | Kurse und Charts | täglich (Mo–Fr) | `python3 updater/kurse.py [--push]` | `app/data/kurse.json`, `app/data/charts/*.json` |
 | X-Posts zuordnen | wöchentlich, vor den Analysen | `python3 updater/x_import.py updater/x-raw/*.json` | `app/data/x-posts.json` |
 | ETF-Zusammensetzung (Länder, Branchen, Top 10) | wöchentlich (oder nach Änderungen im ETF-Universum) | `python3 updater/etf_details.py [TICKER …]` (ca. 3 Min., 1.5 s Pause pro Abruf) | `app/data/etf-details.json` |
+| Titelindex für Suche und Portfolio (aus den Themen-Dateien, ohne Netzwerk) | automatisch nach jedem Kurs-Update und bei jedem Veröffentlichen | `python3 updater/suchindex.py` | `app/data/titel-index.json` |
+| Wunschliste («Mein Portfolio», freie Ticker/ISIN) | bei Bedarf (Issue, Workflow oder von Hand), danach täglich mit den Kursen | `python3 updater/wunsch.py [--add "ORCL;aktie" …] [--push]` | `config/wunschliste.json`, `app/data/extra.json`, Kurse und Charts |
 | Analysen, Kategorien, Medien, Insider, Fazit | wöchentlich | `python3 updater/analysen.py [--push] [--thema id] [--ohne-cache]` | `app/data/themen/*.json`, `app/data/themen.json`, danach Kurse |
 
 **Kurs-Qualität bei ETFs:** `kurse.py` bereinigt einzelne Ausreisser-Balken, nimmt bei veraltetem Yahoo-Preis den letzten Schlusskurs und wechselt bei ETFs auf eine andere Handelslinie (LSE, Xetra, Mailand, Amsterdam), wenn die SIX-Reihe bei Yahoo unbrauchbar ist (Niveausprung, erstarrt). Börse und Währung stehen dann in `kurse.json` (`yahoo`, `boerse`, `cur`) und im ETF-Detail. Alle 39 ETFs und alle Titel der ausgearbeiteten Themen sind enthalten; neue Themen und ETFs werden automatisch mitgenommen.
@@ -76,6 +101,8 @@ Version 1 ist offen (wer den Link kennt; `noindex`). Alle Datenzugriffe laufen �
 ```bash
 cd app && python3 -m http.server 18555        # http://localhost:18555
 node tests/genius.test.mjs                    # Rechentest Ebene 1
+node tests/portfolio.test.mjs                 # Rechentest Mein Portfolio (Bewertung, Suche, Speicher-Umrechnung)
+python3 tests/portfolio_e2e.py http://localhost:18555/ shots   # Playwright: Portfolio erfassen, Reload, Vergleich
 python3 tests/smoke.py http://localhost:18555/ shots   # Playwright, 390 px und Desktop
 ```
 

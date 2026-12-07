@@ -30,6 +30,9 @@ def collect_symbols() -> dict[str, dict]:
     for e in uni.get("etfs") or []:
         if e.get("ticker"):
             out[e["ticker"] + ".SW"] = {"art": "etf"}
+    # Titel der Wunschliste (Mein Portfolio, siehe updater/wunsch.py): täglich mitführen
+    for sym in ((load_json(APP_DATA / "extra.json", {}) or {}).get("titel") or {}):
+        out.setdefault(sym, {"art": "aktie"})
     return out
 
 
@@ -175,6 +178,11 @@ def run(push: bool = False) -> dict:
         raise SystemExit(f"Abbruch: {len(kurse['fehlend'])} von {len(syms)} Symbolen ohne Kurs – kurse.json bleibt unverändert.")
     write_json(APP_DATA / "kurse.json", kurse, compact=True)
     print(f"Kurse: {len(kurse['werte'])} Symbole, fehlend: {kurse['fehlend']}")
+    try:  # schmaler Titelindex für Suche und Portfolio-Vergleich (ohne Netzwerk)
+        import suchindex
+        suchindex.run()
+    except Exception as exc:  # der Index ist abgeleitet; ein Fehler darf die Kurse nicht verhindern
+        print("Titelindex nicht aktualisiert:", exc)
     if push:
         from git_push import push_data
         push_data("Kurse " + today())

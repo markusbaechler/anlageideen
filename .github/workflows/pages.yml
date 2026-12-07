@@ -54,6 +54,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Titelindex für Suche und Portfolio aktualisieren (ohne Netzwerk)
+        run: python3 updater/suchindex.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

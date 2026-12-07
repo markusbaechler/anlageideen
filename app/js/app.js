@@ -4,6 +4,8 @@ import { data, store } from "./data.js";
 import { esc, fmt, fpct, cls, chf, datum, preis, icon, reveal, countUp, lineChart, donut, balken, num, reduced, toast, gauge, ring, konfetti } from "./ui.js";
 import { profilLaden, profilSpeichern, profilLoeschen } from "./profilstore.js";
 import { zusammensetzung, kuerzen, faerben } from "./portfolio.js";
+import { musterBerechnen, musterOptionen } from "./muster.js";
+import { pfViews } from "./pfviews.js";
 import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_HINT, REG_FARBE, REG_KEYS } from "./genius.js";
 import { sichtLaden, sichtSpeichern, sichtZuruecksetzen, standardSicht, istStandard, faktorText, clampFaktor, FAKTOR_MIN, FAKTOR_MAX, FAKTOR_STEP } from "./sicht.js";
 import { tagBuchen, themaBuchen, titelBuchen, quizBuchen, sichtBuchen, stand, titelGesehen, fortschrittLoeschen } from "./progress.js";
@@ -58,7 +60,12 @@ const routes = [
   [/^#\/profil\/quiz$/, viewQuiz, "genius"],
   [/^#\/anlage\/?$/, viewAnlage, "genius"],
   [/^#\/anlage\/aktie\/([\w-]+)\/(.+)$/, (tid, sym) => viewTitel(tid, sym, "anlage"), "genius"],
-  [/^#\/anlage\/etf\/([\w.-]+)$/, viewEtf, "genius"],
+  [/^#\/anlage\/etf\/([\w.-]+)$/, (t) => viewEtf(t, "anlage"), "genius"],
+  [/^#\/portfolio\/?$/, () => pf.viewPortfolio(), "genius"],
+  [/^#\/portfolio\/vergleich$/, () => pf.viewVergleich(), "genius"],
+  [/^#\/portfolio\/aktie\/([\w-]+)\/(.+)$/, (tid, sym) => viewTitel(tid, sym, "portfolio"), "genius"],
+  [/^#\/portfolio\/etf\/([\w.-]+)$/, (t) => viewEtf(t, "portfolio"), "genius"],
+  [/^#\/portfolio\/extra\/(.+)$/, (sym) => pf.viewExtra(sym), "genius"],
   [/^#\/themen$/, viewThemen, "themen"],
   [/^#\/thema\/([\w-]+)(?:\/(\w+))?$/, viewThema, "themen"],
   [/^#\/titel\/([\w-]+)\/(.+)$/, viewTitel, "themen"],
@@ -73,7 +80,7 @@ async function route() {
       main.innerHTML = `<div class="wrap"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
       try { tagBuchen(); await fn(...m.slice(1).map((x) => x && decodeURIComponent(x))); }
       catch (e) { console.error(e); main.innerHTML = `<div class="wrap sec"><h1>Hoppla</h1><p>Die Daten konnten nicht geladen werden (${esc(e.message)}).</p><a class="btn" href="#/">Zur Startseite</a></div>`; }
-      const y0 = h === "#/anlage" ? sessionStorage.getItem("anlageY") : null;
+      const y0 = ["#/anlage", "#/portfolio", "#/portfolio/vergleich"].includes(h) ? sessionStorage.getItem("anlageY") : null;
       window.scrollTo({ top: y0 ? +y0 : 0, behavior: "instant" });
       sessionStorage.removeItem("anlageY");
       main.focus({ preventScroll: true });
@@ -108,7 +115,7 @@ async function viewStart() {
           <span class="ico">${icon("genius")}</span>
           <p class="eyebrow" style="color:rgba(255,255,255,.8)">Ebene 1</p>
           <h3>Strategischer Investment Genius</h3>
-          <p>Einmal fünf spielerische Fragen (Profil), danach direkt dein Anlagevorschlag: Output 1 in Einzeltiteln, Output 2 in günstigen, liquiden ETFs an der SIX, mit Asset Allocation, Währungen, Ländern und Branchen. Zuschaltbar und einstellbar: «Markus' Sicht».</p>
+          <p>Einmal fünf spielerische Fragen (Profil), danach direkt dein Anlagevorschlag: Output 1 in Einzeltiteln, Output 2 in günstigen, liquiden ETFs an der SIX, Output 3 dein eigenes Portfolio im Vergleich mit dem Muster. Mit Asset Allocation, Währungen, Ländern und Branchen. Zuschaltbar und einstellbar: «Markus' Sicht».</p>
           <span class="go">${prof ? "Anlagevorschlag ansehen" : "Los geht's"} ${icon("pfeil")}</span>
         </a>
         <a class="card entry reveal" href="#/themen">
@@ -290,7 +297,7 @@ async function viewTitel(tid, sym, von = null) {
   const gross = (g.grossanleger || []).map((x) => `<div class="item"><div class="meta"><span>Meldung per ${datum(x.datum)}</span></div><b>${esc(x.person)}</b><div style="font-size:13.5px">Anteil ${fmt(x.anteil, 2, " %")} · Veränderung der Position <span class="${cls(x.veraenderung)}">${fpct(x.veraenderung)}</span></div></div>`).join("");
   const netto = g.insiderNetto ? `<p style="font-size:13.5px">Insider-Saldo (${esc(g.insiderNetto.periode)}): ${g.insiderNetto.kaeufe ?? 0} Käufe, ${g.insiderNetto.verkaeufe ?? 0} Verkäufe.</p>` : "";
   set(`<div class="wrap">
-    ${von === "anlage" ? `<a class="back" href="#/anlage">${icon("zurueck")} Zurück zum Anlagevorschlag</a>` : `<a class="back" href="#/thema/${tid}/${t.kategorie}">${icon("zurueck")} ${esc(meta.name)} · ${KAT[t.kategorie]}</a>`}
+    ${von === "anlage" || von === "portfolio" ? `<a class="back" href="${von === "portfolio" ? "#/portfolio" : "#/anlage"}">${icon("zurueck")} ${von === "portfolio" ? "Zurück zu Mein Portfolio" : "Zurück zum Anlagevorschlag"}</a>` : `<a class="back" href="#/thema/${tid}/${t.kategorie}">${icon("zurueck")} ${esc(meta.name)} · ${KAT[t.kategorie]}</a>`}
     <header class="dhead">
       <div class="kv"><span class="pill dark">${KAT[t.kategorie]}${t.kategorie === "loosers" ? " · " + (t.looserGruppe === "meiden" ? "Meiden/Verkaufen" : "Erholungskandidat") : ""}</span><span class="pill">${esc(t.symbol)}</span>${t.boerse ? `<span class="pill">${esc(t.boerse)}</span>` : ""}${t.land ? `<span class="pill">${esc(land(t.land))}</span>` : ""}</div>
       <h1 style="font-size:clamp(26px,5.5vw,44px);margin:6px 0 0">${esc(t.anzeigename || t.name)}</h1>
@@ -360,12 +367,12 @@ async function viewTitel(tid, sym, von = null) {
     b.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { const n = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); showTab(n); } });
   });
   const drawChart = bindKurs(sym);
-  if (von === "anlage") showTab(main.querySelector('[data-tab="kurs"]'));
+  if (von === "anlage" || von === "portfolio") showTab(main.querySelector('[data-tab="kurs"]'));
 }
 
 // ------------------------------------------------------------ Profil (Analyse) und Anlagevorschlag (Anlage) sind getrennt
 const umleiten = (h) => { location.replace(location.pathname + location.search + h); };
-const segNav = (aktiv) => `<nav class="seg" aria-label="Investment Genius"><a href="#/anlage"${aktiv === "anlage" ? ' aria-current="page"' : ""}>Anlagevorschlag</a><a href="#/profil"${aktiv === "profil" ? ' aria-current="page"' : ""}>Mein Profil</a></nav>`;
+const segNav = (aktiv) => `<nav class="seg" aria-label="Investment Genius"><a href="#/anlage"${aktiv === "anlage" ? ' aria-current="page"' : ""}>Anlagevorschlag</a><a href="#/portfolio"${aktiv === "portfolio" ? ' aria-current="page"' : ""}>Mein Portfolio</a><a href="#/profil"${aktiv === "profil" ? ' aria-current="page"' : ""}>Mein Profil</a></nav>`;
 function profilGeaendert(antworten) {
   const pr = profilSpeichern(antworten);
   const o = store.get("ergebnisOpt");
@@ -506,46 +513,13 @@ async function viewAnlage() {
   const det = etfDet.etfs || {};
   const fertig = idx.themen.filter((t) => t.status === "vollstaendig");
   const themenIds = idx.themen.map((t) => t.id);
-  const themen = await Promise.all(fertig.map((t) => data.thema(t.id)));
-  const alleTitel = themen.flatMap((th) => th.titel.map((t) => ({ ...t, themaId: th.id, themaName: th.name })));
-  const st = { markus: false, betrag: 100000, schweiz: haus.modell.schweizAnteil, out: "1", et: p.etAnteil, ...(store.get("ergebnisOpt") || {}) };
+  const alleTitel = await data.titelListe();
+  const st = musterOptionen(haus, p, store.get("ergebnisOpt"));
   let sicht = sichtLaden(haus, themenIds);
   const regs = REG_KEYS;
   const etfs = uni.etfs;
 
-  const compute = () => {
-    const ak = anlageklassen(haus, p);
-    const faktoren = st.markus ? sicht.regionFaktoren : null;
-    const { w, neutral, tilt } = regionsGewichte(haus, { markus: st.markus, schweiz: st.schweiz, faktoren });
-    const hausW = regionsGewichte(haus, { markus: false, schweiz: st.schweiz }).w;
-    const aus = einzeltitelAuswahl(alleTitel, w, p, { themaFaktoren: st.markus ? sicht.themaFaktoren : null });
-    const et = st.et;
-    const B = st.betrag || 0;
-    const parts = [
-      { n: "Aktien", w: ak.aktien, c: "#3554F4" }, { n: "Obligationen CHF", w: ak.obli, c: "#00C2A8" },
-      { n: "Gold", w: ak.gold, c: "#FFB020" }, { n: "Liquidität", w: ak.liq, c: "#C5CADB" },
-    ];
-    const etfRows = [];
-    regs.forEach((r) => { const e = etfFuer(etfs, r); etfRows.push({ key: r, name: "Aktien " + REG_NAME[r], w: (ak.aktien * w[r]) / 100, e }); });
-    etfRows.push({ key: "obliStaat", name: "Obligationen CHF Staat", w: ak.obli / 2, e: etfFuer(etfs, "obliStaat") });
-    etfRows.push({ key: "obliFirma", name: "Obligationen CHF Unternehmen", w: ak.obli / 2, e: etfFuer(etfs, "obliFirma") });
-    etfRows.push({ key: "gold", name: "Gold", w: ak.gold, e: etfFuer(etfs, "gold") });
-    const terGes = etfRows.reduce((s, r) => s + (r.e ? r.e.ter * r.w : 0), 0) / Math.max(1, etfRows.reduce((s, r) => s + r.w, 0));
-    const sleeve = (ak.aktien * et) / 100;
-    const etfKern = regs.map((r) => ({ key: r, name: "Aktien " + REG_NAME[r] + (aus.gedeckt.includes(r) ? " (Kern)" : ""), w: ((ak.aktien - sleeve) * w[r]) / 100 + (aus.gedeckt.includes(r) ? 0 : (sleeve * w[r]) / 100), e: etfFuer(etfs, r) }));
-    const sleeveEff = aus.titel.reduce((s2, t) => s2 + (sleeve * t.gewichtImSleeve) / 100, 0);
-    const dt = (e) => (e ? det[e.ticker] : null);
-    const kl = (k) => (k === "gold" ? "gold" : k === "obliStaat" || k === "obliFirma" ? "obli" : "aktien");
-    const konto = ak.liq ? [{ w: ak.liq, klasse: "liq", typ: "konto" }] : [];
-    const pos1 = [
-      ...aus.titel.map((t) => ({ w: (sleeve * t.gewichtImSleeve) / 100, klasse: "aktien", typ: "aktie", t })),
-      ...etfKern.filter((r) => r.w > 0.05).map((r) => ({ w: r.w, klasse: "aktien", typ: "etf", e: r.e, det: dt(r.e) })),
-      ...etfRows.slice(5).filter((r) => r.w > 0.05).map((r) => ({ w: r.w, klasse: kl(r.key), typ: "etf", e: r.e, det: dt(r.e) })),
-      ...konto,
-    ];
-    const pos2 = [...etfRows.filter((r) => r.w > 0.05).map((r) => ({ w: r.w, klasse: kl(r.key), typ: "etf", e: r.e, det: dt(r.e) })), ...konto];
-    return { ak, w, hausW, neutral, tilt, aus, et, B, parts, etfRows, terGes, sleeve, etfKern, sleeveEff, pos1, pos2 };
-  };
+  const compute = () => musterBerechnen({ haus, etfs, det, alleTitel }, p, st, sicht);
 
   const etfRow = (r, B) => {
     const e = r.e, live = e ? kurse.werte?.[e.ticker + ".SW"] : null;
@@ -702,6 +676,7 @@ async function viewAnlage() {
       <div class="tabs" role="tablist" aria-label="Umsetzung" style="margin-top:22px">
         <button class="tab" role="tab" data-out="1" aria-selected="${st.out === "1"}">Output 1 · Einzeltitel</button>
         <button class="tab" role="tab" data-out="2" aria-selected="${st.out === "2"}">Output 2 · ETFs</button>
+        <a class="tab" role="tab" href="#/portfolio" aria-selected="false" data-output3>Output 3 · Mein Portfolio</a>
       </div>
       <section class="panel" role="tabpanel" id="out-panel">${htmlOut(c)}</section>
     </div>${DISCLAIMER}`, "Dein Ergebnis");
@@ -774,7 +749,7 @@ function bindKurs(sym) {
 
 // ------------------------------------------------------------ ETF-Detail
 const BAUSTEIN_NAME = { welt: "Welt", "welt-acwi": "Welt inkl. Schwellenländer", usa: "USA", europa: "Europa", schweiz: "Schweiz", "schweiz-large": "Schweiz (Large Caps)", "schweiz-mid": "Schweiz (Mid Caps)", japan: "Japan", em: "Schwellenländer", qualitaet: "Qualität", minvol: "Minimale Volatilität", gesundheit: "Gesundheit", technologie: "Technologie", infrastruktur: "Infrastruktur", gold: "Gold", obligationen: "Obligationen CHF", rohstoffe: "Rohstoffe" };
-async function viewEtf(ticker) {
+async function viewEtf(ticker, von = "anlage") {
   const [uni, k, etfDet] = await Promise.all([data.etfs(), data.kurse(), data.etfDetails()]);
   const e = uni.etfs.find((x) => x.ticker === ticker);
   if (!e) throw new Error("ETF nicht gefunden");
@@ -797,7 +772,7 @@ async function viewEtf(ticker) {
       ${br.length ? `<h3 style="font-size:16px;margin-top:18px">${e.baustein === "obligationen" ? "Branchen und Emittenten" : "Branchen"}</h3>${balken(br)}` : ""}
       <p class="src">Quelle: ${esc(d.quelle)}; Stand der Positionen ${esc(d.stand || "–")}, abgerufen ${esc(d.abgerufen)}. «Übrige» = vom Datenanbieter nicht einzeln ausgewiesen. Branchen vereinheitlicht (Näherung: Anbieter gliedern leicht unterschiedlich).</p>`;
   set(`<div class="wrap">
-    <a class="back" href="#/anlage">${icon("zurueck")} Zurück zum Anlagevorschlag</a>
+    <a class="back" href="${von === "portfolio" ? "#/portfolio" : "#/anlage"}">${icon("zurueck")} ${von === "portfolio" ? "Zurück zu Mein Portfolio" : "Zurück zum Anlagevorschlag"}</a>
     <header class="dhead">
       <div class="kv"><span class="pill dark">ETF</span><span class="pill">${esc(BAUSTEIN_NAME[e.baustein] || e.baustein)}</span><span class="pill">SIX · ${esc(e.ticker)}</span><span class="pill">${esc(e.ertrag)}</span></div>
       <h1 style="font-size:clamp(24px,5vw,40px);margin:6px 0 0">${esc(e.name)}</h1>
@@ -870,5 +845,6 @@ async function viewInfo() {
 }
 
 // ------------------------------------------------------------ Start
+const pf = pfViews({ main, set, DISCLAIMER, segNav, umleiten, bindKurs, chipsHtml });
 window.addEventListener("hashchange", route);
 auth.ensureSession().then(route);
