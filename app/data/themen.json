@@ -295,7 +295,7 @@
    "quelle": "advisor-bae",
    "status": "folgt",
    "icon": "schild",
-   "farbe": "#00427a",
+   "farbe": "#1A3C34",
    "kurz": "Unternehmen mit hoher Rendite auf das Kapital, stabiler Marge und wenig Schulden – das ruhige Fundament."
   },
   {
@@ -373,7 +373,7 @@
    "icon": "karte",
    "farbe": "#0f7b6c",
    "kurz": "Zahlungsnetzwerke, Börsen, Finanzsoftware und tokenisierte Vermögenswerte.",
-   "warumNeu": "Für ein Bankenberatungszentrum naheliegend; Zahlungsnetzwerke sind Qualitätstitel mit Wachstum."
+   "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste."
   },
   {
    "id": "sicherheit",

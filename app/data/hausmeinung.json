@@ -234,9 +234,16 @@
  },
  "markusSicht": {
   "titel": "Markus' Sicht",
-  "beschreibung": "Europa stark untergewichten (bis nahezu raus), Japan übergewichten.",
+  "beschreibung": "Europa stark untergewichten (bis nahezu raus), Japan übergewichten. Die Gewichte lassen sich pro Region und Megathema anpassen.",
   "europaFaktor": 0.1,
   "japanFaktor": 2.0,
-  "hinweis": "Persönliche Marktsicht von Markus Bächler, zuschaltbar. Europa auf 10 % des Hausgewichts, Japan verdoppelt, Rest proportional angepasst."
+  "regionFaktoren": {
+   "usa": 1,
+   "europa": 0.1,
+   "schweiz": 1,
+   "japan": 2,
+   "em": 1
+  },
+  "hinweis": "Persönliche Marktsicht, zuschaltbar und einstellbar. Standard: Europa auf 10 % des Hausgewichts, Japan verdoppelt, übrige Regionen und alle Megathemen unverändert. Regionen-Faktoren gelten relativ zur Hausmeinung (0 = ganz raus). Megathemen-Faktoren wirken auf die Einzeltitel (Output 1); die ETFs (Output 2) folgen den Regionen. Die Einstellungen werden auf diesem Gerät gespeichert und sind für eine spätere Synchronisation mit Logins vorbereitet."
  }
 }

@@ -32,31 +32,46 @@ export function profil(a) {
 }
 
 const EUROPA = ["Denmark", "United Kingdom", "France", "Germany", "Netherlands", "Belgium", "Italy", "Spain", "Sweden", "Norway", "Finland", "Austria", "Portugal"];
-const EM = ["South Korea", "China", "Hong Kong", "Taiwan", "India", "Brazil", "Mexico", "Kazakhstan"];
+const EM = ["South Korea", "China", "Hong Kong", "Taiwan", "India", "Brazil", "Mexico", "Kazakhstan", "Indonesia", "Thailand", "Vietnam", "South Africa", "Turkey", "Poland", "Chile", "Malaysia", "Philippines"];
 export function region(t) {
   if (t.ch || /\.SW$/.test(t.symbol)) return "schweiz";
   if (/\.T$/.test(t.symbol) || t.land === "Japan") return "japan";
-  if (/\.(KS|KQ|HK|TW|NS|BO|SS|SZ)$/.test(t.symbol) || EM.includes(t.land)) return "em";
+  if (/\.(KS|KQ|HK|TW|NS|BO|SS|SZ|JK)$/.test(t.symbol) || EM.includes(t.land)) return "em";
   if (/\.(PA|DE|MI|MC|BR|CO|ST|OL|AS|L|HE|VI|LS)$/.test(t.symbol)) return "europa";
   if (EUROPA.includes(t.land)) return "europa";
   return "usa";
 }
 export const REG_NAME = { usa: "USA", europa: "Europa & übrige Industrieländer", schweiz: "Schweiz", japan: "Japan", em: "Schwellenländer" };
-export const REG_FARBE = { usa: "#00427a", europa: "#5f8fc4", schweiz: "#e2001a", japan: "#03a9f4", em: "#7fb8a4" };
+export const REG_HINT = { em: "inkl. Indonesien und andere Emerging Markets" };
+export const REG_FARBE = { usa: "#1A3C34", europa: "#5A8A74", schweiz: "#C45B4A", japan: "#C4A35A", em: "#6B8F7A" };
+export const REG_KEYS = ["usa", "europa", "schweiz", "japan", "em"];
 
-export function regionsGewichte(haus, { markus = false, schweiz = null } = {}) {
+export function regionsGewichte(haus, { markus = false, schweiz = null, faktoren = null } = {}) {
   const m = haus.modell, mg = haus.marktGewichte.gewichte, er = haus.erwarteteRenditen.regionen;
   const regs = ["usa", "europa", "japan", "em"];
   const summeMg = regs.reduce((s, r) => s + mg[r], 0);
   const avg = regs.reduce((s, r) => s + er[r].mittel * mg[r], 0) / summeMg; // marktgewichteter Durchschnitt
   const roh = {}, tilt = {};
   regs.forEach((r) => { tilt[r] = Math.min(m.tiltMax, Math.max(m.tiltMin, Math.exp(m.tiltProPp * (er[r].mittel - avg)))); roh[r] = mg[r] * tilt[r]; });
-  if (markus) { roh.europa *= haus.markusSicht.europaFaktor; roh.japan *= haus.markusSicht.japanFaktor; }
-  const ch = schweiz ?? m.schweizAnteil;
+  if (markus) {
+    const f = faktoren || { europa: haus.markusSicht.europaFaktor, japan: haus.markusSicht.japanFaktor, usa: 1, em: 1, schweiz: 1 };
+    regs.forEach((r) => { roh[r] *= f[r] ?? 1; });
+  }
+  let ch = schweiz ?? m.schweizAnteil;
+  if (markus) {
+    const f = faktoren || { schweiz: 1 };
+    ch = Math.max(0, Math.min(100, ch * (f.schweiz ?? 1)));
+  }
   const s = regs.reduce((a, r) => a + roh[r], 0);
-  const w = { schweiz: ch };
-  regs.forEach((r) => (w[r] = (roh[r] / s) * (100 - ch)));
-  const neutral = { schweiz: ch }; regs.forEach((r) => (neutral[r] = (mg[r] / summeMg) * (100 - ch)));
+  const w = {};
+  if (s <= 0) {
+    w.schweiz = 100;
+    regs.forEach((r) => (w[r] = 0));
+  } else {
+    w.schweiz = ch;
+    regs.forEach((r) => (w[r] = (roh[r] / s) * (100 - ch)));
+  }
+  const neutral = { schweiz: schweiz ?? m.schweizAnteil }; regs.forEach((r) => (neutral[r] = (mg[r] / summeMg) * (100 - neutral.schweiz)));
   return { w, neutral, tilt, avg };
 }
 
@@ -83,18 +98,22 @@ export function etfFuer(etfs, key) {
   return pool[0] || null;
 }
 
-export function einzeltitelAuswahl(alleTitel, regW, p, { markus = false } = {}) {
+export function einzeltitelAuswahl(alleTitel, regW, p, { themaFaktoren = null } = {}) {
   const N = Math.round(8 + (p.risiko / 100) * 12);
   const okKat = p.risiko >= 55 ? ["leader", "ch", "rising"] : ["leader", "ch"];
+  const tf = (t) => {
+    const f = themaFaktoren?.[t.themaId];
+    return f == null ? 1 : f;
+  };
   const seen = new Set();
   const kand = alleTitel
     .filter((t) => okKat.includes(t.kategorie) && t.fazit && ["Positiv", "Neutral"].includes(t.fazit.signal) && t.fazit.score !== null)
     .filter((t) => (seen.has(t.symbol) ? false : (seen.add(t.symbol), true)))
     .map((t) => ({ ...t, reg: region(t) }))
-    .filter((t) => !(markus && t.reg === "europa"));
+    .filter((t) => tf(t) > 0);
   const proReg = {};
   kand.forEach((t) => (proReg[t.reg] = proReg[t.reg] || []).push(t));
-  Object.values(proReg).forEach((l) => l.sort((a, b) => b.fazit.score - a.fazit.score));
+  Object.values(proReg).forEach((l) => l.sort((a, b) => (b.fazit.score * tf(b)) - (a.fazit.score * tf(a)) || b.fazit.score - a.fazit.score));
   // Anzahl je Region proportional zum Regionsgewicht (mindestens 1, wenn Gewicht ≥ 3 %)
   const regs = Object.keys(regW).filter((r) => regW[r] >= 3 && proReg[r]?.length);
   const tot = regs.reduce((s, r) => s + regW[r], 0);
@@ -103,7 +122,8 @@ export function einzeltitelAuswahl(alleTitel, regW, p, { markus = false } = {}) 
   regs.forEach((r) => {
     const n = Math.max(1, Math.round((N * regW[r]) / tot));
     const pick = proReg[r].slice(0, n);
-    pick.forEach((t) => out.push({ ...t, gewichtImSleeve: regW[r] / pick.length }));
+    const sumF = pick.reduce((s, t) => s + tf(t), 0);
+    pick.forEach((t) => out.push({ ...t, gewichtImSleeve: regW[r] * (tf(t) / sumF) }));
   });
   out.sort((a, b) => b.gewichtImSleeve - a.gewichtImSleeve || b.fazit.score - a.fazit.score);
   // gewichtImSleeve in % des Einzeltitel-Anteils; nicht gedeckte Regionen bleiben im ETF-Kern

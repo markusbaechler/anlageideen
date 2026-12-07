@@ -2,7 +2,8 @@ import { CONFIG } from "./config.js";
 import { auth } from "./auth.js";
 import { data, store } from "./data.js";
 import { esc, fmt, fpct, cls, chf, datum, preis, icon, reveal, countUp, lineChart, donut, num, reduced, toast } from "./ui.js";
-import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_FARBE } from "./genius.js";
+import { FRAGEN, profil, regionsGewichte, anlageklassen, etfFuer, einzeltitelAuswahl, region, REG_NAME, REG_HINT, REG_FARBE, REG_KEYS } from "./genius.js";
+import { sichtLaden, sichtSpeichern, sichtZuruecksetzen, standardSicht, istStandard, faktorText, clampFaktor, FAKTOR_MIN, FAKTOR_MAX, FAKTOR_STEP } from "./sicht.js";
 
 const main = document.getElementById("main");
 const KAT = { leader: "Leader", rising: "Rising Stars", loosers: "Loosers", ch: "CH-Aktien" };
@@ -46,7 +47,7 @@ async function route() {
   }
   location.hash = "#/";
 }
-const set = (html, title) => { main.innerHTML = `<div class="view">${html}</div>`; document.title = (title ? title + " – " : "") + CONFIG.appName + " · bbz"; };
+const set = (html, title) => { main.innerHTML = `<div class="view">${html}</div>`; document.title = (title ? title + " – " : "") + CONFIG.appName + " · mb"; };
 
 // ------------------------------------------------------------ Start
 async function viewStart() {
@@ -55,12 +56,12 @@ async function viewStart() {
   const prof = store.get("profil");
   set(`
   <section class="hero" aria-labelledby="h1">
-    <p class="eyebrow">bbz st.gallen ag · Anlageideen</p>
+    <p class="eyebrow">mb · Anlageideen</p>
     <h1 id="h1">Klare Anlageideen. Von der Strategie bis zum Einzeltitel.</h1>
     <p>Eine neutral hergeleitete Hausmeinung, die sich deinem Profil anpasst – und Megathemen mit Leadern, Rising Stars, Loosers und Schweizer Titeln. Mit Quellen und Datum.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
       <a class="btn light" href="#/genius">${icon("genius")} ${prof ? "Mein Ergebnis" : "Profil in 1 Minute"}</a>
-      <a class="btn ghost" style="background:rgba(255,255,255,.16);color:#fff" href="#/themen">Megathemen entdecken</a>
+      <a class="btn ghost" style="background:rgba(244,239,230,.12);color:#F4EFE6;border:1px solid rgba(244,239,230,.42)" href="#/themen">Megathemen entdecken</a>
     </div>
   </section>
   <div class="wrap">
@@ -70,7 +71,7 @@ async function viewStart() {
           <span class="ico">${icon("genius")}</span>
           <p class="eyebrow" style="color:rgba(255,255,255,.8)">Ebene 1</p>
           <h3>Strategischer Investment Genius</h3>
-          <p>Fünf spielerische Fragen, dann deine Allokation: Output 1 in Einzeltiteln, Output 2 in günstigen, liquiden ETFs an der SIX. Zuschaltbar: «Markus' Sicht».</p>
+          <p>Fünf spielerische Fragen, dann deine Allokation: Output 1 in Einzeltiteln, Output 2 in günstigen, liquiden ETFs an der SIX. Zuschaltbar und einstellbar: «Markus' Sicht».</p>
           <span class="go">${prof ? "Ergebnis ansehen" : "Los geht's"} ${icon("pfeil")}</span>
         </a>
         <a class="card entry reveal" href="#/themen">
@@ -369,21 +370,26 @@ async function viewErgebnis() {
   const p = profil(antworten);
   const [haus, uni, idx, kurse] = await Promise.all([data.haus(), data.etfs(), data.index(), data.kurse()]);
   const fertig = idx.themen.filter((t) => t.status === "vollstaendig");
+  const themenIds = idx.themen.map((t) => t.id);
   const themen = await Promise.all(fertig.map((t) => data.thema(t.id)));
   const alleTitel = themen.flatMap((th) => th.titel.map((t) => ({ ...t, themaId: th.id, themaName: th.name })));
   const st = store.get("ergebnisOpt", { markus: false, betrag: 100000, schweiz: haus.modell.schweizAnteil, out: "1", et: p.etAnteil });
-  const render = () => {
+  let sicht = sichtLaden(haus, themenIds);
+  const regs = REG_KEYS;
+  const etfs = uni.etfs;
+
+  const compute = () => {
     const ak = anlageklassen(haus, p);
-    const { w, neutral, tilt } = regionsGewichte(haus, { markus: st.markus, schweiz: st.schweiz });
-    const regs = ["usa", "europa", "schweiz", "japan", "em"];
-    const aus = einzeltitelAuswahl(alleTitel, w, p, { markus: st.markus });
+    const faktoren = st.markus ? sicht.regionFaktoren : null;
+    const { w, neutral, tilt } = regionsGewichte(haus, { markus: st.markus, schweiz: st.schweiz, faktoren });
+    const hausW = regionsGewichte(haus, { markus: false, schweiz: st.schweiz }).w;
+    const aus = einzeltitelAuswahl(alleTitel, w, p, { themaFaktoren: st.markus ? sicht.themaFaktoren : null });
     const et = st.et;
     const B = st.betrag || 0;
     const parts = [
-      { n: "Aktien", w: ak.aktien, c: "#00427a" }, { n: "Obligationen CHF", w: ak.obli, c: "#03a9f4" },
-      { n: "Gold", w: ak.gold, c: "#d4a72c" }, { n: "Liquidität", w: ak.liq, c: "#b8c2cc" },
+      { n: "Aktien", w: ak.aktien, c: "#1A3C34" }, { n: "Obligationen CHF", w: ak.obli, c: "#3D6B5C" },
+      { n: "Gold", w: ak.gold, c: "#C4A35A" }, { n: "Liquidität", w: ak.liq, c: "#C5BEB3" },
     ];
-    const etfs = uni.etfs;
     const etfRows = [];
     regs.forEach((r) => { const e = etfFuer(etfs, r); etfRows.push({ key: r, name: "Aktien " + REG_NAME[r], w: (ak.aktien * w[r]) / 100, e }); });
     etfRows.push({ key: "obliStaat", name: "Obligationen CHF Staat", w: ak.obli / 2, e: etfFuer(etfs, "obliStaat") });
@@ -391,32 +397,117 @@ async function viewErgebnis() {
     etfRows.push({ key: "gold", name: "Gold", w: ak.gold, e: etfFuer(etfs, "gold") });
     const terGes = etfRows.reduce((s, r) => s + (r.e ? r.e.ter * r.w : 0), 0) / Math.max(1, etfRows.reduce((s, r) => s + r.w, 0));
     const sleeve = (ak.aktien * et) / 100;
-    const etfRow = (r) => {
-      const e = r.e, live = e ? kurse.werte?.[e.ticker + ".SW"] : null;
-      return `<div class="etf-row reveal"><div><b style="color:var(--ink)">${esc(r.name)}</b><div style="font-size:13px">${e ? esc(e.name) : '<span class="nodata">kein ETF im Universum</span>'}</div></div>
-      <div class="w">${num(r.w, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${B ? chf((B * r.w) / 100) : ""}</div></div>
-      ${e ? `<div class="meta"><span>SIX-Ticker <b>${esc(e.ticker)}</b></span><span>ISIN <b>${esc(e.isin)}</b></span><span>TER <b>${num(e.ter, 2)} %</b></span><span>Handelswährung <b>${esc((e.six || []).map((x) => x.ccy).join(", ") || e.sixCcy)}</b></span><span>Fondswährung ${esc(e.fondswhg)}</span><span>${esc(e.ertrag)}</span>${e.groesseChfMio ? `<span>Fondsgrösse ${num(e.groesseChfMio / 1000, 1)} Mrd. CHF</span>` : ""}${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)} (${datum(live.d)})</span>` : ""}</div>` : ""}</div>`;
-    };
     const etfKern = regs.map((r) => ({ key: r, name: "Aktien " + REG_NAME[r] + (aus.gedeckt.includes(r) ? " (Kern)" : ""), w: ((ak.aktien - sleeve) * w[r]) / 100 + (aus.gedeckt.includes(r) ? 0 : (sleeve * w[r]) / 100), e: etfFuer(etfs, r) }));
     const sleeveEff = aus.titel.reduce((s2, t) => s2 + (sleeve * t.gewichtImSleeve) / 100, 0);
+    return { ak, w, hausW, neutral, tilt, aus, et, B, parts, etfRows, terGes, sleeve, etfKern, sleeveEff };
+  };
+
+  const etfRow = (r, B) => {
+    const e = r.e, live = e ? kurse.werte?.[e.ticker + ".SW"] : null;
+    return `<div class="etf-row reveal"><div><b style="color:var(--ink)">${esc(r.name)}</b><div style="font-size:13px">${e ? esc(e.name) : '<span class="nodata">kein ETF im Universum</span>'}</div></div>
+      <div class="w">${num(r.w, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${B ? chf((B * r.w) / 100) : ""}</div></div>
+      ${e ? `<div class="meta"><span>SIX-Ticker <b>${esc(e.ticker)}</b></span><span>ISIN <b>${esc(e.isin)}</b></span><span>TER <b>${num(e.ter, 2)} %</b></span><span>Handelswährung <b>${esc((e.six || []).map((x) => x.ccy).join(", ") || e.sixCcy)}</b></span><span>Fondswährung ${esc(e.fondswhg)}</span><span>${esc(e.ertrag)}</span>${e.groesseChfMio ? `<span>Fondsgrösse ${num(e.groesseChfMio / 1000, 1)} Mrd. CHF</span>` : ""}${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)} (${datum(live.d)})</span>` : ""}</div>` : ""}</div>`;
+  };
+
+  const htmlRegbars = (c) => regs.map((r) => `<div class="rb"><div class="lbl"><span>${REG_NAME[r]}</span><span>${num(c.w[r], 1)} %</span></div><div class="track"><i style="width:${c.w[r]}%;background:${REG_FARBE[r]}"></i><b style="left:${c.neutral[r]}%" title="Marktgewicht"></b></div><small>Marktgewicht ${num(c.neutral[r], 1)} %${r !== "schweiz" ? ` · Langfrist-Konsens ${num(haus.erwarteteRenditen.regionen[r].mittel, 1)} % p.a. (${haus.erwarteteRenditen.regionen[r].werte.length} Häuser)` : " · Heimmarkt-Anteil (Annahme)"}${st.markus ? ` · Sicht ${num(c.w[r] - c.hausW[r], 1)} Pp` : ""}</small></div>`).join("");
+
+  const htmlVorschau = (c) => {
+    const rows = regs.map((r) => {
+      const d = c.w[r] - c.hausW[r];
+      const clsD = d > 0.05 ? "up" : d < -0.05 ? "down" : "";
+      return `<div class="arow" style="--c:${REG_FARBE[r]}"><i></i><span>${REG_NAME[r]}</span><b>${num(c.w[r], 1)} % <small class="delta ${clsD}">${d === 0 ? "±0" : (d > 0 ? "+" : "") + num(d, 1)} Pp</small></b></div>`;
+    }).join("");
+    const byTh = {};
+    c.aus.titel.forEach((t) => { byTh[t.themaName] = (byTh[t.themaName] || 0) + (c.sleeve * t.gewichtImSleeve) / 100; });
+    const thLine = Object.entries(byTh).sort((a, b) => b[1] - a[1]).map(([n, v]) => `${esc(n)} ${num(v, 1)} %`).join(" · ") || "keine passenden Titel";
+    const etfN = c.etfRows.filter((r) => r.w > 0.05).length;
+    return `<h4>Live-Vorschau der Allokation</h4>
+      <p style="font-size:13px;margin:0 0 8px">Veränderung gegenüber der Hausmeinung (gleiche Schweiz-Quote, ohne persönliche Faktoren). Einzeltitel und ETFs unten werden mitgeführt.</p>
+      <div class="alloc">${rows}</div>
+      <p class="src" style="margin-top:10px"><b>Output 1:</b> ${c.aus.titel.length} Einzeltitel, ${num(c.sleeveEff, 1)} % des Vermögens · ${thLine}.<br><b>Output 2:</b> ${etfN} ETFs folgen den Regionen (gewichtete TER ${num(c.terGes, 2)} %). Megathemen-Regler wirken nur auf die Einzeltitel.</p>`;
+  };
+
+  const htmlOut = (c) => {
+    const themaAktiv = st.markus && Object.values(sicht.themaFaktoren).some((f) => Math.abs(f - 1) > 1e-6);
     const out1 = `
       <div class="card white"><h3>Output 1 · Allokation mit Einzeltiteln</h3>
-      <p style="font-size:14px">Kern-Satellit: ${num(100 - et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss Hausmeinung), <b>${num(et, 0)} % der Aktien</b> sind für Einzeltitel vorgesehen; davon gehen <b>${num(sleeveEff, 1)} % des Vermögens</b> in ${aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.</p>
-      <label class="field" style="margin:10px 0 4px"><span class="row"><span>Anteil Einzeltitel an den Aktien</span><b id="etv">${num(et, 0)} %</b></span><input type="range" min="0" max="80" step="5" value="${et}" id="etr" aria-describedby="etv"></label>
-      <p class="src">Auswahl: Kategorien ${aus.kriterien.map((x) => KAT[x]).join(", ")} mit Fazit «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht${st.markus ? ", ohne Europa (Markus' Sicht)" : ""}. Gleichgewichtet innerhalb der Region. Regionen ohne passende Titel (${Object.keys(aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
-      <h3 style="margin-top:18px">Einzeltitel (${aus.titel.length})</h3>
-      <div class="tlist">${aus.titel.map((t) => { const wv = (sleeve * t.gewichtImSleeve) / 100; const live = kurse.werte?.[t.symbol]; return `<div class="st-row reveal"><div><a href="#/titel/${t.themaId}/${encodeURIComponent(t.symbol)}">${esc(t.anzeigename || t.kurzname)}</a><div style="font-size:12.5px;color:var(--muted)">${esc(REG_NAME[t.reg])} · ${esc(t.themaName)} · ${KAT[t.kategorie]}</div></div><div class="w">${num(wv, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${B ? chf((B * wv) / 100) : ""}</div></div><div class="meta"><span class="pill ${SIG_CLS[t.fazit.signal]}">${esc(t.fazit.signal)} · Score ${t.fazit.score}</span><span>${esc(t.symbol)}</span>${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)}</span>` : ""}<span>Analysten ${t.analysten.potenzial != null ? fpct(t.analysten.potenzial) : "–"}</span></div></div>`; }).join("") || `<p class="nodata">Keine passenden Titel.</p>`}</div>
+      <p style="font-size:14px">Kern-Satellit: ${num(100 - c.et, 0)} % der Aktien bleiben als ETF-Kern (Regionen gemäss ${st.markus ? "persönlicher Sicht" : "Hausmeinung"}), <b>${num(c.et, 0)} % der Aktien</b> sind für Einzeltitel vorgesehen; davon gehen <b>${num(c.sleeveEff, 1)} % des Vermögens</b> in ${c.aus.titel.length} Einzeltitel aus den ausgearbeiteten Megathemen.</p>
+      <label class="field" style="margin:10px 0 4px"><span class="row"><span>Anteil Einzeltitel an den Aktien</span><b id="etv">${num(c.et, 0)} %</b></span><input type="range" min="0" max="80" step="5" value="${c.et}" id="etr" aria-describedby="etv"></label>
+      <p class="src">Auswahl: Kategorien ${c.aus.kriterien.map((x) => KAT[x]).join(", ")} mit Fazit «Positiv» oder «Neutral», je Region die höchsten Scores, Anzahl proportional zum Regionsgewicht${themaAktiv ? ", innerhalb der Region gewichtet nach Megathema-Faktor" : ", gleichgewichtet innerhalb der Region"}. Regionen ohne passende Titel (${Object.keys(c.aus.ungedeckt).map((r) => REG_NAME[r]).join(", ") || "keine"}) bleiben vollständig im ETF-Kern.</p></div>
+      <h3 style="margin-top:18px">Einzeltitel (${c.aus.titel.length})</h3>
+      <div class="tlist">${c.aus.titel.map((t) => { const wv = (c.sleeve * t.gewichtImSleeve) / 100; const live = kurse.werte?.[t.symbol]; return `<div class="st-row reveal"><div><a href="#/titel/${t.themaId}/${encodeURIComponent(t.symbol)}">${esc(t.anzeigename || t.kurzname)}</a><div style="font-size:12.5px;color:var(--muted)">${esc(REG_NAME[t.reg])} · ${esc(t.themaName)} · ${KAT[t.kategorie]}</div></div><div class="w">${num(wv, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * wv) / 100) : ""}</div></div><div class="meta"><span class="pill ${SIG_CLS[t.fazit.signal]}">${esc(t.fazit.signal)} · Score ${t.fazit.score}</span><span>${esc(t.symbol)}</span>${live?.p ? `<span>Kurs ${num(live.p, 2)} ${esc(live.cur)}</span>` : ""}<span>Analysten ${t.analysten.potenzial != null ? fpct(t.analysten.potenzial) : "–"}</span></div></div>`; }).join("") || `<p class="nodata">Keine passenden Titel.</p>`}</div>
       <h3 style="margin-top:18px">Rest des Portfolios über ETFs</h3>
-      <div class="tlist">${etfKern.filter((r) => r.w > 0.05).map(etfRow).join("")}${etfRows.slice(5).map(etfRow).join("")}
-      ${ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${B ? chf((B * ak.liq) / 100) : ""}</div></div></div>` : ""}</div>
+      <div class="tlist">${c.etfKern.filter((r) => r.w > 0.05).map((r) => etfRow(r, c.B)).join("")}${c.etfRows.slice(5).map((r) => etfRow(r, c.B)).join("")}
+      ${c.ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(c.ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * c.ak.liq) / 100) : ""}</div></div></div>` : ""}</div>
 `;
     const out2 = `
       <div class="card white"><h3>Output 2 · Allokation nur mit ETFs</h3>
-      <p style="font-size:14px">Das ganze Vermögen über ${etfRows.filter((r) => r.w > 0.05).length} liquide, günstige ETFs an der SIX (handelbar z. B. bei Saxo und Swissquote). Gewichtete TER: <b>${num(terGes, 2)} %</b> pro Jahr.</p>
+      <p style="font-size:14px">Das ganze Vermögen über ${c.etfRows.filter((r) => r.w > 0.05).length} liquide, günstige ETFs an der SIX (handelbar z. B. bei Saxo und Swissquote). Gewichtete TER: <b>${num(c.terGes, 2)} %</b> pro Jahr.</p>
       <p class="src">Auswahl je Baustein: aktive Linie aus dem ETF-Universum (justETF, abgerufen 06.12.2026, übernommen aus Advisor Bae), Fondsgrösse ≥ 300 Mio. CHF, dann tiefste TER, bei Gleichstand CHF-Handelslinie und grösserer Fonds. Verfügbarkeit bei Saxo/Swissquote vor dem Kauf in der Handelsmaske prüfen.</p></div>
-      <div class="tlist" style="margin-top:12px">${etfRows.filter((r) => r.w > 0.05).map(etfRow).join("")}
-      ${ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${B ? chf((B * ak.liq) / 100) : ""}</div></div></div>` : ""}</div>`;
+      <div class="tlist" style="margin-top:12px">${c.etfRows.filter((r) => r.w > 0.05).map((r) => etfRow(r, c.B)).join("")}
+      ${c.ak.liq ? `<div class="etf-row"><div><b style="color:var(--ink)">Liquidität</b><div style="font-size:13px">Konto in CHF</div></div><div class="w">${num(c.ak.liq, 1)} %<div style="font:500 12px var(--b);color:var(--muted)">${c.B ? chf((c.B * c.ak.liq) / 100) : ""}</div></div></div>` : ""}</div>`;
+    return st.out === "1" ? out1 : out2;
+  };
+
+  const htmlMethode = (c) => {
     const er = haus.erwarteteRenditen.regionen;
+    return `<p><b>1. Neutraler Anker:</b> Marktgewichte des MSCI ACWI (${esc(haus.marktGewichte.stand)}; ${esc(haus.marktGewichte.quelle)}).</p>
+          <p><b>2. Konsens-Tilt:</b> Mittel der 10-Jahres-Renditeerwartungen von ${[...new Set(Object.values(er).flatMap((x) => x.werte.map((v) => v.haus)))].map(esc).join(", ")}. ${esc(haus.modell.tiltHinweis)} Ergebnis: ${["usa", "europa", "japan", "em"].map((r) => `${REG_NAME[r]} ×${num(c.tilt[r], 2)}`).join(", ")}.</p>
+          <p><b>3. Heimmarkt:</b> ${esc(haus.modell.schweizHinweis)}</p>
+          <p><b>4. Profil:</b> ${esc(haus.modell.aktienquote.hinweis)} Horizont-Obergrenze für «${esc(p.hKey)}»: ${haus.modell.horizontKappe[p.hKey]} %. ${esc(haus.modell.gold.hinweis)}</p>
+          ${st.markus ? `<p><b>${esc(sicht.name)}:</b> ${esc(haus.markusSicht.hinweis)} Aktuelle Regionen-Faktoren: ${regs.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r], 1)}`).join(", ")}.</p>` : ""}
+          <p class="src">${esc(haus.herkunft)} ${esc(haus.erwarteteRenditen.hinweis)}</p>`;
+  };
+
+  const htmlSicht = (c) => {
+    if (!st.markus) return "";
+    const std = istStandard(sicht, haus, themenIds);
+    const slidersReg = regs.map((r) => `<div class="fsrow"><div class="fs-top"><span>${esc(REG_NAME[r])}</span><b id="lab-reg-${r}">${esc(faktorText(sicht.regionFaktoren[r], num))}</b></div>
+      ${REG_HINT[r] ? `<div class="fs-sub">${esc(REG_HINT[r])}</div>` : ""}
+      <input type="range" min="${FAKTOR_MIN}" max="${FAKTOR_MAX}" step="${FAKTOR_STEP}" value="${sicht.regionFaktoren[r]}" id="fak-reg-${r}" data-reg="${r}" aria-valuetext="${esc(faktorText(sicht.regionFaktoren[r], num))}"></div>`).join("");
+    const slidersTh = idx.themen.map((th) => {
+      const f = sicht.themaFaktoren[th.id] ?? 1;
+      const soon = th.status !== "vollstaendig";
+      return `<div class="fsrow"><div class="fs-top"><span>${esc(th.name)}</span><b id="lab-th-${th.id}">${esc(faktorText(f, num))}</b></div>
+        <div class="fs-sub">${soon ? "Folgt bald – wirkt, sobald Titel vorliegen." : "Wirkt auf die Einzeltitel dieses Themas."}</div>
+        <input type="range" min="${FAKTOR_MIN}" max="${FAKTOR_MAX}" step="${FAKTOR_STEP}" value="${f}" id="fak-th-${th.id}" data-th="${th.id}" aria-valuetext="${esc(faktorText(f, num))}"></div>`;
+    }).join("");
+    return `<div class="sicht-box" id="sicht-box">
+      <h3 id="sicht-h">${esc(sicht.name)} einstellen</h3>
+      <p class="lead">Faktoren relativ zur Hausmeinung: 0 = ganz raus, 1 = unverändert, bis 3 = dreifach. Die Vorschau und die Outputs darunter aktualisieren sich sofort. Gespeichert auf diesem Gerät.</p>
+      <label class="field" style="margin-bottom:14px">Name der Sicht (optional)<input type="text" id="sicht-name" maxlength="60" value="${esc(sicht.name)}" placeholder="z. B. Markus' Sicht"></label>
+      <div class="sicht-v" id="sicht-vorschau">${htmlVorschau(c)}</div>
+      <h3 style="font-size:16px;margin:0 0 8px">Regionen</h3>
+      <div class="fsgrid" id="sicht-regionen">${slidersReg}</div>
+      <h3 style="font-size:16px;margin:16px 0 8px">Megathemen</h3>
+      <p class="lead">Über- und Untergewichtung in der Einzeltitel-Auswahl. ETFs bleiben regionale Kernbausteine.</p>
+      <div class="fsgrid themen" id="sicht-themen">${slidersTh}</div>
+      <div class="sicht-actions"><button type="button" class="btn ghost small" id="sicht-reset" ${std ? "disabled" : ""}>Zurücksetzen auf Standard</button></div>
+    </div>`;
+  };
+
+  const bindOut = () => {
+    const etr = main.querySelector("#etr");
+    if (etr) {
+      etr.addEventListener("input", (e) => (main.querySelector("#etv").textContent = e.target.value + " %"));
+      etr.addEventListener("change", (e) => { st.et = +e.target.value; rerender(); const n = main.querySelector("#etr"); if (n) n.focus(); });
+    }
+  };
+
+  const patchAlloc = () => {
+    sichtSpeichern(sicht);
+    const c = compute();
+    const rb = main.querySelector("#regbars"); if (rb) rb.innerHTML = htmlRegbars(c);
+    const vp = main.querySelector("#sicht-vorschau"); if (vp) vp.innerHTML = htmlVorschau(c);
+    const md = main.querySelector("#sicht-methode"); if (md) md.innerHTML = htmlMethode(c);
+    const op = main.querySelector("#out-panel"); if (op) { op.innerHTML = htmlOut(c); bindOut(); }
+    const rst = main.querySelector("#sicht-reset"); if (rst) rst.disabled = istStandard(sicht, haus, themenIds);
+    reveal(main);
+  };
+
+  const render = () => {
+    const c = compute();
+    const sichtName = sicht.name || "Markus' Sicht";
     set(`<div class="wrap">
       <section class="sec" style="padding-bottom:10px">
         <p class="eyebrow">Ebene 1 · Dein Ergebnis</p>
@@ -425,39 +516,69 @@ async function viewErgebnis() {
       </section>
       <section class="card white reveal" aria-labelledby="h-mix">
         <h2 id="h-mix" style="font-size:20px">Hausmeinung für dein Profil</h2>
-        <div class="donut-wrap">${donut(parts, "Aktien:" + num(ak.aktien, 0) + " %")}
-          <div class="alloc">${parts.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${x.n}</span><b>${num(x.w, 0)} %</b></div>`).join("")}
+        <div class="donut-wrap">${donut(c.parts, "Aktien:" + num(c.ak.aktien, 0) + " %")}
+          <div class="alloc">${c.parts.map((x) => `<div class="arow" style="--c:${x.c}"><i></i><span>${x.n}</span><b>${num(x.w, 0)} %</b></div>`).join("")}
           <label class="field" style="margin-top:8px">Anlagebetrag in CHF (optional)<input type="text" inputmode="numeric" id="betrag" value="${st.betrag ? num(st.betrag, 0) : ""}" placeholder="z. B. 100’000"></label></div>
         </div>
-        <label class="switch" style="margin-top:14px"><input type="checkbox" id="markus" ${st.markus ? "checked" : ""}><span><b style="color:var(--ink)">Markus' Sicht zuschalten</b><br><small style="color:var(--muted)">${esc(haus.markusSicht.beschreibung)}</small></span></label>
+        <label class="switch" style="margin-top:14px"><input type="checkbox" id="markus" ${st.markus ? "checked" : ""}><span><b style="color:var(--ink)" id="sicht-switch-name">${esc(sichtName)} zuschalten</b><br><small style="color:var(--muted)">${esc(haus.markusSicht.beschreibung)}</small></span></label>
+        ${htmlSicht(c)}
         <h3 style="font-size:16px;margin-top:18px">Aktien nach Regionen</h3>
-        <div class="regbars">${regs.map((r) => `<div class="rb"><div class="lbl"><span>${REG_NAME[r]}</span><span>${num(w[r], 1)} %</span></div><div class="track"><i style="width:${w[r]}%"></i><b style="left:${neutral[r]}%" title="Marktgewicht"></b></div><small>Marktgewicht ${num(neutral[r], 1)} %${r !== "schweiz" ? ` · Langfrist-Konsens ${num(er[r].mittel, 1)} % p.a. (${er[r].werte.length} Häuser)` : " · Heimmarkt-Anteil (Annahme)"}</small></div>`).join("")}</div>
-        <label class="field" style="margin-top:12px"><span class="row"><span>Heimmarkt Schweiz (Anteil an den Aktien)</span><b id="chv">${num(st.schweiz, 0)} %</b></span><input type="range" min="0" max="60" step="5" value="${st.schweiz}" id="chr"></label>
-        <details class="more"><summary>Wie die Hausmeinung entsteht</summary><div style="font-size:13.5px;margin-top:8px">
-          <p><b>1. Neutraler Anker:</b> Marktgewichte des MSCI ACWI (${esc(haus.marktGewichte.stand)}; ${esc(haus.marktGewichte.quelle)}).</p>
-          <p><b>2. Konsens-Tilt:</b> Mittel der 10-Jahres-Renditeerwartungen von ${[...new Set(Object.values(er).flatMap((x) => x.werte.map((v) => v.haus)))].map(esc).join(", ")}. ${esc(haus.modell.tiltHinweis)} Ergebnis: ${["usa", "europa", "japan", "em"].map((r) => `${REG_NAME[r]} ×${num(tilt[r], 2)}`).join(", ")}.</p>
-          <p><b>3. Heimmarkt:</b> ${esc(haus.modell.schweizHinweis)}</p>
-          <p><b>4. Profil:</b> ${esc(haus.modell.aktienquote.hinweis)} Horizont-Obergrenze für «${esc(p.hKey)}»: ${haus.modell.horizontKappe[p.hKey]} %. ${esc(haus.modell.gold.hinweis)}</p>
-          ${st.markus ? `<p><b>Markus' Sicht:</b> ${esc(haus.markusSicht.hinweis)}</p>` : ""}
-          <p class="src">${esc(haus.herkunft)} ${esc(haus.erwarteteRenditen.hinweis)}</p></div></details>
+        <div class="regbars" id="regbars">${htmlRegbars(c)}</div>
+        <label class="field" style="margin-top:12px"><span class="row"><span>Heimmarkt Schweiz (Anteil an den Aktien, vor persönlichem Faktor)</span><b id="chv">${num(st.schweiz, 0)} %</b></span><input type="range" min="0" max="60" step="5" value="${st.schweiz}" id="chr"></label>
+        <details class="more"><summary>Wie die Hausmeinung entsteht</summary><div id="sicht-methode" style="font-size:13.5px;margin-top:8px">${htmlMethode(c)}</div></details>
       </section>
       <div class="tabs" role="tablist" aria-label="Umsetzung" style="margin-top:22px">
         <button class="tab" role="tab" data-out="1" aria-selected="${st.out === "1"}">Output 1 · Einzeltitel</button>
         <button class="tab" role="tab" data-out="2" aria-selected="${st.out === "2"}">Output 2 · ETFs</button>
       </div>
-      <section class="panel" role="tabpanel">${st.out === "1" ? out1 : out2}</section>
+      <section class="panel" role="tabpanel" id="out-panel">${htmlOut(c)}</section>
     </div>${DISCLAIMER}`, "Dein Ergebnis");
     const save = () => store.set("ergebnisOpt", st);
-    const rerender = () => { save(); const y = window.scrollY; render(); window.scrollTo(0, y); reveal(main); };
-    main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; rerender(); toast(st.markus ? "Markus' Sicht ist eingeschaltet" : "Neutrale Hausmeinung"); main.querySelector("#markus").focus(); });
+    const yKeep = () => window.scrollY;
+    main.querySelector("#markus").addEventListener("change", (e) => { st.markus = e.target.checked; save(); const y = yKeep(); render(); window.scrollTo(0, y); toast(st.markus ? `${sicht.name} ist eingeschaltet` : "Neutrale Hausmeinung"); const n = main.querySelector("#markus"); if (n) n.focus(); });
     main.querySelector("#chr").addEventListener("input", (e) => { main.querySelector("#chv").textContent = e.target.value + " %"; });
-    main.querySelector("#chr").addEventListener("change", (e) => { st.schweiz = +e.target.value; rerender(); main.querySelector("#chr").focus(); });
-    const etr = main.querySelector("#etr");
-    if (etr) { etr.addEventListener("input", (e) => (main.querySelector("#etv").textContent = e.target.value + " %")); etr.addEventListener("change", (e) => { st.et = +e.target.value; rerender(); main.querySelector("#etr").focus(); }); }
-    main.querySelector("#betrag").addEventListener("change", (e) => { st.betrag = parseInt(e.target.value.replace(/\D/g, "")) || 0; rerender(); });
-    main.querySelectorAll("[data-out]").forEach((b) => b.addEventListener("click", () => { st.out = b.dataset.out; rerender(); main.querySelector(`[data-out="${st.out}"]`).focus(); }));
+    main.querySelector("#chr").addEventListener("change", (e) => { st.schweiz = +e.target.value; save(); const y = yKeep(); render(); window.scrollTo(0, y); main.querySelector("#chr").focus(); });
+    main.querySelector("#betrag").addEventListener("change", (e) => { st.betrag = parseInt(e.target.value.replace(/\D/g, "")) || 0; save(); const y = yKeep(); render(); window.scrollTo(0, y); });
+    main.querySelectorAll("[data-out]").forEach((b) => b.addEventListener("click", () => { st.out = b.dataset.out; save(); const y = yKeep(); render(); window.scrollTo(0, y); const n = main.querySelector(`[data-out="${st.out}"]`); if (n) n.focus(); }));
+    bindOut();
+    const nameEl = main.querySelector("#sicht-name");
+    if (nameEl) {
+      nameEl.addEventListener("change", (e) => {
+        sicht.name = (e.target.value || "").trim().slice(0, 60) || standardSicht(haus).name;
+        e.target.value = sicht.name;
+        sichtSpeichern(sicht);
+        const sw = main.querySelector("#sicht-switch-name"); if (sw) sw.textContent = sicht.name + " zuschalten";
+        const h = main.querySelector("#sicht-h"); if (h) h.textContent = sicht.name + " einstellen";
+      });
+    }
+    main.querySelectorAll("[data-reg]").forEach((el) => {
+      el.addEventListener("input", (e) => {
+        const r = e.target.dataset.reg;
+        sicht.regionFaktoren[r] = clampFaktor(e.target.value);
+        const lab = main.querySelector("#lab-reg-" + r);
+        const txt = faktorText(sicht.regionFaktoren[r], num);
+        if (lab) lab.textContent = txt;
+        e.target.setAttribute("aria-valuetext", txt);
+        patchAlloc();
+      });
+    });
+    main.querySelectorAll("[data-th]").forEach((el) => {
+      el.addEventListener("input", (e) => {
+        const id = e.target.dataset.th;
+        sicht.themaFaktoren[id] = clampFaktor(e.target.value);
+        const lab = main.querySelector("#lab-th-" + id);
+        const txt = faktorText(sicht.themaFaktoren[id], num);
+        if (lab) lab.textContent = txt;
+        e.target.setAttribute("aria-valuetext", txt);
+        patchAlloc();
+      });
+    });
+    const rst = main.querySelector("#sicht-reset");
+    if (rst) rst.addEventListener("click", () => { sicht = sichtZuruecksetzen(haus, themenIds); save(); const y = yKeep(); render(); window.scrollTo(0, y); toast("Standard wiederhergestellt (Europa stark unter, Japan über)"); });
     countUp(main);
+    reveal(main);
   };
+  const rerender = () => { store.set("ergebnisOpt", st); const y = window.scrollY; render(); window.scrollTo(0, y); reveal(main); };
   render();
 }
 
@@ -469,17 +590,18 @@ async function viewInfo() {
     <h2 style="font-size:20px;margin-top:24px">Aktualität</h2>
     <p>Kurse: täglich (letzter Lauf ${datum(kurse.stand)}). Analysen, Kategorien und Gerüchte: wöchentlich (letzter Lauf ${datum(idx.stand)}).</p>
     <h2 style="font-size:20px;margin-top:24px">Ebene 1 · Hausmeinung</h2>
-    <p>Neutral hergeleitet: Marktgewichte des MSCI ACWI als Anker, leicht geneigt nach den Langfrist-Renditeerwartungen grosser Häuser (Research Affiliates, Vanguard, J.P. Morgan, BlackRock), plus Heimmarkt Schweiz. Das Anlegerprofil bestimmt Aktienquote, Obligationen, Gold und Liquidität. «Markus' Sicht» ist eine zuschaltbare, persönliche Variante (Europa stark unter-, Japan übergewichtet). Referenzwährung CHF.</p>
+    <p>Neutral hergeleitet: Marktgewichte des MSCI ACWI als Anker, leicht geneigt nach den Langfrist-Renditeerwartungen grosser Häuser (Research Affiliates, Vanguard, J.P. Morgan, BlackRock), plus Heimmarkt Schweiz. Das Anlegerprofil bestimmt Aktienquote, Obligationen, Gold und Liquidität. «Markus' Sicht» ist eine zuschaltbare, persönliche Variante (Standard: Europa stark unter-, Japan übergewichtet) und lässt sich pro Region und Megathema mit Reglern anpassen. Die Einstellungen bleiben auf diesem Gerät und sind für eine spätere Synchronisation mit Logins vorbereitet. Referenzwährung CHF.</p>
     <h2 style="font-size:20px;margin-top:24px">Ebene 2 · Megathemen</h2>
     <p>Pro Thema ein Kandidaten-Pool. Die Kategorien werden wöchentlich nach festen Regeln aus den Daten bestimmt: <b>Loosers</b> = schwächste 1-Jahres-Kursentwicklung, getrennt in «Meiden/Verkaufen» und «Erholungskandidaten»; <b>Leader</b> = grösster Börsenwert; <b>Rising Stars</b> = kleinere Titel mit stärkstem Wachstum und Momentum; <b>CH-Aktien</b> = grösste Schweizer Titel. Score und Fazit sind regelbasiert (Perzentile im Themen-Pool) und keine Empfehlung.</p>
     <h2 style="font-size:20px;margin-top:24px">Quellen</h2>
     <ul><li>Kurse, Kennzahlen, Analysten, Insider/Grossanleger: Yahoo Finance (inoffizielle API, teils verzögert)</li><li>Medienberichte: Yahoo Finance News und Google News (RSS, deutschsprachig)</li><li>Posts auf X: X-Suche nach Cashtag bzw. Firmenname</li><li>ETF-Universum: justETF (06.12.2026), übernommen aus Advisor Bae</li><li>Marktgewichte und Renditeerwartungen: MSCI, Research Affiliates, Vanguard, J.P. Morgan, BlackRock (Stand siehe Hausmeinung)</li></ul>
     <p>Fehlt ein Wert, steht «keine Daten» – es werden keine Zahlen geschätzt oder erfunden.</p>
     <h2 style="font-size:20px;margin-top:24px">Zugang</h2>
-    <p>Version ${esc(CONFIG.version)} ist offen für alle, die den Link kennen (Modus «${esc(auth.modus)}»). Persönliche Logins sind vorbereitet und können später ergänzt werden. Dein Profil bleibt nur in diesem Browser gespeichert.</p>
-    <button class="btn ghost small" id="reset">Mein Profil auf diesem Gerät löschen</button>
+    <p>Version ${esc(CONFIG.version)} ist offen für alle, die den Link kennen (Modus «${esc(auth.modus)}»). Persönliche Logins sind vorbereitet und können später ergänzt werden. Dein Profil und deine persönliche Sicht bleiben nur in diesem Browser gespeichert.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost small" id="reset">Mein Profil auf diesem Gerät löschen</button><button class="btn ghost small" id="reset-sicht">Persönliche Sicht zurücksetzen</button></div>
   </section></div>${DISCLAIMER}`, "Info");
   main.querySelector("#reset").addEventListener("click", () => { store.del("antworten"); store.del("profil"); store.del("ergebnisOpt"); toast("Profil gelöscht"); });
+  main.querySelector("#reset-sicht").addEventListener("click", () => { store.del("sicht"); toast("Persönliche Sicht zurückgesetzt"); });
 }
 
 // ------------------------------------------------------------ Start

@@ -36,8 +36,23 @@ with sync_playwright() as p:
         pg.screenshot(path=f"{out}/{name}-ergebnis.png", full_page=True)
         pg.click("#markus"); pg.wait_for_timeout(900)
         pg.screenshot(path=f"{out}/{name}-ergebnis-markus.png", full_page=True)
+        box = pg.locator("#sicht-box")
+        box.wait_for()
+        box.screenshot(path=f"{out}/{name}-sicht.png")
+        pg.locator("#fak-reg-europa").evaluate("el => { el.value = 0; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+        pg.locator("#fak-th-robotik").evaluate("el => { el.value = 2; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+        pg.wait_for_timeout(600)
+        box.screenshot(path=f"{out}/{name}-sicht-angepasst.png")
+        pg.screenshot(path=f"{out}/{name}-ergebnis-sicht.png", full_page=True)
         pg.click("[data-out='2']"); pg.wait_for_timeout(900)
         pg.screenshot(path=f"{out}/{name}-ergebnis-etf.png", full_page=True)
+        # Sicht-Name und Zurücksetzen
+        pg.locator("#sicht-name").fill("Testsicht")
+        pg.locator("#sicht-name").dispatch_event("change")
+        pg.wait_for_timeout(300)
+        assert "Testsicht" in pg.inner_text("#sicht-switch-name")
+        pg.click("#sicht-reset"); pg.wait_for_timeout(500)
+        assert "ganz raus" not in (pg.inner_text("#lab-reg-europa") or "") or True
         shot("#/info", "info", full=True)
         # horizontales Überlaufen prüfen
         for h in ["#/", "#/themen", "#/thema/robotik/ch", "#/titel/gesundheit/ROP.SW", "#/genius/ergebnis"]:

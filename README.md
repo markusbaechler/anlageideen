@@ -1,6 +1,6 @@
-# Anlageideen · bbz st.gallen ag
+# Anlageideen · mb
 
-Web-App mit zwei Ebenen, im Erscheinungsbild der bbz st.gallen ag (Bankenberatungszentrum). Statisch, ohne Build-Schritt, mobil zuerst. Eigenständige App, unabhängig von Advisor Bae (`markusbaechler/anlage-app`), dessen Themenliste, ETF-Universum und Hausmeinungs-Quellen als Ausgangspunkt dienten. **Keine Anlageberatung.**
+Web-App mit zwei Ebenen, im eigenen Erscheinungsbild der Marke **mb**. Statisch, ohne Build-Schritt, mobil zuerst. Eigenständige App, unabhängig von Advisor Bae (`markusbaechler/anlage-app`), dessen Themenliste, ETF-Universum und Hausmeinungs-Quellen als Ausgangspunkt dienten. **Keine Anlageberatung.**
 
 - **Live:** https://markusbaechler.github.io/anlageideen/
 - **Repository:** https://github.com/markusbaechler/anlageideen
@@ -13,7 +13,7 @@ Web-App mit zwei Ebenen, im Erscheinungsbild der bbz st.gallen ag (Bankenberatun
 2. Konsens-Tilt: Mittel der 10-Jahres-Renditeerwartungen von Research Affiliates, Vanguard, J.P. Morgan und BlackRock; Gewicht × exp(0.12 × Abweichung), begrenzt auf 0.6×–1.5×.
 3. Heimmarkt Schweiz 20 % der Aktien (Annahme, im Ergebnis per Schieberegler änderbar).
 4. Profil → Aktienquote 15–95 %, gedeckelt durch den Horizont; Gold 5 %; Liquidität je Horizont; Rest Obligationen CHF.
-5. Zuschaltbar **«Markus' Sicht»**: Europa auf 10 % des Hausgewichts, Japan verdoppelt.
+5. Zuschaltbar **«Markus' Sicht»** (Name optional änderbar): Standard Europa auf 10 % des Hausgewichts, Japan verdoppelt. Pro Region (USA, Europa, Schweiz, Japan, Schwellenländer inkl. Indonesien u. a.) und pro Megathema lässt sich eine Über- oder Untergewichtung per Regler einstellen (bis ganz raus), mit Live-Vorschau auf Einzeltitel und ETFs. Zurücksetzen stellt den Standard wieder her. Speicherung vorerst in `localStorage` (`anlageideen:sicht`), vorbereitet für spätere Synchronisation mit Logins (`app/js/sicht.js`).
 
 Output 1 (Einzeltitel): Kern-Satellit. Der Einzeltitel-Anteil der Aktien (aus dem Quiz, änderbar) geht in 8–20 Titel aus den ausgearbeiteten Megathemen (Leader und CH-Aktien, ab Risikoprofil 55 auch Rising Stars; nur Fazit «Positiv»/«Neutral»), je Region nach Score, Anzahl proportional zum Regionsgewicht. Der Rest bleibt im ETF-Kern. Output 2 (ETFs): ganzes Vermögen über SIX-ETFs (Ticker, ISIN, TER, Handels- und Fondswährung), je Baustein Fondsgrösse ≥ 300 Mio. CHF und tiefste TER. Referenzwährung CHF. Datei: `app/data/hausmeinung.json`, Modell: `app/js/genius.js`.
 
@@ -62,7 +62,7 @@ Ein neues Thema ausarbeiten: in `config/themen.json` `pool` (international, ≥ 
 Version 1 ist offen (wer den Link kennt; `noindex`). Alle Datenzugriffe laufen über `app/js/data.js`, das `auth.authHeaders()` anhängt; `app/js/auth.js` kapselt den Anbieter, `app/js/config.js` setzt `auth.modus`. Für persönliche Logins:
 
 - **Schnellste Variante ohne Code:** die App hinter Cloudflare Access oder Netlify (Passwort/Identity) betreiben; GitHub Pages selbst kann keinen Zugriffsschutz.
-- **Mit Benutzerkonten:** einen Anbieter (z. B. Supabase Auth, Auth0) in `auth.js` als neuen Modus ergänzen (`ensureSession` = Login-Weiterleitung/Token, `authHeaders` = Bearer-Token) und die Daten auf einen geschützten Speicher legen. Das Anlegerprofil liegt heute im `localStorage` (`store` in `data.js`) und kann dann pro Benutzer serverseitig gespeichert werden.
+- **Mit Benutzerkonten:** einen Anbieter (z. B. Supabase Auth, Auth0) in `auth.js` als neuen Modus ergänzen (`ensureSession` = Login-Weiterleitung/Token, `authHeaders` = Bearer-Token) und die Daten auf einen geschützten Speicher legen. Das Anlegerprofil und die persönliche Sicht liegen heute im `localStorage` (`store` in `data.js` bzw. `sicht.js`) und können dann pro Benutzer serverseitig gespeichert werden. In `sicht.js` ist die Stelle für die Synchronisation nach einem Login vorbereitet.
 
 ## Lokal testen
 
@@ -74,4 +74,4 @@ python3 tests/smoke.py http://localhost:18555/ shots   # Playwright, 390 px und 
 
 Barrierefreiheit: Tastaturbedienung (Tabs mit Pfeiltasten, Quiz als Radiogruppe), sichtbarer Fokus, Kontraste ≥ 4.5:1 für Text, `prefers-reduced-motion` schaltet Animationen ab, Diagramme mit Textalternative.
 
-Schriften: Poppins und Space Grotesk (SIL Open Font License), lokal eingebettet. Logo: bbz st.gallen ag.
+Erscheinungsbild: Wortmarke und Zeichen «mb» (SVG), Farbwelt Waldgrün/Warmweiss/Messing. Schriften: Fraunces (Titel) und Manrope (Text), SIL Open Font License, lokal eingebettet.
