@@ -3,7 +3,7 @@
  "id": "gesundheit",
  "name": "Gesundheit & Medizin",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T08:15:41+01:00",
+ "erstellt": "2026-12-07T11:52:26+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,11 +17,11 @@
  },
  "fx": {
   "CHF": 1.0,
-  "DKK": 0.123615,
-  "EUR": 0.92384,
-  "GBP": 1.10839,
-  "JPY": 0.005308,
-  "USD": 0.85305
+  "DKK": 0.123813,
+  "EUR": 0.92533,
+  "GBP": 1.10687,
+  "JPY": 0.00531,
+  "USD": 0.85166
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -65,7 +65,7 @@
    "website": "https://www.lilly.com",
    "beschreibungEn": "Eli Lilly and Company discovers, develops, manufactures, and markets human pharmaceutical products in the United States, Europe, China, Japan, and internationally. The company offers cardiometabolic health products, including Basaglar, Humalog, Humalog Mix 75/25, Humalog U-100, Humalog U-200, Humalog Mix 50/50, insulin lispro, insulin lispro protamine, insulin lispro mix 75/25, Humulin, Humulin 70/30, Humulin N, Humu…",
    "ch": false,
-   "boersenwertChfMrd": 1082.08,
+   "boersenwertChfMrd": 1080.32,
    "boersenwert": 1268483227648,
    "kurs": {
     "preis": 1424.07,
@@ -401,7 +401,7 @@
    "website": "https://www.jnj.com",
    "beschreibungEn": "Johnson & Johnson, together with its subsidiaries, engages in the research and development, manufacture, and sale of a range of products in the healthcare field worldwide. It operates in two segments, Innovative Medicine and MedTech. The Innovative Medicine segment offers products for various therapeutic areas, such as oncology, immunology, neuroscience, pulmonary hypertension, infectious diseases, and cardiovascular…",
    "ch": false,
-   "boersenwertChfMrd": 550.95,
+   "boersenwertChfMrd": 550.05,
    "boersenwert": 645857280000,
    "kurs": {
     "preis": 268.29,
@@ -737,7 +737,7 @@
    "website": "https://www.abbvie.com",
    "beschreibungEn": "AbbVie Inc., a research-based biopharmaceutical company, engages in the research and development, manufacturing, commercializing, and sale of medicines and therapies worldwide. The company offers Skyrizi to treat autoimmune diseases; Rinvoq to treat inflammatory diseases; Imbruvica for the treatment of adult patients with blood cancers; Venclexta to treat blood cancers; Elahere to treat various cancer; and Epkinly to…",
    "ch": false,
-   "boersenwertChfMrd": 436.6,
+   "boersenwertChfMrd": 435.89,
    "boersenwert": 511813255168,
    "kurs": {
     "preis": 289.55,
@@ -1073,7 +1073,7 @@
    "website": "https://www.merck.com",
    "beschreibungEn": "Merck & Co., Inc. operates as a healthcare company worldwide. It offers human health pharmaceutical for various areas under the Keytruda, Keytruda Qlex, Welireg, Gardasil, ProQuad, M-M-R II, Varivax, Vaxneuvance, Capvaxive, RotaTeq, Pneumovax 23, Bridion, Prevymis, Dificid, Zerbaxa, Winrevair, Adempas/ Verquvo, Ohtuvayre, Lagevrio, Isentress/Isentress HD, Delstrigo, Pifeltro, Belsomra, Januvia, and Janumet brands. Th…",
    "ch": false,
-   "boersenwertChfMrd": 304.01,
+   "boersenwertChfMrd": 303.51,
    "boersenwert": 356375920640,
    "kurs": {
     "preis": 144.56,
@@ -1409,7 +1409,7 @@
    "website": "https://www.unitedhealthgroup.com",
    "beschreibungEn": "UnitedHealth Group Incorporated operates as a health care company in the United States and internationally. It operates through four segments: Optum Health, Optum Insight, Optum Rx; and UnitedHealthcare. The Optum Health segment provides care delivery, care management, wellness and consumer engagement, and health financial services with patients, consumers, care delivery systems, providers, employers, payers, and pub…",
    "ch": false,
-   "boersenwertChfMrd": 276.82,
+   "boersenwertChfMrd": 276.37,
    "boersenwert": 324503535616,
    "kurs": {
     "preis": 362.16,
@@ -1745,7 +1745,7 @@
    "website": "https://www.astrazeneca.com",
    "beschreibungEn": "AstraZeneca PLC, a biopharmaceutical company, focuses on the discovery, development, manufacture, and commercialization of prescription medicines. The company offers Imjudo, Datroway, Iressa, Tagrisso, Imfinzi, Lynparza, Calquence, Enhertu, Orpathys, Truqap, Zoladex, Faslodex, Crestor, Andexxa, Onglyza, Symlin, XIGDUO XR, Atacand, Atacand HCT, Atacand Plus, Farxiga/Forxiga, Plendil, Modip, Splendil, Munobal, Flodil, …",
    "ch": false,
-   "boersenwertChfMrd": 250.22,
+   "boersenwertChfMrd": 249.81,
    "boersenwert": 293326389248,
    "kurs": {
     "preis": 189.13,
@@ -2017,7 +2017,7 @@
    "website": "https://www.amgen.com",
    "beschreibungEn": "Amgen Inc. discovers, develops, manufactures, and delivers human therapeutics worldwide. The company's principal products include Enbrel for the treatment of rheumatoid arthritis, plaque psoriasis, and psoriatic arthritis; Otezla for the treatment of adult patients with plaque psoriasis, psoriatic arthritis, and oral ulcers associated with Behçet's disease; Prolia to treat postmenopausal women with osteoporosis; XGEV…",
    "ch": false,
-   "boersenwertChfMrd": 223.95,
+   "boersenwertChfMrd": 223.59,
    "boersenwert": 262531399680,
    "kurs": {
     "preis": 485.35,
@@ -2365,7 +2365,7 @@
    "website": "https://www.thermofisher.com",
    "beschreibungEn": "Thermo Fisher Scientific Inc. provides life sciences solutions, analytical instruments, specialty diagnostics, and laboratory products and biopharma services internationally. It operates through four segments: Life Sciences Solutions, Analytical Instruments, Specialty Diagnostics, and Laboratory Products and Biopharma Services. The Life Sciences Solutions segment includes reagents, instruments, and consumables for bi…",
    "ch": false,
-   "boersenwertChfMrd": 223.12,
+   "boersenwertChfMrd": 222.76,
    "boersenwert": 261554552832,
    "kurs": {
     "preis": 705.92,
@@ -2709,7 +2709,7 @@
    "website": "https://www.gilead.com",
    "beschreibungEn": "Gilead Sciences, Inc., a biopharmaceutical company, discovers, develops, and commercializes medicines in the areas of unmet medical need in the United States, Europe, and internationally. The company provides Biktarvy, Descovy, Genvoya, Odefsey, Sunlenca, Symtuza, and YeztugoFor the treatment of HIV-1 infection in patients. It also provides Epclusa, Livdelzi, and Vemlidy to treat chronic hepatitis C virus, primary bi…",
    "ch": false,
-   "boersenwertChfMrd": 185.08,
+   "boersenwertChfMrd": 184.78,
    "boersenwert": 216960024576,
    "kurs": {
     "preis": 174.92,
@@ -3073,7 +3073,7 @@
    "website": "https://www.novonordisk.com",
    "beschreibungEn": "Novo Nordisk A/S, together with its subsidiaries, engages in the research and development, manufacture, and distribution of pharmaceutical products. It operates through two segments, Obesity and Diabetes Care, and Rare Disease. The Obesity and Diabetes care segment provides products for diabetes, obesity, cardiovascular, and other emerging therapy areas. The Rare Disease segment offers products in the areas of rare b…",
    "ch": false,
-   "boersenwertChfMrd": 154.93,
+   "boersenwertChfMrd": 154.68,
    "boersenwert": 181624193024,
    "kurs": {
     "preis": 41.23,
@@ -3303,7 +3303,7 @@
    "website": "https://roivant.com",
    "beschreibungEn": "Roivant Sciences Ltd., a clinical-stage biopharmaceutical company, focuses on the discovery, development, and commercialization of medicines and technologies. Its clinical product candidates include IMVT-1402, a fully human monoclonal antibody targeting FcRn in development across several IgG-mediated autoimmune indications; mosliciguat, an inhaled sGC activator in development for pulmonary hypertension associated wit…",
    "ch": false,
-   "boersenwertChfMrd": 29.17,
+   "boersenwertChfMrd": 29.12,
    "boersenwert": 34192054272,
    "kurs": {
     "preis": 47.19,
@@ -3690,7 +3690,7 @@
    "website": "https://guardanthealth.com",
    "beschreibungEn": "Guardant Health, Inc., a precision oncology company, provides blood and tissue tests, and data sets in the United States and internationally. The company offers Guardant360 CDx test, a liquid biopsy test for tumor mutation profiling; Guardant360 Liquid test, which measures 740+ genes and supports all guideline-recommended biomarkers; Guardant Reveal test, a blood test that utilizes circulating tumor DNA to detect can…",
    "ch": false,
-   "boersenwertChfMrd": 18.97,
+   "boersenwertChfMrd": 18.94,
    "boersenwert": 22235600896,
    "kurs": {
     "preis": 164.36,
@@ -4058,7 +4058,7 @@
    "website": "https://www.astellas.com",
    "beschreibungEn": "Astellas Pharma Inc. engages in the research, development, manufacture, sale, and supply of pharmaceuticals in Japan and internationally. The company offers XTANDI, a treatment for prostate cancer; XOSPATA, a treatment for acute myeloid leukemia; VYLOY, a treatment for gastric adenocarcinoma and esophagogastric junction adenocarcinoma; and PADCEV, a treatment for patients with metastatic urothelial carcinoma. It also…",
    "ch": false,
-   "boersenwertChfMrd": 28.57,
+   "boersenwertChfMrd": 28.58,
    "boersenwert": 5382954549248,
    "kurs": {
     "preis": 3002.0,
@@ -4245,7 +4245,7 @@
    "website": "https://www.biogen.com",
    "beschreibungEn": "Biogen Inc. discovers, develops, manufactures, and delivers therapies in the United States, Europe, Germany, Asia, and internationally. The company provides TECFIDERA, VUMERITY, AVONEX, PLEGRIDY, and TYSABRI for multiple sclerosis (MS); SPINRAZA for spinal muscular atrophy; SKYCLARYS to treat Friedreich's Ataxia; QALSODY for treating amyotrophic lateral sclerosis; FUMADERM to treat plaque psoriasis; BENEPALI, an etan…",
    "ch": false,
-   "boersenwertChfMrd": 38.02,
+   "boersenwertChfMrd": 37.96,
    "boersenwert": 44573712384,
    "kurs": {
     "preis": 301.54,
@@ -4593,7 +4593,7 @@
    "website": "https://www.otsuka.com",
    "beschreibungEn": "Otsuka Holdings Co., Ltd. engages in the pharmaceuticals, nutraceuticals, consumer products, and other businesses worldwide. It develops pharmaceutical products in the fields of psychiatry, neurology, oncology, cardiovascular and renal system, autoimmune space digestive system, ophthalmology, and diagnostics, as well as intravenous solutions and medical devices. It also provides clinical testing, medical equipment an…",
    "ch": false,
-   "boersenwertChfMrd": 37.41,
+   "boersenwertChfMrd": 37.43,
    "boersenwert": 7048378449920,
    "kurs": {
     "preis": 13460.0,
@@ -4786,7 +4786,7 @@
    "website": "https://www.natera.com",
    "beschreibungEn": "Natera, Inc., a diagnostics company, engages in the development and commercialization of molecular testing services worldwide. It offers Signatera, a personalized ctDNA blood test for MRD assessment, early recurrence monitoring, and evaluation of treatment response in patients previously diagnosed with cancer; Latitude, a blood-based MRD test for colorectal cancer; Altera, a tissue based comprehensive genomic profili…",
    "ch": false,
-   "boersenwertChfMrd": 37.92,
+   "boersenwertChfMrd": 37.85,
    "boersenwert": 44448239616,
    "kurs": {
     "preis": 306.53,
@@ -5138,7 +5138,7 @@
    "website": "https://rhythmtx.com",
    "beschreibungEn": "Rhythm Pharmaceuticals, Inc., a commercial-stage biopharmaceutical company, focuses on the rare neuroendocrine diseases in the United States and internationally. The company's lead product candidate is IMCIVREE (setmelanotide), a rare melanocortin-4 receptor for the treatment of pro-opiomelanocortin (POMC), proprotein convertase subtilisin/kexin type 1, leptin receptor (LEPR) deficiency obesity, Bardet-Biedl and Alst…",
    "ch": false,
-   "boersenwertChfMrd": 7.17,
+   "boersenwertChfMrd": 7.15,
    "boersenwert": 8399439360,
    "kurs": {
     "preis": 121.15,
@@ -5474,7 +5474,7 @@
    "website": "https://www.neurocrine.com",
    "beschreibungEn": "Neurocrine Biosciences, Inc. discovers, develops, and commercialize pharmaceuticals for neurological, psychiatric, endocrine, and immunological disorders in the United States and internationally. The company's products include INGREZZA for tardive dyskinesia and chorea associated with Huntington's disease; Orilissa tablets for endometriosis; Oriahnn capsules to treat uterine fibroids; and CRENESSITY to treat congenit…",
    "ch": false,
-   "boersenwertChfMrd": 15.08,
+   "boersenwertChfMrd": 15.06,
    "boersenwert": 17678848000,
    "kurs": {
     "preis": 174.66,
@@ -5834,7 +5834,7 @@
    "website": "https://www.westpharma.com",
    "beschreibungEn": "West Pharmaceutical Services, Inc. designs, manufactures, and sells containment and delivery systems for injectable drugs and healthcare products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates in two segments, Proprietary Products and Contract-Manufactured Products. The Proprietary Products segment offers stoppers and seals for injectable packaging systems; syringe and cartridge c…",
    "ch": false,
-   "boersenwertChfMrd": 21.8,
+   "boersenwertChfMrd": 21.76,
    "boersenwert": 25553758208,
    "kurs": {
     "preis": 366.83,
@@ -6176,7 +6176,7 @@
    "website": "https://www.baxter.com",
    "beschreibungEn": "Baxter International Inc., through its subsidiaries, provides a portfolio of healthcare products in the United States. The company operates through three segments: Medical Products & Therapies, Healthcare Systems & Technologies, and Pharmaceuticals. It offers sterile intravenous (IV) solutions; infusion systems and devices; parenteral nutrition therapies; inhaled anesthetics; generic injectable pharmaceuticals; surgi…",
    "ch": false,
-   "boersenwertChfMrd": 11.73,
+   "boersenwertChfMrd": 11.71,
    "boersenwert": 13745941504,
    "kurs": {
     "preis": 26.57,
@@ -6788,7 +6788,7 @@
    "website": "https://www.zoetis.com",
    "beschreibungEn": "Zoetis Inc. engages in the discovery, development, manufacture, and commercialization of medicines, vaccines, diagnostic products and services, biodevices, genetic tests, and precision animal health solutions for the animal health industry in the United States and internationally. The company commercializes products primarily across companion animals comprising dogs, cats, and horses; and species, including livestock…",
    "ch": false,
-   "boersenwertChfMrd": 28.25,
+   "boersenwertChfMrd": 28.2,
    "boersenwert": 33114767360,
    "kurs": {
     "preis": 81.5,
@@ -7106,7 +7106,7 @@
    "website": "https://www.madrigalpharma.com",
    "beschreibungEn": "Madrigal Pharmaceuticals, Inc., a biopharmaceutical company, focuses on delivering novel therapeutics for metabolic dysfunction-associated steatohepatitis (MASH) in the United States. It offers Rezdiffra, a liver-directed thyroid hormone receptor beta agonist for treating MASH. The company was founded in 2016 and is headquartered in West Conshohocken, Pennsylvania.",
    "ch": false,
-   "boersenwertChfMrd": 8.99,
+   "boersenwertChfMrd": 8.98,
    "boersenwert": 10542736384,
    "kurs": {
     "preis": 453.85,
@@ -7423,7 +7423,7 @@
    "website": "https://www.crisprtx.com",
    "beschreibungEn": "CRISPR Therapeutics AG, a gene editing company, focuses on developing gene-based medicines for serious human diseases using its Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR)/CRISPR-associated protein 9 (Cas9) platform. The company's CRISPR/Cas9 is a technology for gene editing which is the process of precisely altering specific sequences of genomic DNA. It has a portfolio of therapeutic programs …",
    "ch": false,
-   "boersenwertChfMrd": 3.83,
+   "boersenwertChfMrd": 3.82,
    "boersenwert": 4484347904,
    "kurs": {
     "preis": 46.23,
@@ -7766,7 +7766,7 @@
    "website": "https://www.tempus.com",
    "beschreibungEn": "Tempus AI, Inc. operates as a healthcare technology company in the United States. It offers the Tempus platform, a closed-loop, full-stack, bi-directional integrations between a clinician's desktop and its laboratory diagnostic capabilities, analytics platform, and repository of multimodal data; and Hub, a clinical application for physicians and other healthcare providers for use in the diagnostics product line as an…",
    "ch": false,
-   "boersenwertChfMrd": 10.76,
+   "boersenwertChfMrd": 10.74,
    "boersenwert": 12615540736,
    "kurs": {
     "preis": 63.09,
@@ -8143,7 +8143,7 @@
    "website": "https://www.insmed.com",
    "beschreibungEn": "Insmed Incorporated develops and commercializes therapies for patients with serious and rare diseases in the United States, Europe, Japan, and internationally. The company offers ARIKAYCE for the treatment of refractory nontuberculous mycobacterial lung infections, as well as is in phase 3 clinical trial for the treatment of mycobacterium avium complex lung disease as part of a combination antibacterial drug regimen …",
    "ch": false,
-   "boersenwertChfMrd": 31.96,
+   "boersenwertChfMrd": 31.91,
    "boersenwert": 37467504640,
    "kurs": {
     "preis": 170.5,
@@ -8488,7 +8488,7 @@
    "website": "https://www.alnylam.com",
    "beschreibungEn": "Alnylam Pharmaceuticals, Inc. discovers, develops, manufactures, and commercializes therapeutics based on ribonucleic acid interference in the United States, Europe, and internationally. The company offers ONPATTRO for hereditary transthyretin-mediated (hATTR) amyloidosis; AMVUTTRA for ATTR and hATTR amyloidosis; Leqvio for hypercholesterolemia; Qfitlia for hemophilia A or B; GIVLAARI for acute hepatic porphyria; and…",
    "ch": false,
-   "boersenwertChfMrd": 20.19,
+   "boersenwertChfMrd": 20.15,
    "boersenwert": 23664089088,
    "kurs": {
     "preis": 176.68,
@@ -8857,7 +8857,7 @@
    "website": "https://www.insulet.com",
    "beschreibungEn": "Insulet Corporation develops, manufactures, and sells insulin delivery systems for people with insulin-dependent diabetes in the United States and internationally. The company offers Omnipod platform products comprising Omnipod 5 automated insulin delivery system, which includes a proprietary AID algorithm embedded in the pod that integrates with a third-party continuous glucose monitor to obtain glucose values throu…",
    "ch": false,
-   "boersenwertChfMrd": 7.88,
+   "boersenwertChfMrd": 7.86,
    "boersenwert": 9233979392,
    "kurs": {
     "preis": 133.11,
@@ -9235,7 +9235,7 @@
    "website": "https://www.bostonscientific.com",
    "beschreibungEn": "Boston Scientific Corporation develops, manufactures, and markets medical devices for use in various interventional medical specialties worldwide. The company operates in two segments, MedSurg and Cardiovascular. It offers devices to diagnose and treat a range of gastrointestinal conditions, such as resolution clips, biliary stent systems, stents and electrocautery enhanced delivery systems, SpyGlass, single-use scop…",
    "ch": false,
-   "boersenwertChfMrd": 55.6,
+   "boersenwertChfMrd": 55.51,
    "boersenwert": 65182814208,
    "kurs": {
     "preis": 44.97,
@@ -9597,7 +9597,7 @@
    "website": "https://www.abbott.com",
    "beschreibungEn": "Abbott Laboratories, together with its subsidiaries, discovers, develops, manufactures, and sells health care products worldwide. It operates in four segments: Established Pharmaceutical Products, Diagnostic Products, Nutritional Products, and Medical Devices. The company offers generic pharmaceuticals for the treatment of pancreatic exocrine insufficiency, irritable bowel syndrome or biliary spasm, intrahepatic chol…",
    "ch": false,
-   "boersenwertChfMrd": 153.37,
+   "boersenwertChfMrd": 153.12,
    "boersenwert": 179792855040,
    "kurs": {
     "preis": 103.81,

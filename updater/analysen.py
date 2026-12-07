@@ -151,6 +151,16 @@ def build_record(sym: str, r: dict, fx: dict, ist_ch: bool) -> dict:
     pdate = ts_date(raw(p, "regularMarketTime")) or asof
     mcap = raw(p, "marketCap")
     mcap_chf = to_chf(mcap, cur, fx)
+    # Yahoo meldet den Börsenwert bei Kursen in Hundertstel-Einheiten (GBp, ILA, ZAc)
+    # meist in der Hauptwährung (GBP, ILS, ZAR). Mit Aktienzahl × Kurs prüfen.
+    if mcap_chf and cur in ("GBp", "ILA", "ZAc"):
+        shares = raw(k, "sharesOutstanding") or raw(k, "impliedSharesOutstanding")
+        if shares and price:
+            q = mcap / (shares * price)
+            if 0.003 < q < 0.03:
+                mcap_chf *= 100
+        elif cur == "GBp":
+            mcap_chf *= 100
     debt, cash, ebitda = raw(f, "totalDebt"), raw(f, "totalCash"), raw(f, "ebitda")
     fcf = raw(f, "freeCashflow")
     nd_ebitda = None

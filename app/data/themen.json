@@ -6,22 +6,171 @@
    "id": "ki-halbleiter",
    "name": "KI & Halbleiter",
    "quelle": "neu",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "chip",
    "farbe": "#3554F4",
+   "reihe": 1,
    "kurz": "Chips, Chip-Ausrüster, Rechenzentren und KI-Software – der grösste Investitionszyklus der Gegenwart.",
+   "treiber": [
+    "Investitionen der grossen Cloud-Anbieter in KI-Rechenzentren",
+    "Engpässe bei modernsten Chips, Speicher (HBM) und Packaging",
+    "KI verbreitet sich von Rechenzentren in Geräte, Autos und Industrie"
+   ],
+   "risiken": [
+    "Hohe Bewertungen und starke Abhängigkeit von wenigen Kunden",
+    "Zyklische Halbleiter-Nachfrage, mögliche Überkapazitäten",
+    "Exportbeschränkungen und Spannungen um Taiwan"
+   ],
    "warumNeu": "Fehlte bei Advisor Bae als eigenes Thema, obwohl es Stromnetze, Robotik und Quantencomputing antreibt und die Indizes dominiert (Klumpenrisiko sichtbar machen).",
-   "reihe": 1
+   "etf": "tech-ishares",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 19.5,
+     "umsatzWachstumMedian": 43.5,
+     "opMargeMedian": 22.2,
+     "r1jMedian": 21.2,
+     "r1mMedian": -3.3,
+     "potenzialMedian": 51.5,
+     "anteilKaufen": 82,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "hoch",
+    "attraktivitaet": 4.5,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "TSM",
+     "name": "Taiwan Semiconductor Manufacturing Company Limited",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "005930.KS",
+     "name": "SamsungElec",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "LSCC",
+     "name": "Lattice Semiconductor Corporation",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "ALAB",
+     "name": "Astera Labs, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "SMCI",
+     "name": "Super Micro Computer, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "QCOM",
+     "name": "QUALCOMM Incorporated",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ABBN.SW",
+     "name": "ABB Ltd",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "VACN.SW",
+     "name": "VAT Group AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "quantencomputing",
    "name": "Quantencomputing",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "quant",
    "farbe": "#7B5CFF",
+   "reihe": 2,
    "kurz": "Hardware, Software und Zulieferer für Quantenrechner – frühes Stadium, sehr hohe Schwankung.",
-   "reihe": 2
+   "treiber": [
+    "Fortschritte bei Fehlerkorrektur und Qubit-Zahlen",
+    "Staatliche Förderprogramme und Grosskonzerne als Treiber",
+    "Quantensichere Verschlüsselung wird für Banken und Staaten Pflicht"
+   ],
+   "risiken": [
+    "Kommerzieller Nutzen noch unsicher und zeitlich offen",
+    "Reine Quantenfirmen mit kleinen Umsätzen und hoher Bewertung",
+    "Kapitalerhöhungen verwässern die Aktionäre"
+   ],
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 19.1,
+     "umsatzWachstumMedian": 16.4,
+     "opMargeMedian": 13.2,
+     "r1jMedian": 10.9,
+     "r1mMedian": 2.0,
+     "potenzialMedian": 39.4,
+     "anteilKaufen": 68,
+     "anzahlTitel": 36
+    },
+    "bewertungsniveau": "fair",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "hoch",
+    "attraktivitaet": 4.4,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 36,
+   "top": [
+    {
+     "symbol": "MSFT",
+     "name": "Microsoft Corporation",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "AMZN",
+     "name": "Amazon.com, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "COHR",
+     "name": "Coherent Corp.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "FORM",
+     "name": "FormFactor, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "QBTS",
+     "name": "D-Wave Quantum Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "RGTI",
+     "name": "Rigetti Computing, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "SCMN.SW",
+     "name": "Swisscom AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "VACN.SW",
+     "name": "VAT Group AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "robotik",
@@ -30,6 +179,7 @@
    "status": "vollstaendig",
    "icon": "roboter",
    "farbe": "#2F7BFF",
+   "reihe": 3,
    "kurz": "Industrieroboter, Antriebe, Sensorik, Lagerautomation, Chirurgie-Roboter und humanoide Robotik.",
    "treiber": [
     "Fachkräftemangel und Reshoring",
@@ -104,30 +254,178 @@
      "name": "Schindler Holding AG",
      "kategorie": "ch"
     }
-   ],
-   "reihe": 3
+   ]
   },
   {
    "id": "cybersecurity",
    "name": "Cybersicherheit",
    "quelle": "neu",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "schloss",
    "farbe": "#0EA5A0",
+   "reihe": 4,
    "kurz": "Schutz von Netzwerken, Identitäten und Cloud – wiederkehrende Umsätze, wachsender Bedarf.",
+   "treiber": [
+    "Mehr Angriffe durch Ransomware und KI-gestützte Attacken",
+    "Regulierung (z. B. NIS2, Meldepflichten) zwingt zu Investitionen",
+    "Plattform-Anbieter mit wiederkehrenden Abo-Umsätzen"
+   ],
+   "risiken": [
+    "Hohe Bewertungen bei vielen Anbietern",
+    "Preisdruck durch Konsolidierung auf wenige Plattformen",
+    "Grosse Ausfälle können Reputation und Umsatz treffen"
+   ],
    "warumNeu": "Strukturelles Wachstum mit hohem Abo-Anteil; bisher nicht abgedeckt.",
-   "reihe": 4
+   "etf": "tech-ishares",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 23.0,
+     "umsatzWachstumMedian": 13.1,
+     "opMargeMedian": 10.3,
+     "r1jMedian": 41.3,
+     "r1mMedian": 16.1,
+     "potenzialMedian": -1.4,
+     "anteilKaufen": 58,
+     "anzahlTitel": 37
+    },
+    "bewertungsniveau": "erhöht",
+    "momentum": "stark",
+    "analystenpotenzial": "gering",
+    "wachstum": "hoch",
+    "attraktivitaet": 3.4,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 37,
+   "top": [
+    {
+     "symbol": "CSCO",
+     "name": "Cisco Systems, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "PANW",
+     "name": "Palo Alto Networks, Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "BB",
+     "name": "BlackBerry Limited",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "S",
+     "name": "SentinelOne, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "LDOS",
+     "name": "Leidos Holdings, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "CHKP",
+     "name": "Check Point Software Technologies Ltd.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "SCMN.SW",
+     "name": "Swisscom AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "TEMN.SW",
+     "name": "Temenos AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "raumfahrt",
    "name": "Raumfahrt & Satelliten",
    "quelle": "neu",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "rakete",
    "farbe": "#5B4DFF",
+   "reihe": 5,
    "kurz": "Satelliten-Internet, Erdbeobachtung und Startdienste – kommerzielle Raumfahrt statt staatlicher Programme.",
+   "treiber": [
+    "Sinkende Startkosten durch wiederverwendbare Raketen",
+    "Satelliten-Internet und Erdbeobachtung als neue Märkte",
+    "Steigende staatliche Budgets für Weltraum und Verteidigung"
+   ],
+   "risiken": [
+    "Viele junge Firmen mit Verlusten und Kapitalbedarf",
+    "Fehlstarts und technische Rückschläge",
+    "Abhängigkeit von staatlichen Aufträgen"
+   ],
    "warumNeu": "Neuer Markt mit wenigen kotierten Reinformen; hohe Schwankung, aber eigenständiger Treiber.",
-   "reihe": 5
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 24.0,
+     "umsatzWachstumMedian": 8.3,
+     "opMargeMedian": 9.9,
+     "r1jMedian": 11.7,
+     "r1mMedian": 4.0,
+     "potenzialMedian": 33.0,
+     "anteilKaufen": 76,
+     "anzahlTitel": 38
+    },
+    "bewertungsniveau": "erhöht",
+    "momentum": "positiv",
+    "analystenpotenzial": "hoch",
+    "wachstum": "solide",
+    "attraktivitaet": 3.7,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 38,
+   "top": [
+    {
+     "symbol": "RTX",
+     "name": "RTX Corporation",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "AIR.PA",
+     "name": "Airbus SE",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "MDA.TO",
+     "name": "MDA Space Ltd.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "IRDM",
+     "name": "Iridium Communications Inc",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "ASTS",
+     "name": "AST SpaceMobile, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "GILT",
+     "name": "Gilat Satellite Networks Ltd.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "VACN.SW",
+     "name": "VAT Group AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "SFSN.SW",
+     "name": "SFS Group AG",
+     "kategorie": "ch"
+    }
+   ]
   },
   {
    "id": "gesundheit",
@@ -136,6 +434,7 @@
    "status": "vollstaendig",
    "icon": "herz",
    "farbe": "#E11D48",
+   "reihe": 6,
    "kurz": "Pharma, Biotech, Medtech und Zulieferer – getragen von Alterung, neuen Therapien (GLP-1, Zelltherapien) und Plattform-Technologien.",
    "treiber": [
     "Alternde Bevölkerung und steigende Gesundheitsausgaben",
@@ -211,8 +510,7 @@
      "name": "Novartis AG",
      "kategorie": "ch"
     }
-   ],
-   "reihe": 6
+   ]
   },
   {
    "id": "alterung",
@@ -221,8 +519,18 @@
    "status": "folgt",
    "icon": "sanduhr",
    "farbe": "#FF6B4A",
+   "reihe": 7,
    "kurz": "Pflege, Hörgeräte, Implantate, Vorsorge und Vermögensverwaltung für eine älter werdende Bevölkerung.",
-   "reihe": 7
+   "treiber": [
+    "Mehr ältere Menschen: Nachfrage nach Hörgeräten, Implantaten, Pflege",
+    "Vorsorge- und Vermögensverwaltung wächst mit den Ersparnissen",
+    "Neue Medikamente gegen Alterskrankheiten (z. B. Diabetes, Adipositas)"
+   ],
+   "risiken": [
+    "Preisdruck durch Krankenkassen und Staaten",
+    "Personalmangel in der Pflege",
+    "Zinsen und Börsenschwankungen treffen Vermögensverwalter"
+   ]
   },
   {
    "id": "amr",
@@ -231,8 +539,18 @@
    "status": "folgt",
    "icon": "kapsel",
    "farbe": "#D61F69",
+   "reihe": 8,
    "kurz": "Neue Antibiotika, Diagnostik und Hygiene gegen resistente Keime.",
-   "reihe": 8
+   "treiber": [
+    "Resistente Keime gelten der WHO als grosse Gesundheitsgefahr",
+    "Neue Anreizmodelle (Abo-Modelle für Antibiotika, z. B. Grossbritannien)",
+    "Schnellere Diagnostik und Spitalhygiene"
+   ],
+   "risiken": [
+    "Neue Antibiotika sind wirtschaftlich oft unattraktiv",
+    "Kleine Entwickler mit hohem Finanzierungsbedarf",
+    "Thema wird über breite Pharma- und Diagnostikfirmen abgebildet"
+   ]
   },
   {
    "id": "nahrung",
@@ -241,8 +559,18 @@
    "status": "folgt",
    "icon": "aehre",
    "farbe": "#16A34A",
+   "reihe": 9,
    "kurz": "Dünger, Saatgut, Landtechnik und Bewässerung – mehr Ertrag auf weniger Fläche.",
-   "reihe": 9
+   "treiber": [
+    "Mehr Menschen, weniger Ackerfläche: höhere Erträge nötig",
+    "Präzisionslandwirtschaft und Digitalisierung von Landmaschinen",
+    "Klimawandel erhöht Bedarf an Bewässerung und robustem Saatgut"
+   ],
+   "risiken": [
+    "Dünger- und Agrarpreise schwanken stark",
+    "Wetter, Ernten und Handelskonflikte",
+    "Hohe Zinsen bremsen Maschinenkäufe der Bauern"
+   ]
   },
   {
    "id": "wasser",
@@ -251,8 +579,18 @@
    "status": "folgt",
    "icon": "tropfen",
    "farbe": "#0EA5E9",
+   "reihe": 10,
    "kurz": "Aufbereitung, Messtechnik, Leitungen und Reinstwasser für Chipfabriken.",
-   "reihe": 10
+   "treiber": [
+    "Veraltete Leitungsnetze und neue Grenzwerte (z. B. PFAS)",
+    "Chipfabriken und Rechenzentren brauchen Reinstwasser und Kühlung",
+    "Wasserknappheit durch Klimawandel"
+   ],
+   "risiken": [
+    "Regulierte Versorger mit begrenztem Wachstum",
+    "Hohe Bewertungen bei Technologie-Anbietern",
+    "Abhängigkeit von öffentlichen Budgets"
+   ]
   },
   {
    "id": "stromnetze",
@@ -261,6 +599,7 @@
    "status": "vollstaendig",
    "icon": "blitz",
    "farbe": "#F5B400",
+   "reihe": 11,
    "kurz": "Netzausbau, Transformatoren, Kabel, Schaltanlagen und Rechenzentrums-Strom – der Engpass der Energiewende und der KI.",
    "treiber": [
     "Strombedarf von Rechenzentren und Elektrifizierung",
@@ -275,12 +614,12 @@
    "etf": "infra-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.3,
-     "umsatzWachstumMedian": 17.6,
+     "kgvMedian": 19.2,
+     "umsatzWachstumMedian": 17.3,
      "opMargeMedian": 11.3,
-     "r1jMedian": 7.1,
+     "r1jMedian": 7.7,
      "r1mMedian": 2.1,
-     "potenzialMedian": 32.6,
+     "potenzialMedian": 30.1,
      "anteilKaufen": 65,
      "anzahlTitel": 40
     },
@@ -336,8 +675,7 @@
      "name": "BELIMO Holding AG",
      "kategorie": "ch"
     }
-   ],
-   "reihe": 11
+   ]
   },
   {
    "id": "energie",
@@ -346,8 +684,18 @@
    "status": "folgt",
    "icon": "atom",
    "farbe": "#FF8A1F",
+   "reihe": 12,
    "kurz": "Uran, Anreicherung, Reaktorbau und Gasinfrastruktur – Grundlast für den steigenden Strombedarf.",
-   "reihe": 12
+   "treiber": [
+    "Steigender Strombedarf (Rechenzentren) braucht Grundlast",
+    "Renaissance der Kernkraft, Laufzeitverlängerungen und kleine Reaktoren",
+    "Knappe Uran-Förderung und Anreicherung ausserhalb Russlands"
+   ],
+   "risiken": [
+    "Politische Kehrtwenden und lange Bewilligungen",
+    "Uranpreis schwankt stark",
+    "Kleine Reaktoren (SMR) noch ohne kommerziellen Betrieb"
+   ]
   },
   {
    "id": "kupfer",
@@ -356,8 +704,19 @@
    "status": "folgt",
    "icon": "wuerfel",
    "farbe": "#E07A2F",
+   "reihe": 13,
    "kurz": "Kupfer, Lithium und weitere Metalle für Netze, Elektroautos und Rechenzentren.",
-   "reihe": 13
+   "treiber": [
+    "Netze, Elektroautos und Rechenzentren brauchen viel Kupfer",
+    "Wenige neue Minen, sinkende Erzgehalte",
+    "Rohstoffsicherheit wird Staaten wichtiger (kritische Metalle)"
+   ],
+   "risiken": [
+    "Starke Abhängigkeit von China und der Weltkonjunktur",
+    "Rohstoffpreise schwanken stark",
+    "Politische Risiken in Förderländern"
+   ],
+   "etf": "rohstoffe-wisdomtree"
   },
   {
    "id": "infrastruktur",
@@ -366,9 +725,20 @@
    "status": "folgt",
    "icon": "bruecke",
    "farbe": "#6470FF",
+   "reihe": 14,
    "kurz": "Bau, Baustoffe, Logistik und Industrie-Rückverlagerung nach Nordamerika und Europa.",
+   "treiber": [
+    "Staatliche Infrastrukturprogramme in den USA und Europa",
+    "Rückverlagerung von Produktion (Reshoring) nach Nordamerika und Europa",
+    "Neue Fabriken, Rechenzentren und Logistikzentren"
+   ],
+   "risiken": [
+    "Zinsen und Baukonjunktur",
+    "Kostensteigerungen und Fachkräftemangel",
+    "Politische Unsicherheit über Förderprogramme"
+   ],
    "warumNeu": "Profitiert von Konjunkturprogrammen und Lieferketten-Umbau, unabhängig vom Technologie-Zyklus.",
-   "reihe": 14
+   "etf": "infra-ishares"
   },
   {
    "id": "fintech",
@@ -377,9 +747,19 @@
    "status": "folgt",
    "icon": "karte",
    "farbe": "#00B894",
+   "reihe": 15,
    "kurz": "Zahlungsnetzwerke, Börsen, Finanzsoftware und tokenisierte Vermögenswerte.",
-   "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste.",
-   "reihe": 15
+   "treiber": [
+    "Bargeld verschwindet, digitale Zahlungen wachsen weltweit",
+    "Börsen und Datenanbieter profitieren von mehr Handel und Daten",
+    "Tokenisierung und Stablecoins verändern den Zahlungsverkehr"
+   ],
+   "risiken": [
+    "Regulierung, Gebührendruck und Wettbewerb durch Big Tech",
+    "Krypto-Schwankungen bei einzelnen Titeln",
+    "Kreditrisiken bei Konsumkredit-Anbietern"
+   ],
+   "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste."
   },
   {
    "id": "schwellenlaender",
@@ -388,9 +768,20 @@
    "status": "folgt",
    "icon": "globus",
    "farbe": "#FF8C42",
+   "reihe": 16,
    "kurz": "Wachsende Mittelschicht, Digitalisierung und Finanzdienstleistungen in Indien und Südostasien.",
+   "treiber": [
+    "Wachsende Mittelschicht und Konsum in Indien und Südostasien",
+    "Digitale Infrastruktur (Zahlungen, Identität) beschleunigt Wachstum",
+    "Lieferketten verlagern sich teilweise von China nach Indien"
+   ],
+   "risiken": [
+    "Hohe Bewertungen am indischen Aktienmarkt",
+    "Währungsschwankungen (Rupie, Rupiah)",
+    "Politische und regulatorische Risiken"
+   ],
    "warumNeu": "Die Megathemen waren bisher auf Industrieländer konzentriert; Indien ist die am schnellsten wachsende grosse Volkswirtschaft.",
-   "reihe": 16
+   "etf": "em-ishares-imi"
   },
   {
    "id": "sicherheit",
@@ -399,19 +790,104 @@
    "status": "folgt",
    "icon": "radar",
    "farbe": "#4B6B8A",
+   "reihe": 17,
    "kurz": "Verteidigungsbudgets steigen in Europa und Asien – nur zur Einordnung und Beobachtung.",
-   "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste.",
-   "reihe": 17
+   "treiber": [
+    "Steigende Verteidigungsbudgets in Europa und Asien",
+    "Modernisierung: Drohnen, Luftverteidigung, Munition, Elektronik",
+    "Mehr Ausgaben für innere Sicherheit und Cyberabwehr"
+   ],
+   "risiken": [
+    "Ethische Vorbehalte und Ausschlüsse in nachhaltigen Fonds",
+    "Abhängigkeit von Politik und Budgets",
+    "Nach starkem Lauf hohe Bewertungen"
+   ],
+   "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste."
   },
   {
    "id": "qualitaet",
    "name": "Solide Titel (Qualität)",
    "quelle": "advisor-bae",
-   "status": "folgt",
+   "status": "vollstaendig",
    "icon": "schild",
    "farbe": "#3554F4",
+   "reihe": 18,
    "kurz": "Unternehmen mit hoher Rendite auf das Kapital, stabiler Marge und wenig Schulden – das ruhige Fundament.",
-   "reihe": 18
+   "treiber": [
+    "Hohe Kapitalrendite und stabile Margen",
+    "Starke Marken, Netzwerke oder Technologievorsprung",
+    "Wenig Schulden, solide Bilanz in schwierigen Zeiten"
+   ],
+   "risiken": [
+    "Qualität hat ihren Preis: oft hohe Bewertungen",
+    "Kann in starken Erholungsphasen hinterherhinken",
+    "Auch Qualitätsfirmen können ihren Vorsprung verlieren"
+   ],
+   "etf": "qual-ishares",
+   "einschaetzung": {
+    "kennzahlen": {
+     "kgvMedian": 23.6,
+     "umsatzWachstumMedian": 8.7,
+     "opMargeMedian": 25.9,
+     "r1jMedian": 3.9,
+     "r1mMedian": -0.8,
+     "potenzialMedian": 8.7,
+     "anteilKaufen": 72,
+     "anzahlTitel": 40
+    },
+    "bewertungsniveau": "erhöht",
+    "momentum": "verhalten",
+    "analystenpotenzial": "moderat",
+    "wachstum": "solide",
+    "attraktivitaet": 3.0,
+    "src": "CALC",
+    "datum": "2026-12-07",
+    "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
+   },
+   "stand": "2026-12-07",
+   "anzahl": 40,
+   "top": [
+    {
+     "symbol": "AAPL",
+     "name": "Apple Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "GOOGL",
+     "name": "Alphabet Inc.",
+     "kategorie": "leader"
+    },
+    {
+     "symbol": "DPLM.L",
+     "name": "Diploma PLC",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "WST",
+     "name": "West Pharmaceutical Services, Inc.",
+     "kategorie": "rising"
+    },
+    {
+     "symbol": "ROL",
+     "name": "Rollins, Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ADBE",
+     "name": "Adobe Inc.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "ROP.SW",
+     "name": "Roche Holding AG",
+     "kategorie": "ch"
+    },
+    {
+     "symbol": "NOVN.SW",
+     "name": "Novartis AG",
+     "kategorie": "ch"
+    }
+   ]
   }
  ]
 }

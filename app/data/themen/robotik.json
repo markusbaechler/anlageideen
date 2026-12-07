@@ -3,7 +3,7 @@
  "id": "robotik",
  "name": "Robotik & Automatisierung",
  "stand": "2026-12-07",
- "erstellt": "2026-12-07T08:15:43+01:00",
+ "erstellt": "2026-12-07T11:52:25+01:00",
  "quellen": {
   "Y_QS": "Yahoo Finance quoteSummary (Kurs, Kennzahlen, financialData)",
   "Y_TS": "Yahoo Finance Fundamentals-Zeitreihe (Jahresumsatz)",
@@ -17,17 +17,13 @@
  },
  "fx": {
   "CHF": 1.0,
-  "DKK": 0.123615,
-  "EUR": 0.92384,
-  "GBP": 1.10839,
-  "JPY": 0.005308,
-  "USD": 0.85305,
-  "GBp": 0.011084,
-  "KRW": 0.000644,
-  "CNY": 0.1275,
-  "HKD": 0.10887,
-  "NOK": 0.086063,
-  "SEK": 0.082285
+  "CNY": 0.1273,
+  "EUR": 0.92534,
+  "HKD": 0.1087,
+  "JPY": 0.00531,
+  "NOK": 0.086308,
+  "SEK": 0.082485,
+  "USD": 0.85167
  },
  "fxHinweis": "Umrechnung in CHF mit Yahoo-Devisenkursen (letzter Schlusskurs) für Börsenwert und FCF-Rendite.",
  "regeln": {
@@ -71,7 +67,7 @@
    "website": "https://www.tesla.com",
    "beschreibungEn": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems in the United States, China, and internationally. The company operates in two segments, Automotive; and Energy Generation and Storage. The company offers electric vehicles, as well as sells automotive regulatory credits; and non-warranty maintenance services and collision, automotive insurance s…",
    "ch": false,
-   "boersenwertChfMrd": 1384.67,
+   "boersenwertChfMrd": 1382.43,
    "boersenwert": 1623200104448,
    "kurs": {
     "preis": 410.65,
@@ -453,7 +449,7 @@
    "website": "https://www.siemens.com",
    "beschreibungEn": "Siemens Aktiengesellschaft, a technology company, focuses in the areas of automation and digitalization across the world. The company operates through Digital Industries, Smart Infrastructure, Mobility, Siemens Healthineers, and Siemens Financial Services (SFS) segments. The Digital Industries segment provides automation systems and software for factories, numerical control systems, servo motors, drives and inverters…",
    "ch": false,
-   "boersenwertChfMrd": 189.07,
+   "boersenwertChfMrd": 189.38,
    "boersenwert": 204656705536,
    "kurs": {
     "preis": 267.8,
@@ -685,7 +681,7 @@
    "website": "https://www.keyence.com",
    "beschreibungEn": "Keyence Corporation, together with its subsidiaries, manufactures and sells electronic application equipment in Japan and internationally. The company offers photoelectric, fiber optic, laser, inductive proximity, positioning, vision, and specific solution sensors, as well as network communication units; laser profiler/3D laser snapshot sensor, laser displacement sensors, optical micrometer/laser micrometer, spectral…",
    "ch": false,
-   "boersenwertChfMrd": 98.69,
+   "boersenwertChfMrd": 98.73,
    "boersenwert": 18593227997184,
    "kurs": {
     "preis": 15290.0,
@@ -884,7 +880,7 @@
    "website": "https://www.emerson.com",
    "beschreibungEn": "Emerson Electric Co., an automation company, provides various solutions in the Americas, Asia, the Middle East, Africa, and Europe. It operates through five segments: Control Systems & Software; Test & Measurement; Sensors; Final Control; and Safety & Productivity. The Control Systems & Software segment provides automation systems, intelligent software, and industrial AI solutions for industrial organizations under t…",
    "ch": false,
-   "boersenwertChfMrd": 78.14,
+   "boersenwertChfMrd": 78.02,
    "boersenwert": 91605229568,
    "kurs": {
     "preis": 166.98,
@@ -1220,7 +1216,7 @@
    "website": "https://www.ametek.com",
    "beschreibungEn": "AMETEK, Inc. manufactures and sells electronic instruments (EIG) and electromechanical (EMG) devices in the United States and internationally. It operates through EIG and EMG segments. The company offers advanced instruments for the process, aerospace, power, and industrial markets; process and analytical instruments for the oil and gas, petrochemical, pharmaceutical, semiconductor, automation, and food and beverage …",
    "ch": false,
-   "boersenwertChfMrd": 47.25,
+   "boersenwertChfMrd": 47.17,
    "boersenwert": 55384883200,
    "kurs": {
     "preis": 241.52,
@@ -1507,7 +1503,7 @@
    "website": "https://www.rockwellautomation.com",
    "beschreibungEn": "Rockwell Automation, Inc., together with its subsidiaries, provides industrial automation and digital transformation solutions in North America, Europe, the Middle East, Africa, the Asia Pacific, and Latin America. It operates in three segments: Intelligent Devices, Software & Control, and Lifecycle Services. The company offers drives, motion, material handling, safety, sensing, industrial components, hardware, softw…",
    "ch": false,
-   "boersenwertChfMrd": 37.7,
+   "boersenwertChfMrd": 37.64,
    "boersenwert": 44191035392,
    "kurs": {
     "preis": 402.62,
@@ -1851,7 +1847,7 @@
    "website": "https://www.teradyne.com",
    "beschreibungEn": "Teradyne, Inc. engages in the design, development, manufacture, and sale of automated test systems and robotics products in the United States, Asia Pacific, Europe, the Middle East, and Africa. The company operates through Semiconductor Test, Robotics, and Other segments. The Semiconductor Test segment offers products and services for wafer level and device package testing, and system level testing of semiconductor d…",
    "ch": false,
-   "boersenwertChfMrd": 31.38,
+   "boersenwertChfMrd": 31.33,
    "boersenwert": 36782993408,
    "kurs": {
     "preis": 235.6,
@@ -2158,7 +2154,7 @@
    "website": "https://www.fanuc.co.jp",
    "beschreibungEn": "Fanuc Corporation engages in the development, manufacture, sale, and maintenance services of products used in automated production systems in Japan, the United States, Europe, China, the rest of Asia, and internationally. It offers CNC series, robots, and robomachine products, such as, compact machining centers, electric injection molding machines, wire electrical discharge machines; and field system basic package, a…",
    "ch": false,
-   "boersenwertChfMrd": 27.05,
+   "boersenwertChfMrd": 27.06,
    "boersenwert": 5096272297984,
    "kurs": {
     "preis": 5510.0,
@@ -2353,7 +2349,7 @@
    "website": "https://www.hexagon.com",
    "beschreibungEn": "Hexagon AB (publ) provides geospatial and industrial enterprise solutions worldwide. It operates in Manufacturing Intelligence, Geosystems, Autonomous Solutions and Octave segments. The company provides autonomy and perception, enterprise software for farms, GNSS positioning, and machine control; airborne and mobile mapping, geospatial content, laser scanning, ERIDAA imagin, lucaid, and M.app enterprise; and asset li…",
    "ch": false,
-   "boersenwertChfMrd": 24.46,
+   "boersenwertChfMrd": 24.52,
    "boersenwert": 297294856192,
    "kurs": {
     "preis": 110.75,
@@ -2552,7 +2548,7 @@
    "website": "https://www.smcworld.com",
    "beschreibungEn": "SMC Corporation manufactures and sells automatic control equipment in Japan, the United States, China, rest of Asia, Europe, and internationally. The company offers air management system, directional control valves, air cylinders, rotary actuators/air grippers/magnet grippers, electric actuators/cylinders, vacuum equipment, air grippers for collaborative robots, compact compressor, air preparation equipment, modular …",
    "ch": false,
-   "boersenwertChfMrd": 20.01,
+   "boersenwertChfMrd": 20.02,
    "boersenwert": 3770336149504,
    "kurs": {
     "preis": 60510.0,
@@ -2730,7 +2726,7 @@
    "website": "https://www.autostoresystem.com",
    "beschreibungEn": "AutoStore Holdings Ltd. provides robotic and software technology in Norway, Germany, rest of Europe, the United States, Asia, and internationally. The company offers robots, including R5, R5+, R5 Pro, and R5+ Pro under the Red Line names; AutoStore Bin Liftk Grid-to-Grid configuration; AutoStore Grid; AutoStore Multi-Temperature Solution, a storage solution for frozen and chilled environments; Grid Bracer; and bin pr…",
    "ch": false,
-   "boersenwertChfMrd": 4.68,
+   "boersenwertChfMrd": 4.69,
    "boersenwert": 54394478592,
    "kurs": {
     "preis": 16.33,
@@ -2756,7 +2752,7 @@
     "roe": 10.6,
     "nettoschuldenEbitda": 0.16,
     "verschuldungsgrad": 11.0,
-    "fcfRendite": 3.4,
+    "fcfRendite": 3.3,
     "divRendite": 0.0,
     "beta": 2.13,
     "evEbitda": 214.5,
@@ -3770,7 +3766,7 @@
    "website": "https://www.zebra.com",
    "beschreibungEn": "Zebra Technologies Corporation, together with its subsidiaries, operates in the automatic identification and data capture solutions industry worldwide. It operates in two segments, Connected Frontline, and Asset Visibility and Automation. The company designs, manufactures, and sells printers that produce labels, wristbands, tickets, receipts, and plastic cards; dye-sublimination thermal card printers that produce ima…",
    "ch": false,
-   "boersenwertChfMrd": 13.34,
+   "boersenwertChfMrd": 13.32,
    "boersenwert": 15640097792,
    "kurs": {
     "preis": 332.15,
@@ -4262,7 +4258,7 @@
    "website": "https://www.cognex.com",
    "beschreibungEn": "Cognex Corporation provides machine vision products that capture and analyze visual information to automate manufacturing and distribution tasks in the United States, Europe, Greater China, and internationally. Its machine vision products are used to automate the manufacture and distribution of discrete items, such as mobile phones, automotive components, and e-commerce packages, by locating, identifying, inspecting,…",
    "ch": false,
-   "boersenwertChfMrd": 7.18,
+   "boersenwertChfMrd": 7.17,
    "boersenwert": 8417219584,
    "kurs": {
     "preis": 49.99,
@@ -4606,7 +4602,7 @@
    "website": "https://www.nordson.com",
    "beschreibungEn": "Nordson Corporation engineers, manufactures, and markets products and systems to dispense, apply, and control adhesives, coatings, polymers, sealants, biomaterials, medical components, and other fluids. The Industrial Precision Solutions segment provides dispensing, coating, and laminating systems for adhesives, lotions, liquids, and fibers to disposable products and roll goods; automated adhesive dispensing systems;…",
    "ch": false,
-   "boersenwertChfMrd": 15.98,
+   "boersenwertChfMrd": 15.95,
    "boersenwert": 18727798784,
    "kurs": {
     "preis": 336.23,
@@ -4922,7 +4918,7 @@
    "website": "https://www.daifuku.com",
    "beschreibungEn": "Daifuku Co., Ltd., together with its subsidiaries, provides consulting, engineering, design, manufacture, installation, and after-sales services for material handling systems, car wash machines, and other related equipment in Japan and internationally. The company offers storage, transport, sorting, and picking systems to distributors and manufacturers, including e-commerce, retailers, wholesalers, transportation, an…",
    "ch": false,
-   "boersenwertChfMrd": 8.89,
+   "boersenwertChfMrd": 8.9,
    "boersenwert": 1675335041024,
    "kurs": {
     "preis": 4501.0,
@@ -5876,7 +5872,7 @@
    "website": "https://www.ubtrobot.com",
    "beschreibungEn": "Ubtech Robotics Corp Ltd engages in the research, design, development, production, commercialization, marketing, and sale of robotic products and services in China, Hong Kong, and internationally. It offers humanoid robots; first full-stack unmanned logistics services; lifting mobile robots; latent towing robots; light- and heavy-load unmanned forklifts; heavy-load omnidirectional robots; stacker robots; and the Chit…",
    "ch": false,
-   "boersenwertChfMrd": 3.35,
+   "boersenwertChfMrd": 3.34,
    "boersenwert": 30725466112,
    "kurs": {
     "preis": 60.15,
@@ -6076,7 +6072,7 @@
    "website": "https://www.uipath.com",
    "beschreibungEn": "UiPath, Inc. provides an automation platform that offers a range of robotic process automation (RPA) solutions primarily in the United States, Romania, the United Kingdom, the Netherlands, and internationally. It offers the UiPath platform, an integrated enterprise software platform that enables AI agents, robots, people, and models to work together in coordinated workflows. The company's UiPath platform includes the…",
    "ch": false,
-   "boersenwertChfMrd": 4.64,
+   "boersenwertChfMrd": 4.63,
    "boersenwert": 5440862208,
    "kurs": {
     "preis": 10.44,
@@ -7168,7 +7164,7 @@
    "website": "https://www.symbotic.com",
    "beschreibungEn": "Symbotic Inc., an automation technology company, develops technologies to enhance operating efficiencies in modern warehouses. The company automates the processing of pallets, cases, and individual items in warehouses. Its systems enhance operations at the front end of the supply chain. It serves food and beverage, retail grocery, healthcare, apparel, retail general merchandise, and consumer packaged goods industries…",
    "ch": false,
-   "boersenwertChfMrd": 20.33,
+   "boersenwertChfMrd": 20.29,
    "boersenwert": 23826900992,
    "kurs": {
     "preis": 39.3,
@@ -7509,7 +7505,7 @@
    "website": "https://www.intuitive.com",
    "beschreibungEn": "Intuitive Surgical, Inc. develops, manufactures, and markets products that enable physicians and healthcare providers to enhance the quality of and access to minimally invasive care in the United States and internationally. It offers the da Vinci Surgical System that enables surgical procedures using a minimally invasive approach; and Ion endoluminal system, which extends its commercial offerings beyond surgery into …",
    "ch": false,
-   "boersenwertChfMrd": 124.68,
+   "boersenwertChfMrd": 124.48,
    "boersenwert": 146155388928,
    "kurs": {
     "preis": 421.63,
