@@ -2648,7 +2648,19 @@
       "geruecht": false
      }
     ],
-    "x": [],
+    "x": [
+     {
+      "id": "2127584063116427403",
+      "datum": "2026-12-01",
+      "autor": "quantaipicks",
+      "verifiziert": false,
+      "follower": 17,
+      "likes": 1,
+      "text": "$BE (Bloom Energy): a B grade, yet only a Hold in our quant model. One thing holds it back.\n\nhttps://t.co/dXNHYHi9Gc\n\nContinue reading for the detailed report 👇\n\nWhy Hold with a B grade? Its score alone would be a Buy, but our model does not take the score at face value: a valuation grade of F- caps the rating at Hold. One weak spot can hold a rating back.\n\nBloom Energy (BE) makes fuel cell power …",
+      "url": "https://x.com/quantaipicks/status/2127584063116427403",
+      "src": "X"
+     }
+    ],
     "insider": [
      {
       "typ": "insider",
