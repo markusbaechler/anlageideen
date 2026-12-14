@@ -1,7 +1,7 @@
 {
  "schema": "anlageideen-handelbarkeit",
- "stand": "2026-12-07",
- "erstellt": "2026-12-07T20:06:18+01:00",
+ "stand": "2026-12-14",
+ "erstellt": "2026-12-14T11:35:21+04:00",
  "quelle": "Swissquote, öffentliche ETF-Suche (sqi_web_search, viewMode=restricted), alle Seiten",
  "anzahlSwissquote": 913,
  "hinweis": "Gelistet = Symbol und Handelswährung erscheinen in der öffentlichen Swissquote-ETF-Liste. «Nicht in der Liste gefunden» heisst nicht zwingend «nicht handelbar»: SIX-Titel lassen sich bei Swissquote oft trotzdem handeln – in der Handelsmaske prüfen. Saxo veröffentlicht keine Liste ohne Login; SIX-kotierte ETFs sind dort üblicherweise handelbar, das ist aber nicht geprüft.",

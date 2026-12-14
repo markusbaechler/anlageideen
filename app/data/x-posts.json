@@ -1,172 +1,2000 @@
 {
  "schema": "anlageideen-x",
- "stand": "2026-12-07",
- "erstellt": "2026-12-07T21:30:10+01:00",
+ "stand": "2026-12-14",
+ "erstellt": "2026-12-14T11:05:37+04:00",
  "quelle": "X (Suche über die X-API v2, öffentliche Posts der letzten 7 Tage)",
  "filter": "ohne Retweets/Antworten; ohne offensichtlichen Spam; mindestens 1 Like oder 2'000 Follower; höchstens 3 Cashtags pro Post; Zuordnung über Cashtag oder – nur bei Posts ohne Cashtag – über den Firmennamen mit Börsen-Kontext",
  "posts": {
-  "BE": [
+  "ENSG": [
    {
-    "id": "2127584063116427403",
-    "datum": "2026-12-01",
-    "autor": "quantaipicks",
+    "id": "2130670046594703850",
+    "datum": "2026-12-09",
+    "autor": "wirequantsspace",
     "verifiziert": false,
-    "follower": 17,
+    "follower": 37,
     "likes": 1,
-    "text": "$BE (Bloom Energy): a B grade, yet only a Hold in our quant model. One thing holds it back.\n\nhttps://t.co/dXNHYHi9Gc\n\nContinue reading for the detailed report 👇\n\nWhy Hold with a B grade? Its score alone would be a Buy, but our model does not take the score at face value: a valuation grade of F- caps the rating at Hold. One weak spot can hold a rating back.\n\nBloom Energy (BE) makes fuel cell power …",
-    "url": "https://x.com/quantaipicks/status/2127584063116427403",
+    "text": "The Ensign Group Announces Agreement to Acquire 38 Texas Skilled Nursing Facilities and Certain Ancillary Businesses from Cantex Continuing Care Network in $1.06 Billion Transaction\n\nSAN JUAN CAPISTRANO, Calif., Dec. 09, 2026 (GLOBE NEWSWIRE) -- The Ensign Group, Inc. (Nasdaq: ENSG), the parent company of the Ensign™ group of companies, which invest in and provide skilled nursing and senior living…",
+    "url": "https://x.com/wirequantsspace/status/2130670046594703850",
     "src": "X"
    }
   ],
-  "HOT.DE": [
+  "ZBH": [
    {
-    "id": "2127665302641033525",
-    "datum": "2026-12-01",
+    "id": "2130666472984740212",
+    "datum": "2026-12-09",
+    "autor": "dan_rogala",
+    "verifiziert": false,
+    "follower": 152,
+    "likes": 6,
+    "text": "Another $ZBH upgrade:\nCiti upgraded Zimmer Biomet to Buy from Neutral, citing a salesforce reorganization that is well underway, new products and a relatively low valuation. Fourth I've seen in recent weeks and all directly or indirectly cite mBos as a catalyst.\n\n$PDEX gonna fly next year.",
+    "url": "https://x.com/dan_rogala/status/2130666472984740212",
+    "src": "X"
+   }
+  ],
+  "MDT": [
+   {
+    "id": "2131332408070795567",
+    "datum": "2026-12-11",
+    "autor": "Bios_n_Techs",
+    "verifiziert": false,
+    "follower": 9931,
+    "likes": 13,
+    "text": "$AVR $MDT while later doesn’t report revenues purely on TAVR, structural H&A business is lagging well behind Edwards. It can’t grow w/o $AVR for sure. @jayabacus https://t.co/1kPlriLMKN https://t.co/Y4BXvp3JAo",
+    "url": "https://x.com/Bios_n_Techs/status/2131332408070795567",
+    "src": "X"
+   }
+  ],
+  "JNJ": [
+   {
+    "id": "2132351180529602804",
+    "datum": "2026-12-14",
+    "autor": "BNTBriefing",
+    "verifiziert": false,
+    "follower": 2105,
+    "likes": 0,
+    "text": "Stryker wins FDA clearance for Amplified IVL. Can it challenge @JNJNews ’s $13.1bn lithotripsy investment? https://t.co/pTCydw7cNE Johnson & Johnson invested approximately US$13.1 billion to acquire Shockwave Medical. Stryker has now secured FDA clearance for its own peripheral intravascular lithotripsy system following the acquisition of Amplitude Vascular Systems. Can portfolio breadth and diffe…",
+    "url": "https://x.com/BNTBriefing/status/2132351180529602804",
+    "src": "X"
+   }
+  ],
+  "BSX": [
+   {
+    "id": "2132351180529602804",
+    "datum": "2026-12-14",
+    "autor": "BNTBriefing",
+    "verifiziert": false,
+    "follower": 2105,
+    "likes": 0,
+    "text": "Stryker wins FDA clearance for Amplified IVL. Can it challenge @JNJNews ’s $13.1bn lithotripsy investment? https://t.co/pTCydw7cNE Johnson & Johnson invested approximately US$13.1 billion to acquire Shockwave Medical. Stryker has now secured FDA clearance for its own peripheral intravascular lithotripsy system following the acquisition of Amplitude Vascular Systems. Can portfolio breadth and diffe…",
+    "url": "https://x.com/BNTBriefing/status/2132351180529602804",
+    "src": "X"
+   }
+  ],
+  "SYK": [
+   {
+    "id": "2132351180529602804",
+    "datum": "2026-12-14",
+    "autor": "BNTBriefing",
+    "verifiziert": false,
+    "follower": 2105,
+    "likes": 0,
+    "text": "Stryker wins FDA clearance for Amplified IVL. Can it challenge @JNJNews ’s $13.1bn lithotripsy investment? https://t.co/pTCydw7cNE Johnson & Johnson invested approximately US$13.1 billion to acquire Shockwave Medical. Stryker has now secured FDA clearance for its own peripheral intravascular lithotripsy system following the acquisition of Amplitude Vascular Systems. Can portfolio breadth and diffe…",
+    "url": "https://x.com/BNTBriefing/status/2132351180529602804",
+    "src": "X"
+   }
+  ],
+  "CCJ": [
+   {
+    "id": "2131932618451234899",
+    "datum": "2026-12-13",
+    "autor": "CharlieWu1906",
+    "verifiziert": false,
+    "follower": 3373,
+    "likes": 0,
+    "text": "I'm only going to say this TWICE.\n\nI don't give a FUCK if you have $5000, $50,000 or even $500,000 in your portfolio.\nStop looking at pure nuclear plays. The highest conviction trade right now is the companies already signed to power AI campuses.\n\n$TLN (Talen Energy) — Buy zone $160–$175\n\n$CCJ again as the purest fuel play\n\nThe contracts are already signed. The market just hasn’t fully priced them…",
+    "url": "https://x.com/CharlieWu1906/status/2131932618451234899",
+    "src": "X"
+   }
+  ],
+  "TLN": [
+   {
+    "id": "2131932618451234899",
+    "datum": "2026-12-13",
+    "autor": "CharlieWu1906",
+    "verifiziert": false,
+    "follower": 3373,
+    "likes": 0,
+    "text": "I'm only going to say this TWICE.\n\nI don't give a FUCK if you have $5000, $50,000 or even $500,000 in your portfolio.\nStop looking at pure nuclear plays. The highest conviction trade right now is the companies already signed to power AI campuses.\n\n$TLN (Talen Energy) — Buy zone $160–$175\n\n$CCJ again as the purest fuel play\n\nThe contracts are already signed. The market just hasn’t fully priced them…",
+    "url": "https://x.com/CharlieWu1906/status/2131932618451234899",
+    "src": "X"
+   }
+  ],
+  "NDAQ": [
+   {
+    "id": "2130396731950948582",
+    "datum": "2026-12-08",
+    "autor": "MikeZaccardi",
+    "verifiziert": false,
+    "follower": 87382,
+    "likes": 14,
+    "text": "$NDAQ $ICE $CBOE among the 52wk highs ... high times for the exchanges https://t.co/5WRwwyyVUm",
+    "url": "https://x.com/MikeZaccardi/status/2130396731950948582",
+    "src": "X"
+   },
+   {
+    "id": "2130430606341214336",
+    "datum": "2026-12-08",
+    "autor": "bullishchart",
+    "verifiziert": false,
+    "follower": 6510,
+    "likes": 0,
+    "text": "Record closes on Tuesday, largest companies first:\n\n1. Nasdaq $NDAQ, $64B\n2. Cboe Global Markets $CBOE, $41B\n\n2 of the 958 stocks and ETFs we scan closed at a record. https://t.co/Dt1dWSVDta",
+    "url": "https://x.com/bullishchart/status/2130430606341214336",
+    "src": "X"
+   }
+  ],
+  "ICE": [
+   {
+    "id": "2130396731950948582",
+    "datum": "2026-12-08",
+    "autor": "MikeZaccardi",
+    "verifiziert": false,
+    "follower": 87382,
+    "likes": 14,
+    "text": "$NDAQ $ICE $CBOE among the 52wk highs ... high times for the exchanges https://t.co/5WRwwyyVUm",
+    "url": "https://x.com/MikeZaccardi/status/2130396731950948582",
+    "src": "X"
+   }
+  ],
+  "CBOE": [
+   {
+    "id": "2130396731950948582",
+    "datum": "2026-12-08",
+    "autor": "MikeZaccardi",
+    "verifiziert": false,
+    "follower": 87382,
+    "likes": 14,
+    "text": "$NDAQ $ICE $CBOE among the 52wk highs ... high times for the exchanges https://t.co/5WRwwyyVUm",
+    "url": "https://x.com/MikeZaccardi/status/2130396731950948582",
+    "src": "X"
+   },
+   {
+    "id": "2130430606341214336",
+    "datum": "2026-12-08",
+    "autor": "bullishchart",
+    "verifiziert": false,
+    "follower": 6510,
+    "likes": 0,
+    "text": "Record closes on Tuesday, largest companies first:\n\n1. Nasdaq $NDAQ, $64B\n2. Cboe Global Markets $CBOE, $41B\n\n2 of the 958 stocks and ETFs we scan closed at a record. https://t.co/Dt1dWSVDta",
+    "url": "https://x.com/bullishchart/status/2130430606341214336",
+    "src": "X"
+   }
+  ],
+  "LLY": [
+   {
+    "id": "2130307114211885457",
+    "datum": "2026-12-08",
+    "autor": "Quantumup1",
+    "verifiziert": false,
+    "follower": 4805,
+    "likes": 12,
+    "text": "H.C. Wainwright reiterated $ARWR Buy-$120 and said--An in-line update reinforces a differentiated metabolic add-on opportunity.\n[ $LLY LAEKF RHHBY - ZLDPY ALNY WVE VKTX NVO GPCR KLRA MBX [MDGL IVA]]\nOn December 7, Arrowhead reviewed previously announced interim results from the Phase 1/2a trial evaluating ARO-ALK7 — an siRNA targeting ALK7 mRNA in adipocytes in combination of tirzepatide a once-we…",
+    "url": "https://x.com/Quantumup1/status/2130307114211885457",
+    "src": "X"
+   }
+  ],
+  "LUN.TO": [
+   {
+    "id": "2131556530994680114",
+    "datum": "2026-12-12",
+    "autor": "Happy_Investor7",
+    "verifiziert": false,
+    "follower": 3770,
+    "likes": 12,
+    "text": "✅Rick Rule氏：2027年の投資戦略と資源関連銘柄の評価\n\n■金鉱株の評価\n・Agnico Eagle Mines（AEM）\n大手金鉱会社の中で最も優れた事業運営能力を持つ企業と評価しています。\n\n・長期にわたる資本配分の実績が非常に優れている。\n・過去55年間でCEOはわずか3人で、経営の継続性が高い。\n・優れた実績を築いた経営陣が現在も残っている。\n・今後少なくとも5年間、高い投資収益率でキャッシュフローを再投資できる案件を持っている。\n・鉱山建設の効率が良く、株主還元と設備維持・新規開発投資を両立している。\n\nRule氏はすでに大量に保有しているとのこと。\n\n・Newmont（NEM）\nNewcrestの買収後、比較的質の低い鉱山を売却した経営判断を評価しています。\n\n当初20億ドルを見込んでいた資産売却額は約55億ドルに達し、約13の事業を手放したことで、経営資源を優良資産…",
+    "url": "https://x.com/Happy_Investor7/status/2131556530994680114",
+    "src": "X"
+   },
+   {
+    "id": "2131037282056524083",
+    "datum": "2026-12-10",
+    "autor": "minenergybiz",
+    "verifiziert": false,
+    "follower": 28589,
+    "likes": 88,
+    "text": "Which stocks do you think are cheap and which are expensive here? Which stocks do you like? ⛏️👇\n\n📊 MINING & RESOURCES STOCKS – FORWARD P/E RATIOS\n\nGold & Silver 🥇🥈\nNewmont (NEM): 10.6x\nAgnico Eagle (AEM): 16.1x\nBarrick (B): 8.8x\nWheaton Precious (WPM): 30.4x\nFranco-Nevada (FNV): 34.3x\nPan American Silver (PAAS): 9.8x\nFirst Majestic (AG): 15.4x\nCoeur Mining (CDE): 9.5x\nHecla Mining (HL): 15.3x\n\nCop…",
+    "url": "https://x.com/minenergybiz/status/2131037282056524083",
+    "src": "X"
+   },
+   {
+    "id": "2130322504312914103",
+    "datum": "2026-12-08",
+    "autor": "torvale1953",
+    "verifiziert": false,
+    "follower": 3497,
+    "likes": 2,
+    "text": "Soybean Oil futures (/ZLF27) trended lower on Monday (–3.38%), extending Friday’s losses as prices hovered below 58 cents per pound, down roughly 8% over the past month and about 18% over the past three months. The broader soy complex also softened late last week even as USDA announced a 267,000-metric-ton private sale of soybeans to China, lifting the week’s announced sales to 1.75 million metric…",
+    "url": "https://x.com/torvale1953/status/2130322504312914103",
+    "src": "X"
+   }
+  ],
+  "ROK": [
+   {
+    "id": "2131620934897512517",
+    "datum": "2026-12-12",
+    "autor": "MiltonHu_",
+    "verifiziert": false,
+    "follower": 5,
+    "likes": 1,
+    "text": "Even free inference won’t make every automation project viable. $ROK and $CGNX could unlock demand by improving project economics, but much industrial inference runs at the edge.\n\nAI adoption could exceed expectations while cloud infrastructure returns disappoint. https://t.co/R1eVVQB4yc",
+    "url": "https://x.com/MiltonHu_/status/2131620934897512517",
+    "src": "X"
+   }
+  ],
+  "CGNX": [
+   {
+    "id": "2131620934897512517",
+    "datum": "2026-12-12",
+    "autor": "MiltonHu_",
+    "verifiziert": false,
+    "follower": 5,
+    "likes": 1,
+    "text": "Even free inference won’t make every automation project viable. $ROK and $CGNX could unlock demand by improving project economics, but much industrial inference runs at the edge.\n\nAI adoption could exceed expectations while cloud infrastructure returns disappoint. https://t.co/R1eVVQB4yc",
+    "url": "https://x.com/MiltonHu_/status/2131620934897512517",
+    "src": "X"
+   }
+  ],
+  "LHX": [
+   {
+    "id": "2130799840728945115",
+    "datum": "2026-12-09",
+    "autor": "gonmori_yukio",
+    "verifiziert": false,
+    "follower": 2104,
+    "likes": 0,
+    "text": "🚨 Daily Stock Alerts — 3–5 Picks to Watch! .\n\nTargeting 30%–60% upside potential . \n\nToday's radar:\n$LHX $HII $GD\n\nGet FREE daily picks & updates here:\n👉 https://t.co/rQQDf4MNGz\n\nStay ahead. Don't miss out!.\n#StockMarket #Investing . https://t.co/NyRJ3KJLeB",
+    "url": "https://x.com/gonmori_yukio/status/2130799840728945115",
+    "src": "X"
+   }
+  ],
+  "HII": [
+   {
+    "id": "2130799840728945115",
+    "datum": "2026-12-09",
+    "autor": "gonmori_yukio",
+    "verifiziert": false,
+    "follower": 2104,
+    "likes": 0,
+    "text": "🚨 Daily Stock Alerts — 3–5 Picks to Watch! .\n\nTargeting 30%–60% upside potential . \n\nToday's radar:\n$LHX $HII $GD\n\nGet FREE daily picks & updates here:\n👉 https://t.co/rQQDf4MNGz\n\nStay ahead. Don't miss out!.\n#StockMarket #Investing . https://t.co/NyRJ3KJLeB",
+    "url": "https://x.com/gonmori_yukio/status/2130799840728945115",
+    "src": "X"
+   }
+  ],
+  "GD": [
+   {
+    "id": "2130799840728945115",
+    "datum": "2026-12-09",
+    "autor": "gonmori_yukio",
+    "verifiziert": false,
+    "follower": 2104,
+    "likes": 0,
+    "text": "🚨 Daily Stock Alerts — 3–5 Picks to Watch! .\n\nTargeting 30%–60% upside potential . \n\nToday's radar:\n$LHX $HII $GD\n\nGet FREE daily picks & updates here:\n👉 https://t.co/rQQDf4MNGz\n\nStay ahead. Don't miss out!.\n#StockMarket #Investing . https://t.co/NyRJ3KJLeB",
+    "url": "https://x.com/gonmori_yukio/status/2130799840728945115",
+    "src": "X"
+   }
+  ],
+  "SHL.DE": [
+   {
+    "id": "2131043075338158472",
+    "datum": "2026-12-10",
+    "autor": "Tiefseher",
+    "verifiziert": false,
+    "follower": 43535,
+    "likes": 72,
+    "text": "Siemens und Siemens Healthineers haben einen Abspaltungsvertrag geschlossen. Folge: 34,1% an Healthineers werden direkt an Siemens-Aktionäre abgespalten, sie erhalten 1 Healthineers-Aktie pro 2 Siemens-Aktien. Erforderlich ist die HV-Zustimmung beider Unternehmen (Februar 2027), geplantes Inkrafttreten: 30. April 2027. Die Entkonsolidierung ist im Geschäftsjahr 2027 geplant. Siemens fokussiert sic…",
+    "url": "https://x.com/Tiefseher/status/2131043075338158472",
+    "src": "X"
+   },
+   {
+    "id": "2129986297791967398",
+    "datum": "2026-12-07",
+    "autor": "Cortechs_ai",
+    "verifiziert": false,
+    "follower": 2842,
+    "likes": 0,
+    "text": "Advancing ARIA monitoring in Alzheimer’s care through collaboration.\n\nAt #RSNA2026, we were proud to partner with Siemens Healthineers for an interactive workshop exploring the evolving role of imaging and AI in ARIA monitoring. Hear from Ana M. Franceschi, MD PhD, as she shares her key takeaways from the workshop and insights into what matters most for imaging teams navigating this rapidly evolvi…",
+    "url": "https://x.com/Cortechs_ai/status/2129986297791967398",
+    "src": "X"
+   }
+  ],
+  "SN.L": [
+   {
+    "id": "2131369613292138640",
+    "datum": "2026-12-11",
+    "autor": "CapitalPmh",
+    "verifiziert": false,
+    "follower": 6690,
+    "likes": 7,
+    "text": "#VCT #MRO #CHRT #SYS1 #BBSN #NCC #ELIX #CAPD #WATR #REAT #ZIG #ACSO #WRKS #MOON #CARD #MPAC #GAW #IGG #LIKE #HDD #SN.\n\nIn this week’s live smallcap show, UK equity analyst & markets commentator Paul Scott /  @EquityActive & I discussed our latest thoughts on 19 stock ideas.\n\n00:00 Recent buys or sells and YTD’26 returns. Victrex\n05:20 Melrose\n11:30 Cohort\n15:00 System1\n21:30 Brave Bison\n27:05 NCC\n…",
+    "url": "https://x.com/CapitalPmh/status/2131369613292138640",
+    "src": "X"
+   }
+  ],
+  "7733.T": [
+   {
+    "id": "2131499767238733935",
+    "datum": "2026-12-11",
+    "autor": "Gdgtify",
+    "verifiziert": false,
+    "follower": 7896,
+    "likes": 15,
+    "text": "A macro photography prompt I tested with GPT 2.6. JSON is not usually my style but if it works, it works. \n\nPrompt: 2x2 grid, 16:9, do this for 4 stunning macro shots: {\n  \"meta\": { \"schema\": \"macro_v2\", \"inference_mode\": \"resolve_all_auto\" },\n  \"scene_brief\": \"A jumping spider on a dew-covered leaf, staring into the lens, early morning.\",\n  \"intent\": {\n    \"use_case\": { \"choose_from\": [\"science p…",
+    "url": "https://x.com/Gdgtify/status/2131499767238733935",
+    "src": "X"
+   },
+   {
+    "id": "2131141364708474908",
+    "datum": "2026-12-10",
+    "autor": "Iamlordflawless",
+    "verifiziert": false,
+    "follower": 1004,
+    "likes": 1,
+    "text": "🍯 🌾 Demeter shares abundance and blessings in Olympus ( Christmas in Mount Olympus ) 🍿🎥 🎁 #furry #LNGSHOT #nnutdan #OlympiacosBC  @netflix @HBO https://t.co/7syOkfCSce",
+    "url": "https://x.com/Iamlordflawless/status/2131141364708474908",
+    "src": "X"
+   },
+   {
+    "id": "2131140896544710982",
+    "datum": "2026-12-10",
+    "autor": "Iamlordflawless",
+    "verifiziert": false,
+    "follower": 1004,
+    "likes": 1,
+    "text": "🌾 Demeter shares abundance and blessings. ( Christmas in Mount Olympus ) 🎄 🎁",
+    "url": "https://x.com/Iamlordflawless/status/2131140896544710982",
+    "src": "X"
+   }
+  ],
+  "BIM.PA": [
+   {
+    "id": "2130952211634995612",
+    "datum": "2026-12-10",
+    "autor": "Xpress_24_7",
+    "verifiziert": false,
+    "follower": 3368,
+    "likes": 0,
+    "text": "UBS upgrades bioMérieux to 'buy', forecasting an earnings rebound by 2027.\n\nSource: https://t.co/mqUFM5t8Br\n\nDo you own bioMérieux shares?\nFollow @Xpress_24_7 and like for more\n\n#bioMerieux #UBS #stocks #healthcare https://t.co/VOiiAowkeD",
+    "url": "https://x.com/Xpress_24_7/status/2130952211634995612",
+    "src": "X"
+   }
+  ],
+  "VONN.SW": [
+   {
+    "id": "2129915173947285697",
+    "datum": "2026-12-07",
+    "autor": "ngmexchange",
+    "verifiziert": false,
+    "follower": 2998,
+    "likes": 10,
+    "text": "Våra investerartävlingar för 2026 är avgjorda, och nu presenterar vi vinnarna! 🏆\n\nUnder två veckor har deltagare i Sverige, Finland, Norge och Danmark handlat med fiktiva pengar på riktiga kurser. Nu är det dags att kora de bästa investerarna i varje land, tillsammans med årets Stock picker, Commodity-investerare, Campus-vinnare och Finfluencer.\n\nStort tack till alla som har varit med och tävlat, …",
+    "url": "https://x.com/ngmexchange/status/2129915173947285697",
+    "src": "X"
+   }
+  ],
+  "INSM": [
+   {
+    "id": "2130958495377653858",
+    "datum": "2026-12-10",
+    "autor": "theprecedentX",
+    "verifiziert": false,
+    "follower": 256,
+    "likes": 28,
+    "text": "Last month we said Sanofi's $SNY board would need to stop urgency turning into overpaying, with Dupixent's US patent expiring in 2031. Sanofi has now agreed to buy Insmed $INSM for $41bn in cash, or $175 a share. That is a 46% premium to the share price before talks leaked. It is pharma's biggest deal since 2023, and the first major move by CEO Belén Garijo, who joined in May.\n\nInvestors liked it.…",
+    "url": "https://x.com/theprecedentX/status/2130958495377653858",
+    "src": "X"
+   }
+  ],
+  "SAN.PA": [
+   {
+    "id": "2130658763757474004",
+    "datum": "2026-12-09",
+    "autor": "ReutersLegal",
+    "verifiziert": false,
+    "follower": 111749,
+    "likes": 0,
+    "text": "Sanofi sees slight fall in 2027 earnings due to Insmed deal, as it resets strategy https://t.co/www9Zx4Gc0",
+    "url": "https://x.com/ReutersLegal/status/2130658763757474004",
+    "src": "X"
+   }
+  ],
+  "NOVN.SW": [
+   {
+    "id": "2132147595816661046",
+    "datum": "2026-12-13",
+    "autor": "NovartisNews",
+    "verifiziert": true,
+    "follower": 8859,
+    "likes": 1,
+    "text": "#News #Novartis shares updated results at #ASH26 from Phase III study showing sustained clinical benefit in JAKI-naïve myelofibrosis. Learn more: https://t.co/7IRir8tOOF https://t.co/JNteOjDemx",
+    "url": "https://x.com/NovartisNews/status/2132147595816661046",
+    "src": "X"
+   },
+   {
+    "id": "2132147348625047963",
+    "datum": "2026-12-13",
+    "autor": "NovartisNews",
+    "verifiziert": true,
+    "follower": 8859,
+    "likes": 0,
+    "text": "#News #Novartis shares updated results at #ASH26 from Phase III study showing sustained clinical benefit in JAKi-naïve myelofibrosis. Learn more: https://t.co/7IRir8tgZ7 https://t.co/ggUDpEmSsF",
+    "url": "https://x.com/NovartisNews/status/2132147348625047963",
+    "src": "X"
+   }
+  ],
+  "4704.T": [
+   {
+    "id": "2131821731379580995",
+    "datum": "2026-12-12",
+    "autor": "barronsonline",
+    "verifiziert": true,
+    "follower": 409930,
+    "likes": 18,
+    "text": "Cybersecurity stock craze goes global. Some names to watch\n\nTrend Micro shares have surged. Above: Trend Micro’s headquarters in Japan. (Dreamstime)\n\nIf you think U.S. cybersecurity stocks are hot, take a look at Switzerland-based SEALSQ, whose shares... https://t.co/Ce6VRLSwyo",
+    "url": "https://x.com/barronsonline/status/2131821731379580995",
+    "src": "X"
+   },
+   {
+    "id": "2131651947002507702",
+    "datum": "2026-12-12",
+    "autor": "OptionKing666",
+    "verifiziert": false,
+    "follower": 3404,
+    "likes": 2,
+    "text": "Goldman Sachs expects profit growth at Japan's five major system integrators to accelerate to 17% YoY in Oct-Dec 2026, with combined adjusted operating profit of ¥532.4 bn (analyst estimate), from only +2.5% YoY at ¥420.5 bn in Jul-Sep. The slowdown mainly reflected Fujitsu and NTT Data, which Goldman Sachs attributes mostly to one-off factors, saying the business environment for IT services has n…",
+    "url": "https://x.com/OptionKing666/status/2131651947002507702",
+    "src": "X"
+   },
+   {
+    "id": "2131095223384068502",
+    "datum": "2026-12-10",
+    "autor": "barronsonline",
+    "verifiziert": true,
+    "follower": 409930,
+    "likes": 9,
+    "text": "Cybersecurity stock craze goes global. Some names to watch\n\nTrend Micro shares have surged. Above: Trend Micro’s headquarters in Japan. (Dreamstime)\n\nIf you think U.S. cybersecurity stocks are hot, take a look at Switzerland-based SEALSQ, whose shares... https://t.co/r5LUJXiwyT",
+    "url": "https://x.com/barronsonline/status/2131095223384068502",
+    "src": "X"
+   },
+   {
+    "id": "2130040780060528950",
+    "datum": "2026-12-07",
+    "autor": "DTradingAcademy",
+    "verifiziert": false,
+    "follower": 11109,
+    "likes": 0,
+    "text": "Japan’s Nikkei 225 stock market -0.54% on Monday 12/07 at 59,623.36, +18.44% in 2026, with the Topix -0.60% at 3,892.88, up +14.20% in 2026. Kanamoto +11.78%, JINS HOLDINGS +7.79%, https://t.co/0svIaQAeKY +7.72%, Vision +6.60% & Trend Micro +6.60%. GNI Group -11.44% & gumi -7.81%",
+    "url": "https://x.com/DTradingAcademy/status/2130040780060528950",
+    "src": "X"
+   }
+  ],
+  "6702.T": [
+   {
+    "id": "2131651947002507702",
+    "datum": "2026-12-12",
+    "autor": "OptionKing666",
+    "verifiziert": false,
+    "follower": 3404,
+    "likes": 2,
+    "text": "Goldman Sachs expects profit growth at Japan's five major system integrators to accelerate to 17% YoY in Oct-Dec 2026, with combined adjusted operating profit of ¥532.4 bn (analyst estimate), from only +2.5% YoY at ¥420.5 bn in Jul-Sep. The slowdown mainly reflected Fujitsu and NTT Data, which Goldman Sachs attributes mostly to one-off factors, saying the business environment for IT services has n…",
+    "url": "https://x.com/OptionKing666/status/2131651947002507702",
+    "src": "X"
+   },
+   {
+    "id": "2131207733680787762",
+    "datum": "2026-12-11",
+    "autor": "OptionKing666",
+    "verifiziert": false,
+    "follower": 3404,
+    "likes": 1,
+    "text": "Goldman Sachs expects Japanese corporate security spending to shift from emergency response to medium-term strategy, with system and network integrators the biggest beneficiaries from FY3/28 (analyst base case). Its earliest timing is Jan-Mar 2027, led by year-end budgets at companies with March fiscal year-ends.\n\nThe trigger is a surge in incidents. Goldman Sachs cites a survey showing Japan info…",
+    "url": "https://x.com/OptionKing666/status/2131207733680787762",
+    "src": "X"
+   }
+  ],
+  "6501.T": [
+   {
+    "id": "2131651947002507702",
+    "datum": "2026-12-12",
+    "autor": "OptionKing666",
+    "verifiziert": false,
+    "follower": 3404,
+    "likes": 2,
+    "text": "Goldman Sachs expects profit growth at Japan's five major system integrators to accelerate to 17% YoY in Oct-Dec 2026, with combined adjusted operating profit of ¥532.4 bn (analyst estimate), from only +2.5% YoY at ¥420.5 bn in Jul-Sep. The slowdown mainly reflected Fujitsu and NTT Data, which Goldman Sachs attributes mostly to one-off factors, saying the business environment for IT services has n…",
+    "url": "https://x.com/OptionKing666/status/2131651947002507702",
+    "src": "X"
+   },
+   {
+    "id": "2131284072270021089",
+    "datum": "2026-12-11",
+    "autor": "sahneydeepak",
+    "verifiziert": false,
+    "follower": 105500,
+    "likes": 2,
+    "text": "30425 hitachi very few shares",
+    "url": "https://x.com/sahneydeepak/status/2131284072270021089",
+    "src": "X"
+   },
+   {
+    "id": "2131407895115780096",
+    "datum": "2026-12-11",
+    "autor": "tokyobriefnews",
+    "verifiziert": false,
+    "follower": 93,
+    "likes": 1,
+    "text": "Hitachi has used 72% of its ¥500bn buyback with four months to run\n\nHitachi bought ¥60.5bn of its own shares in November, bringing cumulative spending to ¥360.5bn, or 72.11% of its ¥500bn authorisation, which runs to March 31, 2027.\n\n#Hitachi #ShareBuyback #Japan",
+    "url": "https://x.com/tokyobriefnews/status/2131407895115780096",
+    "src": "X"
+   },
+   {
+    "id": "2130128588028727333",
+    "datum": "2026-12-08",
+    "autor": "CNBCTV18News",
+    "verifiziert": false,
+    "follower": 1144133,
+    "likes": 3,
+    "text": "From The F&O Desk | FIIs Turn Buyers In Derivatives; Nifty Range Seen At 25,700-26,200\n\n* FIIs net buy Rs 33 cr in Index Futures and Rs 2,229 cr in Stock Futures\n* In F&O ban: APL Apollo, Ambuja Cement and Kaynes\n* IT stocks in focus amid AI sell-off; Fresh longs in Page Industries, fresh shorts in Hitachi\n\n@sudarshankr #FIIFlows #Nifty #APLApollo #AmbujaCement #Kaynes #PageIndustries #Hitachi #AI…",
+    "url": "https://x.com/CNBCTV18News/status/2130128588028727333",
+    "src": "X"
+   }
+  ],
+  "HO.PA": [
+   {
+    "id": "2132003002961555786",
+    "datum": "2026-12-13",
+    "autor": "ExpectedThrill",
+    "verifiziert": false,
+    "follower": 8037,
+    "likes": 5,
+    "text": "🚨 SAFRAN AND THALES ARE PAYING PREMIUM PRICES FOR NIGHT VISION AND LASERS AS GLOBAL DEFENCE DEALS HIT A RECORD $74.4 BILLION.\n\nArms primes are using Ukraine-era cash to buy specialists rather than build them. \n\nSafran is paying €3.65B for Greece’s THEON at a 62% premium, roughly 18.3x 2027 earnings, because THEON’s night-vision output is scaling from 10,000 to 100,000 units a year. Thales opened t…",
+    "url": "https://x.com/ExpectedThrill/status/2132003002961555786",
+    "src": "X"
+   },
+   {
+    "id": "2131576234219815125",
+    "datum": "2026-12-12",
+    "autor": "OlenaRohoza",
+    "verifiziert": false,
+    "follower": 63588,
+    "likes": 83,
+    "text": "Three European giants are joining forces to catch up with one man: Elon Musk.\n\nAirbus, Thales, and Leonardo are expected to sign a binding agreement in the coming weeks to merge their satellite and space divisions, The New York Times reports. The project is called “Bromo.” All three companies are partially state-owned: France and Germany each hold more than 10% of Airbus, Italy owns around 30% of …",
+    "url": "https://x.com/OlenaRohoza/status/2131576234219815125",
+    "src": "X"
+   },
+   {
+    "id": "2131331407834456500",
+    "datum": "2026-12-11",
+    "autor": "QuartzResearch",
+    "verifiziert": false,
+    "follower": 3374,
+    "likes": 1,
+    "text": "Thales (HO-FR) grew Q3 organic sales 8.7% and confirmed its 2026 targets; we keep Buy at €314.00.\n\nNine-month sales reached €16,422mn, up 8.1% organic, with Defence up 12.8% in the quarter. Order intake hit €19,122mn, a 1.16x book-to-bill, on 29 awards over €100mn.\n\nFull-year revenue now guides to €23.3bn to €23.6bn, the upper end of the 6% to 7% organic range. We put Defence margins near 13.5%.\n\n…",
+    "url": "https://x.com/QuartzResearch/status/2131331407834456500",
+    "src": "X"
+   },
+   {
+    "id": "2130677795965772225",
+    "datum": "2026-12-09",
+    "autor": "realArtEdwards",
+    "verifiziert": false,
+    "follower": 7687,
+    "likes": 4,
+    "text": "Cam's words carry weight. @CryptoNews_eth is one of the top traders on @Vest, and when he flags a paper, I read it. This one is \"The Race to Re-Encrypt\" from AP Research.\n\nKey findings:\n\n• Anthropic and OpenAI disclosed that their unreleased frontier models independently found previously unknown mathematical weaknesses in cryptography already widely used across the internet. Not an immediate threa…",
+    "url": "https://x.com/realArtEdwards/status/2130677795965772225",
+    "src": "X"
+   },
+   {
+    "id": "2130287351293485501",
+    "datum": "2026-12-08",
+    "autor": "DrdhimanBhatta1",
+    "verifiziert": false,
+    "follower": 11757,
+    "likes": 6,
+    "text": "Europe’s Defence Industry Is Gaining Strength as America Steps Back.\n\nTime for a discussion.\nRetweet for maximum reach.\n\nDonald Trump wanted America First.\n\nBut his Ukraine policy may have created an unexpected winner: EUROPE!!\n\nAs America's commitment to supporting Ukraine changed, European nations began rethinking their dependence on American military power.\n\nAnd the money is following.\n\nLook at…",
+    "url": "https://x.com/DrdhimanBhatta1/status/2130287351293485501",
+    "src": "X"
+   }
+  ],
+  "SFZN.SW": [
+   {
+    "id": "2130506243752198343",
+    "datum": "2026-12-09",
+    "autor": "Whateverwrkss",
+    "verifiziert": false,
+    "follower": 2297,
+    "likes": 25,
+    "text": "American rapper “Nine Vicious” shares his favorite fighting game character \n\n“What’s that nigga name? Siegfried? I like slammin this sword down with that sword that shit fire” https://t.co/QqUWWnuMvQ",
+    "url": "https://x.com/Whateverwrkss/status/2130506243752198343",
+    "src": "X"
+   }
+  ],
+  "AIR.PA": [
+   {
+    "id": "2131576234219815125",
+    "datum": "2026-12-12",
+    "autor": "OlenaRohoza",
+    "verifiziert": false,
+    "follower": 63588,
+    "likes": 83,
+    "text": "Three European giants are joining forces to catch up with one man: Elon Musk.\n\nAirbus, Thales, and Leonardo are expected to sign a binding agreement in the coming weeks to merge their satellite and space divisions, The New York Times reports. The project is called “Bromo.” All three companies are partially state-owned: France and Germany each hold more than 10% of Airbus, Italy owns around 30% of …",
+    "url": "https://x.com/OlenaRohoza/status/2131576234219815125",
+    "src": "X"
+   },
+   {
+    "id": "2131736798879473896",
+    "datum": "2026-12-12",
+    "autor": "AirlineHub1",
+    "verifiziert": false,
+    "follower": 1041,
+    "likes": 1,
+    "text": "After 227 flights on 100 different Airbus A380s over 17 years, frequent flyer Arun Rajagopal shares his perspective on the Superjumbo—from inaugural services to exclusive first-class experiences.\n\nhttps://t.co/jb2BzUxvdT",
+    "url": "https://x.com/AirlineHub1/status/2131736798879473896",
+    "src": "X"
+   },
+   {
+    "id": "2131314567028384195",
+    "datum": "2026-12-11",
+    "autor": "brokertest",
+    "verifiziert": false,
+    "follower": 1725,
+    "likes": 1,
+    "text": "Aktie im Fokus: Airbus – Analysten von Barclays sehen 20% Kurspotential 👉 Mehr dazu auf BROKER-TEST 🎯",
+    "url": "https://x.com/brokertest/status/2131314567028384195",
+    "src": "X"
+   },
+   {
+    "id": "2130648854450323547",
+    "datum": "2026-12-09",
+    "autor": "wegro_app",
+    "verifiziert": false,
+    "follower": 14859,
+    "likes": 3,
+    "text": "📺 Air India को मिला पहला Airbus! Antonio Da Costa ने A350 डिलीवरी! Zee Business दिल्ली में एयरबस (Airbus) के अधिकारी एंटोनियो दा कोस्टा (Antonio Da Costa) ने ...\n\n📊 TENNECO CLEAN AIR INDIA LTD | 🏷️ Video feed\n\n📹 WATCH VIDEO: https://t.co/hCXYE2MkVd\n\n⚡️Instant stock alerts on",
+    "url": "https://x.com/wegro_app/status/2130648854450323547",
+    "src": "X"
+   }
+  ],
+  "LDO.MI": [
+   {
+    "id": "2131576234219815125",
+    "datum": "2026-12-12",
+    "autor": "OlenaRohoza",
+    "verifiziert": false,
+    "follower": 63588,
+    "likes": 83,
+    "text": "Three European giants are joining forces to catch up with one man: Elon Musk.\n\nAirbus, Thales, and Leonardo are expected to sign a binding agreement in the coming weeks to merge their satellite and space divisions, The New York Times reports. The project is called “Bromo.” All three companies are partially state-owned: France and Germany each hold more than 10% of Airbus, Italy owns around 30% of …",
+    "url": "https://x.com/OlenaRohoza/status/2131576234219815125",
+    "src": "X"
+   },
+   {
+    "id": "2131509444634693871",
+    "datum": "2026-12-11",
+    "autor": "verainstitute",
+    "verifiziert": false,
+    "follower": 64192,
+    "likes": 1,
+    "text": "“We have a community safety department because safety means responding with the right response at the right time.”\n\nMayor Leonardo Williams shares how unarmed crisis response is reshaping public safety and building greater trust in Durham, North Carolina. https://t.co/RgxKyS19PV",
+    "url": "https://x.com/verainstitute/status/2131509444634693871",
+    "src": "X"
+   },
+   {
+    "id": "2131447255253004665",
+    "datum": "2026-12-11",
+    "autor": "Blick_Sport",
+    "verifiziert": false,
+    "follower": 20420,
+    "likes": 0,
+    "text": "Vor dem Nati-Camp erfährt Leonardo Genoni, dass sein Stock nicht mehr produziert wird. Die Fabrik schliesst Ende Jahr. Der Hintergrund: Der Nati- und EVZ-Goalie spielt noch immer mit einem hölzernen Exemplar – und sein Vorrat schmilzt langsam. https://t.co/dKJXWcE3QN",
+    "url": "https://x.com/Blick_Sport/status/2131447255253004665",
+    "src": "X"
+   },
+   {
+    "id": "2131328473033793846",
+    "datum": "2026-12-11",
+    "autor": "BombusbeeNet",
+    "verifiziert": false,
+    "follower": 1993,
+    "likes": 6,
+    "text": "🔥 In Stock Now\nHEATBOYS HB0103 Leonardo Deluxe Edition Action Figure (Includes Pre-order Bonus)\n\nOrder link \nhttps://t.co/Dqpo1oFfQo\n\n#HEATBOYS #HB0103 #TMNT #Leonardo #TeenageMutantNinjaTurtles #ActionFigure https://t.co/laI2EihgDI",
+    "url": "https://x.com/BombusbeeNet/status/2131328473033793846",
+    "src": "X"
+   },
+   {
+    "id": "2130321539652284816",
+    "datum": "2026-12-08",
+    "autor": "GlobalActionPW",
+    "verifiziert": false,
+    "follower": 6940,
+    "likes": 0,
+    "text": "In UN Security Council on \"Drug trafficking in Africa as a threat to peace and security,\" SRSG Leonardo Santos Simão (@UN_UNOWAS) shares concern about the many \"shattered lives\" from illicit drug use. Highlights \"cocaine flows\" to growing \"consumer markets\" for narcotics.",
+    "url": "https://x.com/GlobalActionPW/status/2130321539652284816",
+    "src": "X"
+   }
+  ],
+  "RHM.DE": [
+   {
+    "id": "2131319053440418067",
+    "datum": "2026-12-11",
     "autor": "aktionaer",
     "verifiziert": false,
-    "follower": 83339,
+    "follower": 83321,
+    "likes": 6,
+    "text": "Endet bald die monatelange Talfahrt beim ehemaligen DAX-Highflyer #Rheinmetall? Immerhin mehren sich bei den Anteilscheinen des Rüstungskonzerns nun die Anzeichen für eine Stabilisierung. Am Mittwoch, 9. Dezember, schloss die Aktie auf Xetra bei 789,60 Euro und legte damit 2,4",
+    "url": "https://x.com/aktionaer/status/2131319053440418067",
+    "src": "X"
+   },
+   {
+    "id": "2130287351293485501",
+    "datum": "2026-12-08",
+    "autor": "DrdhimanBhatta1",
+    "verifiziert": false,
+    "follower": 11757,
+    "likes": 6,
+    "text": "Europe’s Defence Industry Is Gaining Strength as America Steps Back.\n\nTime for a discussion.\nRetweet for maximum reach.\n\nDonald Trump wanted America First.\n\nBut his Ukraine policy may have created an unexpected winner: EUROPE!!\n\nAs America's commitment to supporting Ukraine changed, European nations began rethinking their dependence on American military power.\n\nAnd the money is following.\n\nLook at…",
+    "url": "https://x.com/DrdhimanBhatta1/status/2130287351293485501",
+    "src": "X"
+   },
+   {
+    "id": "2130262728673730686",
+    "datum": "2026-12-08",
+    "autor": "dieseVee",
+    "verifiziert": false,
+    "follower": 57,
+    "likes": 3,
+    "text": "wenn deutschland verteidigungsfähig ist aber jetzt deswegen die rheinmetall aktie steigt https://t.co/JPSOUyVDx9",
+    "url": "https://x.com/dieseVee/status/2130262728673730686",
+    "src": "X"
+   },
+   {
+    "id": "2129873603827015988",
+    "datum": "2026-12-07",
+    "autor": "aktionaer",
+    "verifiziert": false,
+    "follower": 83321,
     "likes": 4,
-    "text": "Die Aktie von Siemens Energy hat sich in den vergangenen Tagen wieder klar von ihren jüngsten Tiefs lösen können. Am Montag ging das Papier mit einem Plus von 1,9 Prozent als drittstärkster Wert des Tages im DAX aus dem Handel. Nur Infineon und Hochtief konnten noch etwas stärker zulegen. Dabei gab es auch positive News. Das Unternehmen hat einen milliardenschweren Rahmenvertrag für das saudische …",
-    "url": "https://x.com/aktionaer/status/2127665302641033525",
-    "src": "X"
-   }
-  ],
-  "267260.KS": [
-   {
-    "id": "2128477127721042391",
-    "datum": "2026-12-03",
-    "autor": "J2Wick",
-    "verifiziert": false,
-    "follower": 1352,
-    "likes": 11,
-    "text": "KOREAN POWER EQUIPMENT: THE CAPEX CYCLE GOES BEYOND AI\n\nKorean power equipment stocks have rebounded roughly 50% in a week, versus 17% for the KOSPI, according to JPMorgan.\n\nBut the most interesting finding in its latest research is the underlying customer base.\n\nMore than 80–90% of US orders for HD Hyundai Electric and Hyosung Heavy Industries come from regulated utilities.\n\nIn Texas, AEP indicat…",
-    "url": "https://x.com/J2Wick/status/2128477127721042391",
+    "text": "Die Aktie von #Rheinmetall startet etwas leichter in die neue Börsenwoche. Am Freitag konnte der DAX-Titel im Zuge eines neuen Auftrags für die Bundeswehr noch deutlich zulegen. Indes hatte am Freitag das Analysehaus MPCM seine Bewertung der Rheinmetall-Aktie angepasst. https://t.co/AJzjeEgA3j",
+    "url": "https://x.com/aktionaer/status/2129873603827015988",
     "src": "X"
    },
    {
-    "id": "2128359240578498615",
-    "datum": "2026-12-03",
-    "autor": "TickersDotWatch",
+    "id": "2129939737410711578",
+    "datum": "2026-12-07",
+    "autor": "wotwitt",
     "verifiziert": false,
-    "follower": 1090,
-    "likes": 3,
-    "text": "Korean power grid stocks jumped after the US House passed the BAAJA permitting bill, sending it to Trump.\n\nHD Hyundai Electric (Seoul stock 267260) is up about 20%. Hyosung Heavy (298040) and LS Electric (010120) are up 13-14%.\n\nTraders are betting on more US transformer orders. https://t.co/uWH5caATNj",
-    "url": "https://x.com/TickersDotWatch/status/2128359240578498615",
-    "src": "X"
-   },
-   {
-    "id": "2127445878021726277",
-    "datum": "2026-11-30",
-    "autor": "OptionKing666",
-    "verifiziert": false,
-    "follower": 3263,
-    "likes": 3,
-    "text": "HD Hyundai Electric and Hyosung Heavy are discussing transformer deliveries for 2030–32, a sign of how far ahead utilities are planning. Power transformer lead times are still around 2.5–4 years. Utility orders and firm pricing are supporting margins, especially on higher-spec equipment. A Nov. 27 seminar recap flagged power availability as a constraint driving grid investment. The delivery dates …",
-    "url": "https://x.com/OptionKing666/status/2127445878021726277",
-    "src": "X"
-   }
-  ],
-  "010120.KS": [
-   {
-    "id": "2128359240578498615",
-    "datum": "2026-12-03",
-    "autor": "TickersDotWatch",
-    "verifiziert": false,
-    "follower": 1090,
-    "likes": 3,
-    "text": "Korean power grid stocks jumped after the US House passed the BAAJA permitting bill, sending it to Trump.\n\nHD Hyundai Electric (Seoul stock 267260) is up about 20%. Hyosung Heavy (298040) and LS Electric (010120) are up 13-14%.\n\nTraders are betting on more US transformer orders. https://t.co/uWH5caATNj",
-    "url": "https://x.com/TickersDotWatch/status/2128359240578498615",
-    "src": "X"
-   }
-  ],
-  "298040.KS": [
-   {
-    "id": "2128477127721042391",
-    "datum": "2026-12-03",
-    "autor": "J2Wick",
-    "verifiziert": false,
-    "follower": 1352,
-    "likes": 11,
-    "text": "KOREAN POWER EQUIPMENT: THE CAPEX CYCLE GOES BEYOND AI\n\nKorean power equipment stocks have rebounded roughly 50% in a week, versus 17% for the KOSPI, according to JPMorgan.\n\nBut the most interesting finding in its latest research is the underlying customer base.\n\nMore than 80–90% of US orders for HD Hyundai Electric and Hyosung Heavy Industries come from regulated utilities.\n\nIn Texas, AEP indicat…",
-    "url": "https://x.com/J2Wick/status/2128477127721042391",
-    "src": "X"
-   }
-  ],
-  "COHR": [
-   {
-    "id": "2129537020120944788",
-    "datum": "2026-12-06",
-    "autor": "Schulz_Research",
-    "verifiziert": false,
-    "follower": 3739,
-    "likes": 5,
-    "text": "$AXTI $COHR $GLW 5802 JP 5713 JP\n\nOwning an irreplaceable optical monopoly produces zero stock alpha when legacy commodity divisions dilute 90% of revenue.\n\nThe biggest trap in upstream AI hardware is confusing physical scarcity with equity torque. Sumitomo Electric controls roughly 40% of global InP substrates. Sumitomo Metal Mining and Mitsubishi Gas Chemical run GRANOPT, half of the global Fara…",
-    "url": "https://x.com/Schulz_Research/status/2129537020120944788",
-    "src": "X"
-   }
-  ],
-  "6861.T": [
-   {
-    "id": "2128240549027262539",
-    "datum": "2026-12-02",
-    "autor": "OptionKing666",
-    "verifiziert": false,
-    "follower": 3263,
+    "follower": 83481,
     "likes": 1,
-    "text": "Keyence's operating profit could rise 41% YoY to ¥838.9bn in FY2026, J.P. Morgan estimates, as the factory automation supplier captures AI-related investment across a broad range of supply chains. The forecast is up from a previous ¥782.3bn. Sales are also increasing in sectors",
-    "url": "https://x.com/OptionKing666/status/2128240549027262539",
+    "text": "Renk unter Beschuss: JPMorgan stuft die Aktie auf \"Neutral\" herunter und senkt das Kursziel von 50 auf 43 Euro. Die Aktie verliert 5,5 Prozent auf 35,40 Euro.\n\n#Renk #JPMorgan #Rheinmetall #Ruestung #Aktien #Boerse #Kursziel \n\nhttps://t.co/ilB2UVwIFR",
+    "url": "https://x.com/wotwitt/status/2129939737410711578",
     "src": "X"
    }
   ],
-  "9880.HK": [
+  "SAAB-B.ST": [
    {
-    "id": "2128125578423177522",
-    "datum": "2026-12-02",
-    "autor": "OwenGregorian",
+    "id": "2132096444584915191",
+    "datum": "2026-12-13",
+    "autor": "dhaya_ro45",
     "verifiziert": false,
-    "follower": 173092,
-    "likes": 8,
-    "text": "UBTech Walker S3 Humanoid Lists 2,070 TOPS AI Compute, Nvidia Thor's Peak Rating; No Chip Named | Scott McCain, Techtimes\n\nUBTech Robotics, the Shenzhen company listed in Hong Kong, unveiled its Walker S3 industrial humanoid on Sunday, November 29, advertising 2,070 TOPS of https://t.co/kmju07Ue0R",
-    "url": "https://x.com/OwenGregorian/status/2128125578423177522",
+    "follower": 411,
+    "likes": 11,
+    "text": "How is josh Analyst saab @prasannalara naan sonnathu T20 nu sonna kooda adhula Second highest overall and Indian team Highest,as a captain ah highest run ipo pesalama saarey https://t.co/xKqdJJXZl5",
+    "url": "https://x.com/dhaya_ro45/status/2132096444584915191",
+    "src": "X"
+   },
+   {
+    "id": "2131216462228443355",
+    "datum": "2026-12-11",
+    "autor": "filmyfomo",
+    "verifiziert": false,
+    "follower": 3,
+    "likes": 1,
+    "text": "Yusuf Khan se 'Tragedy King' tak 👑\n\nRemembering Dilip Kumar, born on this day in 1922 in Peshawar 🎬\n- Debut: Jwar Bhata (1944)\n- 8 Filmfare Best Actor wins, a record he shares with SRK\n- Dadasaheb Phalke Award, 1994\n\nDilip saab ki all-time fav film kaunsi hai?\n#DilipKumar https://t.co/LsXaio7REA",
+    "url": "https://x.com/filmyfomo/status/2131216462228443355",
+    "src": "X"
+   },
+   {
+    "id": "2130880665793221083",
+    "datum": "2026-12-10",
+    "autor": "AndersPaulsso11",
+    "verifiziert": false,
+    "follower": 432,
+    "likes": 1,
+    "text": "Det som går upp kommer ner hårt, det borde SAAB och Wallenberg veta. JAS:  Jakt/Attack/Spaning. Endast i spaning har den visat sig fungera IRL. Jag skulle aldrig äga en krigsmaterial aktie - Det är oetiskt. Det bekymrar inte Wallenberg. \nS-400/500 plockar ner dem snart.\n#my6c https://t.co/6FmK9NV3A4",
+    "url": "https://x.com/AndersPaulsso11/status/2130880665793221083",
+    "src": "X"
+   },
+   {
+    "id": "2130287351293485501",
+    "datum": "2026-12-08",
+    "autor": "DrdhimanBhatta1",
+    "verifiziert": false,
+    "follower": 11757,
+    "likes": 6,
+    "text": "Europe’s Defence Industry Is Gaining Strength as America Steps Back.\n\nTime for a discussion.\nRetweet for maximum reach.\n\nDonald Trump wanted America First.\n\nBut his Ukraine policy may have created an unexpected winner: EUROPE!!\n\nAs America's commitment to supporting Ukraine changed, European nations began rethinking their dependence on American military power.\n\nAnd the money is following.\n\nLook at…",
+    "url": "https://x.com/DrdhimanBhatta1/status/2130287351293485501",
     "src": "X"
    }
   ],
-  "6506.T": [
+  "BA.L": [
    {
-    "id": "2127254362573385764",
-    "datum": "2026-11-30",
-    "autor": "trading_alerts_",
+    "id": "2131249420209451329",
+    "datum": "2026-12-11",
+    "autor": "salihenergy",
     "verifiziert": false,
-    "follower": 2625,
+    "follower": 3513,
+    "likes": 5,
+    "text": "Good morning from Dubai. Overnight:\n\nUS stocks suffered another sharp selloff as concerns about AI spending and higher interest rates intensified. The S&P 500 fell 2.6% on Thursday, while the Nasdaq 100 dropped 2.8%. The VIX jumped above 26 as selling spread beyond technology shares.\n\nAsian markets are following Wall Street lower. MSCI's regional equity index fell more than 3%, led by Taiwan, Sout…",
+    "url": "https://x.com/salihenergy/status/2131249420209451329",
+    "src": "X"
+   },
+   {
+    "id": "2130227181985075652",
+    "datum": "2026-12-08",
+    "autor": "RLotus_dg",
+    "verifiziert": false,
+    "follower": 948,
+    "likes": 268,
+    "text": "NOVESKE NAVY RIFLE\nBuild List :\n-BAE Systems/Trijicon OASYS SkeetIR™x \n-Wilcox G03 \n-Aimpoint T-2\n-UNITY FAST™ 2.26”\n-DEAD AIR Sandman S\n-L3Harris NGAL \n-INFORCE Gen 3 WML \n-LAW Tactical AR FOLDING STOCK\n-Geissele A17 Grip\n-Magpul MS3® Sling GEN2\n-KAC M-LOK QD Sling Mount https://t.co/q7N0HNhnAC",
+    "url": "https://x.com/RLotus_dg/status/2130227181985075652",
+    "src": "X"
+   },
+   {
+    "id": "2130287351293485501",
+    "datum": "2026-12-08",
+    "autor": "DrdhimanBhatta1",
+    "verifiziert": false,
+    "follower": 11757,
+    "likes": 6,
+    "text": "Europe’s Defence Industry Is Gaining Strength as America Steps Back.\n\nTime for a discussion.\nRetweet for maximum reach.\n\nDonald Trump wanted America First.\n\nBut his Ukraine policy may have created an unexpected winner: EUROPE!!\n\nAs America's commitment to supporting Ukraine changed, European nations began rethinking their dependence on American military power.\n\nAnd the money is following.\n\nLook at…",
+    "url": "https://x.com/DrdhimanBhatta1/status/2130287351293485501",
+    "src": "X"
+   }
+  ],
+  "SCMN.SW": [
+   {
+    "id": "2132349952982495564",
+    "datum": "2026-12-14",
+    "autor": "cashch",
+    "verifiziert": false,
+    "follower": 10607,
     "likes": 0,
-    "text": "Is YASKAWA Electric (TSE:6506) Trading Above Fair Value on Earnings? - Yahoo Finance https://t.co/6Yx0NiS9x2",
-    "url": "https://x.com/trading_alerts_/status/2127254362573385764",
+    "text": "Swisscom trotzt Gesamtmarkt und Analystenempfehlungen: Aktie am Montag im Anlegerfokus https://t.co/5HVfr1jk7m",
+    "url": "https://x.com/cashch/status/2132349952982495564",
     "src": "X"
    }
   ],
-  "SCHN.SW": [
+  "TEMN.SW": [
    {
-    "id": "2127779760839299472",
-    "datum": "2026-12-01",
-    "autor": "TheManufacturer",
+    "id": "2132043003896250430",
+    "datum": "2026-12-13",
+    "autor": "Autism_Father",
     "verifiziert": false,
-    "follower": 37732,
+    "follower": 16859,
     "likes": 0,
-    "text": "From a bold deal with Schindler to global success, CEDES shows how innovation can scale.\n\nGrisons’ Economic Development and Tourism Agency shares what makes the region attractive to high-tech manufacturers.\n\nRead more on The Manufacturer: https://t.co/hXBfHfnMUE https://t.co/C36LTYC21r",
-    "url": "https://x.com/TheManufacturer/status/2127779760839299472",
+    "text": "Have you ever tried changing a tire while the car's still moving?\nThat's how Muhammad Nassir Salim, HBL's President & CEO, describes modernizing the core for 40 million customers.\n\nIn conversation with @Temenos' CRO William Moroney, he shares how HBL is taking a … https://t.co/ojvOo4O0ky",
+    "url": "https://x.com/Autism_Father/status/2132043003896250430",
+    "src": "X"
+   }
+  ],
+  "LSEG.L": [
+   {
+    "id": "2130735317296849112",
+    "datum": "2026-12-09",
+    "autor": "iiam_Akshay",
+    "verifiziert": false,
+    "follower": 49956,
+    "likes": 5,
+    "text": "JUST IN: London Stock Exchange Group Has Led A $52 Million Series C Funding Round In AI Startup Reflexivity.\n\nThe Company Builds AI-Powered Research Agents That Help Hedge Funds, Banks And Asset Managers Analyze Financial Markets And Test Investment Strategies.",
+    "url": "https://x.com/iiam_Akshay/status/2130735317296849112",
+    "src": "X"
+   },
+   {
+    "id": "2130565531954475308",
+    "datum": "2026-12-09",
+    "autor": "DirectorsTalk",
+    "verifiziert": false,
+    "follower": 50623,
+    "likes": 1,
+    "text": "London Stock Exchange Group Plc sets out digital markets growth strategy in investor webinar https://t.co/JL4cFXrXt3 \n\n#LondonStockExchange #LSEG #FTSE100 #Investing",
+    "url": "https://x.com/DirectorsTalk/status/2130565531954475308",
+    "src": "X"
+   },
+   {
+    "id": "2130467473371914477",
+    "datum": "2026-12-09",
+    "autor": "Kapyro11",
+    "verifiziert": false,
+    "follower": 2634,
+    "likes": 5,
+    "text": "🚨 AI is making its way deeper into Wall Street.\n\nLondon Stock Exchange Group (LSEG) has led a $52 MILLION funding round in #Reflexivity, an AI startup building research tools for institutional investors. 🤖\n\nIts technology connects data across millions of companies, supply chains, commodities and market events to help investors uncover relationships and test investment ideas.\n\nBasically, AI is beco…",
+    "url": "https://x.com/Kapyro11/status/2130467473371914477",
+    "src": "X"
+   },
+   {
+    "id": "2130424279657287851",
+    "datum": "2026-12-08",
+    "autor": "AlleyWatch",
+    "verifiziert": false,
+    "follower": 16632,
+    "likes": 2,
+    "text": "🗽 NYC STARTUP FUNDING ROUNDUP 12/8/2026:\n\n📈 Reflexivity raises $52M Series C led by London Stock Exchange Group\n🏦 Obin AI lands $28M Series A led by Peak XV Partners\n☁️ Zo Computer secures $20M Series A led by Decibel and Lightspeed Venture Partners\n\nhttps://t.co/1yMhBf8Ksy",
+    "url": "https://x.com/AlleyWatch/status/2130424279657287851",
+    "src": "X"
+   },
+   {
+    "id": "2130000807537893736",
+    "datum": "2026-12-07",
+    "autor": "CDemanincor",
+    "verifiziert": false,
+    "follower": 49191,
+    "likes": 32,
+    "text": "🚨 LCH completes three tokenized collateral pilots involving major global banks.\n\nThe London Stock Exchange Group owned clearinghouse has successfully tested the movement of tokenized government bonds outside traditional settlement hours.\n\nParticipating institutions include:\n\n• JPMorgan\n• Standard Chartered\n• NatWest\n• Euroclear\n\nGovernment bonds were transferred from traditional accounts into an L…",
+    "url": "https://x.com/CDemanincor/status/2130000807537893736",
+    "src": "X"
+   }
+  ],
+  "BR": [
+   {
+    "id": "2130936848327274860",
+    "datum": "2026-12-10",
+    "autor": "MSWPulse",
+    "verifiziert": false,
+    "follower": 363,
+    "likes": 1,
+    "text": "$BR Broadridge Financial Solutions and London Stock Exchange Group announce a strategic collaboration to advance onchain capital markets, integrating LSEG's Digital Settlement House (DiSH) into Broadridge's Distributed Ledger Repo (DLR) and enabling DLX-enabled collateral orchestration within LSEG's Digital Securities Depository (DSD). The arrangement is designed to deliver real capital, liquidity…",
+    "url": "https://x.com/MSWPulse/status/2130936848327274860",
+    "src": "X"
+   }
+  ],
+  "DG.PA": [
+   {
+    "id": "2131454800617165299",
+    "datum": "2026-12-11",
+    "autor": "larep_fr",
+    "verifiziert": false,
+    "follower": 37746,
+    "likes": 3,
+    "text": "Le sel a été tamisé, il y a de la saumure en stock. Les saleuses du district loirétain de Vinci Autoroutes sont prêtes à affronter les intempéries hivernales qui touchent les chaussées. https://t.co/K8SsOIYChi",
+    "url": "https://x.com/larep_fr/status/2131454800617165299",
+    "src": "X"
+   },
+   {
+    "id": "2130657717656199259",
+    "datum": "2026-12-09",
+    "autor": "ChrisOtt",
+    "verifiziert": false,
+    "follower": 13548,
+    "likes": 4,
+    "text": "A super diversified stock for your portfolio? Check out VINCI, in the last three weeks alone they announced:\n- 🇫🇷 Building a new 97km motorway\n- 🇺🇸 Acquisition of energy contractor\n- 🇫🇷 Increasing stake in railway company\n- 🇨🇦 Building an LNG tank in Canada https://t.co/WODVBfbc2s https://t.co/LbHGkvWpDW",
+    "url": "https://x.com/ChrisOtt/status/2130657717656199259",
+    "src": "X"
+   },
+   {
+    "id": "2130263872808583244",
+    "datum": "2026-12-08",
+    "autor": "india_plus_",
+    "verifiziert": false,
+    "follower": 33517,
+    "likes": 110,
+    "text": "🚨 Stock trading firms QuadEye, Da Vinci and Graviton are offering IIT engineering freshers salaries up to Rs 2.4 crore a year.",
+    "url": "https://x.com/india_plus_/status/2130263872808583244",
+    "src": "X"
+   },
+   {
+    "id": "2129975148728234117",
+    "datum": "2026-12-07",
+    "autor": "vincihairclinic",
+    "verifiziert": false,
+    "follower": 13812,
+    "likes": 30,
+    "text": "Joshua Edwards shares how hair loss affected his confidence and why he chose a hair transplant with Vinci Hair Clinic. Feeling self-conscious day to day? \n\nBook a free consultation to explore your options. \n\n#VinciHairClinic #HairTransplant https://t.co/QvPOOehWhx",
+    "url": "https://x.com/vincihairclinic/status/2129975148728234117",
+    "src": "X"
+   },
+   {
+    "id": "2129974986496462978",
+    "datum": "2026-12-07",
+    "autor": "vincihairclinic",
+    "verifiziert": false,
+    "follower": 13812,
+    "likes": 0,
+    "text": "Joshua Edwards shares how hair loss affected his confidence and why he chose a hair transplant with Vinci Hair Clinic. Feeling self-conscious day to day? \n\nBook a free consultation to explore your options. #VinciHairClinic #HairTransplant https://t.co/xAsWCnBzQO",
+    "url": "https://x.com/vincihairclinic/status/2129974986496462978",
     "src": "X"
    }
   ],
   "SCHP.SW": [
    {
-    "id": "2127779760839299472",
-    "datum": "2026-12-01",
-    "autor": "TheManufacturer",
+    "id": "2131423289679749561",
+    "datum": "2026-12-11",
+    "autor": "Awk20000",
     "verifiziert": false,
-    "follower": 37732,
+    "follower": 181654,
+    "likes": 242,
+    "text": "Ethan Klein did a Jensen Huang segment on his return stream\n\n\"This guy cheated with a Chinese spy, look at this, standing ovation guys..they love him..people are crying..tbh these people probably own stock..where's my standing ovation, not that I expect one..they're treating him like Schindler man..like the end of Schindler's List..where they go, all these people you saved, they're in the auditori…",
+    "url": "https://x.com/Awk20000/status/2131423289679749561",
+    "src": "X"
+   },
+   {
+    "id": "2130709064569307500",
+    "datum": "2026-12-09",
+    "autor": "depthfirst",
+    "verifiziert": true,
+    "follower": 2493,
+    "likes": 16,
+    "text": "Here’s how our customers use depthfirst from prompt to production. In their own words, they share how agents review code, catch vulnerabilities, and fix issues.\n\n→ @WilHarm3, CISO at @supabase, explains how his team uses depthfirst throughout development. Our agents check millions of packages for malware without disrupting engineers and help find, triage, and remediate vulnerabilities in code and …",
+    "url": "https://x.com/depthfirst/status/2130709064569307500",
+    "src": "X"
+   }
+  ],
+  "SCHN.SW": [
+   {
+    "id": "2131423289679749561",
+    "datum": "2026-12-11",
+    "autor": "Awk20000",
+    "verifiziert": false,
+    "follower": 181654,
+    "likes": 242,
+    "text": "Ethan Klein did a Jensen Huang segment on his return stream\n\n\"This guy cheated with a Chinese spy, look at this, standing ovation guys..they love him..people are crying..tbh these people probably own stock..where's my standing ovation, not that I expect one..they're treating him like Schindler man..like the end of Schindler's List..where they go, all these people you saved, they're in the auditori…",
+    "url": "https://x.com/Awk20000/status/2131423289679749561",
+    "src": "X"
+   },
+   {
+    "id": "2130709064569307500",
+    "datum": "2026-12-09",
+    "autor": "depthfirst",
+    "verifiziert": true,
+    "follower": 2493,
+    "likes": 16,
+    "text": "Here’s how our customers use depthfirst from prompt to production. In their own words, they share how agents review code, catch vulnerabilities, and fix issues.\n\n→ @WilHarm3, CISO at @supabase, explains how his team uses depthfirst throughout development. Our agents check millions of packages for malware without disrupting engineers and help find, triage, and remediate vulnerabilities in code and …",
+    "url": "https://x.com/depthfirst/status/2130709064569307500",
+    "src": "X"
+   }
+  ],
+  "005930.KS": [
+   {
+    "id": "2132275520612221391",
+    "datum": "2026-12-14",
+    "autor": "J2Wick",
+    "verifiziert": false,
+    "follower": 1431,
+    "likes": 8,
+    "text": "GOLDMAN SACHS TOPS SAMSUNG SELLING AS SK HYNIX RALLIES\n\nGoldman Sachs is the top selling brokerage for Samsung Electronics this morning, with 592,572 shares sold by 09:39 KST.\n\nProgram trading flows are sharply diverging:\n\n• Samsung Electronics: ₩99.4B net selling\n• SK hynix: https://t.co/XbsJ14t6FK",
+    "url": "https://x.com/J2Wick/status/2132275520612221391",
+    "src": "X"
+   },
+   {
+    "id": "2130924055092236467",
+    "datum": "2026-12-10",
+    "autor": "J2Wick",
+    "verifiziert": false,
+    "follower": 1431,
+    "likes": 6,
+    "text": "KOREAN MEMORY STOCKS NOW TRADE BELOW 3X FORWARD EARNINGS\n\nSK Securities' latest global memory valuation update (Dec. 10):\n\n12-month forward P/E:\n\n🇰🇷 SK hynix: 2.8x\n🇰🇷 Samsung Electronics: 2.9x\n🇺🇸 Micron ($MU): 4.2x\n🇨🇳 CXMT: 10.0x\n\nSK hynix trades at a 33% discount to Micron and a https://t.co/Wy9CvygoKv",
+    "url": "https://x.com/J2Wick/status/2130924055092236467",
+    "src": "X"
+   },
+   {
+    "id": "2130577022275793087",
+    "datum": "2026-12-09",
+    "autor": "BOLNETWORK",
+    "verifiziert": false,
+    "follower": 2368706,
+    "likes": 2,
+    "text": "Tech shares led the declines across the region. Chipmaker Tokyo Electron fell more than 8%, while Samsung Electronics and SK Hynix were each about 3% lower.\n\nhttps://t.co/IQaR3ZFuLa https://t.co/d5hPxdH2Pw",
+    "url": "https://x.com/BOLNETWORK/status/2130577022275793087",
+    "src": "X"
+   },
+   {
+    "id": "2130649016908337433",
+    "datum": "2026-12-09",
+    "autor": "carrioresearch",
+    "verifiziert": false,
+    "follower": 6243,
+    "likes": 7,
+    "text": "🚨 Samsung Electronics faces potential Q4 2026 dividend hike and short covering squeeze ahead of December record date\n\nKorea Investment & Securities:\n• Analyst Dongchan Yeom notes that Q4 2026 common stock cash dividend estimates for Samsung Electronics sit at KRW 4,491 per https://t.co/vUSqtbg0QR",
+    "url": "https://x.com/carrioresearch/status/2130649016908337433",
+    "src": "X"
+   },
+   {
+    "id": "2130585873590989260",
+    "datum": "2026-12-09",
+    "autor": "J2Wick",
+    "verifiziert": false,
+    "follower": 1431,
+    "likes": 3,
+    "text": "TRACKING THE SELLING IN KOREAN MEMORY STOCKS\n\nI've been looking at brokerage-level trading flows in Samsung Electronics and SK hynix since November 2.\n\nOver the past 28 trading sessions:\n\nSamsung Electronics — Citigroup\n• Net selling: 5.43M shares\n• Estimated value: ₩1.06T\n• https://t.co/4m41uluM16",
+    "url": "https://x.com/J2Wick/status/2130585873590989260",
+    "src": "X"
+   }
+  ],
+  "000660.KS": [
+   {
+    "id": "2132275520612221391",
+    "datum": "2026-12-14",
+    "autor": "J2Wick",
+    "verifiziert": false,
+    "follower": 1431,
+    "likes": 8,
+    "text": "GOLDMAN SACHS TOPS SAMSUNG SELLING AS SK HYNIX RALLIES\n\nGoldman Sachs is the top selling brokerage for Samsung Electronics this morning, with 592,572 shares sold by 09:39 KST.\n\nProgram trading flows are sharply diverging:\n\n• Samsung Electronics: ₩99.4B net selling\n• SK hynix: https://t.co/XbsJ14t6FK",
+    "url": "https://x.com/J2Wick/status/2132275520612221391",
+    "src": "X"
+   },
+   {
+    "id": "2130924055092236467",
+    "datum": "2026-12-10",
+    "autor": "J2Wick",
+    "verifiziert": false,
+    "follower": 1431,
+    "likes": 6,
+    "text": "KOREAN MEMORY STOCKS NOW TRADE BELOW 3X FORWARD EARNINGS\n\nSK Securities' latest global memory valuation update (Dec. 10):\n\n12-month forward P/E:\n\n🇰🇷 SK hynix: 2.8x\n🇰🇷 Samsung Electronics: 2.9x\n🇺🇸 Micron ($MU): 4.2x\n🇨🇳 CXMT: 10.0x\n\nSK hynix trades at a 33% discount to Micron and a https://t.co/Wy9CvygoKv",
+    "url": "https://x.com/J2Wick/status/2130924055092236467",
+    "src": "X"
+   },
+   {
+    "id": "2131140146636489034",
+    "datum": "2026-12-10",
+    "autor": "J2Wick",
+    "verifiziert": false,
+    "follower": 1431,
+    "likes": 3,
+    "text": "Samsung Electronics vs. SK Hynix: How Much Growth Is Already Priced In?\n\nSamsung Securities’ 2027 AI outlook projects extraordinary earnings alongside remarkably low forward valuations for Korea’s two memory giants.\n\nSamsung Electronics\n• 2027E operating profit: ₩543.7T\n• EPS https://t.co/sTVJly9U4P",
+    "url": "https://x.com/J2Wick/status/2131140146636489034",
+    "src": "X"
+   },
+   {
+    "id": "2130577022275793087",
+    "datum": "2026-12-09",
+    "autor": "BOLNETWORK",
+    "verifiziert": false,
+    "follower": 2368706,
+    "likes": 2,
+    "text": "Tech shares led the declines across the region. Chipmaker Tokyo Electron fell more than 8%, while Samsung Electronics and SK Hynix were each about 3% lower.\n\nhttps://t.co/IQaR3ZFuLa https://t.co/d5hPxdH2Pw",
+    "url": "https://x.com/BOLNETWORK/status/2130577022275793087",
+    "src": "X"
+   },
+   {
+    "id": "2130585873590989260",
+    "datum": "2026-12-09",
+    "autor": "J2Wick",
+    "verifiziert": false,
+    "follower": 1431,
+    "likes": 3,
+    "text": "TRACKING THE SELLING IN KOREAN MEMORY STOCKS\n\nI've been looking at brokerage-level trading flows in Samsung Electronics and SK hynix since November 2.\n\nOver the past 28 trading sessions:\n\nSamsung Electronics — Citigroup\n• Net selling: 5.43M shares\n• Estimated value: ₩1.06T\n• https://t.co/4m41uluM16",
+    "url": "https://x.com/J2Wick/status/2130585873590989260",
+    "src": "X"
+   }
+  ],
+  "IVN.TO": [
+   {
+    "id": "2131556530994680114",
+    "datum": "2026-12-12",
+    "autor": "Happy_Investor7",
+    "verifiziert": false,
+    "follower": 3770,
+    "likes": 12,
+    "text": "✅Rick Rule氏：2027年の投資戦略と資源関連銘柄の評価\n\n■金鉱株の評価\n・Agnico Eagle Mines（AEM）\n大手金鉱会社の中で最も優れた事業運営能力を持つ企業と評価しています。\n\n・長期にわたる資本配分の実績が非常に優れている。\n・過去55年間でCEOはわずか3人で、経営の継続性が高い。\n・優れた実績を築いた経営陣が現在も残っている。\n・今後少なくとも5年間、高い投資収益率でキャッシュフローを再投資できる案件を持っている。\n・鉱山建設の効率が良く、株主還元と設備維持・新規開発投資を両立している。\n\nRule氏はすでに大量に保有しているとのこと。\n\n・Newmont（NEM）\nNewcrestの買収後、比較的質の低い鉱山を売却した経営判断を評価しています。\n\n当初20億ドルを見込んでいた資産売却額は約55億ドルに達し、約13の事業を手放したことで、経営資源を優良資産…",
+    "url": "https://x.com/Happy_Investor7/status/2131556530994680114",
+    "src": "X"
+   }
+  ],
+  "MIN.AX": [
+   {
+    "id": "2132193578759942568",
+    "datum": "2026-12-13",
+    "autor": "Newzroom405",
+    "verifiziert": true,
+    "follower": 953506,
+    "likes": 5,
+    "text": "Mineral Resources Minister Gwede Mantashe has welcomed the International Relations Department's response to Ambassador Roelf Meyer's unauthorised trade proposal to the United States.\nHe reportedly offered Washington preferential access to strategic minerals to secure a G20 summit invitation, without a formal mandate. Political analyst Dr Xolisile Ngumbela unpacks this and other big stories. \n\nWatc…",
+    "url": "https://x.com/Newzroom405/status/2132193578759942568",
+    "src": "X"
+   },
+   {
+    "id": "2131985931506679840",
+    "datum": "2026-12-13",
+    "autor": "Tinoten53374277",
+    "verifiziert": false,
+    "follower": 5707,
+    "likes": 2,
+    "text": "The Sabi Star Lithium Project in Buhera has emerged as one of Zimbabwe’s flagship lithium investments, reflecting the government's drive to maximise value from mineral resources through local processing and beneficiation. President Dr @edmnangagwa broke ground for the project in December 2022 and officially commissioned the flotation plant in August 2023.\n\nOperated by Max Mind Investments, a subsi…",
+    "url": "https://x.com/Tinoten53374277/status/2131985931506679840",
+    "src": "X"
+   },
+   {
+    "id": "2131603087232283059",
+    "datum": "2026-12-12",
+    "autor": "Filapek",
+    "verifiziert": false,
+    "follower": 9269,
+    "likes": 10,
+    "text": "RBC Capital on Mineral Resources $MIN: \"MIN has completed the 15% sell-down in its Wodgina and Mt Marion lithium operations to POSCO for US$765m ($1.16bn), targeted by year-end 2026. \n\n\"MIN plans to redeem its US$750m 9.25% senior notes on 15 December 2026 which will reduce annual interest costs by $105m. \n\n\"We forecast FY27 net debt/EBITDA of 2.1x broadly in line with MIN's target of ~2.0x throug…",
+    "url": "https://x.com/Filapek/status/2131603087232283059",
+    "src": "X"
+   },
+   {
+    "id": "2130544053871608312",
+    "datum": "2026-12-09",
+    "autor": "MatamboT97",
+    "verifiziert": false,
+    "follower": 2497,
+    "likes": 9,
+    "text": "This achievement reinforces Zimbabwe’s strategic position in the global palladium market and highlights the immense economic opportunities presented by its mineral resources. Sustaining this position while accelerating local beneficiation, refining capacity and downstream industrialisation will be essential in retaining greater mineral value within the country, strengthening export earnings and cr…",
+    "url": "https://x.com/MatamboT97/status/2130544053871608312",
+    "src": "X"
+   },
+   {
+    "id": "2130360326218748131",
+    "datum": "2026-12-08",
+    "autor": "gomer2323",
+    "verifiziert": false,
+    "follower": 10763,
+    "likes": 13,
+    "text": "Interesting, pro-destruction of 1/2 the world's sockeye salmon stock for finite mineral resources, language from a newspaper. \nAlaskans have been telling PM for at least 25yrs, \"No. We dont want you here.\" And for 25yrs PM has been fighting against our collective wishes. 🖕🏼 https://t.co/tZ2QPCVK4a",
+    "url": "https://x.com/gomer2323/status/2130360326218748131",
+    "src": "X"
+   }
+  ],
+  "BOL.ST": [
+   {
+    "id": "2132076196682744014",
+    "datum": "2026-12-13",
+    "autor": "StonkssMarket",
+    "verifiziert": false,
+    "follower": 793,
+    "likes": 39,
+    "text": "Spännande arbitragemöjlighet som @Otto_Klaar drog i Börsens Finest. \n\nFör varje aktie i Nexa ges värdet av 0,25x Boliden-aktier i cash. Nexa stängde på $10,2 och Boliden 454 SEK. På USD/SEK 10,45 innebär det potentiellt +6,5 %. \n\nFörväntad closing Q1'27, årlig avkastning ca 20%",
+    "url": "https://x.com/StonkssMarket/status/2132076196682744014",
+    "src": "X"
+   },
+   {
+    "id": "2130265897772163545",
+    "datum": "2026-12-08",
+    "autor": "newsinvesting",
+    "verifiziert": false,
+    "follower": 247124,
+    "likes": 2,
+    "text": "Boliden shares fell about 3% after the miner pushed the planned Aitik copper-grade increase from 2027 to 2028; 2027 milling volume is set to rise to 43 million tonnes and capex to SEK 15.5 billion. https://t.co/rKH89D3PTS",
+    "url": "https://x.com/newsinvesting/status/2130265897772163545",
+    "src": "X"
+   }
+  ],
+  "AAL.L": [
+   {
+    "id": "2131396088288641188",
+    "datum": "2026-12-11",
+    "autor": "Kamoa_Capital",
+    "verifiziert": false,
+    "follower": 8577,
     "likes": 0,
-    "text": "From a bold deal with Schindler to global success, CEDES shows how innovation can scale.\n\nGrisons’ Economic Development and Tourism Agency shares what makes the region attractive to high-tech manufacturers.\n\nRead more on The Manufacturer: https://t.co/hXBfHfnMUE https://t.co/C36LTYC21r",
-    "url": "https://x.com/TheManufacturer/status/2127779760839299472",
+    "text": "0.5 to 2.5 carats: the size range of the mid-range diamonds backing each Diamond Standard token, Miningmx reported, as the company hopes to list a diamond-backed ETF.\n\nFormer Anglo American CEO Mark Cutifani is working with Diamond Standard's Cormac Kinney on the concept and sees it adding liquidity and demand. Each token is backed by eight diamonds, and independent analyst Paul Zimnisky doubts it…",
+    "url": "https://x.com/Kamoa_Capital/status/2131396088288641188",
+    "src": "X"
+   }
+  ],
+  "BAYN.DE": [
+   {
+    "id": "2131282923743588415",
+    "datum": "2026-12-11",
+    "autor": "brokertest",
+    "verifiziert": false,
+    "follower": 1725,
+    "likes": 1,
+    "text": "Aktie im Fokus: Bayer – Korrektur nach Dreijahreshoch, saisonaler Rückenwind 👉 Mehr dazu auf BROKER-TEST 🎯",
+    "url": "https://x.com/brokertest/status/2131282923743588415",
+    "src": "X"
+   },
+   {
+    "id": "2130643693656764684",
+    "datum": "2026-12-09",
+    "autor": "StockInvesta",
+    "verifiziert": false,
+    "follower": 2199,
+    "likes": 1,
+    "text": "Broker’s Call: Bayer CropScience (Buy)\n\nSource: https://t.co/NZbnENWtSW\n\nGet daily free stock ideas at https://t.co/ywKcLF6ZYe\n\n#StockMarket #BreakoutStocks #StockToWatch #StocksToBuy",
+    "url": "https://x.com/StockInvesta/status/2130643693656764684",
+    "src": "X"
+   },
+   {
+    "id": "2130668036101468271",
+    "datum": "2026-12-09",
+    "autor": "lung_connect",
+    "verifiziert": false,
+    "follower": 1042,
+    "likes": 2,
+    "text": "📣 New data from #WCLC2026!\n\nThoracic oncologist Dr @JSabari shares expert insights on new data in HER2-mutant #NSCLC from:\n\n- DESTINY-Lung04\n- SOHO-01 \n- Beamion LUNG-1\n\n📺 Watch his video in this post\n\n🔎 View/download the slides for more details. https://t.co/cGrYE94Zey \n\n>> Endorsed by @WarOnCancer, @Exon20Group & @BiomarkerCo \n\nSupported by an Independent Educational Grant from Bayer. For HCPs o…",
+    "url": "https://x.com/lung_connect/status/2130668036101468271",
+    "src": "X"
+   },
+   {
+    "id": "2130308921604575334",
+    "datum": "2026-12-08",
+    "autor": "sven_brostmeyer",
+    "verifiziert": false,
+    "follower": 1040,
+    "likes": 13,
+    "text": "10.000 € IN BAYER ENDE 2015 UND ENDE 2025 WAREN NOCH 4.340 € DA 📉😬\n\nBayer war jahrzehntelang der Inbegriff der sicheren deutschen Dividendenaktie.\n\n💸 4.340 € Ende 2025\n📉 8,0 % Minus im Jahr\n🔄 und das mit wieder angelegten Dividenden\n\n📉 Vom Hoch im Juni 2017 bis zum Tief im Dezember 2024 ging es 84,4 % runter\n⏳ Bis Ende 2025 war das alte Hoch nicht zurück\n\nAm 24. November waren es immerhin wieder 6…",
+    "url": "https://x.com/sven_brostmeyer/status/2130308921604575334",
+    "src": "X"
+   },
+   {
+    "id": "2129879744028319971",
+    "datum": "2026-12-07",
+    "autor": "AlfafinderIndia",
+    "verifiziert": false,
+    "follower": 2318,
+    "likes": 0,
+    "text": "🎙️ Bayer CropScience (BAYERCROP) earnings call, decoded ⬇️\n\nBayer CropScience's H1 FY27 revenue fell 11% year on year to ₹3,085.7 Cr, as weak volumes from a deficient monsoon outweighed firmer prices. Profit still grew: PBT rose 15% to ₹613.5 Cr and EPS climbed 13% to ₹109. The PAT-to-revenue margin widened 337 bps to 15.8%, the main driver of profit growth. Management flagged a monsoon 12.6% belo…",
+    "url": "https://x.com/AlfafinderIndia/status/2129879744028319971",
+    "src": "X"
+   }
+  ],
+  "6326.T": [
+   {
+    "id": "2132063548335415602",
+    "datum": "2026-12-13",
+    "autor": "hotornot_dapp",
+    "verifiziert": false,
+    "follower": 396,
+    "likes": 1,
+    "text": "The American OX deletes CCP chips, additional communist safety requirements, executive overhead and communist stock market buybacks, geopolitical bargaining chip requirements crashing the price to $12,500 for a heavy truck that can tow a full Kubota. https://t.co/T0K3EnjLd7 https://t.co/fn93qHeiCT",
+    "url": "https://x.com/hotornot_dapp/status/2132063548335415602",
+    "src": "X"
+   },
+   {
+    "id": "2130075169414647861",
+    "datum": "2026-12-07",
+    "autor": "mykubotachris",
+    "verifiziert": false,
+    "follower": 3,
+    "likes": 1,
+    "text": "New Kubota M6-141 cab tractor in stock: 141 HP, 4WD, 24F/24R, auto-steer ready. 0% up to 48 mo (OAC) or $12,000 cash discount until Dec 31. Call or text for a quote.\n\nChris Rea · 519-374-9461 · Robert's Equipment #M6141 https://t.co/kVGYePuBS4",
+    "url": "https://x.com/mykubotachris/status/2130075169414647861",
+    "src": "X"
+   }
+  ],
+  "NESN.SW": [
+   {
+    "id": "2130656281161834697",
+    "datum": "2026-12-09",
+    "autor": "stockkscreener",
+    "verifiziert": false,
+    "follower": 12152,
+    "likes": 0,
+    "text": "📉 16 POPULAR QUALITY STOCKS DOWN FROM THEIR ALL-TIME HIGHS!\n\nSeveral well-known companies are trading significantly below their peak levels.\n\n🔻 KPIT Technologies — 69%\n🔻 KAYNES — 65%\n🔻 TMPV — 63%\n🔻 Wipro — 45%\n🔻 TCS — 41%\n🔻 ITC — 38%\n🔻 Infosys — 37%\n🔻 Dixon Technologies — 33%\n🔻 HDFC Life — 30%\n🔻 Asian Paints — 28%\n🔻 Polycab India — 26%\n🔻 Hindustan Unilever — 25%\n🔻 HCL Technologies — 20%\n🔻 Maruti S…",
+    "url": "https://x.com/stockkscreener/status/2130656281161834697",
+    "src": "X"
+   },
+   {
+    "id": "2130060456337309773",
+    "datum": "2026-12-07",
+    "autor": "BalaiBB",
+    "verifiziert": false,
+    "follower": 20454,
+    "likes": 15,
+    "text": "nestlé lost the personal data of 1 million employees and their stock went up instantly \n\na new ransomware group called emperador stole 138,000 ID photos, 24.4 million payment records, and gave nestlé until december 26 to pay $80 million in bitcoin or monero before everything gets",
+    "url": "https://x.com/BalaiBB/status/2130060456337309773",
+    "src": "X"
+   },
+   {
+    "id": "2130031154938179725",
+    "datum": "2026-12-07",
+    "autor": "Boersenradar",
+    "verifiziert": false,
+    "follower": 29031,
+    "likes": 3,
+    "text": "#Nestlé ist Berichten zufolge Opfer eines Ransomware-Angriffs geworden. Die Hacker fordern von dem Lebensmittel-Konzern ein Lösegeld von 80 Millionen US-Dollar in Kryptowährung. \n\nNestle Aktie am Abend leichter. https://t.co/fCkM6lYUbV",
+    "url": "https://x.com/Boersenradar/status/2130031154938179725",
+    "src": "X"
+   }
+  ],
+  "INFY.NS": [
+   {
+    "id": "2130656281161834697",
+    "datum": "2026-12-09",
+    "autor": "stockkscreener",
+    "verifiziert": false,
+    "follower": 12152,
+    "likes": 0,
+    "text": "📉 16 POPULAR QUALITY STOCKS DOWN FROM THEIR ALL-TIME HIGHS!\n\nSeveral well-known companies are trading significantly below their peak levels.\n\n🔻 KPIT Technologies — 69%\n🔻 KAYNES — 65%\n🔻 TMPV — 63%\n🔻 Wipro — 45%\n🔻 TCS — 41%\n🔻 ITC — 38%\n🔻 Infosys — 37%\n🔻 Dixon Technologies — 33%\n🔻 HDFC Life — 30%\n🔻 Asian Paints — 28%\n🔻 Polycab India — 26%\n🔻 Hindustan Unilever — 25%\n🔻 HCL Technologies — 20%\n🔻 Maruti S…",
+    "url": "https://x.com/stockkscreener/status/2130656281161834697",
+    "src": "X"
+   },
+   {
+    "id": "2130670064680784303",
+    "datum": "2026-12-09",
+    "autor": "b_gandhare9277",
+    "verifiziert": false,
+    "follower": 877,
+    "likes": 4,
+    "text": "POPULAR QUALITY STOCKS TRADING BELOW THEIR ALL-TIME HIGHS!\n\nQuality stocks facing significant corrections from their lifetime highs. 👀\n\n🔻 KPIT Technologies — 69%\n🔻 Kaynes Technology — 65%\n🔻 TMPV — 63%\n🔻 Wipro — 45%\n🔻 TCS — 41%\n🔻 ITC — 38%\n🔻 Infosys — 37%\n🔻 Dixon",
+    "url": "https://x.com/b_gandhare9277/status/2130670064680784303",
+    "src": "X"
+   }
+  ],
+  "CSU.TO": [
+   {
+    "id": "2132204581182398515",
+    "datum": "2026-12-13",
+    "autor": "rmoriz",
+    "verifiziert": false,
+    "follower": 248,
+    "likes": 1,
+    "text": "I'm a big fan of buying legacy tech companies and squeezing money, I still own shares of Constellation Software. But man, what Progress is making is just poor management. Would not invest a dime.",
+    "url": "https://x.com/rmoriz/status/2132204581182398515",
+    "src": "X"
+   }
+  ],
+  "EXPN.L": [
+   {
+    "id": "2131107611550306682",
+    "datum": "2026-12-10",
+    "autor": "biggerztrends",
+    "verifiziert": true,
+    "follower": 121699,
+    "likes": 1,
+    "text": "JUST IN: 🇬🇧 Experian shares close down 4.73% in London after Deutsche Bank downgrades the credit-data firm to hold.",
+    "url": "https://x.com/biggerztrends/status/2131107611550306682",
+    "src": "X"
+   },
+   {
+    "id": "2130959836833837547",
+    "datum": "2026-12-10",
+    "autor": "advfn",
+    "verifiziert": false,
+    "follower": 5329,
+    "likes": 0,
+    "text": "Experian Shares Fall as Deutsche Bank Downgrades Rating to Hold and Maintains 3,500p Price Target https://t.co/mi3DCBOo3O",
+    "url": "https://x.com/advfn/status/2130959836833837547",
+    "src": "X"
+   },
+   {
+    "id": "2130159803334873312",
+    "datum": "2026-12-08",
+    "autor": "ctillsr07",
+    "verifiziert": false,
+    "follower": 15,
+    "likes": 1,
+    "text": "@AustinForTexas Chgo IL Plaintiff Tillman Files Motion 2Have Federal District Judge Cummings Removed From FCRA Case Tillman vs Experian Transunion Equrnisher Citi Case #24-cv-12587 Judge states he believed we had arbitration agreement thatsblank?Judge owns citi stock Rulen uneven",
+    "url": "https://x.com/ctillsr07/status/2130159803334873312",
+    "src": "X"
+   },
+   {
+    "id": "2130131205228298550",
+    "datum": "2026-12-08",
+    "autor": "ctillsr07",
+    "verifiziert": false,
+    "follower": 15,
+    "likes": 1,
+    "text": "@Suntimes NEWS –Chgo IL Plaintiff Tillman Files Motion To Have Federal District Judge Cummings Removed From FCRA Case Tillman vs Experian Transunion Equifax & Furnisher Citi Case #24-cv-12587 Judge states he believed we had arbitration agreement thats blank? Judge owns citi stock https://t.co/A4z0EnFM3b",
+    "url": "https://x.com/ctillsr07/status/2130131205228298550",
+    "src": "X"
+   },
+   {
+    "id": "2129932900699115870",
+    "datum": "2026-12-07",
+    "autor": "ctillsr07",
+    "verifiziert": false,
+    "follower": 15,
+    "likes": 1,
+    "text": "@TransUnion Chgo IL Plaintiff Tillman Files Motion To Have Federal District Judge Cummings Removed From FCRA Case Tillman vs Experian Transunion Equifax & Furnisher Citi Case #24-cv-12587 Judge states he believed we had arbitration agreement thats blank? Judge owns citi stock https://t.co/Gkn236xIRO",
+    "url": "https://x.com/ctillsr07/status/2129932900699115870",
+    "src": "X"
+   }
+  ],
+  "6645.T": [
+   {
+    "id": "2132246239664390641",
+    "datum": "2026-12-13",
+    "autor": "gtecstore",
+    "verifiziert": false,
+    "follower": 539,
+    "likes": 5,
+    "text": "PHANTOM ULTIMATE 🆚 FINALMOUSE 🥊\n 🟰 Ambos con carcasa calada de fibra de carbono y 8000 Hz.\n ✨ La diferencia: el ATK Phantom Ultimate trae switches ópticos Omron, está en stock en Argentina y te llega en el día 🔥\n 10% OFF en transferencia o 3 cuotas sin interés👇🏻 https://t.co/TtAxoNNQqt",
+    "url": "https://x.com/gtecstore/status/2132246239664390641",
+    "src": "X"
+   },
+   {
+    "id": "2132243831537955318",
+    "datum": "2026-12-13",
+    "autor": "gtecstore",
+    "verifiziert": false,
+    "follower": 539,
+    "likes": 1,
+    "text": "PHANTOM ULTIMATE 🆚 FINALMOUSE 🥊\n 🟰 Ambos con carcasa calada de fibra de carbono y 8000 Hz.\n ✨ La diferencia: el ATK Phantom Ultimate trae switches ópticos Omron, está en stock en Argentina y  te llega en el día 🔥\n\n 10% OFF en transferencia o 3 cuotas sin interés👇🏻 https://t.co/oqcw7PKxiX",
+    "url": "https://x.com/gtecstore/status/2132243831537955318",
+    "src": "X"
+   }
+  ],
+  "TSM": [
+   {
+    "id": "2131520096879403318",
+    "datum": "2026-12-11",
+    "autor": "OptionKing666",
+    "verifiziert": false,
+    "follower": 3404,
+    "likes": 4,
+    "text": "TSMC ($TSM) (TSM) reported November revenue of NT$562bn, up 64% YoY and down 4% MoM. Goldman Sachs attributes the YoY growth to rising AI infrastructure demand, including AI accelerators and CPUs.\n\nGoldman Sachs estimates December and January revenue will grow 2% and 5% MoM, driven by sustained leading-edge demand and a growing server CPU business. It estimates 4Q26 revenue will rise 65% YoY and 1…",
+    "url": "https://x.com/OptionKing666/status/2131520096879403318",
+    "src": "X"
+   }
+  ],
+  "6954.T": [
+   {
+    "id": "2131520096879403318",
+    "datum": "2026-12-11",
+    "autor": "OptionKing666",
+    "verifiziert": false,
+    "follower": 3404,
+    "likes": 4,
+    "text": "TSMC ($TSM) (TSM) reported November revenue of NT$562bn, up 64% YoY and down 4% MoM. Goldman Sachs attributes the YoY growth to rising AI infrastructure demand, including AI accelerators and CPUs.\n\nGoldman Sachs estimates December and January revenue will grow 2% and 5% MoM, driven by sustained leading-edge demand and a growing server CPU business. It estimates 4Q26 revenue will rise 65% YoY and 1…",
+    "url": "https://x.com/OptionKing666/status/2131520096879403318",
+    "src": "X"
+   }
+  ],
+  "9880.HK": [
+   {
+    "id": "2130240995002335557",
+    "datum": "2026-12-08",
+    "autor": "Gate",
+    "verifiziert": true,
+    "follower": 1916697,
+    "likes": 18,
+    "text": "Gate Futures Stocks Section: Initial Listing of 6 New Contracts\n\n🔹 #DAMDUSDT (Daily Target 2X Short AMD ETF)\n🔹 #ANDDUSDT (2X Short Anthropic Daily ETF)\n🔹 #ANUUUSDT (2X Long Anthropic Daily ETF)\n🔹 #BIRENUSDT (Biren Technology)\n🔹 #ILUVATARUSDT (Iluvatar CoreX Semiconductor)\n🔹 #UBTECHUSDT (UBTECH ROBOTICS)\n\nTrading Starts: December 8, 2026, at 9:00 AM (UTC)\n\nSupports 1 – 20x Leverage, Bots, and Copy …",
+    "url": "https://x.com/Gate/status/2130240995002335557",
+    "src": "X"
+   }
+  ],
+  "DUE.DE": [
+   {
+    "id": "2130597222609834007",
+    "datum": "2026-12-09",
+    "autor": "brokertest",
+    "verifiziert": false,
+    "follower": 1725,
+    "likes": 1,
+    "text": "Aktie im Fokus: Dürr mit 4,9% Dividendenrendite – Analysten von Bernstein sehen 120% Kurspotential 👉 Mehr dazu auf BROKER-TEST 🎯",
+    "url": "https://x.com/brokertest/status/2130597222609834007",
+    "src": "X"
+   },
+   {
+    "id": "2130312774609965302",
+    "datum": "2026-12-08",
+    "autor": "Fin_Deu",
+    "verifiziert": false,
+    "follower": 36,
+    "likes": 1,
+    "text": "Dürr senkt die Ziele – die Aktie fällt um rund 15 % auf den tiefsten Stand seit 2012 (dpa-AFX).\n\nDer Anlagenbauer aus Bietigheim-Bissingen erwartet für 2026 nur noch eine EBIT-Marge vor Sondereffekten von 4,0 bis 5,0 % (zuvor 5,0 bis 6,5 %). Grund sind Mehrkosten bei der Automatisierungstochter BBS Automation, die 2026 ein negatives EBIT vor Sondereffekten erwartet.\n\n• Umsatz 2026: 3,9–4,3 Mrd. € …",
+    "url": "https://x.com/Fin_Deu/status/2130312774609965302",
+    "src": "X"
+   }
+  ],
+  "HEXA-B.ST": [
+   {
+    "id": "2131308255473455310",
+    "datum": "2026-12-11",
+    "autor": "QuartzResearch",
+    "verifiziert": false,
+    "follower": 3374,
+    "likes": 0,
+    "text": "We initiate Hexagon (HEXA-B-SE) at Hold, PT SEK 113.00, on the metrology and anti-jam choke points.\n\nEvery advanced Western combat aircraft and munition runs through Hexagon coordinate measuring machines and laser trackers; its NovAtel and Septentrio GNSS receivers hold the anti-jam position across NATO platforms.\n\nThe market still prices it as a civil construction and German auto-tooling cyclical…",
+    "url": "https://x.com/QuartzResearch/status/2131308255473455310",
+    "src": "X"
+   },
+   {
+    "id": "2130142527416340861",
+    "datum": "2026-12-08",
+    "autor": "zippyupdates",
+    "verifiziert": false,
+    "follower": 1483,
+    "likes": 1,
+    "text": "$94 BILLION SHARE UNLOCK WATCH!\n\n119 Indian companies are approaching pre-listing shareholder lock-in expiries between December 7 and Feb, 27.\n\nSome major names to watch:\n\n• SBI Funds Management\n• Shiprocket\n• Turtlemint\n• CMR Green Technologies\n• Hexagon Nutrition\n\nThat's a massive pool of shares becoming eligible for trading.\n\nImportant: Unlocking doesn't automatically mean selling. But investor…",
+    "url": "https://x.com/zippyupdates/status/2130142527416340861",
+    "src": "X"
+   },
+   {
+    "id": "2130266348223865091",
+    "datum": "2026-12-08",
+    "autor": "RIOYE",
+    "verifiziert": false,
+    "follower": 207,
+    "likes": 1,
+    "text": "This is not a showroom. This is where the stock actually sits.\n\nPallet after pallet — star, hexagon, fan, checkerboard — every pattern we run, in the same building we load from.\n\nhttps://t.co/ZkpsXpuIBj",
+    "url": "https://x.com/RIOYE/status/2130266348223865091",
+    "src": "X"
+   }
+  ],
+  "HDFCBANK.NS": [
+   {
+    "id": "2131805020735910349",
+    "datum": "2026-12-12",
+    "autor": "growth_edge_",
+    "verifiziert": false,
+    "follower": 10447,
+    "likes": 40,
+    "text": "Interestingly, Abakkus Small Cap Fund holds 9 lakh shares of HDFC Bank! \n\n And this wasn't a recent bet.\n\n✅ HDFC Bank was part of its very first portfolio in March 2026.\n\n✅ Added another 1 lakh shares in November.\n\n✅ Total holding now stands at 9 lakh shares.\n\nA small-cap fund",
+    "url": "https://x.com/growth_edge_/status/2131805020735910349",
+    "src": "X"
+   },
+   {
+    "id": "2131274949243613607",
+    "datum": "2026-12-11",
+    "autor": "businessline",
+    "verifiziert": false,
+    "follower": 118131,
+    "likes": 6,
+    "text": "HDFC Bank flat as stock hovers near ₹854\n\nhttps://t.co/jNfa49q2H5",
+    "url": "https://x.com/businessline/status/2131274949243613607",
+    "src": "X"
+   },
+   {
+    "id": "2131336237961384036",
+    "datum": "2026-12-11",
+    "autor": "wegro_app",
+    "verifiziert": false,
+    "follower": 14859,
+    "likes": 2,
+    "text": "RateGain Travel Technologies Limited promoter Bhanu Chopra has disclosed the creation of encumbrance over 3,91,15,851 equity shares, representing a 33% stake in the company, in favour of HDFC Bank Limited.\n\n🏦 𝗙𝗶𝗻𝗮𝗻𝗰𝗶𝗻𝗴 & 𝗥𝗲𝗳𝗶𝗻𝗮𝗻𝗰𝗶𝗻𝗴 𝗗𝗲𝘁𝗮𝗶𝗹𝘀:\n\n-",
+    "url": "https://x.com/wegro_app/status/2131336237961384036",
+    "src": "X"
+   },
+   {
+    "id": "2130849895338934413",
+    "datum": "2026-12-10",
+    "autor": "NDTVProfit",
+    "verifiziert": true,
+    "follower": 973269,
+    "likes": 3,
+    "text": "Stock Picks Today: Coforge, HDFC Bank, JSW Infra, Shoppers Stop, And More On Brokerages' Radar\n\nhttps://t.co/CqNwkEcsR2",
+    "url": "https://x.com/NDTVProfit/status/2130849895338934413",
+    "src": "X"
+   },
+   {
+    "id": "2130898217185534339",
+    "datum": "2026-12-10",
+    "autor": "businessline",
+    "verifiziert": false,
+    "follower": 118131,
+    "likes": 0,
+    "text": "HDFC Bank shares in focus as Macquarie flags management churn\nHDFC Bank shares remained in focus on Thursday after global brokerage Macquarie maintained its outperform rating on the stock with a target price of ₹875, flagging the possibility of further senior management exits",
+    "url": "https://x.com/businessline/status/2130898217185534339",
+    "src": "X"
+   }
+  ],
+  "INRN.SW": [
+   {
+    "id": "2130604284228084071",
+    "datum": "2026-12-09",
+    "autor": "cashch",
+    "verifiziert": false,
+    "follower": 10607,
+    "likes": 1,
+    "text": "Nach Schmidheiny-Einstieg: Aktie von Interroll legt deutlich zu https://t.co/Icc9mwogte",
+    "url": "https://x.com/cashch/status/2130604284228084071",
+    "src": "X"
+   }
+  ],
+  "KOTAKBANK.NS": [
+   {
+    "id": "2131281536301543552",
+    "datum": "2026-12-11",
+    "autor": "AnkitFinAlpha",
+    "verifiziert": false,
+    "follower": 13813,
+    "likes": 24,
+    "text": "Invesco Flexicap Portfolio Update (November 2026) 📊\n\nInvesco Flexicap's latest portfolio shows one fresh buy (National Stock Exchange of India Ltd) and six exits. The biggest addition was to Kotak Mahindra Bank Ltd, up 1%.\n\n🟢 1 Fresh Buy\n(National Stock Exchange of India Ltd) https://t.co/BE8YkJ7yVD",
+    "url": "https://x.com/AnkitFinAlpha/status/2131281536301543552",
+    "src": "X"
+   }
+  ],
+  "NYKAA.NS": [
+   {
+    "id": "2132228962323726474",
+    "datum": "2026-12-13",
+    "autor": "Financewitpalak",
+    "verifiziert": false,
+    "follower": 3597,
+    "likes": 0,
+    "text": "💠💠 Stock Analysis - FSN E-Commerce Ventures Ltd. 💠💠\n\n👉 CMP: 376.50/-\n⏰ 1M Timeframe chart\n\n💥 Rounding bottom pattern spotted with price approaching a major 5-year resistance zone. Higher highs, higher lows and good volume support indicate improving momentum! 📊📢 https://t.co/1vkPonQBnf",
+    "url": "https://x.com/Financewitpalak/status/2132228962323726474",
+    "src": "X"
+   },
+   {
+    "id": "2130519511086535059",
+    "datum": "2026-12-09",
+    "autor": "myAlerts_in",
+    "verifiziert": false,
+    "follower": 8647,
+    "likes": 0,
+    "text": "#NYKAA\n📢 FSN E-Commerce Ventures Allots 2.58 Lakh Equity Shares Under ESOP Scheme\n\n📌 Update: FSN E-Commerce Ventures Limited announced that its Nomination and Remuneration Committee approved the allotment of 2,57,700 equity shares on 8th Dec'26. The allotment was made pursuant",
+    "url": "https://x.com/myAlerts_in/status/2130519511086535059",
+    "src": "X"
+   },
+   {
+    "id": "2130296596952936860",
+    "datum": "2026-12-08",
+    "autor": "Sandeepnirvan",
+    "verifiziert": false,
+    "follower": 7180,
+    "likes": 10,
+    "text": "𝗦𝘁𝗼𝗿𝘆 𝗢𝗳 𝗢𝗽𝘁𝗶𝗺𝗶𝘀𝘁𝗶𝗰 𝗦𝗵𝗮𝗿𝗲𝗵𝗼𝗹𝗱𝗲𝗿𝘀:\n\n🔹 Bought shares of API Holdings and started using PharmEasy for all medicine orders.\n\n🔹 Bought shares of Oravel Stays and started using OYO for all hotel bookings.\n\n🔹 Bought shares of Le Travenues Technology Ltd. and started using ixigo for all flight and train tickets.\n\n🔹 Bought shares of Eternal Ltd. and started using Zomato for all food orders and Blinkit for …",
+    "url": "https://x.com/Sandeepnirvan/status/2130296596952936860",
+    "src": "X"
+   }
+  ],
+  "SUNPHARMA.NS": [
+   {
+    "id": "2132349833872810233",
+    "datum": "2026-12-14",
+    "autor": "wegro_app",
+    "verifiziert": false,
+    "follower": 14859,
+    "likes": 0,
+    "text": "📺 Sun Pharmaceutical Industries Ltd is seeing strong stock action following a significant deal involving Organon 📈, alongside expectations of cost savings and operational synergies.\n\n- Organon's acquisition deal stands at a 11.75 billion dollar cash transaction.\n- Combined",
+    "url": "https://x.com/wegro_app/status/2132349833872810233",
+    "src": "X"
+   },
+   {
+    "id": "2132350008045506830",
+    "datum": "2026-12-14",
+    "autor": "wegro_app",
+    "verifiziert": false,
+    "follower": 14859,
+    "likes": 0,
+    "text": "📺 Sun Pharmaceutical Industries Ltd has received bullish upgrades from Nomura and Citi following the earlier-than-scheduled closing of the Organon deal 📈, significantly expanding its market presence.\n\n- Nomura maintains a buy call with a target price of ₹2,260 per share 🎯,",
+    "url": "https://x.com/wegro_app/status/2132350008045506830",
+    "src": "X"
+   },
+   {
+    "id": "2132351653366169969",
+    "datum": "2026-12-14",
+    "autor": "NiftyBhaskar",
+    "verifiziert": false,
+    "follower": 6982,
+    "likes": 0,
+    "text": "🚨 SUN PHARMA IN FOCUS! 🔥\n\nShares of Sun Pharmaceutical Industries surged over 3% today, touching an intraday high of ₹1,996.\n\n💊 WHAT'S DRIVING THE RALLY?\n\nSun Pharma has completed its landmark $11.75 BILLION acquisition of US-based Organon & Co.\n\n📌 KEY HIGHLIGHTS:\n\n🔹 https://t.co/1GeFl2NGrp",
+    "url": "https://x.com/NiftyBhaskar/status/2132351653366169969",
+    "src": "X"
+   },
+   {
+    "id": "2131385918686982405",
+    "datum": "2026-12-11",
+    "autor": "myAlerts_in",
+    "verifiziert": false,
+    "follower": 8647,
+    "likes": 0,
+    "text": "#SUNPHARMA\n📢 Sun Pharma Completes Acquisition of Organon & Co. for USD 14 Per Share\n\n📌 Update: Sun Pharmaceutical Industries completed its acquisition of Organon & Co. on 11th Dec'26, making Organon a wholly owned subsidiary. Organon common stock will cease trading and be",
+    "url": "https://x.com/myAlerts_in/status/2131385918686982405",
+    "src": "X"
+   }
+  ],
+  "DMART.NS": [
+   {
+    "id": "2130671338759270874",
+    "datum": "2026-12-09",
+    "autor": "aman_gauutam",
+    "verifiziert": false,
+    "follower": 2040,
+    "likes": 0,
+    "text": "🚀 47 SECTOR LEADER STOCKS IN THE INDIAN STOCK MARKET! 📊\n\nOne sector, one prominent company! Here’s a useful list to bookmark for your market research. 🔖\n\n🏆 47 SECTORS & THEIR REPRESENTATIVE STOCKS\n\n1️⃣ Energy – Reliance Industries\n2️⃣ Retail – Avenue Supermarts (DMart)\n3️⃣",
+    "url": "https://x.com/aman_gauutam/status/2130671338759270874",
+    "src": "X"
+   },
+   {
+    "id": "2130296596952936860",
+    "datum": "2026-12-08",
+    "autor": "Sandeepnirvan",
+    "verifiziert": false,
+    "follower": 7180,
+    "likes": 10,
+    "text": "𝗦𝘁𝗼𝗿𝘆 𝗢𝗳 𝗢𝗽𝘁𝗶𝗺𝗶𝘀𝘁𝗶𝗰 𝗦𝗵𝗮𝗿𝗲𝗵𝗼𝗹𝗱𝗲𝗿𝘀:\n\n🔹 Bought shares of API Holdings and started using PharmEasy for all medicine orders.\n\n🔹 Bought shares of Oravel Stays and started using OYO for all hotel bookings.\n\n🔹 Bought shares of Le Travenues Technology Ltd. and started using ixigo for all flight and train tickets.\n\n🔹 Bought shares of Eternal Ltd. and started using Zomato for all food orders and Blinkit for …",
+    "url": "https://x.com/Sandeepnirvan/status/2130296596952936860",
+    "src": "X"
+   }
+  ],
+  "ASIANPAINT.NS": [
+   {
+    "id": "2130656281161834697",
+    "datum": "2026-12-09",
+    "autor": "stockkscreener",
+    "verifiziert": false,
+    "follower": 12152,
+    "likes": 0,
+    "text": "📉 16 POPULAR QUALITY STOCKS DOWN FROM THEIR ALL-TIME HIGHS!\n\nSeveral well-known companies are trading significantly below their peak levels.\n\n🔻 KPIT Technologies — 69%\n🔻 KAYNES — 65%\n🔻 TMPV — 63%\n🔻 Wipro — 45%\n🔻 TCS — 41%\n🔻 ITC — 38%\n🔻 Infosys — 37%\n🔻 Dixon Technologies — 33%\n🔻 HDFC Life — 30%\n🔻 Asian Paints — 28%\n🔻 Polycab India — 26%\n🔻 Hindustan Unilever — 25%\n🔻 HCL Technologies — 20%\n🔻 Maruti S…",
+    "url": "https://x.com/stockkscreener/status/2130656281161834697",
+    "src": "X"
+   }
+  ],
+  "HINDUNILVR.NS": [
+   {
+    "id": "2130656281161834697",
+    "datum": "2026-12-09",
+    "autor": "stockkscreener",
+    "verifiziert": false,
+    "follower": 12152,
+    "likes": 0,
+    "text": "📉 16 POPULAR QUALITY STOCKS DOWN FROM THEIR ALL-TIME HIGHS!\n\nSeveral well-known companies are trading significantly below their peak levels.\n\n🔻 KPIT Technologies — 69%\n🔻 KAYNES — 65%\n🔻 TMPV — 63%\n🔻 Wipro — 45%\n🔻 TCS — 41%\n🔻 ITC — 38%\n🔻 Infosys — 37%\n🔻 Dixon Technologies — 33%\n🔻 HDFC Life — 30%\n🔻 Asian Paints — 28%\n🔻 Polycab India — 26%\n🔻 Hindustan Unilever — 25%\n🔻 HCL Technologies — 20%\n🔻 Maruti S…",
+    "url": "https://x.com/stockkscreener/status/2130656281161834697",
+    "src": "X"
+   }
+  ],
+  "PAYTM.NS": [
+   {
+    "id": "2130296596952936860",
+    "datum": "2026-12-08",
+    "autor": "Sandeepnirvan",
+    "verifiziert": false,
+    "follower": 7180,
+    "likes": 10,
+    "text": "𝗦𝘁𝗼𝗿𝘆 𝗢𝗳 𝗢𝗽𝘁𝗶𝗺𝗶𝘀𝘁𝗶𝗰 𝗦𝗵𝗮𝗿𝗲𝗵𝗼𝗹𝗱𝗲𝗿𝘀:\n\n🔹 Bought shares of API Holdings and started using PharmEasy for all medicine orders.\n\n🔹 Bought shares of Oravel Stays and started using OYO for all hotel bookings.\n\n🔹 Bought shares of Le Travenues Technology Ltd. and started using ixigo for all flight and train tickets.\n\n🔹 Bought shares of Eternal Ltd. and started using Zomato for all food orders and Blinkit for …",
+    "url": "https://x.com/Sandeepnirvan/status/2130296596952936860",
+    "src": "X"
+   }
+  ],
+  "ETERNAL.NS": [
+   {
+    "id": "2130296596952936860",
+    "datum": "2026-12-08",
+    "autor": "Sandeepnirvan",
+    "verifiziert": false,
+    "follower": 7180,
+    "likes": 10,
+    "text": "𝗦𝘁𝗼𝗿𝘆 𝗢𝗳 𝗢𝗽𝘁𝗶𝗺𝗶𝘀𝘁𝗶𝗰 𝗦𝗵𝗮𝗿𝗲𝗵𝗼𝗹𝗱𝗲𝗿𝘀:\n\n🔹 Bought shares of API Holdings and started using PharmEasy for all medicine orders.\n\n🔹 Bought shares of Oravel Stays and started using OYO for all hotel bookings.\n\n🔹 Bought shares of Le Travenues Technology Ltd. and started using ixigo for all flight and train tickets.\n\n🔹 Bought shares of Eternal Ltd. and started using Zomato for all food orders and Blinkit for …",
+    "url": "https://x.com/Sandeepnirvan/status/2130296596952936860",
+    "src": "X"
+   }
+  ],
+  "INDIGO.NS": [
+   {
+    "id": "2130296596952936860",
+    "datum": "2026-12-08",
+    "autor": "Sandeepnirvan",
+    "verifiziert": false,
+    "follower": 7180,
+    "likes": 10,
+    "text": "𝗦𝘁𝗼𝗿𝘆 𝗢𝗳 𝗢𝗽𝘁𝗶𝗺𝗶𝘀𝘁𝗶𝗰 𝗦𝗵𝗮𝗿𝗲𝗵𝗼𝗹𝗱𝗲𝗿𝘀:\n\n🔹 Bought shares of API Holdings and started using PharmEasy for all medicine orders.\n\n🔹 Bought shares of Oravel Stays and started using OYO for all hotel bookings.\n\n🔹 Bought shares of Le Travenues Technology Ltd. and started using ixigo for all flight and train tickets.\n\n🔹 Bought shares of Eternal Ltd. and started using Zomato for all food orders and Blinkit for …",
+    "url": "https://x.com/Sandeepnirvan/status/2130296596952936860",
+    "src": "X"
+   }
+  ],
+  "HAG.DE": [
+   {
+    "id": "2130597223519904160",
+    "datum": "2026-12-09",
+    "autor": "brokertest",
+    "verifiziert": false,
+    "follower": 1725,
+    "likes": 1,
+    "text": "Aktie im Fokus: Hensoldt – charttechnisch bis zu 26% Kurspotential möglich 👉 Mehr dazu auf BROKER-TEST 🎯",
+    "url": "https://x.com/brokertest/status/2130597223519904160",
+    "src": "X"
+   }
+  ],
+  "012450.KS": [
+   {
+    "id": "2130701145421340849",
+    "datum": "2026-12-09",
+    "autor": "glbmarketapp",
+    "verifiziert": false,
+    "follower": 0,
+    "likes": 1,
+    "text": "Hanwha Systems, Hanwha Aerospace and Hanwha Ocean moved shares, a shipyard and export deals between them this autumn. Here is the map, built from official filings 🧵\n#Hanwha #Korea https://t.co/MGT5SH8Kdy",
+    "url": "https://x.com/glbmarketapp/status/2130701145421340849",
+    "src": "X"
+   }
+  ],
+  "R3NK.DE": [
+   {
+    "id": "2130928062615126397",
+    "datum": "2026-12-10",
+    "autor": "brokertest",
+    "verifiziert": false,
+    "follower": 1725,
+    "likes": 1,
+    "text": "Aktie im Fokus: Renk Group – Erholung trifft auf Widerstandszone 👉 Mehr dazu auf BROKER-TEST 🎯",
+    "url": "https://x.com/brokertest/status/2130928062615126397",
+    "src": "X"
+   },
+   {
+    "id": "2130084918630010900",
+    "datum": "2026-12-07",
+    "autor": "DTradingAcademy",
+    "verifiziert": false,
+    "follower": 11109,
+    "likes": 0,
+    "text": "Denmark's Vestas Wind Systems shares plunged -18.50% on Monday 12/07, following a blade incident at the Hollandse Kust West wind park. German defense contractor RENK Group fell -6.37%, after a downgrade from J.P. Morgan.",
+    "url": "https://x.com/DTradingAcademy/status/2130084918630010900",
+    "src": "X"
+   }
+  ],
+  "DOKA.SW": [
+   {
+    "id": "2130906613615661092",
+    "datum": "2026-12-10",
+    "autor": "dormakaba",
+    "verifiziert": false,
+    "follower": 4770,
+    "likes": 0,
+    "text": "In this expert teaser, Michael Paule, Vertical Business Owner Data Centers at dormakaba, shares a brief perspective on today's key challenges and why proactive security measures are essential to protecting critical infrastructure.\n\nSecure Access. Enabling Life. https://t.co/G95n0L93Pg",
+    "url": "https://x.com/dormakaba/status/2130906613615661092",
+    "src": "X"
+   }
+  ],
+  "NEX.PA": [
+   {
+    "id": "2130822498753323413",
+    "datum": "2026-12-10",
+    "autor": "LatamData",
+    "verifiziert": false,
+    "follower": 100194,
+    "likes": 58,
+    "text": "MEXICO | French cable maker Nexans will acquire Mexican rival Viakable from Xignux for $4.4B, sending Nexans shares down 18% today.\n\n(El Economista)",
+    "url": "https://x.com/LatamData/status/2130822498753323413",
+    "src": "X"
+   },
+   {
+    "id": "2131011419155902893",
+    "datum": "2026-12-10",
+    "autor": "ccollantes",
+    "verifiziert": false,
+    "follower": 381,
+    "likes": 1,
+    "text": "Nexans trades about 27% below my fair value, and I'm still not adding.\n\nIt's about to issue €2.1B of new shares. Those usually come at a discount, so I'd rather see the terms first.\n\nMy range is €34 to €249, so I could easily be wrong.\n\nWhat am I missing? https://t.co/puH8f1it2f",
+    "url": "https://x.com/ccollantes/status/2131011419155902893",
+    "src": "X"
+   },
+   {
+    "id": "2130765195018404145",
+    "datum": "2026-12-09",
+    "autor": "investtoolbox",
+    "verifiziert": false,
+    "follower": 68611,
+    "likes": 3,
+    "text": "JUST IN: Nexans shares fell 23.5% in Paris, on track for their worst day ever, after the French cable maker agreed to buy Mexico's ViaKable for $4.4 billion, per Reuters.\n\nIt's Nexans' biggest deal ever, funded partly by a $2.3 billion rights issue plus new bonds. https://t.co/EqU8HMREXI",
+    "url": "https://x.com/investtoolbox/status/2130765195018404145",
+    "src": "X"
+   },
+   {
+    "id": "2130697283708874916",
+    "datum": "2026-12-09",
+    "autor": "BNTBriefing",
+    "verifiziert": false,
+    "follower": 2105,
+    "likes": 0,
+    "text": "Nexans stock plunges 23% as $4.4bn Viakable acquisition tests its North American electrification strategy https://t.co/VnFkq7IUJ2 #Nexans #NEX #Viakable #Xignux #Electrification #ElectricalInfrastructure #CableManufacturing #RightsIssue #MergersAndAcquisitions #Euronext",
+    "url": "https://x.com/BNTBriefing/status/2130697283708874916",
+    "src": "X"
+   },
+   {
+    "id": "2130711616685756520",
+    "datum": "2026-12-09",
+    "autor": "haroldczhou",
+    "verifiziert": false,
+    "follower": 468,
+    "likes": 1,
+    "text": "Nexans expects its Viakable acquisition to lift earnings per share before the investment clears its cost-of-capital hurdle. Those are different measures of success.\n\nThe French cable maker agreed on December 9 to buy Mexico’s Viakable for $4.4 billion, about €4.1 billion, on a",
+    "url": "https://x.com/haroldczhou/status/2130711616685756520",
+    "src": "X"
+   }
+  ],
+  "LR.PA": [
+   {
+    "id": "2131978702254985358",
+    "datum": "2026-12-13",
+    "autor": "eselectrical416",
+    "verifiziert": false,
+    "follower": 14,
+    "likes": 3,
+    "text": "Premium Branded Switches & Sockets at Attractive Wholesale Prices!\n\nHoneywell और Legrand के शानदार Switches, Sockets और Designer Plates की बेहतरीन रेंज अब ES Electrical Switchgears पर उपलब्ध है।\n\n⚡ Multi Brand Ready Stock\n\n⚡ Premium Modular Switches\n\n⚡ Designer Plates & https://t.co/WPCv4HSTEE",
+    "url": "https://x.com/eselectrical416/status/2131978702254985358",
     "src": "X"
    }
   ]
