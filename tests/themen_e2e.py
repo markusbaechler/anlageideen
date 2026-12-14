@@ -25,6 +25,21 @@ def pct(txt):
     m = re.search(r"([\d.,’']+)\s*%", txt)
     return float(m.group(1).replace("’", "").replace("'", "").replace(",", ".")) if m else None
 
+
+def oeffnen(pg):
+    """2.0: Start zeigt das Modellportfolio; Einstellungen liegen im Sheet «Anpassen», Listen in Aufklappern."""
+    pg.evaluate("document.querySelectorAll('main details').forEach(d => d.open = true)")
+    if pg.locator(".sheet-wrap").count() == 0:
+        pg.click("#anpassen-btn"); pg.wait_for_timeout(500)
+    pg.evaluate("document.querySelectorAll('.sheet details').forEach(d => d.open = true)")
+    pg.wait_for_timeout(200)
+    # Standard-Mindesttranche CHF 5'000 (v1.11) und Standardbetrag CHF 100'000 lassen kleine Satelliten-Positionen weg;
+    # dieser Test prüft die Themenwahl selbst, deshalb Tranche auf CHF 1'000 setzen.
+    if "1’000" not in pg.input_value("#tranche").replace("'", "’"):
+        pg.fill("#tranche", "1000"); pg.dispatch_event("#tranche", "change"); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelectorAll('.sheet details').forEach(d => d.open = true)")
+        pg.evaluate("document.querySelectorAll('main details').forEach(d => d.open = true)")
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for name, vp, mob in [("mobil", {"width": 390, "height": 844}, True), ("desktop", {"width": 1366, "height": 900}, False)]:
@@ -37,6 +52,7 @@ with sync_playwright() as p:
         # --- Migration: alter Themen-Regler in «Markus' Sicht» (Faktor 2 für Robotik) wird zur Auswahl
         pg.evaluate("localStorage.setItem('anlageideen:sicht', JSON.stringify({version:1,name:'Markus',regionFaktoren:{usa:1,europa:0.1,schweiz:1,japan:2,em:1},themaFaktoren:{robotik:2,gesundheit:1}}))")
         pg.goto(base + "#/anlage"); pg.wait_for_timeout(1500)
+        oeffnen(pg)
         check(pg.locator("#themen-sec").count() == 1, f"{name}: Block Megathemen fehlt")
         check(pg.locator("[data-tx='robotik'][aria-pressed=true]").count() == 1, f"{name}: Migration der alten Regler (Robotik) fehlt")
         w = json.loads(pg.evaluate("localStorage.getItem('anlageideen:themenwahl')") or "{}")
@@ -45,6 +61,7 @@ with sync_playwright() as p:
         pg.goto(base + "#/"); pg.evaluate("localStorage.clear()")
         pg.evaluate("(p) => localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p))", PROFIL)
         pg.reload(); pg.goto(base + "#/anlage"); pg.wait_for_timeout(1500)
+        oeffnen(pg)
         check(pg.locator("[data-tx][aria-pressed=true]").count() == 0, f"{name}: ohne Auswahl sollte nichts aktiv sein")
         check("Megathemen-Satellit" not in pg.inner_text("#ch-ak"), f"{name}: Asset Allocation ohne Auswahl zeigt Satellit")
         # Ohne Satellit: Output 1 hat keinen Satelliten-Abschnitt
@@ -93,6 +110,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f"{out}/{name}-output2.png", full_page=True)
         # --- Speichern: Reload
         pg.reload(); pg.wait_for_timeout(1500)
+        oeffnen(pg)
         check(pg.locator("[data-tx][aria-pressed=true]").count() == 4, f"{name}: Auswahl nach Reload weg")
         check(pg.input_value("#txa") == "20" and pg.input_value("#txw-raumfahrt") == "3", f"{name}: Anteil/Gewicht nach Reload weg")
         # --- Satellit kann nicht grösser als Aktienquote werden (Anteil 30 %)
@@ -107,6 +125,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f"{out}/{name}-vergleich.png", full_page=True)
         # --- Auswahl leeren
         pg.goto(base + "#/anlage"); pg.wait_for_timeout(1200)
+        oeffnen(pg)
         pg.click("#tx-reset"); pg.wait_for_timeout(500)
         check(pg.locator("[data-tx][aria-pressed=true]").count() == 0, f"{name}: Auswahl leeren")
         w = json.loads(pg.evaluate("localStorage.getItem('anlageideen:themenwahl')"))

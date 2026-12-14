@@ -70,6 +70,7 @@ with sync_playwright() as p:
         # Detail öffnen (Roche) und zurück
         pg.locator(".pf-row a.pf-name").first.click(); pg.wait_for_timeout(1500)
         check("/portfolio/aktie/" in pg.url, f"{name}: Detail-URL {pg.url}")
+        pg.click("[data-tab=kurs]"); pg.wait_for_timeout(1500)  # 2.0: Kursdiagramm in der Sektion «Kurs»
         check(pg.locator("#chart svg").count() == 1, f"{name}: Kurs-Chart fehlt im Detail")
         pg.screenshot(path=f"{out}/{name}-pf-detail-aktie.png")
         pg.locator("a.back").click(); pg.wait_for_timeout(900)
@@ -84,14 +85,15 @@ with sync_playwright() as p:
         # Vergleich
         pg.click("#pf-cta a"); pg.wait_for_timeout(1800)
         check(pg.url.endswith("#/portfolio/vergleich"), f"{name}: Vergleich-URL {pg.url}")
-        txt = pg.inner_text("main")
+        alle = pg.evaluate("document.querySelector('main').textContent")  # 2.0: Bereiche und Musterwahl liegen in Aufklappern
         for t in ("Gesamtrating", "Asset Allocation", "Währungen", "Länder", "Branchen", "Megathemen", "Kosten (TER)", "Konzentration", "Anzahl Titel", "Grösste Abweichungen vom Muster", "Bewertungslogik"):
-            check(t.lower() in txt.lower(), f"{name}: Vergleich ohne «{t}»")
+            check(t.lower() in alle.lower(), f"{name}: Vergleich ohne «{t}»")
         check(pg.locator(".dim").count() == 8, f"{name}: erwartet 8 Bereiche, {pg.locator('.dim').count()}")
         check(pg.locator(".mir-row").count() > 20, f"{name}: zu wenige Spiegelbalken")
         scrolle(pg); pg.screenshot(path=f"{out}/{name}-pf-vergleich.png", full_page=True)
         pg.screenshot(path=f"{out}/{name}-pf-vergleich-top.png")
         s1 = pg.inner_text(".score-hero h2")
+        pg.evaluate("document.querySelector('#v-muster').open = true")
         pg.click("[data-muster='2']"); pg.wait_for_timeout(900)
         s2 = pg.inner_text(".score-hero h2")
         check(pg.locator("#dim-themen.nb").count() == 1, f"{name}: Megathemen bei Output 2 sollte nicht bewertet sein")
@@ -102,7 +104,9 @@ with sync_playwright() as p:
         check(pg.locator(".dim").count() == 8, f"{name}: Reload Vergleich")
         # Anlagevorschlag zeigt Output 3 Tab
         pg.goto(base + "#/anlage"); pg.wait_for_timeout(1500)
-        check(pg.locator("[data-output3]").count() == 1, f"{name}: Output-3-Tab im Anlagevorschlag")
+        check(pg.evaluate("location.hash") in ("#/", ""), f"{name}: #/anlage leitet nicht auf Start weiter")
+        check(pg.locator("[data-output3]").count() == 1, f"{name}: Verweis zum Portfolio-Vergleich auf Start")
+        pg.evaluate("document.querySelectorAll('main details[data-acc]').forEach(d => d.open = true)")
         check(pg.locator(".chart-card").count() == 5, f"{name}: Anlagevorschlag-Grafiken")
         # horizontaler Überlauf
         for h in ["#/portfolio", "#/portfolio/vergleich", "#/anlage"]:

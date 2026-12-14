@@ -54,6 +54,12 @@ const P = {
   buch: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
   puzzle: '<path d="M9 4h4v3a2 2 0 1 0 4 0V4h3v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4V4z"/>',
   stern: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  suche: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  kuchen: '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+  mehr: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  regler: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  chevron: '<path d="M9 6l6 6-6 6"/>',
   kompass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
 };
 export const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.stern}</svg>`;
@@ -213,4 +219,68 @@ export function konfetti() {
     else cvs.remove();
   };
   requestAnimationFrame(tick);
+}
+
+// ------------------------------------------------------------ Bottom-Sheet (Dialog)
+// Handy: von unten, Desktop: rechts als Seitenleiste. Fokusfalle, Escape, Tippen auf den Hintergrund und
+// die Zurück-Taste des Browsers schliessen. Animation nur ohne «reduzierte Bewegung».
+let sheetOffen = null;
+export function sheetSchliessen(still = false) { if (sheetOffen) sheetOffen.zu(still); }
+export function sheet({ titel, html = "", id = "sheet", voll = false, onClose = null, onOpen = null }) {
+  if (sheetOffen) sheetOffen.zu(true);
+  const vorher = document.activeElement;
+  const w = document.createElement("div");
+  w.className = "sheet-wrap" + (voll ? " voll" : "");
+  w.innerHTML = `<div class="sheet-bg" data-sheet-zu></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="${id}-h" id="${id}">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-h"><h2 id="${id}-h">${titel}</h2><button type="button" class="sheet-x" data-sheet-zu aria-label="Schliessen">${icon("x")}</button></div>
+      <div class="sheet-b">${html}</div>
+    </div>`;
+  document.body.appendChild(w);
+  const draussen = [...document.body.children].filter((el) => el !== w && !el.classList.contains("toast"));
+  draussen.forEach((el) => el.setAttribute("inert", ""));
+  document.documentElement.classList.add("sheet-auf");
+  history.pushState({ sheet: id }, "");
+  let zu = false;
+  const pop = () => schliessen(true, true);
+  const schliessen = (still = false, ausHistory = false) => {
+    if (zu) return; zu = true;
+    window.removeEventListener("popstate", pop);
+    document.removeEventListener("keydown", key, true);
+    draussen.forEach((el) => el.removeAttribute("inert"));
+    document.documentElement.classList.remove("sheet-auf");
+    if (!ausHistory && !still && history.state && history.state.sheet === id) history.back();
+    sheetOffen = null;
+    const weg = () => w.remove();
+    if (still || reduced()) weg(); else { w.classList.remove("on"); setTimeout(weg, 260); }
+    if (onClose) onClose();
+    if (!still && vorher && document.contains(vorher)) vorher.focus({ preventScroll: true });
+  };
+  const key = (e) => {
+    if (e.key === "Escape") { e.preventDefault(); schliessen(); return; }
+    if (e.key !== "Tab") return;
+    const f = [...w.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  };
+  window.addEventListener("popstate", pop);
+  document.addEventListener("keydown", key, true);
+  w.addEventListener("click", (e) => { if (e.target.closest("[data-sheet-zu]")) schliessen(); });
+  // nach unten wischen am Griff oder Kopf schliesst
+  const kopf = w.querySelector(".sheet-grip"), s = w.querySelector(".sheet");
+  let y0 = null;
+  [kopf, w.querySelector(".sheet-h")].forEach((el) => {
+    el.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") y0 = e.clientY; });
+    el.addEventListener("pointermove", (e) => { if (y0 !== null && e.clientY - y0 > 0 && !reduced()) s.style.transform = `translateY(${e.clientY - y0}px)`; });
+    el.addEventListener("pointerup", (e) => { if (y0 === null) return; const d = e.clientY - y0; y0 = null; s.style.transform = ""; if (d > 90) schliessen(); });
+    el.addEventListener("pointercancel", () => { y0 = null; s.style.transform = ""; });
+  });
+  sheetOffen = { zu: schliessen, el: s };
+  requestAnimationFrame(() => w.classList.add("on"));
+  const body = w.querySelector(".sheet-b");
+  if (onOpen) onOpen(body);
+  setTimeout(() => { const ziel = s.querySelector("[autofocus]") || s.querySelector(".sheet-x"); ziel.focus({ preventScroll: true }); }, 30);
+  return { el: s, body, zu: schliessen };
 }

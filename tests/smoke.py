@@ -1,4 +1,4 @@
-"""Browser-Smoke-Test mit Playwright: lädt alle Ansichten mobil (390 px) und Desktop, prüft Konsolenfehler,
+"""Browser-Smoke-Test (angepasst an 2.0: Modellportfolio auf Start, Einstellungen im Sheet «Anpassen», Grafiken/Positionen in Aufklappern). mit Playwright: lädt alle Ansichten mobil (390 px) und Desktop, prüft Konsolenfehler,
 spielt das Quiz durch und speichert Screenshots.
 Aufruf: python3 tests/smoke.py http://localhost:18555/ [ausgabeordner]"""
 import sys, os
@@ -38,7 +38,9 @@ with sync_playwright() as p:
         for k in [2, 3, 2, 2, 1]:
             pg.locator(".qcard:last-child .opt").nth(k).click(); pg.wait_for_timeout(700)
         pg.wait_for_timeout(1200)
-        if not pg.url.endswith("#/profil"): fehler.append(f"{name}: nach dem Quiz sollte #/profil offen sein ({pg.url})")
+        if not (pg.url.endswith("#/") or pg.url.endswith("/")): fehler.append(f"{name}: nach dem Quiz sollte der Start mit dem Modellportfolio offen sein ({pg.url})")
+        if pg.locator("#anpassen-btn").count() != 1: fehler.append(f"{name}: nach dem Quiz fehlt das Modellportfolio auf Start")
+        pg.goto(base + "#/profil"); pg.wait_for_timeout(900)
         pg.screenshot(path=f"{out}/{name}-profil.png", full_page=True)
         # einzelne Antwort ändern
         pg.locator("[data-edit=reaktion]").click(); pg.wait_for_timeout(300)
@@ -46,18 +48,23 @@ with sync_playwright() as p:
         if "Antwort gespeichert" not in pg.content() and "Profil aktualisiert" not in pg.content(): fehler.append(f"{name}: Änderung einer Antwort nicht bestätigt")
         pg.screenshot(path=f"{out}/{name}-profil-aendern.png", full_page=True)
         pg.get_by_role("link", name="Modellportfolio ansehen").click(); pg.wait_for_timeout(1500)
-        if not pg.url.endswith("#/anlage"): fehler.append(f"{name}: CTA führt nicht zu #/anlage ({pg.url})")
+        if not (pg.url.endswith("#/") or pg.url.endswith("/")): fehler.append(f"{name}: CTA führt nicht zum Start mit dem Modellportfolio ({pg.url})")
         # Reload: Profil bleibt, #/genius -> direkt Anlagevorschlag
         pg.goto(base + "#/genius"); pg.wait_for_timeout(300); pg.reload(); pg.wait_for_timeout(1500)
-        if not pg.url.endswith("#/anlage"): fehler.append(f"{name}: mit Profil sollte #/genius direkt #/anlage öffnen ({pg.url})")
+        if not (pg.url.endswith("#/") or pg.url.endswith("/")): fehler.append(f"{name}: mit Profil sollte #/genius direkt den Start (Modellportfolio) öffnen ({pg.url})")
+        pg.evaluate("document.querySelectorAll('main details[data-acc]').forEach(d => d.open = true)"); pg.wait_for_timeout(300)
         if pg.locator(".chart-card").count() != 5: fehler.append(f"{name}: erwartet 5 Grafik-Karten, {pg.locator('.chart-card').count()}")
         for t in ("Asset Allocation", "Währungen", "Länder", "Branchen"):
-            if t not in pg.inner_text("#out-panel"): fehler.append(f"{name}: Grafik «{t}» fehlt")
+            if t not in pg.inner_text("#charts"): fehler.append(f"{name}: Grafik «{t}» fehlt")
         pg.screenshot(path=f"{out}/{name}-anlage-out1.png", full_page=True)
         la1 = pg.inner_text(".chart-card:nth-child(3)")
+        pg.click("#anpassen-btn"); pg.wait_for_timeout(500)
+        for ab in ("regionen", "themen"):
+            pg.evaluate(f"(() => {{ const d = document.querySelector('.sheet [data-ab={ab}]'); if (d) d.open = true; }})()")
+        pg.wait_for_timeout(300)
         pg.click("[data-regpreset=sicht]"); pg.wait_for_timeout(900)
         pg.screenshot(path=f"{out}/{name}-anlage-markus.png", full_page=True)
-        box = pg.locator("#sicht-box"); box.wait_for()
+        box = pg.locator(".sheet-b"); box.wait_for()
         box.screenshot(path=f"{out}/{name}-sicht.png")
         vorher = pg.inner_text(".chart-card:nth-child(3)") + pg.inner_text(".chart-card:nth-child(2)")
         pg.locator("#fak-reg-japan").evaluate("el => { el.value = 0; el.dispatchEvent(new Event('input', { bubbles: true })); }")
@@ -72,17 +79,25 @@ with sync_playwright() as p:
         links = pg.eval_on_selector_all("#out-panel a[data-detail]", "els => els.map(e => e.getAttribute('href'))")
         if len(links) < 5: fehler.append(f"{name}: zu wenige Detail-Links ({len(links)})")
         # Einzeltitel -> Detail
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelectorAll('main details[data-acc]').forEach(d => d.open = true)"); pg.wait_for_timeout(300)
         pg.locator("#out-panel a[data-detail][href*='/aktie/']").first.click(); pg.wait_for_timeout(1800)
         if "/anlage/aktie/" not in pg.url: fehler.append(f"{name}: Aktien-Detail nicht geöffnet ({pg.url})")
+        pg.click("[data-tab=kurs]"); pg.wait_for_timeout(1500)  # Kursdiagramm liegt in der Sektion «Kurs»
         if pg.locator("#chart svg").count() == 0: fehler.append(f"{name}: Aktien-Detail ohne Kursdiagramm")
         pg.screenshot(path=f"{out}/{name}-aktie-detail.png", full_page=False)
+        pg.click("[data-tab=kurs]"); pg.wait_for_timeout(900)  # Zeitraum-Wahl liegt in der Sektion «Kurs»
         pg.click("[data-r='6M']"); pg.wait_for_timeout(900)
         pg.click("[data-tab=fundamental]"); pg.wait_for_timeout(500)
         if "Kurs-Gewinn" not in pg.inner_text("#p-fundamental") and "KGV" not in pg.inner_text("#p-fundamental"): fehler.append(f"{name}: Fundamentaldaten fehlen")
         pg.screenshot(path=f"{out}/{name}-aktie-fundamental.png", full_page=True)
         pg.click("a.back"); pg.wait_for_timeout(1500)
-        if not pg.url.endswith("#/anlage"): fehler.append(f"{name}: Zurück-Link zur Aktie führt nicht zu #/anlage")
-        pg.click("[data-out='2']"); pg.wait_for_timeout(900)
+        if not (pg.url.endswith("#/") or pg.url.endswith("/")): fehler.append(f"{name}: Zurück-Link zur Aktie führt nicht zum Start ({pg.url})")
+        pg.evaluate("document.querySelectorAll('main details[data-acc]').forEach(d => d.open = true)")
+        pg.click("#anpassen-btn"); pg.wait_for_timeout(500)
+        pg.click("[data-out='2']"); pg.wait_for_timeout(400)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelectorAll('main details[data-acc]').forEach(d => d.open = true)"); pg.wait_for_timeout(900)
         pg.screenshot(path=f"{out}/{name}-anlage-out2.png", full_page=True)
         # jeder ETF-Link: Detailseite lädt, Kursdaten und Kennzahlen vorhanden
         etf_links = pg.eval_on_selector_all("#out-panel a[data-detail][href*='/etf/']", "els => els.map(e => e.getAttribute('href'))")
@@ -105,10 +120,14 @@ with sync_playwright() as p:
                 pg.goto(base + h); pg.wait_for_timeout(400)
                 if "Hoppla" in pg.inner_text("main"): fehler.append(f"{name}: {h} lädt nicht")
         # Sicht zurücksetzen
-        pg.goto(base + "#/anlage"); pg.wait_for_timeout(1200)
+        pg.goto(base + "#/"); pg.wait_for_timeout(1200)
+        pg.click("#anpassen-btn"); pg.wait_for_timeout(500)
+        pg.evaluate("(() => { const d = document.querySelector('.sheet [data-ab=regionen]'); if (d) d.open = true; })()"); pg.wait_for_timeout(200)
+        pg.click("[data-regpreset=sicht]"); pg.wait_for_timeout(400)
         pg.locator("#sicht-name").fill("Testsicht"); pg.locator("#sicht-name").dispatch_event("change"); pg.wait_for_timeout(300)
         assert "Testsicht" in pg.inner_text("[data-regpreset=sicht]")
         pg.click("#sicht-reset"); pg.wait_for_timeout(500)
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
         # Profil neu bestimmen -> Quiz leer, Abbrechen behält Profil
         pg.goto(base + "#/profil"); pg.wait_for_timeout(700)
         pg.get_by_role("link", name="Profil neu bestimmen").click(); pg.wait_for_timeout(700)

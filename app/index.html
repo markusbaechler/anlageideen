@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anlageideen · mb</title>
 <meta name="description" content="Anlageideen von mb: Modellportfolio nach Anlegerprofil, Einzeltitel- und ETF-Allokation, Megathemen mit Leadern, Rising Stars, Kursverlierern und Schweizer Titeln.">
-<meta name="theme-color" content="#3554F4">
+<meta name="theme-color" content="#F6F7FB">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/fraunces-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -23,30 +22,23 @@
   <div class="wrap hdr-in">
     <a class="brand" href="#/">
       <img class="mark" src="img/logo-mb-mark.svg" alt="" width="36" height="36">
-      <span>Anlageideen<small>mb</small></span><span class="sr-only">, Startseite</span>
+      <span>Anlageideen</span><span class="sr-only">, Startseite</span>
     </a>
     <nav class="topnav" aria-label="Hauptnavigation">
-      <a href="#/" data-nav="start">Start</a>
-      <a href="#/genius" data-nav="genius">Investment Genius</a>
-      <a href="#/themen" data-nav="themen">Megathemen</a>
-      <a href="#/info" data-nav="info">Info</a>
+      <a href="#/" data-nav="start">Start</a><a href="#/themen" data-nav="themen">Themen</a><a href="#/portfolio" data-nav="portfolio">Portfolio</a><a href="#/mehr" data-nav="mehr">Mehr</a>
     </nav>
+    <button type="button" class="such-btn" id="such-btn" aria-label="Suche: Themen, Titel und ETFs" aria-keyshortcuts="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="such-l">Suchen</span></button>
   </div>
 </header>
 <main id="main" tabindex="-1"></main>
 <footer class="foot">
   <div class="wrap">
-    <img class="wm" src="img/logo-mb-weiss.svg" alt="mb" width="73" height="48">
-    <p style="margin:0">Anlageideen · mb</p>
-    <p style="margin:6px 0 0;opacity:.85">Information, keine Anlageberatung. Daten aus öffentlichen Quellen mit Datum.</p>
+    <p style="margin:0"><b>Anlageideen · mb</b> · Information, keine Anlageberatung. Daten aus öffentlichen Quellen mit Datum.</p>
     <p class="foot-links"><a href="#/info">Methodik & Quellen</a> <a href="#/datenschutz">Datenschutz</a> <a href="#/impressum">Impressum</a></p>
   </div>
 </footer>
 <nav class="botnav" aria-label="Navigation unten">
-  <a href="#/" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
-  <a href="#/genius" data-nav="genius"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20h5M10 17v3M14 17v3"/></svg>Genius</a>
-  <a href="#/themen" data-nav="themen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Themen</a>
-  <a href="#/info" data-nav="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</a>
+  <a href="#/" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="#/themen" data-nav="themen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Themen</span></a><a href="#/portfolio" data-nav="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Portfolio</span></a><a href="#/mehr" data-nav="mehr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>Mehr</span></a>
 </nav>
 <noscript><p style="padding:20px">Bitte JavaScript aktivieren.</p></noscript>
 <script type="module" src="js/app.js"></script>

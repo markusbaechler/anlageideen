@@ -31,9 +31,9 @@ export function pfViews(h) {
     const ctx = kontextBauen({ titel, etfs: uni.etfs, det: etfDet.etfs || {}, extra, kurse, themenEtf: thE.themen });
     return { haus, uni, idx, kurse, extra, titel, ctx, thE, themenIds: idx.themen.map((t) => t.id) };
   }
-  const tabsHtml = (aktiv) => `<div class="tabs" role="tablist" aria-label="Mein Portfolio">
-    <a class="tab" role="tab" href="#/portfolio" aria-selected="${aktiv === "erfassen"}" data-pftab="erfassen">1 · Erfassen</a>
-    <a class="tab" role="tab" href="#/portfolio/vergleich" aria-selected="${aktiv === "vergleich"}" data-pftab="vergleich">2 · Vergleich zum Muster</a></div>`;
+  const tabsHtml = (aktiv) => `<nav class="steps2" aria-label="Schritte">
+    <a href="#/portfolio"${aktiv === "erfassen" ? ' aria-current="step"' : ""} data-pftab="erfassen"><i>1</i>Erfassen</a>
+    <a href="#/portfolio/vergleich"${aktiv === "vergleich" ? ' aria-current="step"' : ""} data-pftab="vergleich"><i>2</i>Vergleichen</a></nav>`;
 
   // ---------------------------------------------------------------- Erfassen
   async function viewPortfolio() {
@@ -159,16 +159,14 @@ export function pfViews(h) {
       });
     };
 
-    set(`<div class="wrap">
-      ${segNav("portfolio")}
-      <section class="sec" style="padding-bottom:6px">
-        <p class="eyebrow">Anlage · Mein Portfolio</p>
-        <h1 style="margin:0 0 6px;font-size:clamp(26px,5vw,40px)">Mein Portfolio</h1>
-        <p style="max-width:720px;margin:0">Wähle frei Aktien und ETFs, gib Gewichte in Prozent oder Franken an und vergleiche dein Portfolio mit dem Musterportfolio für dein Profil. Alles bleibt in diesem Browser gespeichert.</p>
+    set(`<div class="wrap eng">
+      <section class="sec" style="padding:18px 0 6px">
+        <h1>Mein Portfolio</h1>
+        <p class="m-lead">Erfasse deine Aktien und ETFs in Prozent oder Franken – danach vergleichst du mit dem Modell. Bleibt nur in diesem Browser.</p>
         ${tabsHtml("erfassen")}
       </section>
       <section class="card white reveal" aria-labelledby="h-add" style="margin-top:14px">
-        <h2 id="h-add" style="font-size:20px">Titel suchen und hinzufügen</h2>
+        <h2 id="h-add" style="font-size:18px">Hinzufügen</h2>
         <label class="field"><span class="row"><span>Name, Ticker oder ISIN</span></span>
           <span class="pf-search">${ico("suche")}<input type="text" id="pf-q" role="combobox" aria-expanded="false" aria-controls="pf-res" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. Roche, SWDA oder ORCL"></span></label>
         <div class="chips" role="group" aria-label="Art filtern" style="margin-top:8px">${[["alle", "Alles"], ["aktie", "Aktien"], ["etf", "ETFs"]].map(([k, l]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === "alle"}">${l}</button>`).join("")}</div>
@@ -176,7 +174,7 @@ export function pfViews(h) {
         <p class="src" style="margin-top:6px">Die Suche umfasst alle ${eintraege.filter((e) => e.typ === "aktie").length} Titel der ausgearbeiteten Megathemen und alle ${eintraege.filter((e) => e.typ === "etf").length} ETFs des SIX-Universums${eintraege.some((e) => e.typ === "extra") ? " sowie nachgeführte Wunschlisten-Titel" : ""}. Anderes: Ticker oder ISIN frei eingeben.</p>
       </section>
       <section class="card white reveal" aria-labelledby="h-pos" style="margin-top:14px">
-        <div class="sec-h" style="margin-bottom:10px"><h2 id="h-pos" style="font-size:20px">Meine Positionen</h2>
+        <div class="sec-h" style="margin-bottom:10px"><h2 id="h-pos" style="font-size:18px">Meine Positionen</h2>
           <div class="seg-mini" role="group" aria-label="Eingabe in">${[["pct", "Prozent"], ["chf", "Betrag CHF"]].map(([k, l]) => `<button type="button" class="chip" data-modus="${k}" aria-pressed="${pf.modus === k}">${l}</button>`).join("")}</div></div>
         <label class="field pf-betrag" id="pf-betrag-box" ${pf.modus === "chf" ? "hidden" : ""}>Anlagebetrag in CHF (optional, für Frankenbeträge und Kosten)<input type="text" inputmode="numeric" id="pf-betrag" value="${num(pf.betrag, 0)}"></label>
         <div id="pf-sum" style="margin:12px 0"></div>
@@ -190,7 +188,7 @@ export function pfViews(h) {
         </div>
       </section>
       <div id="pf-wunsch" style="margin-top:14px"></div>
-      <div class="pf-cta" id="pf-cta"><a class="btn" href="#/portfolio/vergleich">Mit dem Muster vergleichen ${icon("pfeil")}</a><span>Abweichungen, Rating und Hinweise für dein Portfolio</span></div>
+      <div class="pf-cta" id="pf-cta"><a class="btn block" href="#/portfolio/vergleich">Mit dem Modell vergleichen ${icon("pfeil")}</a><span>Note, grösste Abweichungen und Hinweise</span></div>
     </div>${DISCLAIMER}`, "Mein Portfolio");
 
     // Ereignisse
@@ -273,13 +271,14 @@ export function pfViews(h) {
   }
   const dimKarte = (d, i) => {
     const wert = d.bewertet ? gauge(d.score, 100, { size: 56, label: d.titel + " Bewertung", sub: "" }) : `<span class="pill">–</span>`;
-    return `<section class="card white dim reveal${d.bewertet ? "" : " nb"}" id="dim-${d.id}" aria-labelledby="dh-${d.id}">
-      <header class="dim-h">${wert}<div><h3 id="dh-${d.id}">${esc(d.titel)}${d.naeherung ? ` <span class="appr">Näherung</span>` : ""}</h3>
-        <div class="kv"><span class="pill ${d.verdict.ton}">${esc(d.verdict.text)}</span><span class="pill">${esc(d.einheit)}</span><span class="pill">Gewicht ${d.gewicht} %</span>${d.bewertet && d.art === "struktur" ? `<span class="pill">Abweichung ${num(d.D, 1)} Prozentpunkte</span>` : ""}</div></div></header>
+    return `<details class="acc-i dim reveal${d.bewertet ? "" : " nb"}" id="dim-${d.id}">
+      <summary><span class="dim-h">${wert}<span class="acc-t"><b id="dh-${d.id}">${esc(d.titel)}${d.naeherung ? ` <span class="appr">Näherung</span>` : ""}</b><small><span class="pill ${d.verdict.ton}">${esc(d.verdict.text)}</span></small></span></span></summary>
+      <div class="acc-b">
+      <div class="kv"><span class="pill">${esc(d.einheit)}</span><span class="pill">Gewicht ${d.gewicht} %</span>${d.bewertet && d.art === "struktur" ? `<span class="pill">Abweichung ${num(d.D, 1)} Prozentpunkte</span>` : ""}</div>
       ${d.bewertet || d.rows?.length ? spiegel(d) : ""}
       <p class="dim-w"><b>Warum:</b> ${esc(d.warum)}</p>
       ${d.hinweise.length ? `<ul class="dim-tip">${d.hinweise.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-    </section>`;
+      </div></details>`;
   };
   const badgesFuer = (v, n) => {
     const dim = (id) => v.dims.find((x) => x.id === id);
@@ -299,11 +298,9 @@ export function pfViews(h) {
     const { ctx, haus, uni, themenIds, idx, titel, thE } = L;
     const pf = pfLaden();
     const gespeichert = profilLaden();
-    const kopf = `${segNav("portfolio")}
-      <section class="sec" style="padding-bottom:6px"><p class="eyebrow">Anlage · Mein Portfolio</p>
-        <h1 style="margin:0 0 6px;font-size:clamp(26px,5vw,40px)">Vergleich mit dem Muster</h1>${tabsHtml("vergleich")}</section>`;
-    if (!pf.positionen.length) { set(`<div class="wrap">${kopf}<div class="card white"><h2 style="font-size:20px">Zuerst das Portfolio erfassen</h2><p>Für den Vergleich braucht es mindestens eine Position.</p><a class="btn" href="#/portfolio">Portfolio erfassen</a></div></div>${DISCLAIMER}`, "Vergleich"); return; }
-    if (!gespeichert) { set(`<div class="wrap">${kopf}<div class="card white"><h2 style="font-size:20px">Zuerst das Profil bestimmen</h2><p>Das Musterportfolio hängt von deinem Profil ab (fünf kurze Fragen, einmalig).</p><a class="btn" href="#/profil/quiz">Profil in 1 Minute</a></div></div>${DISCLAIMER}`, "Vergleich"); return; }
+    const kopf = `<section class="sec" style="padding:18px 0 6px"><h1>Vergleich mit dem Modell</h1>${tabsHtml("vergleich")}</section>`;
+    if (!pf.positionen.length) { set(`<div class="wrap eng">${kopf}<div class="card white"><h2 style="font-size:20px">Zuerst das Portfolio erfassen</h2><p>Für den Vergleich braucht es mindestens eine Position.</p><a class="btn" href="#/portfolio">Portfolio erfassen</a></div></div>${DISCLAIMER}`, "Vergleich"); return; }
+    if (!gespeichert) { set(`<div class="wrap eng">${kopf}<div class="card white"><h2 style="font-size:20px">Zuerst das Profil bestimmen</h2><p>Das Musterportfolio hängt von deinem Profil ab (fünf kurze Fragen, einmalig).</p><a class="btn" href="#/profil/quiz">Profil in 1 Minute</a></div></div>${DISCLAIMER}`, "Vergleich"); return; }
     const p = gespeichert.abgeleitet;
     const det = L.ctx.det;
     const opt0 = store.get("vergleichOpt") || {};
@@ -332,17 +329,8 @@ export function pfViews(h) {
       const badges = badgesFuer(v, pf.positionen.length);
       const bhtml = badges.map((b) => `<span class="badge${b.ok ? "" : " off"}" title="${esc(b.text)}"><span class="dot" aria-hidden="true">${b.ok ? "✓" : "○"}</span>${esc(b.name)}</span>`).join("");
       const ak = M.ak;
-      set(`<div class="wrap">
+      set(`<div class="wrap eng">
         ${kopf}
-        <section class="card white reveal" aria-labelledby="h-vm" style="margin-top:14px">
-          <h2 id="h-vm" style="font-size:20px">Gegen welches Muster?</h2>
-          <div class="chips" role="group" aria-label="Muster wählen">
-            <button class="chip" type="button" data-muster="1" aria-pressed="${muster === "1"}">Variante A · mit Einzeltiteln</button>
-            <button class="chip" type="button" data-muster="2" aria-pressed="${muster === "2"}">Variante B · nur ETFs</button></div>
-          <p style="font-size:13.5px;margin:2px 0 10px">${o.muster ? "Von dir gewählt." : `Automatisch gewählt: dein Portfolio besteht zu ${num(einzelAnteil, 0)} % aus Einzeltiteln.`} Muster für Typ «${esc(p.persona.name)}»: Aktien ${num(ak.aktien, 0)} %, Obligationen ${num(ak.obli, 0)} %, Gold ${num(ak.gold, 0)} %, Liquidität ${num(ak.liq, 0)} %.</p>
-          <p class="src" id="v-regionen">Regionengewichtung wie im <a href="#/anlage">Modellportfolio</a>: ${M.regionenModus === "sicht" ? `«${esc(sicht.name || "Markus' Sicht")}» (${regsV.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r] ?? 1, 1)}`).join(", ")})` : "neutral (Indexgewichte)"}. Ändern im Modellportfolio unter «Aktien nach Regionen».</p>
-          <p class="src">Das Muster ist dasselbe wie im <a href="#/anlage">Anlagevorschlag</a> (Schweiz-Anteil ${num(st.schweiz, 0)} %, Einzeltitel-Anteil ${num(st.et, 0)} % der Aktien). ${M.sat.aktiv ? `Es enthält deine Megathemen-Auswahl: ${num(muster === "1" ? M.sat.platziert1 : M.sat.platziert2, 1)} % des Vermögens in ${M.sat.themen.map((x) => esc(x.name)).join(", ")}${muster === "2" && M.sat.ohneEtf.length ? ` (ohne ${M.sat.ohneEtf.map((x) => esc(x.name)).join(", ")}: kein geeigneter ETF)` : ""}.` : `Es enthält keine Megathemen-Auswahl; im Anlagevorschlag lassen sich Megathemen ins Muster aufnehmen.`}</p>
-        </section>
         <section class="score-hero reveal" aria-labelledby="h-score">
           <div class="sh-ring">${gauge(g.score, 100, { size: 132, label: "Gesamtrating", sub: "von 100", color: g.score >= 70 ? "#6BF2D8" : g.score >= 40 ? "#fff" : "#FFB3C0" })}</div>
           <div class="sh-t"><p class="eyebrow" style="color:rgba(255,255,255,.8);margin:0">Gesamtrating</p>
@@ -350,20 +338,28 @@ export function pfViews(h) {
             <p>${esc(g.summe)}</p>
             <div class="kv"><span class="pill dark" style="background:rgba(255,255,255,.2)">${v.dims.filter((x) => x.bewertet).length} von ${v.dims.length} Bereichen bewertet</span>${nb.length ? `<span class="pill" style="background:rgba(255,255,255,.2);color:#fff" title="${esc(nb.join(", "))}">Nicht bewertet: ${esc(nb.join(", "))}</span>` : ""}</div></div>
         </section>
+        <details class="acc-i" id="v-muster" style="margin-top:14px"><summary><span class="acc-t"><b>Verglichen mit: ${muster === "1" ? "Modell mit Einzeltiteln" : "Modell nur mit ETFs"}</b><small>${o.muster ? "von dir gewählt" : `automatisch: ${num(einzelAnteil, 0)} % deines Portfolios sind Einzeltitel`} · Typ «${esc(p.persona.name)}»</small></span></summary><div class="acc-b">
+          <div class="chips" role="group" aria-label="Muster wählen">
+            <button class="chip" type="button" data-muster="1" aria-pressed="${muster === "1"}">Mit Einzeltiteln</button>
+            <button class="chip" type="button" data-muster="2" aria-pressed="${muster === "2"}">Nur ETFs</button></div>
+          <p style="font-size:13.5px;margin:2px 0 10px">Modell für Typ «${esc(p.persona.name)}»: Aktien ${num(ak.aktien, 0)} %, Obligationen ${num(ak.obli, 0)} %, Gold ${num(ak.gold, 0)} %, Liquidität ${num(ak.liq, 0)} %.</p>
+          <p class="src" id="v-regionen">Regionen wie im <a href="#/">Modellportfolio</a>: ${M.regionenModus === "sicht" ? `«${esc(sicht.name || "Markus' Sicht")}» (${regsV.map((r) => `${REG_NAME[r]} ×${num(sicht.regionFaktoren[r] ?? 1, 1)}`).join(", ")})` : "neutral (Indexgewichte)"}. Ändern unter Start → Anpassen → Regionen.</p>
+          <p class="src">Schweiz-Anteil ${num(st.schweiz, 0)} %, Einzeltitel-Anteil ${num(st.et, 0)} % der Aktien. ${M.sat.aktiv ? `Mit deinen Megathemen: ${num(muster === "1" ? M.sat.platziert1 : M.sat.platziert2, 1)} % des Vermögens in ${M.sat.themen.map((x) => esc(x.name)).join(", ")}${muster === "2" && M.sat.ohneEtf.length ? ` (ohne ${M.sat.ohneEtf.map((x) => esc(x.name)).join(", ")}: kein geeigneter ETF)` : ""}.` : `Ohne Megathemen-Auswahl.`}</p>
+        </div></details>
         ${ohneDaten > 0.5 ? `<p class="notice" style="margin-top:12px">${num(ohneDaten, 0)} % deines Portfolios sind freie Eingaben ohne Daten («Daten folgen mit nächstem Update»). Sie zählen bei Anlageklasse und Konzentration mit, bei Ländern, Branchen und Währungen nicht. <a href="#/portfolio">Zur Wunschliste</a></p>` : ""}
         ${g.luecken?.length ? `<p class="notice warn" style="margin-top:12px">Datenlücke bei ${esc(g.luecken.join(", "))}: diese Bereiche zählen in der Gesamtnote mit höchstens 50 Punkten, damit fehlende Daten das Rating nicht verbessern.</p>` : ""}
         <div style="margin-top:12px">${RISIKO}</div>
         ${spielAn() ? `<section class="card white reveal" aria-labelledby="h-ab" style="margin-top:14px"><h2 id="h-ab" style="font-size:20px">Abzeichen</h2><div class="badges" style="margin-top:6px">${bhtml}</div></section>` : ""}
-        <section class="card white prio reveal" aria-labelledby="h-prio" style="margin-top:14px"><h2 id="h-prio" style="font-size:20px">Grösste Abweichungen vom Muster</h2>
+        <section class="card white prio reveal" aria-labelledby="h-prio" style="margin-top:14px"><h2 id="h-prio" style="font-size:18px">Grösste Abweichungen vom Muster</h2>
           ${v.prio.length ? `<ol class="prio-l">${v.prio.map((x) => `<li><a href="#dim-${x.dim}" data-scroll="dim-${x.dim}"><b>${esc(x.titel)}</b></a><span>${esc(x.text)}</span><span class="pill info">Anteil an der Abweichung: ${x.punkte} Punkte</span></li>`).join("")}</ol>` : `<p style="margin:0">Keine grossen Abweichungen: Das Portfolio liegt in allen bewerteten Bereichen nahe am Muster.</p>`}
         </section>
-        <h2 style="font-size:22px;margin:26px 0 12px">Bereich für Bereich</h2>
+        <h2 class="m-h">Bereich für Bereich</h2>
         <div class="dim-grid">${v.dims.map(dimKarte).join("")}</div>
         <details class="more reveal" style="margin-top:18px"><summary>So wird bewertet (Bewertungslogik)</summary><div style="font-size:14px;margin-top:10px">${methodik(v)}</div></details>
         <p class="src">Vergleich vom ${datum(new Date().toISOString())}. Datenbasis: Einzeltitel mit Sitzland, Sektor und Handelswährung (Yahoo Finance), ETFs mit Zusammensetzung (justETF) und TER (justETF, ${datum(uni.stand)}). Näherungen sind markiert. Modellrechnung, keine Anlageberatung.</p>
-      </div>${DISCLAIMER}`, "Vergleich mit dem Muster");
+      </div>${DISCLAIMER}`, "Vergleich mit dem Modell");
       main.querySelectorAll("[data-muster]").forEach((b) => b.addEventListener("click", () => { store.set("vergleichOpt", { ...(store.get("vergleichOpt") || {}), muster: b.dataset.muster }); const y = scrollY; render(); window.scrollTo(0, y); }));
-      main.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); const t = main.querySelector("#" + a.dataset.scroll); if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); }));
+      main.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); const t = main.querySelector("#" + a.dataset.scroll); if (t && t.tagName === "DETAILS") t.open = true; if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); }));
       reveal(main); countUp(main);
       if (spielAn() && g.score >= 85 && !sessionStorage.getItem("pfKonfetti")) { sessionStorage.setItem("pfKonfetti", "1"); konfetti(); }
     };
@@ -390,8 +386,8 @@ export function pfViews(h) {
     const rets = { "1M": live.r1m, "1J": live.r1j, "5J": live.r5j };
     const zeile = (l, v, s) => `<tr><th scope="row">${l}${s ? `<small>${s}</small>` : ""}</th><td class="v">${v == null || v === "" ? `<span class="nodata">keine Daten</span>` : v}</td></tr>`;
     const kz = x.kennzahlen || {};
-    set(`<div class="wrap">
-      <a class="back" href="#/portfolio">${icon("zurueck")} Zurück zu Mein Portfolio</a>
+    set(`<div class="wrap eng">
+      <div class="fs-bar"><a class="back fs-back" href="#/portfolio">${icon("zurueck")}<span>Portfolio</span></a><span class="fs-t" aria-hidden="true">${esc(x.name)}</span></div>
       <header class="dhead"><div class="kv"><span class="pill dark">Wunschliste</span><span class="pill">${esc(sym)}</span>${x.boerse ? `<span class="pill">${esc(x.boerse)}</span>` : ""}${x.land ? `<span class="pill">${esc(landDe(x.land))}</span>` : ""}</div>
         <h1 style="font-size:clamp(26px,5.5vw,44px);margin:6px 0 0">${esc(x.name)}</h1>
         <p style="margin:0;color:var(--muted)">${esc([x.branche, x.sektor].filter(Boolean).join(" · "))}</p>
