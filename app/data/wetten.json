@@ -36,7 +36,9 @@
     "text": "Rückrechnung Insider-Käufe: in 277 von 548 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "SANDERS RICHARD A (Director) kauft für 5.03 Mio. USD am 08.12."
+    "Am 08.12.2026 kaufte Verwaltungsrat Richard A. Sanders 3’500 Aktien von MercadoLibre für 5.03 Mio. USD (SEC Form 4).",
+    "Insider kennen ihr Unternehmen am besten; wer mit eigenem Geld kauft, hält den Kurs meist für zu tief – zumal die Aktie am 14.12.2026 38 % unter ihrem 52-Wochen-Hoch lag.",
+    "In unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 277 von 548 Fällen innert 10 Handelstagen (51 %) – nur knapp besser als ein Münzwurf."
    ],
    "quellen": [
     {
@@ -65,10 +67,50 @@
      "quelle": "The Motley Fool",
      "datum": "2026-12-13",
      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbm1NcXhYdXR4cnVkaVdFMHNoUDEtSXJ4eklPV0xpV2NlX3poTWRvNHpOWFBFeFRkR0M3eWpBb1pleFotenFKMzNkQ2ZxNTd0Q1FWcFFsS2o5MEZPcWo5djgySDc0cWtJc1hvVG1nazR3ZGJQd0hRNnZyUldTMTNQZnVpQ0RNNGNFcWtsbmJiMTBJU0paaUVUTk9jSEFCc3pwTFhyalBLdlprbmRwZmpXdUM0c0VhTktiUllFaUhxZjlfYm9KS2ZyTEUyMTZtSXAyWTRLTw?oc=5"
+    },
+    {
+     "typ": "daten",
+     "text": "Insider-Transaktionen MELI (SEC Form 4)",
+     "quelle": "Yahoo Finance / SEC",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/MELI/insider-transactions/"
+    },
+    {
+     "typ": "daten",
+     "text": "Kurs MELI",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-14",
+     "url": "https://finance.yahoo.com/quote/MELI/"
     }
    ],
    "status": "offen",
-   "volWoche": 5.4
+   "volWoche": 5.4,
+   "fakten": [
+    {
+     "typ": "insider",
+     "cur": "USD",
+     "kaeufe": [
+      {
+       "wer": "SANDERS RICHARD A",
+       "rolle": "Director",
+       "wert": 5027851,
+       "stk": 3500,
+       "d": "2026-12-08"
+      }
+     ]
+    },
+    {
+     "typ": "kurs",
+     "dd": -38.0,
+     "d": "2026-12-14"
+    }
+   ],
+   "begruendungQ": [
+    4,
+    5,
+    null
+   ],
+   "anzeigeName": "MercadoLibre"
   },
   {
    "id": "C-2026-W51-2",
@@ -104,7 +146,8 @@
     "text": "Rückrechnung Analysten-Änderungen: in 122 von 233 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Raymond James hebt auf «Strong Buy» am 14.12."
+    "Raymond James stufte UnitedHealth Group am 14.12.2026 auf «Strong Buy» hoch, Kursziel 450 USD laut Meldung (scanx.trade).",
+    "Hochstufungen grosser Häuser lösen oft Käufe von Fonds und Privatanlegern aus; in unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 122 von 233 Fällen innert 10 Handelstagen (52 %) – nur knapp besser als ein Münzwurf."
    ],
    "quellen": [
     {
@@ -143,7 +186,32 @@
     }
    ],
    "status": "offen",
-   "volWoche": 5.42
+   "volWoche": 5.42,
+   "fakten": [
+    {
+     "typ": "analyst",
+     "haus": "Raymond James",
+     "akt": "up",
+     "zu": "Strong Buy",
+     "von": null,
+     "d": "2026-12-14",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRnVYdUM3YXJhUkV5cjA5Qm9ZckpUWGQwS2VvMnZsOWZOUUlETEVQSXpidzZnNWxPTHRyNFlaTURKalpPZl9xaTFEUlN4NFMxQUM3Rm5QLVB3NUtBTTBzTUlNTUdEbTM3UENtZUQ0VVZfcmtmTUVzbkpDT1dyYUowcjVSMUVnNXFqR1NrSFlGLVgtYnFOdzQxak5CblA4ekFVVm1xcVprMUh5b1NZeXpMSk9aQ3Bmc0IxalBTOVRVd2NORlQz?oc=5",
+     "titel": "Raymond James upgrades UnitedHealth Group to Strong Buy, holds $450 target",
+     "quelle": "scanx.trade",
+     "kz": 450.0,
+     "kzCur": "USD"
+    },
+    {
+     "typ": "kurs",
+     "dd": -22.1,
+     "d": "2026-12-14"
+    }
+   ],
+   "begruendungQ": [
+    1,
+    null
+   ],
+   "anzeigeName": "UnitedHealth Group"
   },
   {
    "id": "C-2026-W51-3",
@@ -179,7 +247,9 @@
     "text": "Rückrechnung überverkaufte Titel: in 3407 von 6292 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Stark überverkauft: RSI 14 bei 30, 16 % unter dem 52-Wochen-Hoch; Analysten weiter positiv (Konsens 1.9, 14 Analysten, Kursziel +17 %)."
+    "Royal Bank of Canada lag am 14.12.2026 16 % unter dem 52-Wochen-Hoch; der RSI (14 Tage) von 30 zeigt einen stark überverkauften Kurs.",
+    "Gleichzeitig bleiben 14 Analysten positiv (Konsens 1.9 auf der Skala 1 = Kaufen bis 5 = Verkaufen, mittleres Kursziel +17 % über dem Kurs).",
+    "Nach solchen Übertreibungen erholen sich Kurse oft; in unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 3’407 von 6’292 Fällen innert 10 Handelstagen (54 %) – nur knapp besser als ein Münzwurf."
    ],
    "quellen": [
     {
@@ -208,10 +278,39 @@
      "quelle": "Nasdaq",
      "datum": "2026-12-03",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSngzY21OU3VFVGVfeVNYZmpzZVNpUExhSTZmQVpnLW4zYnZvVUhBY2VqcW5lX05HWVgzWmVlSFM3ZV9rdG9yRlJJRkhWVzdyQy1XdXUyTzdyUk1vWjl6ZXltTjdzVEZLYUxmbjkyWjBodmVRWG1feHhwbF9PUWd2VFh2YmdKeXpBN0VvbE9SWjlYR0xBYzZZ?oc=5"
+    },
+    {
+     "typ": "daten",
+     "text": "Kurs und Analystendaten RY.TO",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-14",
+     "url": "https://finance.yahoo.com/quote/RY.TO/analysis/"
     }
    ],
    "status": "offen",
-   "volWoche": 2.45
+   "volWoche": 2.45,
+   "fakten": [
+    {
+     "typ": "ueberverkauft",
+     "rsi": 30,
+     "dd": -16,
+     "mittel": 1.9,
+     "anz": 14,
+     "pot": 17,
+     "d": "2026-12-14"
+    },
+    {
+     "typ": "kurs",
+     "dd": -15.8,
+     "d": "2026-12-14"
+    }
+   ],
+   "begruendungQ": [
+    4,
+    4,
+    null
+   ],
+   "anzeigeName": "Royal Bank of Canada"
   },
   {
    "id": "C-2026-W51-4",
@@ -247,8 +346,9 @@
     "text": "Rückrechnung Analysten-Änderungen: in 94 von 202 Fällen fiel der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Barclays senkt auf «Underweight» (von «Equal-Weight») am 14.12.",
-    "Termin der Woche: Zinsentscheid EZB am 17.12.2026 kann den Markt bewegen."
+    "Barclays stufte Stellantis am 14.12.2026 von «Equal-Weight» auf «Underweight» herab (TradingView).",
+    "Herabstufungen können Verkäufe auslösen, weil viele Fonds den Empfehlungen folgen; in unserer Rückrechnung (alle Titel, letzte 12 Monate) fiel der Kurs danach in 94 von 202 Fällen innert 10 Handelstagen (47 %) – für sich allein also kein verlässliches Signal.",
+    "In der Haltedauer entscheidet die EZB am 17.12.2026 über die Zinsen – das kann den ganzen Markt bewegen."
    ],
    "quellen": [
     {
@@ -284,10 +384,45 @@
      "quelle": "CNBC",
      "datum": "2026-12-14",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1xVmh3YnR6MDA2SkR5Qy1aTXh3R3hpVHFZeEJnNkNwY0ZPNGh2aG5QZnpROG43blRIR19BWEs3Nk9PSFgxTHZheDBYMnJ0cndpSWttU3hiWEhpaGM1SE5Db1dEaHJ5elBkZVBkUkxoLXBJYWI2WDZ5dFA2X0QwWU3SAYQBQVVfeXFMT25LQlNLNzZ5SzBnR2ZVa3dRUmpEZFNYbXdMVk5WSUZraFN5eWhMTHB1YVBmdkFjZVlxc3Noall4alNSXzhVUUd4VFlxY21UaUxMYjZCb3FtUlRKcDJZNlIydnRWSlozTHQwcWVmTktNS0VMR1o2UWVZZ2phejV3U2U1aWl4?oc=5"
+    },
+    {
+     "typ": "daten",
+     "text": "Sitzungskalender EZB",
+     "quelle": "EZB",
+     "datum": "2026-12-15",
+     "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
     }
    ],
    "status": "offen",
-   "volWoche": 7.81
+   "volWoche": 7.81,
+   "fakten": [
+    {
+     "typ": "analyst",
+     "haus": "Barclays",
+     "akt": "down",
+     "zu": "Underweight",
+     "von": "Equal-Weight",
+     "d": "2026-12-14",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRGppN0F6UzJ6OGVkMWhQN3NlLTFTbXVfQk5xUU1FZmdnSi1BMkdhUDV0WlpJU3gwMUFPY2swM1NXMGFLeU1pdmh3a2R1eHlOZEEtbElCRHI5dEZ2Xzk4X3pWa2t5VzNqdkNTbkNremRIaWstdnBHeXk5YW1OSHBjTHFvZlA4SEJPUWdFN0MtMmx2RHNKd2ExSEFzYlFpTzdSTlhfbXh5NHdLa0RwSTJoZWNKZTgyejdxdzJjM0pZbFdwS2s?oc=5",
+     "titel": "Barclays downgrades Stellantis to Underweight from Equal-Weight",
+     "quelle": "TradingView"
+    },
+    {
+     "typ": "kurs",
+     "dd": -69.3,
+     "d": "2026-12-11"
+    },
+    {
+     "typ": "notenbank",
+     "bank": "EZB",
+     "datum": "2026-12-17"
+    }
+   ],
+   "begruendungQ": [
+    1,
+    null,
+    5
+   ]
   },
   {
    "id": "C-2026-W51-5",
@@ -323,7 +458,8 @@
     "text": "Rückrechnung Insider-Käufe: in 152 von 248 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Management-Kauf gemeldet bei SIX: 1 Transaktion(en), zusammen CHF 0.26 Mio. (letzte am 07.12.)"
+    "Am 07.12.2026 meldete ein Mitglied des Managements von PSP Swiss Property bei der SIX einen Kauf über CHF 0.26 Mio.",
+    "Management-Käufe mit eigenem Geld gelten als Vertrauenssignal; in unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 152 von 248 Fällen innert 10 Handelstagen (61 %)."
    ],
    "quellen": [
     {
@@ -331,10 +467,35 @@
      "text": "Management-Kauf gemeldet bei SIX: 1 Transaktion(en), zusammen CHF 0.26 Mio. (letzte am 07.12.)",
      "quelle": "SIX Exchange Regulation, Management-Transaktionen",
      "datum": "2026-12-15"
+    },
+    {
+     "typ": "daten",
+     "text": "Management-Transaktionen (Meldungen nach Art. 56 KR)",
+     "quelle": "SIX Exchange Regulation",
+     "datum": "2026-12-15",
+     "url": "https://www.ser-ag.com/en/resources/notifications-market-participants/management-transactions.html"
     }
    ],
    "status": "offen",
-   "volWoche": 2.15
+   "volWoche": 2.15,
+   "fakten": [
+    {
+     "typ": "six",
+     "anzahl": 1,
+     "chf": 260000,
+     "letzte": "2026-12-07"
+    },
+    {
+     "typ": "kurs",
+     "dd": -10.6,
+     "d": "2026-12-11"
+    }
+   ],
+   "begruendungQ": [
+    1,
+    null
+   ],
+   "anzeigeName": "PSP Swiss Property"
   },
   {
    "id": "B-2027-01-1",
@@ -420,9 +581,9 @@
     "proxy": null
    },
    "begruendung": [
-    "Im Januar gestiegen in 8 von 11 Jahren (2015–2026, Basis SXLY.L).",
-    "Mittlere Monatsrendite im Januar +2.0 % (Median +1.8 %), +0.8 Prozentpunkte gegenüber dem Durchschnittsmonat.",
-    "Sektor-/Länder-Rotation: Dieser Markt schnitt in diesem Monat historisch besser ab als in seinen übrigen Monaten."
+    "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF stieg im Januar in 8 der letzten 11 Jahre (2016–2026), im Median um +1.8 % (Mittel +2.0 %); das schwächste Jahr war 2022 mit −10.7 %.",
+    "Im Januar lag der Sektor im Mittel 0.8 Prozentpunkte über dem Durchschnittsmonat – ein Hinweis, dass Anleger zu dieser Zeit regelmässig in diesen Bereich umschichten.",
+    "Eine Garantie ist das nicht: In 3 der 11 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
@@ -430,10 +591,33 @@
      "text": "Monatskurse SXLY.L, 2015-08 bis 2026-11",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15"
+    },
+    {
+     "typ": "daten",
+     "text": "Monatskurse SXLY.L (Historie)",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/SXLY.L/history/"
     }
    ],
    "status": "geplant",
-   "zielIndikativ": true
+   "zielIndikativ": true,
+   "fakten": [
+    {
+     "typ": "saison",
+     "basis": "SXLY.L",
+     "proxy": null
+    },
+    {
+     "typ": "rotation",
+     "vorsprung": 0.8
+    }
+   ],
+   "begruendungQ": [
+    1,
+    1,
+    null
+   ]
   },
   {
    "id": "B-2027-01-2",
@@ -554,8 +738,9 @@
     "proxy": null
    },
    "begruendung": [
-    "Im Januar gestiegen in 19 von 20 Jahren (2007–2026, Basis 2383.TW).",
-    "Mittlere Monatsrendite im Januar +9.5 % (Median +5.4 %), +6.0 Prozentpunkte gegenüber dem Durchschnittsmonat."
+    "Elite Material stieg im Januar in 19 der letzten 20 Jahre (2007–2026), im Median um +5.3 % (Mittel +9.5 %); das schwächste Jahr war 2007 mit −1.9 %.",
+    "Zu Jahresbeginn fliesst oft neues Geld in die Märkte (Pensionskassen, Boni, neue Jahresbudgets der Fonds), und Titel, die im Dezember aus Steuergründen verkauft wurden, werden zurückgekauft.",
+    "Eine Garantie ist das nicht: In 1 der 20 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
@@ -563,10 +748,29 @@
      "text": "Monatskurse 2383.TW, 2007-01 bis 2026-11",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15"
+    },
+    {
+     "typ": "daten",
+     "text": "Monatskurse 2383.TW (Historie)",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/2383.TW/history/"
     }
    ],
    "status": "geplant",
-   "zielIndikativ": true
+   "zielIndikativ": true,
+   "fakten": [
+    {
+     "typ": "saison",
+     "basis": "2383.TW",
+     "proxy": null
+    }
+   ],
+   "begruendungQ": [
+    1,
+    null,
+    null
+   ]
   },
   {
    "id": "B-2027-01-3",
@@ -687,8 +891,9 @@
     "proxy": null
    },
    "begruendung": [
-    "Im Januar gefallen in 17 von 20 Jahren (2007–2026, Basis AEVS.SW).",
-    "Mittlere Monatsrendite im Januar -1.6 % (Median -2.0 %), -2.1 Prozentpunkte gegenüber dem Durchschnittsmonat."
+    "Aevis Victoria fiel im Januar in 17 der letzten 20 Jahre (2007–2026), im Median um −2.0 % (Mittel −1.6 %); im besten Jahr waren es +7.5 % (2013).",
+    "Ein Titel, der im gleichen Monat immer wieder fällt, leidet oft unter wiederkehrenden Terminen (Zahlen, Ausblick, Dividendenabschlag) oder Gewinnmitnahmen.",
+    "Eine Garantie ist das nicht: In 3 der 20 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
@@ -696,10 +901,30 @@
      "text": "Monatskurse AEVS.SW, 2007-01 bis 2026-11",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15"
+    },
+    {
+     "typ": "daten",
+     "text": "Monatskurse AEVS.SW (Historie)",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/AEVS.SW/history/"
     }
    ],
    "status": "geplant",
-   "zielIndikativ": true
+   "zielIndikativ": true,
+   "fakten": [
+    {
+     "typ": "saison",
+     "basis": "AEVS.SW",
+     "proxy": null
+    }
+   ],
+   "begruendungQ": [
+    1,
+    null,
+    null
+   ],
+   "anzeigeName": "Aevis Victoria"
   },
   {
    "id": "B-2027-01-4",
@@ -821,9 +1046,9 @@
     "proxy": null
    },
    "begruendung": [
-    "Im Januar gefallen in 15 von 20 Jahren (2007–2026, Basis CIPLA.NS).",
-    "Mittlere Monatsrendite im Januar -3.2 % (Median -4.2 %), -4.2 Prozentpunkte gegenüber dem Durchschnittsmonat.",
-    "Quartalszahlen voraussichtlich am 21.01.2027 (Yahoo-Termin, kann sich verschieben)."
+    "Cipla fiel im Januar in 15 der letzten 20 Jahre (2007–2026), im Median um −4.2 % (Mittel −3.1 %); im besten Jahr waren es +9.6 % (2024).",
+    "Am 21.01.2027 legt Cipla voraussichtlich Quartalszahlen vor (Termin laut Yahoo Finance, kann sich verschieben); solche Termine können das Muster verstärken oder brechen.",
+    "Eine Garantie ist das nicht: In 5 der 20 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
@@ -831,10 +1056,42 @@
      "text": "Monatskurse CIPLA.NS, 2007-01 bis 2026-11",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15"
+    },
+    {
+     "typ": "daten",
+     "text": "Monatskurse CIPLA.NS (Historie)",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/CIPLA.NS/history/"
+    },
+    {
+     "typ": "daten",
+     "text": "Termine CIPLA.NS",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/CIPLA.NS/"
     }
    ],
    "status": "geplant",
-   "zielIndikativ": true
+   "zielIndikativ": true,
+   "fakten": [
+    {
+     "typ": "saison",
+     "basis": "CIPLA.NS",
+     "proxy": null
+    },
+    {
+     "typ": "zahlen",
+     "datum": "2027-01-21",
+     "stand": "2026-12-15"
+    }
+   ],
+   "begruendungQ": [
+    1,
+    2,
+    null
+   ],
+   "anzeigeName": "Cipla"
   },
   {
    "id": "B-2027-01-5",
@@ -952,9 +1209,9 @@
     "proxy": null
    },
    "begruendung": [
-    "Im Januar gestiegen in 18 von 19 Jahren (2007–2026, Basis CAH).",
-    "Mittlere Monatsrendite im Januar +4.3 % (Median +4.2 %), +3.2 Prozentpunkte gegenüber dem Durchschnittsmonat.",
-    "Ex-Dividende am 04.01.2027: Der Kurs sinkt am Ex-Tag um die Dividende (die Statistik enthält Dividenden)."
+    "Cardinal Health stieg im Januar in 18 der letzten 19 Jahre (2008–2026), im Median um +4.2 % (Mittel +4.4 %); das schwächste Jahr war 2016 mit −8.8 %.",
+    "Am 04.01.2027 ist Ex-Dividende-Tag: Viele Anleger kaufen vorher, um die Dividende zu erhalten; am Ex-Tag sinkt der Kurs um den Dividendenbetrag (in der Statistik eingerechnet).",
+    "Eine Garantie ist das nicht: In 1 der 19 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
@@ -962,10 +1219,41 @@
      "text": "Monatskurse CAH, 2007-02 bis 2026-11",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15"
+    },
+    {
+     "typ": "daten",
+     "text": "Monatskurse CAH (Historie)",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/CAH/history/"
+    },
+    {
+     "typ": "daten",
+     "text": "Termine CAH",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/CAH/"
     }
    ],
    "status": "geplant",
-   "zielIndikativ": true
+   "zielIndikativ": true,
+   "fakten": [
+    {
+     "typ": "saison",
+     "basis": "CAH",
+     "proxy": null
+    },
+    {
+     "typ": "exdiv",
+     "datum": "2027-01-04",
+     "stand": "2026-12-15"
+    }
+   ],
+   "begruendungQ": [
+    1,
+    2,
+    null
+   ]
   }
  ],
  "regeln": {

@@ -1,7 +1,8 @@
-"""Playwright-Test 3.1 (mobil zuerst): alle Hauptseiten bei 390 px (Handy), 768 px (Tablet) und 1366 px (Desktop).
+"""Playwright-Test 3.2 (mobil zuerst): alle Hauptseiten bei 390 px (Handy), 768 px (Tablet) und 1366 px (Desktop).
 Prüft: keine JS-Fehler, axe ohne Verstösse, kein horizontales Überlaufen, Touch-Ziele ≥ 44 px, alte Links leiten weiter,
 vier Regler halten die Summe 100 %, alter 3.0-Stand wird mit D = 0 % übernommen, Bereich D (Themen aufklappen, fünf Gruppen,
 Auswahl speichern, Mindesttranche-Hinweis), A ohne Megathemen, Suche findet Titel, Spiel-Elemente lassen sich abschalten.
+3.2: Startseite «Diese Woche zu tun» (Zeilen, Erledigt, Töpfe), Navigation unten, Detail mit Begründung und Quellen, Zurück.
 Aufruf: python3 tests/v3_e2e.py http://localhost:18563/ [ausgabeordner]   (axe: AXE=/pfad/axe.min.js, sonst wird axe übersprungen)"""
 import sys, os, json
 from playwright.sync_api import sync_playwright
@@ -153,7 +154,53 @@ with sync_playwright() as p:
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
             check(pg.locator(".spiel").count() == 0, "Spiel-Elemente abschaltbar")
             ver = pg.evaluate("import('./js/config.js').then(m => m.CONFIG.version)")
-            check(ver == "3.1.1", f"Version {ver}")
+            check(ver == "3.2.0", f"Version {ver}")
+            # 3.2: Startseite «Diese Woche zu tun»
+            pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
+            pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(400)
+            check(pg.inner_text("main h1") == "Diese Woche zu tun", "Start: Titel «Diese Woche zu tun»")
+            check(pg.inner_text("main .eyebrow").startswith("KW "), "Start: Kalenderwoche mit Datum")
+            check(pg.locator(".spiel, .hero").count() == 0, "Start: keine Spiel-Karte und kein Hero (ruhig)")
+            zeilen = pg.locator(".todos .todo")
+            n_z = zeilen.count()
+            check(n_z >= 1 or pg.locator(".leer").count() == 1, f"Start: Aktionsliste oder «nichts zu tun» ({n_z} Zeilen)")
+            check(pg.locator(".toepfe .prow").count() == 4, "Start: A–D als kompakte Zeilen")
+            if n_z:
+                z0 = zeilen.nth(0)
+                check(z0.locator(".act").count() == 1 and z0.locator(".pn b").inner_text().strip() != "", "Zeile: Titel und Aktion")
+                check(" bis " in " " + z0.locator(".pn > small").inner_text(), "Zeile: Frist")
+                key = z0.locator(".todo-ok").get_attribute("data-key")
+                z0.locator(".todo-ok").click(); pg.wait_for_timeout(400)
+                e = json.loads(pg.evaluate("localStorage.getItem('anlageideen:erledigt')") or "{}")
+                check(key in e and pg.locator("details.mehr .todo.done").count() >= 1, "Erledigt: gespeichert und nach unten verschoben")
+                pg.locator("details.mehr summary").first.click(); pg.locator(f'.todo-ok[data-key="{key}"]').click(); pg.wait_for_timeout(400)
+                check(key not in json.loads(pg.evaluate("localStorage.getItem('anlageideen:erledigt')") or "{}"), "Erledigt: wieder offen")
+                href = pg.locator(".todos .todo-a").first.get_attribute("href")
+                pg.locator(".todos .todo-a").first.click(); pg.wait_for_timeout(600)
+                check(pg.evaluate("location.hash") == href, f"Zeile öffnet Detail {href}")
+                pg.locator("a.back").first.click(); pg.wait_for_timeout(600)
+                check(pg.evaluate("location.hash") in ("#/", ""), f"Zurück führt zur Woche ({pg.evaluate('location.hash')})")
+            # Navigation unten
+            labels = [x.strip() for x in pg.locator(".botnav a").all_inner_texts()]
+            check(len(labels) == 6 and labels[0] == "Woche" and labels[-1] == "Mehr", f"Navigation: {labels}")
+            pg.locator('.botnav a[data-nav="c"]').click(); pg.wait_for_timeout(600)
+            check(pg.locator('.botnav a[data-nav="c"]').get_attribute("aria-current") == "page" and "C · Kurze Wetten" in pg.text_content("main .eyebrow"), "Navigation: C aktiv, voller Name im Kopf")
+            check(pg.locator(".wlist .wz").count() >= 1 and pg.locator(".w-kz").count() == 0, "C: kompakte Zeilen ohne Kennzahl-Raster")
+            check(pg.locator("details.risk").count() == 1, "C: Risikohinweis erreichbar")
+            pg.locator(".wlist .wz").first.click(); pg.wait_for_timeout(800)
+            g = pg.inner_text(".grund")
+            check(2 <= g.count(". ") + 1 and len(g) > 120, "Wette: Begründung in Sätzen")
+            check(pg.locator(".grund a.ql").count() >= 1 and pg.locator(".grund a.ql").first.get_attribute("href").startswith("https://"), "Wette: Quelle verlinkt")
+            check(pg.locator("details.risk").count() == 1, "Wette: Risikohinweis erreichbar")
+            pg.locator("details.risk summary").click(); check(pg.locator("details.risk[open] .notice").is_visible(), "Wette: Risikohinweis aufklappbar")
+            pg.locator("a.back").first.click(); pg.wait_for_timeout(600)
+            check(pg.evaluate("location.hash") == "#/c", "Zurück von der Wette zur Liste C")
+            for h in ["#/a", "#/b", "#/d"]:
+                pg.goto(base + h); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
+                check(pg.locator("details.risk").count() == 1, f"{h}: Risikohinweis erreichbar")
+            pg.goto(base + "#/a/favoriten"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
+            pg.locator("#favliste details.fz summary").first.click()
+            check(len(pg.locator("#favliste details.fz[open] .grund").inner_text()) > 40, "A-Favorit: Begründung aufklappbar")
         ctx.close()
     b.close()
 print(("OK – " if not fehler else f"{len(fehler)} Fehler – ") + "v3_e2e" + ("" if AXE else " (ohne axe)"))

@@ -1,7 +1,28 @@
-# Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D in Version 3.1.0
+# Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D (3.1) und die Wochenliste (3.2)
 
 Die App «Anlageideen» wurde von Grund auf neu gebaut und ersetzt Version 2.0 unter derselben Adresse.
 Sicherung des alten Stands: Git-Tag `v2.0.0-vor-neustart`.
+
+## Version 3.2.0 (15.12.2026): «Diese Woche zu tun», konkrete Begründungen, aufgeräumt
+
+Rückmeldung: «Anlageideen sind mir zu unspezifisch, zu wenig aufgeräumt» – Begründungen zu allgemein, unklar was diese Woche zu tun ist, zu viele Karten und Zahlen, Navigation unklar.
+
+- **Startseite «Diese Woche zu tun»** (ersetzt die Übersicht mit Hero und grossen Karten). Kopf mit Kalenderwoche und Datum (Montag–Freitag). Priorisierte Liste aus echten Daten (`wochenAktionen` in `app/js/woche.js`, reine Funktionen):
+  1. **Verkaufen:** Kaufen-Wette mit Ausstiegsdatum in dieser Woche oder mit erreichtem Ziel/Stopp (Ergebnisdatum in dieser Woche). Meiden-Wetten haben keine Position, darum kein Verkaufen.
+  2. **Kaufen (C):** neue kurze Wetten der aktuellen ISO-Woche, Frist Freitag. Einstieg/Ziel/Stopp stehen im Detail.
+  3. **Kaufen (B):** saisonale Wetten, deren Einstieg (letzter Handelstag vor dem Monat) oder Monatsanfang in diese Woche fällt.
+  4. **Sparplan ausführen (A):** am Ausführungstag (neu einstellbar im Reiter Sparplan, Standard **25.** des Monats, Tag 1–28; Wochenende und feste SIX-Feiertage 1.1., 2.1., 1.5., 1.8., 24.–26.12., 31.12. → nächster Handelstag; bewegliche Feiertage wie Ostern sind nicht berücksichtigt). Nur mit Profil.
+  5. **Kaufen (Erstkauf):** Modellportfolio A (eine Zeile mit Gesamtbetrag und Anzahl Positionen) und jedes gewählte Thema in D mit Betrag – so lange, bis die Zeile als erledigt markiert wird (die App kennt keine Depotbestände).
+  6. **Meiden** (ohne Betrag), Frist = Ausstieg.
+  Jede Zeile: Bereich, Titel, Aktion, Frist (Wochentag), aktueller Kurs mit Datum (aus `kurse.json`, fehlt er: «kein Kurs»), CHF-Betrag aus Aufteilung und Mindesttranche. Tippen öffnet das Detail. Rechts ein Haken (44 × 44 px) markiert «erledigt» (localStorage `anlageideen:erledigt`, Schlüssel je Aktion, Sparplan je Monat); erledigte Zeilen stehen unter «Erledigt». Kaufen-Wetten ohne Budget (Mindesttranche reicht nicht) sind keine Zeile, sondern ein Hinweis darunter. Ist nichts fällig: «Diese Woche nichts zu tun» mit dem nächsten Termin (nächster Wettstart/-ausstieg, Sparplan oder neue C-Wetten nächste Woche). Darunter A–D als kompakte Zeilen (Name, CHF, Anteil, Anzahl Positionen).
+- **Konkrete Begründungen (B und C):** neues Modul `updater/begruendung.py`. Jede Wette speichert `fakten` (strukturierte Werte mit Datum), daraus entstehen 2–3 Sätze in `begruendung` und pro Satz der Quellen-Index in `begruendungQ`; Daten-Quellen (Yahoo-Historie, Insider-Transaktionen, Analysen, SIX Exchange Regulation, Notenbank-Kalender, Medien-Link der Analysten-Meldung) werden mit URL in `quellen` ergänzt. Muster: Ereignis mit Zahl, Datum, Quelle – dann warum es zählt, mit der Rückrechnung aus unseren Daten («stieg in 277 von 548 Fällen innert 10 Handelstagen (51 %) – nur knapp besser als ein Münzwurf»). Saisonale Wetten: Jahre im Plus/Minus, Median/Mittel und schwächstes bzw. bestes Jahr aus den Jahresrenditen der Wette; als zweiter Satz ein Termin (Quartalszahlen, Ex-Dividende), der Rotationsvorsprung oder – ohne Zahl – die bekannte Mechanik des Monats. Fehlt ein Fakt, fällt der Satz weg.
+  - `python3 updater/begruendung.py neu` schreibt die Begründungen laufender und geplanter Wetten neu und **prüft, dass Einstieg, Ziel, Stopp, Ausstieg, Status, Ergebnis und Trefferquote unverändert bleiben** (Bilanz unverändert). Bestehende Wetten erhalten ihre Fakten aus `info/<symbol>.json`, `kennzahlen.json` und den gespeicherten Signalzeilen (deren Zahlen stammen aus den Daten bei Erstellung). `wetten.py neu-b`/`neu-c` erzeugen neue Wetten direkt so.
+  - `anzeigeName`: lesbarer Firmenname aus Yahoo (z. B. «PSP Swiss Property» statt «Psp N»); `name` bleibt.
+- **A-Favoriten und D-Themen:** kurze Begründung aus vorhandenen Kennzahlen (`app/js/grund.js`): Favorit aufklappbar (Eigenkapitalrendite, Umsatzwachstum, erwartetes KGV, Analysten, Kursziel, Stärken); Thema oben in der aufgeklappten Karte (Mediane der Titel, Treiber, Bewertung). Fehlende Werte fallen weg.
+- **Aufgeräumt:** Wetten in B/C als einzeilige Listen (Titel, Kaufen/Meiden, eine Kennzahl, Betrag, Status) statt Karten mit Kennzahl-Raster und Signal-Pills. Wett-Detail: zuerst «Warum?» mit Quellen-Links, dann Einstieg/Ziel/Stopp/Ausstieg/letzter Kurs/Betrag und Chart; Trefferquote mit Jahren, alle Quellen und Erfolgsregel sind aufklappbar. Kalendereffekte/Rotation (B), Auslöser/Treffsicherheit/Termine (C), Score-Methodik (A), Verteilung und Quellen (D) stehen hinter «Mehr erfahren». **Risikohinweise** auf jeder Wette sowie in A, B, C und D als aufklappbare Zeile mit Kurzfassung («spekulativ, Verluste bis Totalverlust möglich»).
+- **Navigation:** unten «Woche», «A Strategisch», «B Saisonal», «C Kurz», «D Themen», «Mehr» (6 × 65 px bei 390 px, alle ≥ 44 px); volle Namen im Seitenkopf. «Mehr» enthält Profil, Aufteilung, Bilanz, Methodik, Datenschutz, Impressum (Aufteilung markiert jetzt «Mehr»). «Zurück» geht innerhalb der App einen Schritt zurück (z. B. Wette → Wochenliste), bei Direktaufruf zum Bereich.
+- **Spielerisch ruhiger:** keine Fortschrittskarte mehr auf der Startseite; für neue Nutzer standardmässig aus (unter «Mehr» einschaltbar; bestehende Einstellungen bleiben).
+- Tests: `modell.test.mjs` (Kalenderwochen, Sparplan-Datum, Aktionsliste mit festen Daten inkl. Reihenfolge, Erledigt, ohne Budget, «nichts zu tun»; jede Zahl und jedes Datum in den Begründungen ist in Fakten, Rückrechnung oder Jahresrenditen belegt), `v3_e2e.py` (Startseite, Erledigt, Detail und Zurück, Navigation, Begründung mit Quelle, Risikohinweise).
 
 ## Version 3.1.1 (15.12.2026): Regler weniger empfindlich
 

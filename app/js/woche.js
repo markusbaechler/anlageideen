@@ -1,0 +1,124 @@
+// Woche: Aktionsliste «Diese Woche zu tun» (reine Funktionen, mit festen Daten testbar).
+// Grundlage sind nur echte Daten: Wetten (Einstieg, Ziel, Stopp, Ausstieg, Ergebnis), Kurse, Aufteilung, Sparplan-Tag
+// und die Liste der Erstkäufe (gewählte Themen und Modellportfolio A, solange nicht als erledigt markiert).
+
+const pad = (n) => String(n).padStart(2, "0");
+const isoAus = (d) => d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+const tagAus = (iso) => new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)));
+export const plusTage = (iso, n) => { const d = tagAus(iso); d.setUTCDate(d.getUTCDate() + n); return isoAus(d); };
+const wochentag = (iso) => (tagAus(iso).getUTCDay() + 6) % 7; // 0 = Montag
+
+// ISO-Kalenderwoche: { jahr, kw, key "2026-W51", mo, fr } (Montag bis Freitag)
+export function isoWoche(iso) {
+  const d = tagAus(iso);
+  const mo = plusTage(iso, -wochentag(iso));
+  const t = new Date(d); t.setUTCDate(d.getUTCDate() + 3 - wochentag(iso)); // Donnerstag derselben Woche
+  const jahr = t.getUTCFullYear();
+  const j1 = new Date(Date.UTC(jahr, 0, 4));
+  const kw = 1 + Math.round(((t - j1) / 864e5 - 3 + ((j1.getUTCDay() + 6) % 7)) / 7);
+  return { jahr, kw, key: jahr + "-W" + pad(kw), mo, fr: plusTage(mo, 4) };
+}
+
+// Feste Börsenfeiertage SIX (bewegliche wie Ostern fehlen bewusst; siehe Doku)
+const FEIERTAGE = ["01-01", "01-02", "05-01", "08-01", "12-24", "12-25", "12-26", "12-31"];
+export function naechsterHandelstag(iso) {
+  let x = iso;
+  while (wochentag(x) >= 5 || FEIERTAGE.includes(x.slice(5))) x = plusTage(x, 1);
+  return x;
+}
+
+// Ausführungsdatum des Sparplans in einem Monat (Tag 1–28, bei Wochenende/Feiertag am nächsten Handelstag)
+export function sparDatum(jahr, monat, tag) {
+  const t = Math.min(28, Math.max(1, Math.round(tag ?? 25)));
+  return naechsterHandelstag(jahr + "-" + pad(monat) + "-" + pad(t));
+}
+// nächste Ausführung am oder nach iso
+export function naechsteSparung(iso, tag) {
+  let y = +iso.slice(0, 4), m = +iso.slice(5, 7);
+  for (let i = 0; i < 3; i++) {
+    const d = sparDatum(y, m, tag);
+    if (d >= iso) return d;
+    m++; if (m > 12) { m = 1; y++; }
+  }
+  return null;
+}
+
+export const PRIO = { verkaufen: 1, kaufenC: 2, kaufenB: 3, sparplan: 4, erstkauf: 5, meiden: 6 };
+
+// Haupt-Funktion. Eingaben:
+//  heute "YYYY-MM-DD"; wetten (aus wetten.json); kurse {sym: {p, d, cur}}; betrag(w) → CHF der Wette oder 0;
+//  spar { betrag, tag } oder null (kein Profil oder 0); erstkaeufe [{ key, titel, chf, href, bereich, text }]; erledigt Set von Schlüsseln
+export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 0, spar = null, erstkaeufe = [], erledigt = new Set() }) {
+  const wo = isoWoche(heute);
+  const inWoche = (iso) => !!iso && iso >= wo.mo && iso <= wo.fr;
+  const k = (w) => { const x = kurse[w.symbol]; return x && x.p != null ? { p: x.p, cur: x.cur || w.einstieg?.cur, d: x.d } : null; };
+  const href = (w) => "#/wette/" + encodeURIComponent(w.id);
+  let z = [];
+  for (const w of wetten) {
+    if (w.bereich !== "B" && w.bereich !== "C") continue;
+    const e = w.einstieg || {};
+    const kauf = w.richtung === "kaufen";
+    const chf = kauf ? betrag(w) || 0 : 0;
+    // 1) schliessen: Ziel/Stopp erreicht oder Ausstiegsdatum in dieser Woche (nur Kaufen-Wetten haben eine Position)
+    if (kauf && w.status === "abgeschlossen" && w.ergebnis && inWoche(w.ergebnis.datum)) {
+      const grund = { ziel: "Kursziel erreicht", stopp: "Stopp-Loss erreicht", ablauf: "Ausstiegsdatum erreicht" }[w.ergebnis.art] || "abgeschlossen";
+      z.push({ key: "zu-" + w.id, typ: "verkaufen", prio: PRIO.verkaufen, aktion: "Verkaufen", titel: w.anzeigeName || w.name, bereich: w.bereich, chf, kurs: k(w), frist: w.ergebnis.datum, href: href(w),
+        info: "Wette schliessen: " + grund });
+      continue;
+    }
+    if (kauf && w.status === "offen" && inWoche(w.ausstieg)) {
+      z.push({ key: "zu-" + w.id, typ: "verkaufen", prio: PRIO.verkaufen, aktion: "Verkaufen", titel: w.anzeigeName || w.name, bereich: w.bereich, chf, kurs: k(w), frist: w.ausstieg, href: href(w),
+        info: "Wette schliessen zum Schlusskurs (Ausstiegsdatum)" });
+      continue;
+    }
+    // 2) neue kurze Wetten dieser Woche
+    if (w.bereich === "C" && w.periode === wo.key && (w.status === "offen" || w.status === "geplant")) {
+      z.push(kauf
+        ? { key: "kauf-" + w.id, typ: "kaufenC", prio: PRIO.kaufenC, aktion: "Kaufen", titel: w.anzeigeName || w.name, bereich: "C", chf, kurs: k(w), frist: wo.fr, href: href(w),
+          info: "Neue kurze Wette", ziel: w.ziel, stopp: w.stopp, einstieg: e.kurs, cur: e.cur }
+        : { key: "meiden-" + w.id, typ: "meiden", prio: PRIO.meiden, aktion: "Meiden", titel: w.anzeigeName || w.name, bereich: "C", chf: null, kurs: k(w), frist: w.ausstieg, href: href(w),
+          info: "Nicht kaufen und nicht aufstocken" });
+      continue;
+    }
+    // 3) saisonale Wetten, die mit dem Monatswechsel in dieser Woche starten
+    if (w.bereich === "B" && w.status === "geplant" && (inWoche(e.datum) || inWoche(w.periode + "-01"))) {
+      z.push(kauf
+        ? { key: "kauf-" + w.id, typ: "kaufenB", prio: PRIO.kaufenB, aktion: "Kaufen", titel: w.anzeigeName || w.name, bereich: "B", chf, kurs: k(w), frist: e.datum, href: href(w),
+          info: "Einstieg zum Schlusskurs am " + e.datum, ziel: w.ziel, stopp: w.stopp, cur: e.cur }
+        : { key: "meiden-" + w.id, typ: "meiden", prio: PRIO.meiden, aktion: "Meiden", titel: w.anzeigeName || w.name, bereich: "B", chf: null, kurs: k(w), frist: w.ausstieg, href: href(w),
+          info: "Nicht kaufen und nicht aufstocken" });
+    }
+  }
+  // 4) Sparplan A
+  if (spar && spar.betrag > 0) {
+    const d = naechsteSparung(wo.mo, spar.tag);
+    if (inWoche(d)) z.push({ key: "spar-" + d.slice(0, 7), typ: "sparplan", prio: PRIO.sparplan, aktion: "Sparplan ausführen", titel: "Sparplan Modellportfolio A", bereich: "A", chf: spar.betrag, kurs: null, frist: d, href: "#/a/sparplan", info: "Monatlicher Sparplan in die ETFs von A" });
+  }
+  // 5) Erstkäufe (Thema oder Modellportfolio noch ohne Tranche)
+  for (const x of erstkaeufe) {
+    if (!(x.chf > 0)) continue;
+    z.push({ key: x.key, typ: "erstkauf", prio: PRIO.erstkauf, aktion: "Kaufen", titel: x.titel, bereich: x.bereich, chf: x.chf, kurs: x.kurs || null, frist: wo.fr, href: x.href, info: x.text || "Erstkauf" });
+  }
+  z.sort((a, b) => a.prio - b.prio || String(a.frist).localeCompare(String(b.frist)) || (b.chf || 0) - (a.chf || 0) || a.titel.localeCompare(b.titel));
+  // Kaufen ohne Budget (Mindesttranche reicht nicht) ist keine Aufgabe: separat zählen statt als Zeile zeigen
+  const ohneBudget = z.filter((x) => x.chf === 0 && x.typ !== "verkaufen");
+  z = z.filter((x) => !ohneBudget.includes(x));
+  const offen = z.filter((x) => !erledigt.has(x.key));
+  const fertig = z.filter((x) => erledigt.has(x.key));
+  return { woche: wo, zeilen: offen, erledigt: fertig, ohneBudget, naechste: offen.length ? null : naechsterTermin({ heute, wo, wetten, spar }) };
+}
+
+// Nächster Termin nach dieser Woche (für «Diese Woche nichts zu tun»)
+export function naechsterTermin({ heute, wo = isoWoche(heute), wetten = [], spar = null }) {
+  const nach = wo.fr;
+  const kand = [];
+  for (const w of wetten) {
+    if (w.status === "geplant" && w.einstieg?.datum > nach) kand.push({ datum: w.einstieg.datum, text: (w.bereich === "B" ? "Saisonale Wette startet: " : "Wette startet: ") + w.name });
+    if (w.status === "offen" && w.richtung === "kaufen" && w.ausstieg > nach) kand.push({ datum: w.ausstieg, text: "Wette schliessen: " + w.name });
+  }
+  if (spar && spar.betrag > 0) { const d = naechsteSparung(plusTage(nach, 1), spar.tag); if (d) kand.push({ datum: d, text: "Sparplan A ausführen" }); }
+  const mo = plusTage(wo.mo, 7);
+  kand.push({ datum: mo, text: "Neue kurze Wetten (C) für KW " + isoWoche(mo).kw, ungefaehr: true });
+  kand.sort((a, b) => a.datum.localeCompare(b.datum));
+  return kand[0] || null;
+}

@@ -15,6 +15,9 @@ export const RISIKO_WETTEN = '<p class="notice warn" role="note"><b>Risikohinwei
 export const RISIKO_D = '<p class="notice warn" role="note"><b>Risikohinweis zu den Megathemen:</b> Themen-ETFs und Themenaktien sind konzentriert (wenige Branchen, oft nur einige Dutzend Titel) und schwanken deutlich stärker als breite ETFs. Verluste von 50 % und mehr sind möglich, auch über mehrere Jahre. Beliebte Themen sind oft hoch bewertet und können aus der Mode fallen; kleine Fonds können geschlossen werden. Fremdwährungen bringen Währungsrisiken gegenüber dem CHF. Die Listen ordnen Titel einem Thema zu und sind keine Empfehlung einzelner Titel. Prüfe Handelslinie, Kosten und Eignung vor jedem Kauf.</p>';
 export const RISIKO_A = '<p class="notice" role="note"><b>Risikohinweis:</b> Das Modellportfolio ist eine schematische Aufteilung nach deinem Profil, keine persönliche Empfehlung. Aktien schwanken stark, Verluste von 30 % und mehr sind möglich. Einzeltitel tragen zusätzliche Firmenrisiken. Fremdwährungen bringen Währungsrisiken gegenüber dem CHF. Prüfe Handelslinie, Kosten und Eignung vor jedem Kauf.</p>';
 
+// Ausklappbarer Teil («Mehr erfahren») und Risikohinweis: immer im Dokument, standardmässig zu
+export const mehr = (titel, inhalt, offen = false) => '<details class="card mehr"' + (offen ? " open" : "") + "><summary>" + titel + "</summary>" + inhalt + "</details>";
+export const risiko = (html, kurz) => '<details class="risk"><summary><span><b>Risikohinweis:</b> ' + kurz + "</span></summary>" + html + "</details>";
 export const CUR = { GBp: "GBp (Pence)", ZAc: "ZAc (Cent)", ILA: "ILA (Agorot)", KWF: "KWF (Fils)" };
 export const curName = (c) => CUR[c] || c || "";
 export function kurs(v, cur) {

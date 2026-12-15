@@ -1,4 +1,4 @@
-// Anlageideen 3.1 · mb – vier Bereiche: A Strategisch, B Saisonale Wetten (Monate), C Kurze Wetten (Wochen), D Megathemen.
+// Anlageideen 3.2 · mb – vier Bereiche: A Strategisch, B Saisonale Wetten (Monate), C Kurze Wetten (Wochen), D Megathemen.
 import { CONFIG } from "./config.js";
 import { data, store, safeSym } from "./data.js";
 import { esc, num, datum, icon, reveal, toast, reduced, donut } from "./ui.js";
@@ -7,7 +7,9 @@ import { profilLaden, profilSpeichern, profilLoeschen } from "./profilstore.js";
 import { anteilSetzen, anteilSchritt, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege, TOEPFE } from "./modell.js";
 import { clampTranche } from "./tranchen.js";
 import * as spiel from "./spiel.js";
-import { main, set, DISCLAIMER, RISIKO_WETTEN, RISIKO_A, RISIKO_D, kurs, pct, chf, curName, aufteilungLaden, aufteilungSpeichern, MONATE, MON_K, periodeText, SIGNAL, ring, richtungPill, kursChart, saisonBalken, animieren } from "./comp.js";
+import { wochenAktionen } from "./woche.js";
+import { grundFavorit, grundThema } from "./grund.js";
+import { main, set, mehr, risiko, DISCLAIMER, RISIKO_WETTEN, RISIKO_A, RISIKO_D, kurs, pct, chf, curName, aufteilungLaden, aufteilungSpeichern, MONATE, MON_K, periodeText, SIGNAL, ring, richtungPill, kursChart, saisonBalken, animieren } from "./comp.js";
 
 const REGION_NAME = { CH: "Schweiz", USA: "USA", Europa: "Europa", Japan: "Japan", Uebrige: "Übrige Industrieländer", EM: "Schwellenländer" };
 const GRUPPE = { ch: "Schweiz", welt: "Welt", em: "Schwellenländer" };
@@ -27,7 +29,14 @@ const dBetraege = (liste, wahl, budget, tranche) => themenBetraege(liste.filter(
 function belohnen(id) { const a = spiel.verdienen(id); if (a) toast("Abzeichen: " + a.name + " (+" + a.xp + " XP)"); }
 const fehlerBox = (e) => '<div class="wrap"><p class="notice warn" role="alert">Daten konnten nicht geladen werden (' + esc(e.message || e) + '). Bitte später erneut versuchen.</p></div>';
 const kopf = (eyebrow, titel, text, extra = "") => '<header class="phead wrap"><p class="eyebrow">' + eyebrow + "</p><h1>" + titel + "</h1>" + (text ? '<p class="lead">' + text + "</p>" : "") + extra + "</header>";
-const zurueck = (href, txt) => '<a class="back" href="' + href + '">' + icon("zurueck") + esc(txt) + "</a>";
+const zurueck = (href, txt) => '<a class="back" data-back href="' + href + '">' + icon("zurueck") + esc(txt) + "</a>";
+const pad2 = (n) => String(n).padStart(2, "0");
+const heuteIso = () => { const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+const WTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const wtag = (iso) => (iso ? WTAG[new Date(iso + "T12:00:00Z").getUTCDay()] + " " + datum(iso).slice(0, 6) : "–");
+const sparTag = () => { const t = Number(store.get("sparTag", 25)); return t >= 1 && t <= 28 ? Math.round(t) : 25; };
+const erledigtLaden = () => { const e = store.get("erledigt", {}); return e && typeof e === "object" && !Array.isArray(e) ? e : {}; };
+const HAKEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 function aktuellePeriode(wetten, bereich) {
   const ws = wetten.filter((w) => w.bereich === bereich);
@@ -46,31 +55,64 @@ function aktuellePeriode(wetten, bereich) {
 
 // ---------------------------------------------------------------- Übersicht
 async function viewStart() {
-  const [wd, pr, idx, te, ta] = await Promise.all([data.wetten(), Promise.resolve(profilLaden()), data.index(), data.themenEtfs(), data.themenAktien()]);
+  const pr = profilLaden();
+  const [wd, kurse, idx, te, ta, haus, uni, st] = await Promise.all([data.wetten(), data.kurse(), data.index(), data.themenEtfs(), data.themenAktien(),
+    pr ? data.haus() : null, pr ? data.etfs() : null, pr ? data.strategie() : null]);
   const auf = aufteilungLaden();
   const bt = betraege(auf);
-  const B = aktuellePeriode(wd.wetten, "B"), C = aktuellePeriode(wd.wetten, "C");
-  const bil = wd.bilanz?.alle || {};
-  const st = spiel.aktiv() ? spiel.stufe() : null;
-  const parts = TOEPFE.map((k) => ({ n: ABC[k].k + " " + ABC[k].n, w: auf[k], c: ABC[k].c }));
-  const topf = (k, sub, n) => '<a class="card topf reveal" href="' + ABC[k].href + '" style="--tc:' + ABC[k].c + '"><span class="tk" aria-hidden="true">' + ABC[k].k + '</span><span class="tt"><b>' + ABC[k].n + "</b><small>" + sub + '</small></span><span class="tv"><b>' + chf(bt[k]) + "</b><small>" + auf[k] + " % · " + n + "</small></span>" + icon("chevron", "go") + "</a>";
   const p = pr?.abgeleitet;
+  const m = p && haus && uni && st ? modellA({ haus, etfs: uni.etfs, favoriten: st.favoriten }, p, bt.a, auf.tranche) : null;
+  const kw = kurse.werte || {};
+  // Beträge je Wette (pro Bereich und Periode verteilt)
+  const proWette = {};
+  const gruppen = {};
+  wd.wetten.forEach((w) => { (gruppen[w.bereich + w.periode] ||= []).push(w); });
+  Object.values(gruppen).forEach((ws) => { const b = wettenBetraege(ws, ws[0].bereich === "B" ? bt.b : bt.c, auf.tranche); Object.assign(proWette, b.proWette); });
   const dl = dThemen(idx, te, ta), wahl = themenWahl();
   const db = dBetraege(dl, wahl, bt.d, auf.tranche);
-  const dsub = wahl.size ? (wahl.size === 1 ? "1 Thema" : wahl.size + " Themen") + " gewählt" + (db.n ? " · " + db.n + " mit Betrag" : " · kein Betrag") : "noch keine Themen gewählt";
-  set(
-    '<section class="hero wrap"><div class="hero-in"><p class="eyebrow">Anlageideen · mb</p><h1>Dein Geld in vier Töpfen</h1><p>Langfristig anlegen, saisonale Muster nutzen, kurze Chancen prüfen und Megathemen gezielt beimischen – mit echten Daten und ehrlicher Bilanz.</p>' +
-    '<div class="hero-grid"><div class="hero-donut">' + donut(parts, "Vermögen:" + (auf.vermoegen >= 1e6 ? num(auf.vermoegen / 1e6, 1) + " Mio." : num(auf.vermoegen / 1000, 0) + "k")) + '</div><div><p class="hero-sum"><small>Vermögen (anpassbar)</small><b>' + chf(auf.vermoegen) + '</b></p><a class="btn light" href="#/aufteilung">' + icon("regler") + "Aufteilung anpassen</a></div></div></div></section>" +
+  const erst = [];
+  if (m && bt.a > 0) erst.push({ key: "erst-A", titel: "Modellportfolio A aufbauen", chf: bt.a, href: "#/a", bereich: "A", text: m.positionen.length + " Positionen" });
+  dl.filter((x) => wahl.has(x.id) && db.proThema[x.id]?.chf > 0).forEach((x) => erst.push({ key: "erst-D-" + x.id, titel: x.t.name + " (" + x.etf.linie.ticker + ")", chf: db.proThema[x.id].chf, href: "#/d/" + x.id, bereich: "D",
+    kurs: kw[x.etf.linie.s] ? { p: kw[x.etf.linie.s].p, cur: kw[x.etf.linie.s].cur, d: kw[x.etf.linie.s].d } : null, text: "Erstkauf Thema" }));
+  const erledigt = erledigtLaden();
+  const spar = m ? { betrag: auf.sparplan ?? 500, tag: sparTag() } : null;
+  const r = wochenAktionen({ heute: heuteIso(), wetten: wd.wetten, kurse: kw, betrag: (w) => proWette[w.id]?.chf || 0, spar, erstkaeufe: erst, erledigt: new Set(Object.keys(erledigt)) });
+  const wo = r.woche;
+  const span = wo.mo.slice(0, 7) === wo.fr.slice(0, 7) ? wo.mo.slice(8) + ".–" + datum(wo.fr) : datum(wo.mo) + "–" + datum(wo.fr);
+  const zeile = (z, fertig) => {
+    const farbe = ABC[z.bereich.toLowerCase()]?.c || "#545D78";
+    const kursTxt = z.kurs ? kurs(z.kurs.p, z.kurs.cur) + " (" + datum(z.kurs.d).slice(0, 6) + ")" : z.typ === "erstkauf" || z.typ === "sparplan" ? esc(z.info) : '<span class="nodata">kein Kurs</span>';
+    return '<li class="todo' + (fertig ? " done" : "") + '"><a class="todo-a" href="' + z.href + '"><span class="tk sm" style="--tc:' + farbe + '" aria-hidden="true">' + esc(z.bereich) + "</span>" +
+      '<span class="pn"><b>' + esc(z.titel) + '</b><small><span class="act act-' + z.typ + '">' + esc(z.aktion) + "</span> " + (z.typ === "meiden" ? "bis " : "bis ") + wtag(z.frist) + " · " + kursTxt + "</small></span>" +
+      '<span class="pv"><b>' + (z.chf > 0 ? chf(z.chf) : z.chf === null ? '<small>keine Position</small>' : '<span class="nodata">kein Budget</span>') + '</b></span></a>' +
+      '<button type="button" class="todo-ok" data-key="' + esc(z.key) + '" aria-pressed="' + !!fertig + '" aria-label="' + (fertig ? "Wieder offen: " : "Erledigt: ") + esc(z.aktion + " " + z.titel) + '">' + HAKEN + "</button></li>";
+  };
+  const nt = r.naechste;
+  const leer = !r.zeilen.length ? '<div class="card leer"><p><b>' + (r.erledigt.length ? "Alles erledigt für diese Woche." : "Diese Woche nichts zu tun.") + "</b></p>" + (nt ? "<p>Nächster Termin: <b>" + wtag(nt.datum) + " " + datum(nt.datum).slice(6) + "</b> · " + esc(nt.text) + (nt.ungefaehr ? " (sobald erzeugt)" : "") + "</p>" : "") + "</div>" : "";
+  const Bp = aktuellePeriode(wd.wetten, "B"), Cp = aktuellePeriode(wd.wetten, "C");
+  const offenePos = (per) => per.liste.filter((w) => w.richtung === "kaufen" && ["offen", "geplant"].includes(w.status) && proWette[w.id]?.chf > 0);
+  const nB = offenePos(Bp), nC = offenePos(Cp);
+  const posTxt = (xs) => (!xs.length ? "keine offene Position" : xs.length + (xs.every((w) => w.status === "geplant") ? " geplant" : " offen"));
+  const nD = Object.values(db.proThema).filter((x) => x.chf > 0).length;
+  const topf = (k, sub) => '<li><a class="prow" href="' + ABC[k].href + '"><span class="tk sm" style="--tc:' + ABC[k].c + '" aria-hidden="true">' + ABC[k].k + '</span><span class="pn"><b>' + ABC[k].k + " · " + ABC[k].n + "</b><small>" + sub + '</small></span><span class="pv"><b>' + chf(bt[k]) + "</b><small>" + auf[k] + " %</small></span></a></li>";
+  set('<header class="phead wrap"><p class="eyebrow">KW ' + wo.kw + " · " + span + "</p><h1>Diese Woche zu tun</h1></header>" +
     '<div class="wrap stack">' +
-    (p ? "" : '<a class="card cta reveal" href="#/profil/quiz"><span class="ico">' + icon("ziel") + '</span><span><b>Starte mit deinem Profil</b><small>5 Karten, 1 Minute. Danach passt sich das Modellportfolio in A an.</small></span>' + icon("chevron", "go") + "</a>") +
-    topf("a", p ? "Profil «" + esc(p.persona.name) + "» · Risiko " + p.risiko + "/100" : "Modellportfolio nach Profil", "Kern aus ETFs") +
-    topf("b", B.periode ? MONATE[+B.periode.slice(5) - 1] + " " + B.periode.slice(0, 4) + " · " + B.liste.length + " Wetten" : "noch keine Wetten", "Monate") +
-    topf("c", C.periode ? periodeText(C.liste[0]) + " · " + C.liste.length + " Wetten" : "noch keine Wetten", "Wochen") +
-    topf("d", dsub, idx.themen.length + " Themen") +
-    '<a class="card bil reveal" href="#/bilanz"><span class="ico">' + icon("pokal") + '</span><span><b>Bilanz der Wetten</b><small>' + (bil.abgeschlossen ? bil.erfolge + " von " + bil.abgeschlossen + " abgeschlossenen Wetten erfolgreich" : "Startet ehrlich bei null: noch keine Wette abgeschlossen (" + (bil.offen || 0) + " laufen oder sind geplant).") + "</small></span>" + icon("chevron", "go") + "</a>" +
-    (st ? '<div class="card spiel reveal" aria-label="Fortschritt"><div class="sp-top"><b>' + esc(st.name) + "</b><span>" + st.xp + " XP</span></div><div class=\"bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + st.pct + "\" aria-label=\"Fortschritt zur nächsten Stufe\"><i style=\"width:" + st.pct + '%"></i></div><p class="src">' + (st.next ? "Nächste Stufe: " + esc(st.next.name) + " ab " + st.next.min + " XP. " : "") + 'Abzeichen sammelst du beim Entdecken. <a href="#/mehr">Abschalten</a></p></div>' : "") +
-    "</div>" + DISCLAIMER, "Übersicht");
-  reveal(main());
+    (p ? "" : '<a class="card cta" href="#/profil/quiz"><span class="ico">' + icon("ziel") + '</span><span><b>Profil bestimmen</b><small>5 Karten, 1 Minute. Danach erscheinen Modellportfolio A und Sparplan in der Liste.</small></span>' + icon("chevron", "go") + "</a>") +
+    (r.zeilen.length ? '<ol class="card todos" aria-label="Aktionen dieser Woche">' + r.zeilen.map((z) => zeile(z, false)).join("") + "</ol>" : leer) +
+    (r.ohneBudget.length ? '<p class="src">' + r.ohneBudget.length + (r.ohneBudget.length === 1 ? " weitere Kaufen-Wette erhält" : " weitere Kaufen-Wetten erhalten") + " kein Geld, weil die Mindesttranche von " + chf(auf.tranche) + ' nicht für alle reicht (' + r.ohneBudget.map((z) => esc(z.titel)).join(", ") + '). <a href="#/aufteilung">Aufteilung ändern</a></p>' : "") +
+    (r.erledigt.length ? '<details class="card mehr"><summary>Erledigt (' + r.erledigt.length + ')</summary><ol class="todos">' + r.erledigt.map((z) => zeile(z, true)).join("") + "</ol></details>" : "") +
+    '<h2 class="lh">Deine Töpfe</h2><ul class="card plist toepfe">' +
+    topf("a", m ? m.positionen.length + " Positionen" : "Profil fehlt") + topf("b", posTxt(nB)) + topf("c", posTxt(nC)) + topf("d", nD ? nD + (nD === 1 ? " Thema" : " Themen") + " mit Betrag" : "kein Thema gewählt") + "</ul>" +
+    '<p class="row"><a class="btn ghost small" href="#/aufteilung">' + icon("regler") + 'Aufteilung</a><a class="btn ghost small" href="#/bilanz">' + icon("pokal") + "Bilanz</a></p>" +
+    '<details class="mehr-txt"><summary>Mehr erfahren: Wie entsteht die Liste?</summary><p>Die Liste zeigt nur, was aus echten Daten für diese Woche (Montag bis Freitag) folgt: neue kurze Wetten (C), Wetten mit Ausstiegsdatum oder erreichtem Ziel/Stopp, saisonale Wetten (B), die mit dem Monatswechsel starten, den Sparplan A an deinem Ausführungstag (' + sparTag() + '. des Monats, bei Wochenende oder Feiertag am nächsten Handelstag; <a href="#/a/sparplan">ändern</a>) und Erstkäufe für A und gewählte Themen in D, bis du sie als erledigt markierst. Beträge aus deiner Aufteilung und der Mindesttranche, Kurse mit Datum aus Yahoo Finance (verzögert).</p></details>' +
+    "</div>" + DISCLAIMER, "Diese Woche");
+  main().querySelectorAll(".todo-ok").forEach((b) => b.addEventListener("click", () => {
+    const e = erledigtLaden(); const k = b.dataset.key;
+    if (e[k]) delete e[k]; else e[k] = heuteIso();
+    store.set("erledigt", e);
+    toast(e[k] ? "Als erledigt markiert" : "Wieder offen");
+    viewStart().then(() => { const x = main().querySelector('.todo-ok[data-key="' + CSS.escape(k) + '"]'); (x || main().querySelector("h1"))?.focus({ preventScroll: true }); });
+  }));
 }
 
 // ---------------------------------------------------------------- Aufteilung (Regler)
@@ -84,7 +126,7 @@ async function viewAufteilung() {
     '<input type="range" id="r-' + k + '" min="0" max="100" step="5" value="' + auf[k] + '" aria-describedby="h-' + k + '">' +
     '<button type="button" class="rg-btn" id="p-' + k + '" data-k="' + k + '" data-r="1" aria-label="' + ABC[k].k + ' um 5 % erhöhen" aria-controls="r-' + k + '">+</button></div>' +
     '<p class="src" id="h-' + k + '"></p></div>';
-  set(zurueck("#/", "Übersicht") + kopf("Aufteilung", "Wie viel in welchen Topf?", "Verschiebe den Griff eines Reglers waagrecht oder nutze die Tasten − und +. Jeder Schritt sind 5 %. Die Summe bleibt immer 100 %. Gespeichert wird nur auf diesem Gerät.") +
+  set(zurueck("#/", "Woche") + kopf("Aufteilung", "Wie viel in welchen Topf?", "Verschiebe den Griff eines Reglers waagrecht oder nutze die Tasten − und +. Jeder Schritt sind 5 %. Die Summe bleibt immer 100 %. Gespeichert wird nur auf diesem Gerät.") +
     '<div class="wrap stack"><div class="card"><label class="fld" for="verm">Vermögen in CHF</label><input id="verm" class="inp" inputmode="numeric" autocomplete="off" value="' + num(auf.vermoegen, 0) + '"><p class="src">Beispielwert, bitte anpassen. Die App überträgt nichts.</p></div>' +
     '<div class="card">' + TOEPFE.map(regler).join("") + '<div class="aufbar" aria-hidden="true">' + TOEPFE.map((k) => '<i id="b' + k + '"></i>').join("") + '</div><p class="src rg-hilfe">Damit sich beim Scrollen nichts verstellt: Ein Regler bewegt sich nur, wenn du seinen Griff waagrecht ziehst. Tippen auf die Spur ändert nichts.</p></div>' +
     '<div class="card"><label class="fld" for="tr">Mindesttranche je Position (CHF)</label><input id="tr" class="inp" inputmode="numeric" autocomplete="off" value="' + num(auf.tranche, 0) + '"><p class="src">Kleinere Positionen lohnen sich wegen Courtagen kaum. Standard CHF 5’000.</p><button type="button" class="btn ghost small" id="std">Standard wiederherstellen</button></div>' +
@@ -238,7 +280,7 @@ async function viewA(sub = "portfolio") {
     const gruppe = (titel, liste, txt = "") => (liste.length ? '<h2 class="lh">' + titel + "</h2>" + (txt ? '<p class="src">' + txt + "</p>" : "") + '<ul class="plist">' + liste.map(posZeile).join("") + "</ul>" : "");
     const P = m.positionen;
     const entf = m.entfernt.length ? '<p class="notice">' + m.entfernt.length + " kleine Position(en) unter der Mindesttranche von " + chf(auf.tranche) + ' wurden auf die übrigen Positionen derselben Anlageklasse verteilt.</p>' : "";
-    portfolio = '<div class="card"><div class="alloc"><div>' + donut(kl, "Aktien:" + m.ak.aktien + " %") + '</div><ul class="legend">' + kl.map((x) => '<li><i style="background:' + x.c + '"></i>' + x.n + "<b>" + x.w + " %</b></li>").join("") + '</ul></div><p class="src">Profil «' + esc(p.persona.name) + "» (Risiko " + p.risiko + "/100). Davon Aktien: " + (100 - m.etPct) + " % ETF-Kern, " + m.etPct + ' % Einzeltitel. Megathemen stehen separat in <a href="#/d">Bereich D</a>. Regionen neutral nach MSCI-ACWI-Gewichten mit Konsens-Tilt grosser Häuser (Stand ' + esc(haus.stand) + ').</p></div>' +
+    portfolio = '<div class="card"><div class="alloc"><div>' + donut(kl, "Aktien:" + m.ak.aktien + " %") + '</div><ul class="legend">' + kl.map((x) => '<li><i style="background:' + x.c + '"></i>' + x.n + "<b>" + x.w + " %</b></li>").join("") + '</ul></div><p class="src">Profil «' + esc(p.persona.name) + "» (Risiko " + p.risiko + "/100). Aktien: " + (100 - m.etPct) + " % ETF-Kern, " + m.etPct + ' % Einzeltitel.</p><details class="mehr-txt"><summary>Mehr erfahren: Regionen und Gewichte</summary><p class="src">Megathemen stehen separat in <a href="#/d">Bereich D</a>. Regionen neutral nach MSCI-ACWI-Gewichten mit Konsens-Tilt grosser Häuser (Stand ' + esc(haus.stand) + ').</p></details></div>' +
       '<div class="card">' + entf +
       gruppe("ETF-Kern", P.filter((x) => x.baustein === "kern")) +
       gruppe("Einzeltitel-Favoriten", P.filter((x) => x.baustein === "favorit"), m.nTitel < m.nSoll ? "Mit " + chf(bt.a) + " und einer Mindesttranche von " + chf(auf.tranche) + " reicht es für " + m.nTitel + " statt " + m.nSoll + " Titel." : "") +
@@ -246,15 +288,15 @@ async function viewA(sub = "portfolio") {
       gruppe("Liquidität", P.filter((x) => x.baustein === "liq")) + "</div>";
   }
   const sparMonat = auf.sparplan || 500;
-  const spar = m ? '<div class="card"><label class="fld" for="spar">Monatlicher Sparbetrag (CHF)</label><input id="spar" class="inp" inputmode="numeric" autocomplete="off" value="' + num(sparMonat, 0) + '"><div id="sparliste" aria-live="polite"></div><p class="src">Der Sparplan fliesst nur in die ETFs des Modells (Kern, Obligationen, Gold), im gleichen Verhältnis. Beträge unter CHF 50 gehen in die grösste Position. Ob ein ETF bei Saxo als Sparplan verfügbar ist und was er kostet, bitte vor dem Einrichten prüfen.</p></div>' : '<p class="notice">Zuerst das Profil bestimmen.</p>';
-  const fav = (g) => { const liste = st.favoriten[g]?.titel || []; return '<ol class="fav">' + liste.map((t, i) => '<li><a class="prow" href="#/titel/' + encodeURIComponent(t.s) + '"><span class="rank">' + (i + 1) + '</span><span class="pn"><b>' + esc(t.n) + "</b><small>" + esc(t.s) + " · " + esc(t.l) + " · " + esc(t.sek) + '</small><small class="kzz">ROE ' + num(t.kz.roe, 0) + " % · Umsatz " + pct(t.kz.umsW, 0) + " · KGV " + num(t.kz.kgvF, 1) + " · " + t.kz.anz + " Analysten" + (t.kz.pot != null ? ", Ziel " + pct(t.kz.pot, 0) : "") + '</small></span><span class="pv"><b>' + t.score + "</b><small>Score</small></span></a></li>").join("") + "</ol>"; };
-  const favs = '<div class="chips" role="group" aria-label="Region">' + Object.entries(GRUPPE).map(([g, n], i) => '<button type="button" class="chip" aria-pressed="' + (i === 0) + '" data-g="' + g + '">' + n + "</button>").join("") + '</div><div class="card" id="favliste">' + fav("ch") + '</div><p class="src">Neutrale Auswahl aus ' + (st.favoriten.ch.pool + st.favoriten.welt.pool + st.favoriten.em.pool) + " geprüften Titeln (Filter: " + esc(st.regeln.filter) + "). Score 0–100 aus Qualität 30, Wachstum 20, Bewertung 20, Bilanz 10, Analysten 20 – Perzentile im jeweiligen Pool. Stand " + datum(st.stand) + ", Daten Yahoo Finance. Keine Kaufempfehlung.</p>";
+  const spar = m ? '<div class="card"><label class="fld" for="spar">Monatlicher Sparbetrag (CHF)</label><input id="spar" class="inp" inputmode="numeric" autocomplete="off" value="' + num(sparMonat, 0) + '"><label class="fld" for="spartag">Ausführungstag im Monat (1–28)</label><input id="spartag" class="inp" type="number" inputmode="numeric" min="1" max="28" value="' + sparTag() + '"><p class="src">Erscheint in «Diese Woche zu tun»; fällt der Tag auf ein Wochenende oder einen Feiertag, gilt der nächste Handelstag.</p><div id="sparliste" aria-live="polite"></div><p class="src">Der Sparplan fliesst nur in die ETFs des Modells (Kern, Obligationen, Gold), im gleichen Verhältnis. Beträge unter CHF 50 gehen in die grösste Position. Ob ein ETF bei Saxo als Sparplan verfügbar ist und was er kostet, bitte vor dem Einrichten prüfen.</p></div>' : '<p class="notice">Zuerst das Profil bestimmen.</p>';
+  const fav = (g) => { const liste = st.favoriten[g]?.titel || []; return '<ol class="fav">' + liste.map((t, i) => { const gr = grundFavorit(t, st.stand); return '<li><details class="fz"><summary><span class="rank">' + (i + 1) + '</span><span class="pn"><b>' + esc(t.n) + "</b><small>" + esc(t.l) + " · " + esc(t.sek) + '</small></span><span class="pv"><b>' + t.score + '</b><small>Score</small></span></summary>' + (gr.length ? '<p class="grund">' + gr.map(esc).join(" ") + "</p>" : '<p class="nodata">keine Kennzahlen</p>') + '<p><a href="#/titel/' + encodeURIComponent(t.s) + '">' + esc(t.s) + " · Titel-Details und Kurs</a></p></details></li>"; }).join("") + "</ol>"; };
+  const favs = '<div class="chips" role="group" aria-label="Region">' + Object.entries(GRUPPE).map(([g, n], i) => '<button type="button" class="chip" aria-pressed="' + (i === 0) + '" data-g="' + g + '">' + n + "</button>").join("") + '</div><div class="card" id="favliste">' + fav("ch") + '</div><details class="mehr-txt"><summary>Mehr erfahren: Wie entsteht der Score?</summary><p class="src">Neutrale Auswahl aus ' + (st.favoriten.ch.pool + st.favoriten.welt.pool + st.favoriten.em.pool) + " geprüften Titeln (Filter: " + esc(st.regeln.filter) + "). Score 0–100 aus Qualität 30, Wachstum 20, Bewertung 20, Bilanz 10, Analysten 20 – Perzentile im jeweiligen Pool. Stand " + datum(st.stand) + ", Daten Yahoo Finance. Keine Kaufempfehlung.</p></details>";
   set(kopf("A · Strategisch", "Langfristig anlegen", m ? "Modellportfolio für " + chf(bt.a) + " (Topf A, " + auf.a + " % deines Vermögens). ETFs bilden den Kern." : "Modellportfolio nach deinem Risikoprofil, mit ETFs als Kern.") +
     '<div class="wrap">' + tabs("ta", [["portfolio", "Portfolio"], ["sparplan", "Sparplan"], ["favoriten", "Favoriten"]], sub) +
     '<section id="pan-portfolio" role="tabpanel" aria-labelledby="tab-portfolio" class="stack"' + (sub !== "portfolio" ? " hidden" : "") + ">" + portfolio + "</section>" +
     '<section id="pan-sparplan" role="tabpanel" aria-labelledby="tab-sparplan" class="stack"' + (sub !== "sparplan" ? " hidden" : "") + ">" + spar + "</section>" +
     '<section id="pan-favoriten" role="tabpanel" aria-labelledby="tab-favoriten" class="stack"' + (sub !== "favoriten" ? " hidden" : "") + ">" + favs + "</section>" +
-    RISIKO_A + "</div>" + DISCLAIMER, "A · Strategisch");
+    risiko(RISIKO_A, "Verluste von 30 % und mehr möglich") + "</div>" + DISCLAIMER, "A · Strategisch");
   tabsBinden("ta", (k) => history.replaceState(null, "", "#/a" + (k === "portfolio" ? "" : "/" + k)));
   main().querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => {
     main().querySelectorAll("[data-g]").forEach((x) => x.setAttribute("aria-pressed", x === b));
@@ -270,6 +312,8 @@ async function viewA(sub = "portfolio") {
     };
     inp.addEventListener("change", () => { const v = zeichne(); inp.value = num(v, 0); const a = aufteilungLaden(); a.sparplan = v; aufteilungSpeichern(a); belohnen("sparplan"); });
     zeichne();
+    const tg = document.getElementById("spartag");
+    tg.addEventListener("change", () => { const v = Math.min(28, Math.max(1, Math.round(Number(tg.value) || 25))); tg.value = v; store.set("sparTag", v); toast("Sparplan am " + v + ". des Monats"); });
   }
   reveal(main());
 }
@@ -279,12 +323,11 @@ function wetteKarte(w, betrag) {
   const st = wetteStatus(w);
   const tq = w.trefferquote || {};
   const b = betrag?.proWette?.[w.id];
-  const geld = w.richtung === "meiden" ? "keine Position" : b && b.chf > 0 ? chf(b.chf) : "kein Budget";
-  const erg = w.ergebnis ? '<p class="w-erg ' + (w.ergebnis.erfolg ? "pos" : "neg") + '">' + (w.ergebnis.erfolg ? "Erfolg" : "Misserfolg") + ": Kurs " + pct(w.ergebnis.kursPct) + " (" + esc({ ziel: "Ziel erreicht", stopp: "Stopp erreicht", ablauf: "Ausstiegsdatum" }[w.ergebnis.art]) + ")</p>" : w.aktuell ? '<p class="w-akt">Seit Einstieg ' + pct(w.aktuell.pct) + " (" + datum(w.aktuell.datum) + ")</p>" : "";
-  return '<li><a class="card wette reveal" href="#/wette/' + encodeURIComponent(w.id) + '"><div class="w-top">' + richtungPill(w.richtung) + '<span class="pill ' + st.cls + '">' + st.txt + "</span></div>" +
-    '<div class="w-mid"><span class="pn"><b>' + esc(w.name) + "</b><small>" + esc(w.symbol) + " · " + esc(w.land || w.region || "") + "</small></span>" + ring(tq.wert) + "</div>" +
-    '<dl class="w-kz"><div><dt>Ziel</dt><dd>' + pct(w.zielPct) + "</dd></div><div><dt>Stopp</dt><dd>" + pct(w.stoppPct) + "</dd></div><div><dt>Ausstieg</dt><dd>" + datum(w.ausstieg).slice(0, 6) + "</dd></div><div><dt>Betrag</dt><dd>" + geld + "</dd></div></dl>" +
-    erg + '<p class="w-sig">' + (w.signal || []).map((s) => '<span class="pill">' + esc(SIGNAL[s] || s) + "</span>").join("") + "</p></a></li>";
+  const geld = w.richtung === "meiden" ? "<small>keine Position</small>" : b && b.chf > 0 ? chf(b.chf) : '<span class="nodata">kein Budget</span>';
+  const kennzahl = tq.art === "saison" ? tq.k + " von " + tq.n + " Jahren" : tq.wert != null ? "Treffer " + tq.wert + " %" : "";
+  const verlauf = w.ergebnis ? pct(w.ergebnis.kursPct) : w.aktuell ? pct(w.aktuell.pct) : "";
+  return '<li><a class="prow wz" href="#/wette/' + encodeURIComponent(w.id) + '"><span class="pn"><b>' + esc(w.anzeigeName || w.name) + '</b><small><span class="act act-' + (w.richtung === "kaufen" ? "kaufenC" : "meiden") + '">' + (w.richtung === "kaufen" ? "Kaufen" : "Meiden") + "</span> " + esc(kennzahl) + "</small></span>" +
+    '<span class="pv"><b>' + geld + '</b><small><span class="pill ' + st.cls + '">' + st.txt + "</span>" + (verlauf ? " " + verlauf : "") + "</small></span></a></li>";
 }
 
 async function viewB(periodeWahl = null) {
@@ -299,23 +342,22 @@ async function viewB(periodeWahl = null) {
   const wb = wettenBetraege(liste, bt.b, auf.tranche);
   const kal = (wd.kalender || {})[per];
   const ein = liste[0]?.einstieg?.datum, aus = liste[0]?.ausstieg;
-  const kalHtml = kal ? '<div class="card"><h2 class="h3">Kalendereffekte im ' + esc(kal.monat) + '</h2><div class="tscroll" tabindex="0" role="region" aria-label="Kalendereffekte je Markt"><table class="tbl2"><thead><tr><th scope="col">Markt</th><th scope="col">Jahre im Plus</th><th scope="col">Mittel</th></tr></thead><tbody>' +
+  const kalHtml = kal ? '<h3 class="lh">Kalendereffekte im ' + esc(kal.monat) + '</h3><div class="tscroll" tabindex="0" role="region" aria-label="Kalendereffekte je Markt"><table class="tbl2"><thead><tr><th scope="col">Markt</th><th scope="col">Jahre im Plus</th><th scope="col">Mittel</th></tr></thead><tbody>' +
     kal.indizes.map((x) => '<tr><th scope="row">' + esc(x.name) + "</th><td>" + x.auf + " von " + x.n + " (seit " + esc(x.von) + ")</td><td>" + pct(x.mittel) + "</td></tr>").join("") + "</tbody></table></div>" +
     '<ul class="plain">' + (kal.sellInMay || []).map((s) => "<li><b>Sell in May</b> (" + esc(s.name) + ", seit " + esc(s.von) + "): mittlere Monatsrendite Mai–Oktober " + pct(s.sommer, 2) + ", November–April " + pct(s.winter, 2) + ".</li>").join("") +
     (kal.januarEffekt ? "<li><b>Januar-Effekt:</b> US-Nebenwerte schlugen die grossen Titel im Januar in " + kal.januarEffekt.nebenwerteBesser + " von " + kal.januarEffekt.jahre + " Jahren (Differenz im Mittel " + pct(kal.januarEffekt.mittelDiff, 2) + ") – zuletzt also kein verlässlicher Effekt.</li>" : "") +
     (kal.jahresendrally ? "<li><b>Jahresendrally:</b> " + esc(kal.jahresendrally.name) + " im Plus in " + kal.jahresendrally.auf + " von " + kal.jahresendrally.n + " Jahren, im Mittel " + pct(kal.jahresendrally.mittel, 2) + ".</li>" : "") +
-    '</ul><p class="src">Monatsrenditen aus Yahoo Finance (S&amp;P 500, SMI, iShares-ETFs), die letzten bis zu 20 Jahre.</p></div>' : "";
+    '</ul><p class="src">Monatsrenditen aus Yahoo Finance (S&amp;P 500, SMI, iShares-ETFs), die letzten bis zu 20 Jahre.</p>' : "";
   const rotEtfs = uni.etfs.filter((e) => ["sektor", "land", "stil"].includes(e.bs));
   const zelle = (v) => { if (!v) return '<td class="hm leer">–</td>'; const m = v[2]; const a = Math.min(1, Math.abs(m) / 4); return '<td class="hm" style="background:' + (m >= 0 ? "rgba(10,106,58," : "rgba(192,38,54,") + (0.12 + a * 0.6).toFixed(2) + ');color:var(--ink)" title="' + v[1] + " von " + v[0] + ' Jahren im Plus">' + num(m, 1) + "</td>"; };
-  const hm = '<div class="card"><h2 class="h3">Rotation im Jahreslauf</h2><p class="src">Mittlere Monatsrendite in % je Sektor bzw. Land (Spalte ' + MONATE[mon - 1] + ' hervorgehoben). Lange Historie über den US-Proxy (z. B. XLK für Technologie), umgesetzt mit der UCITS-Linie.</p><div class="tscroll" tabindex="0" role="region" aria-label="Tabelle Rotation im Jahreslauf"><table class="heat"><thead><tr><th scope="col">Markt</th>' + MON_K.map((k, i) => '<th scope="col" class="' + (i + 1 === mon ? "mk" : "") + '"><abbr title="' + MONATE[i] + '">' + k + "</abbr></th>").join("") + "</tr></thead><tbody>" +
-    rotEtfs.map((e) => { const s = rot.werte[e.proxy] || rot.werte[e.s]; return '<tr><th scope="row"><a href="#/etf/' + encodeURIComponent(e.s) + '">' + esc(e.kurz || e.n) + "</a></th>" + (s ? s.m.map((v, i) => zelle(v).replace('class="hm', 'class="hm' + (i + 1 === mon ? " mk" : ""))).join("") : '<td colspan="12" class="nodata">keine Daten</td>') + "</tr>"; }).join("") + "</tbody></table></div></div>";
+  const hm = '<h3 class="lh">Rotation im Jahreslauf</h3><p class="src">Mittlere Monatsrendite in % je Sektor bzw. Land (Spalte ' + MONATE[mon - 1] + ' hervorgehoben). Lange Historie über den US-Proxy (z. B. XLK für Technologie), umgesetzt mit der UCITS-Linie.</p><div class="tscroll" tabindex="0" role="region" aria-label="Tabelle Rotation im Jahreslauf"><table class="heat"><thead><tr><th scope="col">Markt</th>' + MON_K.map((k, i) => '<th scope="col" class="' + (i + 1 === mon ? "mk" : "") + '"><abbr title="' + MONATE[i] + '">' + k + "</abbr></th>").join("") + "</tr></thead><tbody>" +
+    rotEtfs.map((e) => { const s = rot.werte[e.proxy] || rot.werte[e.s]; return '<tr><th scope="row"><a href="#/etf/' + encodeURIComponent(e.s) + '">' + esc(e.kurz || e.n) + "</a></th>" + (s ? s.m.map((v, i) => zelle(v).replace('class="hm', 'class="hm' + (i + 1 === mon ? " mk" : ""))).join("") : '<td colspan="12" class="nodata">keine Daten</td>') + "</tr>"; }).join("") + "</tbody></table></div>";
   const frueher = (akt.alle || []).filter((x) => x !== per);
-  set(kopf("B · Saisonale Wetten", per ? MONATE[mon - 1] + " " + per.slice(0, 4) : "Saisonale Wetten", per ? "Fünf Wetten aus echten Monatsmustern der letzten bis zu 20 Jahre. Einstieg zum Schlusskurs am letzten Handelstag bis " + datum(ein) + ", Ausstieg am " + datum(aus) + "." : "Noch keine Wetten erzeugt.") +
-    '<div class="wrap stack">' + (liste.length ? '<p class="src">Topf B: ' + chf(bt.b) + " · " + (wb.n ? wb.n + " Kaufen-Wette(n) à " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") +
-    kalHtml + hm +
-    (frueher.length ? '<div class="card"><h2 class="h3">Frühere Monate</h2><ul class="plain">' + frueher.map((x) => '<li><a href="#/b/' + x + '">' + MONATE[+x.slice(5) - 1] + " " + x.slice(0, 4) + "</a></li>").join("") + "</ul></div>" : "") +
-    RISIKO_WETTEN + "</div>" + DISCLAIMER, "B · Saisonale Wetten");
-  reveal(main()); animieren();
+  set(kopf("B · Saisonale Wetten", per ? MONATE[mon - 1] + " " + per.slice(0, 4) : "Saisonale Wetten", per ? "Einstieg " + datum(ein) + " (Schlusskurs) · Ausstieg " + datum(aus) + "." : "Noch keine Wetten erzeugt.") +
+    '<div class="wrap stack">' + (liste.length ? '<p class="src">Topf B: ' + chf(bt.b) + " · " + (wb.n ? wb.n + " × " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="card plist wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") +
+    mehr("Mehr erfahren: Kalendereffekte und Rotation", '<p>Jede Wette beruht auf einem Monatsmuster der letzten bis zu 20 Jahre. Die Begründung steht in der Wette; hier die Muster ganzer Märkte.</p>' + kalHtml + hm) +
+    (frueher.length ? mehr("Frühere Monate", '<ul class="plain">' + frueher.map((x) => '<li><a href="#/b/' + x + '">' + MONATE[+x.slice(5) - 1] + " " + x.slice(0, 4) + "</a></li>").join("") + "</ul>") : "") +
+    risiko(RISIKO_WETTEN, "spekulativ, Verluste bis Totalverlust möglich") + "</div>" + DISCLAIMER, "B · Saisonale Wetten");
 }
 
 async function viewC(periodeWahl = null) {
@@ -330,24 +372,23 @@ async function viewC(periodeWahl = null) {
   const wo = (wd.wochen || {})[per] || {};
   const rr = wo.rueckrechnung || {};
   const q = (x, txt) => (x ? "<li><b>" + x.wert + " %</b> " + txt + " <small>(" + num(x.n, 0) + " Fälle)</small></li>" : "");
-  const termine = (wo.notenbanken || []).map((x) => "<li>" + icon("kalender") + "<span><b>" + esc(x.bank) + "</b> Zinsentscheid am " + datum(x.datum) + "</span></li>").join("") +
-    liste.filter((w) => (w.begruendung || []).some((g) => g.startsWith("Quartalszahlen"))).map((w) => "<li>" + icon("kalender") + "<span><b>" + esc(w.name) + "</b> " + esc(w.begruendung.find((g) => g.startsWith("Quartalszahlen")).split(";")[0]) + "</span></li>").join("");
+  const termine = (wo.notenbanken || []).map((x) => "<li>" + icon("kalender") + "<span><b>" + esc(x.bank) + "</b> Zinsentscheid am " + datum(x.datum) + "</span></li>").join("");
   const frueher = (akt.alle || []).filter((x) => x !== per);
-  set(kopf("C · Kurze Wetten", per ? periodeText({ bereich: "C", periode: per }) : "Kurze Wetten", liste.length ? "Fünf Wetten für rund zwei Wochen. Auslöser: Insider-Käufe, Analysten-Änderungen, stark überverkaufte Titel, Quartalszahlen, Termine und Medien. Ausstieg spätestens am " + datum(liste[0].ausstieg) + "." : "Noch keine Wetten erzeugt.") +
-    '<div class="wrap stack">' + (liste.length ? '<p class="src">Topf C: ' + chf(bt.c) + " · " + (wb.n ? wb.n + " Kaufen-Wette(n) à " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") +
-    (termine ? '<div class="card"><h2 class="h3">Termine im Haltezeitraum</h2><ul class="terms">' + termine + '</ul><p class="src">Notenbanken: offizielle Kalender von Fed, EZB, BoJ, BoE und SNB.</p></div>' : "") +
-    '<div class="card"><h2 class="h3">Wie treffsicher sind die Signale?</h2><p>Rückrechnung über alle Titel des Universums in den letzten 12 Monaten: Anteil der Fälle, in denen sich der Kurs in den 10 Handelstagen danach in die erwartete Richtung bewegte.</p><ul class="plain">' +
-    q(rr.managementSIX, "Management-Käufe an der SIX (Meldungen SIX Exchange Regulation)") + q(rr.ueberverkauft, "stark überverkaufte Titel (RSI unter 30) stiegen danach") + q(rr.hochstufung, "Analysten-Hochstufungen: Kurs stieg danach") + q(rr.herabstufung, "Analysten-Herabstufungen: Kurs fiel danach") + q(rr.insiderUSA, "Insider-Käufe in den USA (SEC Form 4): Kurs stieg danach") +
-    '</ul><p class="notice">Ehrlich gesagt: Viele Signale liegen nahe bei 50 %. Kurze Wetten sind oft kaum besser als ein Münzwurf – deshalb kleine Beträge, klare Stopps und die Bilanz im Blick behalten.</p></div>' +
-    (frueher.length ? '<div class="card"><h2 class="h3">Frühere Wochen</h2><ul class="plain">' + frueher.map((x) => '<li><a href="#/c/' + x + '">' + periodeText({ bereich: "C", periode: x }) + "</a></li>").join("") + "</ul></div>" : "") +
-    RISIKO_WETTEN + "</div>" + DISCLAIMER, "C · Kurze Wetten");
-  reveal(main()); animieren();
+  set(kopf("C · Kurze Wetten", per ? periodeText({ bereich: "C", periode: per }) : "Kurze Wetten", liste.length ? "Ausstieg spätestens am " + datum(liste[0].ausstieg) + " (Schlusskurs)." : "Noch keine Wetten erzeugt.") +
+    '<div class="wrap stack">' + (liste.length ? '<p class="src">Topf C: ' + chf(bt.c) + " · " + (wb.n ? wb.n + " × " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="card plist wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") +
+    mehr("Mehr erfahren: Auslöser, Treffsicherheit und Termine", "<p>Auslöser der kurzen Wetten: Insider- und Management-Käufe, Analysten-Änderungen, stark überverkaufte Titel und Quartalszahlen. Haltedauer rund zwei Wochen.</p>" +
+      '<h3 class="lh">Wie treffsicher sind die Signale?</h3><p class="src">Rückrechnung über alle Titel des Universums in den letzten 12 Monaten: Anteil der Fälle, in denen sich der Kurs in den 10 Handelstagen danach in die erwartete Richtung bewegte.</p><ul class="plain">' +
+      q(rr.managementSIX, "Management-Käufe an der SIX") + q(rr.ueberverkauft, "stark überverkaufte Titel (RSI unter 30) stiegen danach") + q(rr.hochstufung, "Analysten-Hochstufungen: Kurs stieg danach") + q(rr.herabstufung, "Analysten-Herabstufungen: Kurs fiel danach") + q(rr.insiderUSA, "Insider-Käufe in den USA (SEC Form 4): Kurs stieg danach") +
+      '</ul><p class="notice">Ehrlich gesagt: Viele Signale liegen nahe bei 50 %. Deshalb kleine Beträge, klare Stopps und die Bilanz im Blick behalten.</p>' +
+      (termine ? '<h3 class="lh">Termine im Haltezeitraum</h3><ul class="terms">' + termine + '</ul><p class="src">Offizielle Kalender von Fed, EZB, BoJ, BoE und SNB.</p>' : "")) +
+    (frueher.length ? mehr("Frühere Wochen", '<ul class="plain">' + frueher.map((x) => '<li><a href="#/c/' + x + '">' + periodeText({ bereich: "C", periode: x }) + "</a></li>").join("") + "</ul>") : "") +
+    risiko(RISIKO_WETTEN, "spekulativ, Verluste bis Totalverlust möglich") + "</div>" + DISCLAIMER, "C · Kurze Wetten");
 }
 
 async function viewWette(id) {
   const [wd, kurse] = await Promise.all([data.wetten(), data.kurse()]);
   const w = wd.wetten.find((x) => x.id === id);
-  if (!w) { set(zurueck("#/", "Übersicht") + '<div class="wrap"><h1>Wette nicht gefunden</h1></div>', "Wette"); return; }
+  if (!w) { set(zurueck("#/", "Woche") + '<div class="wrap"><h1>Wette nicht gefunden</h1></div>', "Wette"); return; }
   belohnen("wette");
   const auf = aufteilungLaden(); const bt = betraege(auf);
   const geschw = wd.wetten.filter((x) => x.bereich === w.bereich && x.periode === w.periode);
@@ -359,29 +400,33 @@ async function viewWette(id) {
   const tq = w.trefferquote || {};
   const zurHref = w.bereich === "B" ? "#/b" : "#/c";
   const ind = w.zielIndikativ ? ' <small class="nodata">indikativ</small>' : "";
-  const einstieg = e.kurs != null ? kurs(e.kurs, cur) + "<small> am " + datum(e.festDatum || e.datum) + "</small>" : '<span class="nodata">wird gesetzt</span><br><small>' + esc(e.regel || "") + (e.indikativ ? "; aktuell " + num(e.indikativ, 2) + " " + esc(curName(cur)) + " (" + datum(e.indikativDatum) + ")" : "") + "</small>";
+  const einstieg = e.kurs != null ? kurs(e.kurs, cur) + "<small> am " + datum(e.festDatum || e.datum) + "</small>" : '<span class="nodata">wird gesetzt</span><br><small>Schlusskurs am ' + datum(e.datum) + (e.indikativ ? "; aktuell " + num(e.indikativ, 2) + " " + esc(curName(cur)) + " (" + datum(e.indikativDatum) + ")" : "") + "</small>";
   const jahre = (tq.jahre || []);
-  const jb = jahre.length ? '<ul class="jahre" aria-label="Monatsrendite je Jahr">' + jahre.map(([j, r]) => { const h = Math.min(46, Math.abs(r) * 3 + 2); return '<li title="' + j + ": " + num(r, 1) + ' %"><span class="jb"><i class="' + (r > 0 ? "pos" : "neg") + '" style="height:' + h.toFixed(0) + "px;" + (r > 0 ? "bottom:50%" : "top:50%") + '"></i></span><small>' + j.slice(2) + "</small></li>"; }).join("") + '</ul><details class="tbl"><summary>Jahre als Liste</summary><p class="src">' + jahre.map(([j, r]) => j + ": " + num(r, 1) + " %").join(" · ") + "</p></details>" : "";
-  const quellen = (w.quellen || []).map((q) => "<li>" + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' + esc(q.text) + "</a>" : esc(q.text)) + "<small>" + esc(q.quelle || "") + (q.datum ? " · " + datum(q.datum) : "") + "</small></li>").join("");
+  const jb = jahre.length ? '<ul class="jahre" aria-label="Monatsrendite je Jahr">' + jahre.map(([j, r]) => { const h = Math.min(46, Math.abs(r) * 3 + 2); return '<li title="' + j + ": " + num(r, 1) + ' %"><span class="jb"><i class="' + (r > 0 ? "pos" : "neg") + '" style="height:' + h.toFixed(0) + "px;" + (r > 0 ? "bottom:50%" : "top:50%") + '"></i></span><small>' + j.slice(2) + "</small></li>"; }).join("") + '</ul><p class="src">' + jahre.map(([j, r]) => j + ": " + num(r, 1) + " %").join(" · ") + "</p>" : "";
+  const qs = w.quellen || [];
+  const quellen = qs.map((q) => "<li>" + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' + esc(q.text) + "</a>" : esc(q.text)) + "<small>" + esc(q.quelle || "") + (q.datum ? " · " + datum(q.datum) : "") + "</small></li>").join("");
+  const gq = w.begruendungQ || [];
+  const grund = (w.begruendung || []).map((g, i) => { const q = gq[i] != null ? qs[gq[i]] : null; return esc(g) + (q?.url ? ' <a class="ql" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' + esc(q.quelle || "Quelle") + '<span class="sr-only"> (Quelle, öffnet neues Fenster)</span></a>' : ""); }).join(" ");
   const aktKurs = kurse.werte?.[w.symbol];
-  set(zurueck(zurHref, w.bereich === "B" ? "B · Saisonal" : "C · Kurz") +
-    '<header class="phead wrap"><p class="eyebrow">' + (w.bereich === "B" ? "Saisonale Wette · " : "Kurze Wette · ") + esc(periodeText(w)) + '</p><div class="w-top">' + richtungPill(w.richtung) + '<span class="pill ' + st.cls + '">' + st.txt + '</span></div><h1>' + esc(w.name) + '</h1><p class="lead"><a href="' + (w.art === "etf" ? "#/etf/" : "#/titel/") + encodeURIComponent(w.symbol) + '">' + esc(w.symbol) + " · Titel-Details</a>" + (aktKurs ? " · letzter Kurs " + kurs(aktKurs.p, aktKurs.cur) + " (" + datum(aktKurs.d) + ")" : "") + "</p></header>" +
-    '<div class="wrap stack"><div class="card"><dl class="kgrid">' +
+  const geld = w.richtung === "meiden" ? "keine Position" : b?.chf > 0 ? chf(b.chf) : '<span class="nodata">kein Budget</span>';
+  set(zurueck(zurHref, w.bereich === "B" ? "B · Saisonale Wetten" : "C · Kurze Wetten") +
+    '<header class="phead wrap"><p class="eyebrow">' + (w.bereich === "B" ? "B · Saisonale Wette · " : "C · Kurze Wette · ") + esc(periodeText(w)) + '</p><h1>' + esc(w.anzeigeName || w.name) + '</h1><p class="w-top">' + richtungPill(w.richtung) + '<span class="pill ' + st.cls + '">' + st.txt + "</span> <b>" + geld + "</b></p></header>" +
+    '<div class="wrap stack">' +
+    '<div class="card"><h2 class="h3">Warum?</h2><p class="grund">' + (grund || '<span class="nodata">keine Begründung</span>') + "</p></div>" +
+    '<div class="card"><dl class="kgrid">' +
     "<div><dt>Einstieg</dt><dd>" + einstieg + "</dd></div>" +
     "<div><dt>Kursziel</dt><dd>" + (w.ziel != null ? kurs(w.ziel, cur) : "") + " <small>" + pct(w.zielPct) + "</small>" + ind + "</dd></div>" +
     "<div><dt>Stopp-Loss</dt><dd>" + (w.stopp != null ? kurs(w.stopp, cur) : "") + " <small>" + pct(w.stoppPct) + "</small>" + ind + "</dd></div>" +
-    "<div><dt>Haltedauer</dt><dd>" + esc(w.haltedauer) + "</dd></div>" +
     "<div><dt>Ausstieg</dt><dd>" + datum(w.ausstieg) + "<small> Schlusskurs</small></dd></div>" +
-    "<div><dt>Betrag (Topf " + w.bereich + ")</dt><dd>" + (w.richtung === "meiden" ? "keine Position" : b?.chf > 0 ? chf(b.chf) : "kein Budget") + "</dd></div></dl>" +
+    "<div><dt>Letzter Kurs</dt><dd>" + (aktKurs ? kurs(aktKurs.p, aktKurs.cur) + "<small> " + datum(aktKurs.d) + "</small>" : '<span class="nodata">keine Daten</span>') + "</dd></div>" +
+    "<div><dt>Betrag (Topf " + w.bereich + ")</dt><dd>" + geld + "</dd></div></dl>" +
     (w.aktuell ? '<p class="w-akt">Seit Einstieg ' + pct(w.aktuell.pct) + " (Schlusskurs " + datum(w.aktuell.datum) + ")</p>" : "") +
     (w.ergebnis ? '<p class="notice ' + (w.ergebnis.erfolg ? "ok" : "warn") + '"><b>' + (w.ergebnis.erfolg ? "Erfolg" : "Misserfolg") + ":</b> " + esc({ ziel: "Kursziel erreicht", stopp: "Stopp-Loss erreicht", ablauf: "Ausstiegsdatum erreicht" }[w.ergebnis.art]) + " am " + datum(w.ergebnis.datum) + ", Kurs " + kurs(w.ergebnis.kurs, cur) + " (" + pct(w.ergebnis.kursPct) + ").</p>" : "") +
-    '<div class="chart" id="wchart"></div></div>' +
-    '<div class="card"><h2 class="h3">Trefferquote</h2><div class="tq">' + ring(tq.wert, true) + "<p>" + esc(tq.text || "keine Daten") + "</p></div>" + jb + "</div>" +
-    '<div class="card"><h2 class="h3">Begründung</h2><ul class="plain">' + (w.begruendung || []).map((g) => "<li>" + esc(g) + "</li>").join("") + '</ul><p class="w-sig">' + (w.signal || []).map((s) => '<span class="pill">' + esc(SIGNAL[s] || s) + "</span>").join("") + "</p></div>" +
-    '<div class="card"><h2 class="h3">Quellen</h2><ul class="quellen">' + quellen + "</ul></div>" +
-    '<div class="card"><h2 class="h3">Wann gilt die Wette als Erfolg?</h2><p>' + esc(wd.regeln?.[w.richtung] || "") + '</p><p class="src">' + esc(wd.regeln?.kurse || "") + "</p></div>" +
-    RISIKO_WETTEN + "</div>" + DISCLAIMER, w.name + " · Wette");
-  animieren();
+    '<div class="chart" id="wchart"></div><p class="src"><a href="' + (w.art === "etf" ? "#/etf/" : "#/titel/") + encodeURIComponent(w.symbol) + '">' + esc(w.symbol) + " · Titel-Details</a></p></div>" +
+    mehr("Trefferquote" + (tq.wert != null ? " " + tq.wert + " %" : "") + (jahre.length ? " und Jahre" : ""), '<div class="tq">' + ring(tq.wert, true) + "<p>" + esc(tq.text || "keine Daten") + "</p></div>" + jb) +
+    mehr("Alle Quellen (" + qs.length + ")", '<ul class="quellen">' + quellen + "</ul>") +
+    mehr("Wann gilt die Wette als Erfolg?", "<p>" + esc(wd.regeln?.[w.richtung] || "") + '</p><p class="src">' + esc(wd.regeln?.kurse || "") + "</p>") +
+    risiko(RISIKO_WETTEN, "spekulativ, Verluste bis Totalverlust möglich") + "</div>" + DISCLAIMER, w.name + " · Wette");
   const ch = await data.chart(w.symbol);
   const box = document.getElementById("wchart");
   if (box) {
@@ -400,7 +445,7 @@ async function viewBilanz() {
   const bil = wd.bilanz || {};
   const kach = (k, n) => { const x = bil[k] || {}; return '<div class="card kach"><p class="eyebrow">' + n + '</p><p class="big">' + (x.quote != null ? x.quote + " %" : "–") + "</p><p class=\"src\">" + (x.abgeschlossen ? x.erfolge + " von " + x.abgeschlossen + " erfolgreich · Ø Rendite " + pct(x.mittelRendite) : "noch keine abgeschlossene Wette") + " · " + (x.offen || 0) + " offen/geplant</p></div>"; };
   const alle = [...wd.wetten].sort((a, b) => (b.erstellt + b.id).localeCompare(a.erstellt + a.id));
-  set(zurueck("#/", "Übersicht") + kopf("Bilanz", "Wie gut waren die Wetten?", "Jede Wette wird mit Datum und Einstiegskurs gespeichert und täglich nach Börsenschluss ausgewertet.") +
+  set(zurueck("#/", "Woche") + kopf("Bilanz", "Wie gut waren die Wetten?", "Jede Wette wird mit Datum und Einstiegskurs gespeichert und täglich nach Börsenschluss ausgewertet.") +
     '<div class="wrap stack"><p class="notice" role="note"><b>Startet ehrlich bei null.</b> Die Bilanz beginnt am ' + datum(wd.start) + " mit den ersten Wetten. Es gibt keine nachträglich erfundene Vergangenheit; Trefferquoten in den Wetten sind Rückrechnungen, die Bilanz hier zählt nur echte Wetten der App.</p>" +
     '<div class="grid g3">' + kach("alle", "Alle Wetten") + kach("B", "B · Saisonal") + kach("C", "C · Kurz") + "</div>" +
     '<div class="card"><h2 class="h3">Alle Wetten</h2><ul class="plist">' + alle.map((w) => { const s = wetteStatus(w); return '<li><a class="prow" href="#/wette/' + encodeURIComponent(w.id) + '"><span class="pn"><b>' + esc(w.name) + "</b><small>" + w.bereich + " · " + esc(periodeText(w)) + " · " + (w.richtung === "kaufen" ? "Kaufen" : "Meiden") + '</small></span><span class="pv"><span class="pill ' + s.cls + '">' + s.txt + "</span><small>" + (w.ergebnis ? pct(w.ergebnis.kursPct) : w.aktuell ? pct(w.aktuell.pct) : "") + "</small></span></a></li>"; }).join("") + "</ul></div>" +
@@ -517,7 +562,8 @@ function aktieZeilen(liste) {
 }
 function dInhalt(x) {
   const listen = { chf: etfZeilen(x, "chf"), usd: etfZeilen(x, "usd"), ueb: etfZeilen(x, "ueb"), ach: aktieZeilen(x.aktien.ch || []), aueb: aktieZeilen(x.aktien.uebrige || []) };
-  return GRUPPEN_D.map(([k, n]) => '<h3 class="lh">' + n + ' <small class="cnt">' + listen[k].length + "</small></h3>" + (listen[k].length ? '<ul class="plist">' + listen[k].join("") + "</ul>" : '<p class="nodata">keine passenden Titel gefunden</p>')).join("") +
+  const gr = grundThema(x.t);
+  return (gr.length ? '<p class="grund">' + gr.map(esc).join(" ") + "</p>" : "") + GRUPPEN_D.map(([k, n]) => '<h3 class="lh">' + n + ' <small class="cnt">' + listen[k].length + "</small></h3>" + (listen[k].length ? '<ul class="plist">' + listen[k].join("") + "</ul>" : '<p class="nodata">keine passenden Titel gefunden</p>')).join("") +
     (x.info.hinweis ? '<p class="src">' + esc(x.info.hinweis) + "</p>" : "") +
     '<p class="src">ETF CHF/USD/übrige = Handelslinien an der SIX Swiss Exchange in dieser Währung (ein Fonds kann mehrere Linien haben). Aktien: Themen-Pool und Themenanalyse, abgeglichen mit dem Universum. <a href="#/thema/' + esc(x.id) + '">Themenanalyse mit Kennzahlen</a></p>';
 }
@@ -533,12 +579,12 @@ async function viewD(offen = null) {
   const karte = (x) => '<li class="card dth" id="dt-' + x.id + '" style="--tc:' + esc(x.t.farbe || "#7C3AED") + '"><div class="dth-top"><span class="tdot" aria-hidden="true"></span><span class="pn"><h2 class="h3">' + esc(x.t.name) + "</h2><small>" + esc(x.t.kurz) + '</small></span><span class="pv" id="dv-' + x.id + '"></span></div>' +
     '<div class="switch-row"><span><b id="dl-' + x.id + '">In den Vorschlag</b><small id="ds-' + x.id + '">' + (x.etf ? "ETF: " + esc(x.etf.etf.name) + " (" + esc(x.etf.linie.ccy) + "-Linie)" : "Kein ETF, der die Kriterien erfüllt – kein Betrag") + '</small></span><button type="button" role="switch" class="switch" data-id="' + x.id + '" aria-labelledby="dl-' + x.id + " dn-" + x.id + '" aria-checked="' + wahl.has(x.id) + '"><i></i><span class="sr-only" id="dn-' + x.id + '">' + esc(x.t.name) + "</span></button></div>" +
     '<details data-id="' + x.id + '"' + (x.id === offen ? " open" : "") + "><summary>Titel anzeigen <small>" + nEtf(x) + " ETF-Linien · " + nAkt(x) + " Aktien</small></summary><div class=\"dth-in\">" + (x.id === offen ? dInhalt(x) : "") + "</div></details></li>";
-  set(kopf("D · Megathemen", "Megathemen gezielt beimischen", "Alle " + liste.length + " Themen mit passenden ETFs (nach Handelswährung an der SIX) und Aktien. Wähle Themen für den Vorschlag: Topf D wird gleichmässig auf sie verteilt.") +
+  set(kopf("D · Megathemen", "Megathemen gezielt beimischen", "Wähle Themen: Topf D wird gleichmässig auf sie verteilt.") +
     '<div class="wrap stack"><div class="card" id="dsum" aria-live="polite"></div>' +
     '<div class="row"><button type="button" class="btn ghost small" id="d-alle">Alle wählen</button><button type="button" class="btn ghost small" id="d-keine">Keine wählen</button></div>' +
     '<ul class="dlist">' + liste.map(karte).join("") + "</ul>" +
-    '<p class="src">Reihenfolge nach Attraktivität 1–5 (Mittel aus Wachstum, Analystenpotenzial, Bewertung und Momentum der Titel je Thema; Modellzahl, wöchentlich neu). ETFs: ' + esc(te.quelle || "") + (te.stand ? ", Stand " + datum(te.stand) : "") + ". " + esc(te.kriterium || "") + " Aktien: " + esc(ta.quelle || "") + (ta.stand ? ", Stand " + datum(ta.stand) : "") + ".</p>" +
-    RISIKO_D + "</div>" + DISCLAIMER, "D · Megathemen");
+    '<details class="mehr-txt"><summary>Mehr erfahren: Reihenfolge und Quellen</summary><p class="src">' + liste.length + ' Themen mit passenden ETFs (nach Handelswährung an der SIX) und Aktien. Reihenfolge nach Attraktivität 1–5 (Mittel aus Wachstum, Analystenpotenzial, Bewertung und Momentum der Titel je Thema; Modellzahl, wöchentlich neu). ETFs: ' + esc(te.quelle || "") + (te.stand ? ", Stand " + datum(te.stand) : "") + ". " + esc(te.kriterium || "") + " Aktien: " + esc(ta.quelle || "") + (ta.stand ? ", Stand " + datum(ta.stand) : "") + ".</p></details>" +
+    risiko(RISIKO_D, "konzentriert, Verluste von 50 % und mehr möglich") + "</div>" + DISCLAIMER, "D · Megathemen");
   const $ = (id) => document.getElementById(id);
   function zeichnen() {
     const db = dBetraege(liste, wahl, bt.d, auf.tranche);
@@ -555,7 +601,7 @@ async function viewD(offen = null) {
         (mitBetrag.length ? '<ul class="plist">' + mitBetrag.map((x) => '<li><a class="prow" href="#/etf/' + encodeURIComponent(x.etf.linie.s) + '"><span class="pn"><b>' + esc(x.t.name) + "</b><small>" + esc(x.etf.etf.name) + " · " + esc(x.etf.linie.ticker) + " (" + esc(x.etf.linie.ccy) + ')</small></span><span class="pv"><b>' + chf(db.proThema[x.id].chf) + "</b><small>" + num((db.proThema[x.id].chf / Math.max(1, bt.d)) * 100, 0) + " % von D</small></span></a></li>").join("") + "</ul>" : "") +
         (db.n < db.nMitEtf ? '<p class="notice warn">Mit ' + chf(bt.d) + " und einer Mindesttranche von " + chf(auf.tranche) + " reicht es für " + db.n + " von " + db.nMitEtf + " gewählten Themen mit ETF. Einen Betrag erhalten die attraktivsten gewählten Themen; die übrigen bleiben ohne Betrag. Mehr Themen: Anteil D erhöhen oder Mindesttranche senken.</p>" : "") +
         (ohne.length ? '<p class="notice">Ohne ETF, der die Kriterien erfüllt (daher kein Betrag): ' + ohne.map((x) => esc(x.t.name)).join(", ") + ". Die Aktienlisten bleiben zur Information.</p>" : "")) +
-      '<p class="src">Gleichmässige Verteilung auf die gewählten Themen; je Thema ein ETF (bevorzugt die CHF-Linie an der SIX, Fondsgrösse mindestens 200 Mio. CHF). Modellrechnung, keine Empfehlung. Die Auswahl wird nur auf diesem Gerät gespeichert.</p>';
+      '<details class="mehr-txt"><summary>Mehr erfahren: Wie wird verteilt?</summary><p class="src">Gleichmässige Verteilung auf die gewählten Themen; je Thema ein ETF (bevorzugt die CHF-Linie an der SIX, Fondsgrösse mindestens 200 Mio. CHF). Modellrechnung, keine Empfehlung. Die Auswahl wird nur auf diesem Gerät gespeichert.</p></details>';
   }
   const speichern = () => { store.set("themenWahl", [...wahl]); belohnen("aufteilung"); };
   main().querySelectorAll(".switch[data-id]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.id; if (wahl.has(id)) wahl.delete(id); else wahl.add(id); speichern(); zeichnen(); }));
@@ -662,7 +708,7 @@ function sucheOeffnen() {
 const umleiten = (h) => { location.replace(h); };
 const routes = [
   [/^#?\/?$/, viewStart, "start"],
-  [/^#\/aufteilung$/, viewAufteilung, "start"],
+  [/^#\/aufteilung$/, viewAufteilung, "mehr"],
   [/^#\/a\/themen$/, () => umleiten("#/d"), null],
   [/^#\/a(?:\/(portfolio|sparplan|favoriten))?$/, (s) => viewA(s || "portfolio"), "a"],
   [/^#\/b(?:\/(\d{4}-\d{2}))?$/, (p) => viewB(p), "b"],
@@ -715,7 +761,13 @@ async function route() {
   set('<div class="wrap phead"><h1>Seite nicht gefunden</h1><p><a class="btn" href="#/">Zur Übersicht</a></p></div>', "Nicht gefunden");
 }
 
-window.addEventListener("hashchange", route);
+// Zurück: innerhalb der App einen Schritt zurück (z. B. von der Wette zur Wochenliste), sonst zum Link-Ziel
+let schritte = 0;
+window.addEventListener("hashchange", () => { schritte++; route(); });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a.back[data-back]");
+  if (a && schritte > 0 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); schritte -= 2; history.back(); }
+});
 document.getElementById("such-btn").addEventListener("click", sucheOeffnen);
 document.addEventListener("keydown", (e) => { if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement?.tagName || "") && !document.getElementById("such")) { e.preventDefault(); sucheOeffnen(); } });
 const serie = spiel.besuch();

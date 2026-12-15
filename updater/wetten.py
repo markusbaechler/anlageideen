@@ -39,6 +39,7 @@ from pathlib import Path
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
 from lib import APP_DATA, CONFIG, UA, load_json, now_iso, today, write_json  # noqa: E402
+import begruendung as BG  # noqa: E402
 
 DATEI = APP_DATA / "wetten.json"
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
@@ -404,6 +405,9 @@ def neu_b(monat=None, ersetzen=False):
             w["ziel"] = kursrund(p * (1 + ziel / 100))
             w["stopp"] = kursrund(p * (1 + stopp / 100))
             w["zielIndikativ"] = True
+        # 2–3 Sätze mit Fakten, Datum und Quelle (alte Signalzeilen dienen nur als Faktenträger)
+        w["fakten"] = BG.fakten_rueckbau(w, kenn)
+        BG.anwenden(w)
         neue.append(w)
     d["wetten"].extend(neue)
     d.setdefault("kalender", {})[mkey] = kal
@@ -691,6 +695,8 @@ def neu_c(ersetzen=False):
             "begruendung": grund, "quellen": quellen, "status": "offen" if p else "keine Daten",
             "volWoche": round(vol, 2),
         }
+        w["fakten"] = BG.fakten_rueckbau(w, kenn)
+        BG.anwenden(w)
         neue.append(w)
     d["wetten"].extend(neue)
     d.setdefault("wochen", {})[wkey] = {

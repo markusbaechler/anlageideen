@@ -303,3 +303,42 @@ main h1[tabindex="-1"]:focus{outline:none}
 .rg-btn:hover{border-color:var(--tc,var(--p))}
 .rg-btn:active{background:var(--info-bg)}
 .rg-hilfe{margin-top:8px}
+
+/* 3.2.0 · Woche, kompakte Zeilen, «Mehr erfahren» */
+.todos{list-style:none;margin:0;padding:4px 10px}
+.todo{display:flex;align-items:center;gap:6px}
+.todo+.todo{border-top:1px solid var(--grey)}
+.todo-a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 2px;text-decoration:none;color:inherit}
+.todo-a:hover .pn b{color:var(--p2)}
+.todo.done .pn b{text-decoration:line-through;color:var(--muted)}
+.todo-ok{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.todo-ok svg{width:22px;height:22px;opacity:.35}
+.todo-ok[aria-pressed=true]{background:var(--pos);border-color:var(--pos);color:#fff}.todo-ok[aria-pressed=true] svg{opacity:1}
+.todo-ok:hover svg{opacity:.8}
+.tk.sm{width:30px;height:30px;font-size:14px;border-radius:9px;flex:none}
+.act{display:inline-block;padding:1px 8px;border-radius:10px;font-weight:700;font-size:12px;background:var(--grey);color:var(--ink)}
+.act-kaufenC,.act-kaufenB,.act-erstkauf,.act-sparplan{background:var(--pos-bg);color:var(--pos)}
+.act-verkaufen{background:var(--info-bg);color:var(--p2)}
+.act-meiden{background:var(--neg-bg);color:var(--neg)}
+.leer p{margin:0 0 4px}
+.toepfe{padding:4px 14px}
+details.mehr{padding:0 16px}
+details.mehr>summary,details.risk>summary,.mehr-txt>summary,details.fz>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--p2);list-style:none}
+details.mehr>summary::-webkit-details-marker,details.risk>summary::-webkit-details-marker,.mehr-txt>summary::-webkit-details-marker,details.fz>summary::-webkit-details-marker{display:none}
+details.mehr>summary::after,details.risk>summary::after,.mehr-txt>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:none}
+details[open].mehr>summary::after,details[open].risk>summary::after,.mehr-txt[open]>summary::after{transform:rotate(225deg)}
+details.mehr[open]{padding-bottom:14px}
+details.risk{background:var(--warn-bg);border-radius:var(--r-sm);padding:0 14px}
+details.risk>summary{color:var(--ink);font-weight:500;font-size:14px}
+details.risk .notice{padding:0 0 12px;background:none}
+.mehr-txt>summary{font-size:14px;min-height:44px}
+.grund{margin:0;color:var(--ink);line-height:1.6}
+.ql{font-size:13px;font-weight:600;white-space:nowrap}
+.wz{min-height:60px}
+.wz .pv small{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+details.fz>summary{color:inherit;font-weight:500;gap:12px;min-height:56px;padding:6px 2px}
+details.fz[open]{padding-bottom:10px}
+details.fz .grund{font-size:14.5px}
+@media (prefers-reduced-motion:reduce){details>summary::after{transition:none}}
+
+.pn small small{display:inline;font-size:inherit}

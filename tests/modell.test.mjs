@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { profil, anlageklassen } from "../app/js/genius.js";
 import { AUFTEILUNG_STD, TOEPFE, SCHRITT, anteilSetzen, anteilSchritt, aufteilungNormal, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege } from "../app/js/modell.js";
 import { clampTranche } from "../app/js/tranchen.js";
+import { isoWoche, wochenAktionen, naechsterTermin, sparDatum, naechsteSparung, naechsterHandelstag } from "../app/js/woche.js";
+import { grundFavorit, grundThema, unbelegt, werteIn, zahlenIn } from "../app/js/grund.js";
 
 const j = (f) => JSON.parse(readFileSync(new URL("../app/data/" + f, import.meta.url)));
 const haus = j("hausmeinung.json"), eu = j("etf-universum.json"), st = j("strategie.json"), th = j("themen.json"), te = j("themen-etfs.json");
@@ -13,7 +15,7 @@ const uni = j("universum.json"), wd = j("wetten.json"), cfg = readFileSync(new U
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
 // Version
-ok(/version:\s*"3\.1\.1"/.test(cfg), "config.js Version 3.1.1");
+ok(/version:\s*"3\.2\.0"/.test(cfg), "config.js Version 3.2.0");
 
 // Aufteilung: vier Töpfe, Summe immer 100, Regler verschiebt die anderen proportional
 const summe = (x) => TOEPFE.reduce((s, k) => s + x[k], 0);
@@ -122,4 +124,106 @@ for (const x of wd.wetten) {
   const d = new Date(x.ausstieg + "T12:00:00Z").getUTCDay(); ok(d >= 1 && d <= 5, x.id + " Ausstieg an Werktag");
 }
 ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
+
+// ---------------------------------------------------------------- 3.2.0 · Woche «Diese Woche zu tun» (feste Daten)
+{
+  const w51 = isoWoche("2026-12-15");
+  ok(w51.kw === 51 && w51.key === "2026-W51" && w51.mo === "2026-12-14" && w51.fr === "2026-12-18", "KW 51: 14.–18.12.2026");
+  const w53 = isoWoche("2027-01-01");
+  ok(w53.kw === 53 && w53.jahr === 2026 && w53.mo === "2026-12-28" && w53.fr === "2027-01-01", "01.01.2027 gehört zu KW 53/2026");
+  ok(isoWoche("2027-01-04").key === "2027-W01" && isoWoche("2026-01-01").key === "2026-W01" && isoWoche("2026-12-20").key === "2026-W51", "ISO-Wochen über den Jahreswechsel");
+  ok(naechsterHandelstag("2026-12-25") === "2026-12-28" && naechsterHandelstag("2027-01-01") === "2027-01-04" && naechsterHandelstag("2026-12-15") === "2026-12-15", "Handelstag nach Wochenende/Feiertag");
+  ok(sparDatum(2026, 12, 25) === "2026-12-28" && sparDatum(2027, 1, 25) === "2027-01-25" && sparDatum(2027, 2, 31) === "2027-03-01" && sparDatum(2027, 1, 0) === "2027-01-04", "Sparplan-Datum: Tag 1–28, Handelstag");
+  ok(naechsteSparung("2026-12-15", 25) === "2026-12-28" && naechsteSparung("2026-12-29", 25) === "2027-01-25", "nächste Sparplan-Ausführung");
+  const W = (o) => ({ bereich: "C", periode: "2026-W51", richtung: "kaufen", status: "offen", einstieg: { datum: "2026-12-14", kurs: 100, cur: "USD" }, ziel: 110, stopp: 95, ausstieg: "2026-12-23", ...o });
+  const fix = [
+    W({ id: "C-neu", symbol: "AAA", name: "Alpha" }),
+    W({ id: "C-mei", symbol: "BBB", name: "Beta", richtung: "meiden", ziel: 90, stopp: 105 }),
+    W({ id: "C-alt", symbol: "CCC", name: "Gamma", periode: "2026-W50", ausstieg: "2026-12-16" }),
+    W({ id: "C-ziel", symbol: "DDD", name: "Delta", periode: "2026-W50", status: "abgeschlossen", ausstieg: "2026-12-16", ergebnis: { art: "ziel", datum: "2026-12-15", erfolg: true, kurs: 110, kursPct: 10 } }),
+    W({ id: "C-mzu", symbol: "EEE", name: "Epsilon", periode: "2026-W50", richtung: "meiden", ausstieg: "2026-12-16" }),
+    W({ id: "C-vorher", symbol: "FFF", name: "Zeta", periode: "2026-W49", status: "abgeschlossen", ausstieg: "2026-12-09", ergebnis: { art: "ablauf", datum: "2026-12-09", erfolg: false } }),
+    { id: "B-jan", bereich: "B", periode: "2027-01", symbol: "GGG", name: "Eta", richtung: "kaufen", status: "geplant", einstieg: { datum: "2026-12-31", kurs: null, cur: "CHF" }, ziel: null, stopp: null, ausstieg: "2027-01-29" },
+    { id: "B-jan-m", bereich: "B", periode: "2027-01", symbol: "HHH", name: "Theta", richtung: "meiden", status: "geplant", einstieg: { datum: "2026-12-31", kurs: null, cur: "CHF" }, ausstieg: "2027-01-29" },
+  ];
+  const kurseFix = { AAA: { p: 101.5, d: "2026-12-14", cur: "USD" }, CCC: { p: 99, d: "2026-12-14", cur: "USD" } };
+  const betrag = (w) => ({ "C-neu": 5000, "C-alt": 5000, "C-ziel": 5000, "B-jan": 5000 })[w.id] || 0;
+  const erst = [{ key: "erst-D-ki", titel: "KI & Halbleiter", chf: 10000, href: "#/d/ki", bereich: "D" }, { key: "erst-D-leer", titel: "Ohne Betrag", chf: 0, href: "#/d/x", bereich: "D" }];
+  let r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: erst });
+  const ids = r.zeilen.map((z) => z.key);
+  ok(JSON.stringify(ids) === JSON.stringify(["zu-C-ziel", "zu-C-alt", "kauf-C-neu", "erst-D-ki", "meiden-C-mei"]), "KW 51: Reihenfolge Verkaufen → Kaufen C → Erstkauf → Meiden (" + ids.join(",") + ")");
+  ok(r.zeilen[0].frist === "2026-12-15" && /Kursziel erreicht/.test(r.zeilen[0].info) && r.zeilen[0].aktion === "Verkaufen", "Ziel erreicht → sofort verkaufen");
+  ok(r.zeilen[1].frist === "2026-12-16" && r.zeilen[1].chf === 5000, "Ausstiegsdatum in der Woche → schliessen mit Betrag");
+  const kn = r.zeilen[2];
+  ok(kn.chf === 5000 && kn.kurs.p === 101.5 && kn.kurs.d === "2026-12-14" && kn.frist === "2026-12-18" && kn.einstieg === 100 && kn.ziel === 110 && kn.stopp === 95, "neue C-Wette: Betrag, Kurs mit Datum, Frist Freitag, Einstieg/Ziel/Stopp");
+  ok(r.zeilen[4].chf === null && r.zeilen[4].aktion === "Meiden" && r.zeilen[4].kurs === null, "Meiden ohne Betrag; fehlender Kurs bleibt leer (nicht erfunden)");
+  ok(!ids.includes("zu-C-mzu") && !ids.some((k) => k.includes("C-vorher")) && !ids.some((k) => k.includes("B-jan")), "kein Schliessen bei Meiden, nichts aus früheren Wochen, B noch nicht");
+  ok(!ids.some((k) => k.startsWith("spar")), "Sparplan (28.12.) nicht in KW 51");
+  r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag: (w) => (w.id === "C-neu" ? 0 : betrag(w)) });
+  ok(!r.zeilen.some((z) => z.key === "kauf-C-neu") && r.ohneBudget.length === 1 && r.ohneBudget[0].key === "kauf-C-neu", "Kaufen ohne Budget ist keine Zeile, wird separat gezählt");
+  ok(r.zeilen.some((z) => z.key === "zu-C-alt"), "Verkaufen bleibt auch ohne Betrag sichtbar");
+  r = wochenAktionen({ heute: "2026-12-29", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: [] });
+  const k53 = r.zeilen.map((z) => z.key);
+  ok(k53.includes("kauf-B-jan") && k53.includes("meiden-B-jan-m") && r.zeilen.find((z) => z.key === "kauf-B-jan").frist === "2026-12-31", "KW 53: saisonale Wetten starten (Einstieg 31.12.)");
+  ok(k53.includes("spar-2026-12") && r.zeilen.find((z) => z.key === "spar-2026-12").frist === "2026-12-28" && r.zeilen.find((z) => z.key === "spar-2026-12").chf === 500, "KW 53: Sparplan 28.12. (25.12. ist Feiertag)");
+  ok(k53.indexOf("kauf-B-jan") < k53.indexOf("spar-2026-12") && k53.indexOf("spar-2026-12") < k53.indexOf("meiden-B-jan-m"), "KW 53: Kaufen B vor Sparplan vor Meiden");
+  r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, erstkaeufe: erst, erledigt: new Set(["kauf-C-neu", "erst-D-ki"]) });
+  ok(!r.zeilen.some((z) => z.key === "kauf-C-neu") && r.erledigt.length === 2, "erledigte Zeilen wandern nach unten");
+  r = wochenAktionen({ heute: "2027-02-10", wetten: [], spar: { betrag: 500, tag: 25 } });
+  ok(r.zeilen.length === 0 && r.naechste && r.naechste.datum === "2027-02-15" && /KW 7/.test(r.naechste.text), "nichts zu tun → nächster Termin (neue C-Wetten KW 7)");
+  const nt = naechsterTermin({ heute: "2026-12-15", wetten: fix, spar: { betrag: 500, tag: 25 } });
+  ok(nt.datum === "2026-12-21" , "nächster Termin nach KW 51: 21.12. (" + nt.datum + ")");
+  r = wochenAktionen({ heute: "2026-12-15", wetten: fix, spar: { betrag: 0, tag: 25 }, kurse: kurseFix, betrag });
+  ok(r.zeilen.every((z) => z.titel && z.aktion && z.frist && z.href), "jede Zeile hat Titel, Aktion, Frist und Ziel-Link");
+  // echte Daten der laufenden Woche
+  const ku = j("kurse.json").werte || {};
+  const bt0 = betraege(aufteilungNormal({}));
+  const perC = wd.wetten.filter((w) => w.bereich === "C" && w.periode === "2026-W51");
+  const wbC = wettenBetraege(perC, bt0.c, AUFTEILUNG_STD.tranche);
+  r = wochenAktionen({ heute: "2026-12-15", wetten: wd.wetten, kurse: ku, betrag: (w) => wbC.proWette[w.id]?.chf || 0 });
+  ok(r.zeilen.length >= 1 && r.zeilen.every((z) => (z.aktion === "Meiden" ? z.chf === null : z.chf >= 0)), "echte KW 51: " + r.zeilen.length + " Zeilen");
+  ok(r.zeilen.filter((z) => z.kurs).every((z) => z.kurs.p === ku[wd.wetten.find((w) => z.href.endsWith(encodeURIComponent(w.id))).symbol].p), "echte KW 51: Kurse aus kurse.json");
+}
+
+// ---------------------------------------------------------------- 3.2.0 · Begründungen ohne erfundene Zahlen
+{
+  ok(JSON.stringify(zahlenIn("Am 08.12.2026 kaufte X 3’500 Aktien für 5.03 Mio. USD, −4.2 % (2383.TW)").zahlen) === JSON.stringify([3500, 5.03, -4.2]), "Zahlen-Erkennung (Tausender, Minus, Ticker ignoriert)");
+  ok(unbelegt("Kurs stieg um 7.7 % am 01.02.2026", { zahlen: [7.65], daten: [] }).length === 1, "erfundenes Datum wird erkannt");
+  ok(unbelegt("Kurs stieg um 9.9 %", { zahlen: [7.65], daten: [] })[0] === "9.9", "erfundene Zahl wird erkannt");
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  let nG = 0;
+  for (const w of wd.wetten.filter((x) => ["offen", "geplant"].includes(x.status))) {
+    const g = w.begruendung || [];
+    ok(g.length >= 2 && g.length <= 3, w.id + ": 2–3 Sätze");
+    ok(Array.isArray(w.fakten) && w.fakten.length >= 1, w.id + ": Fakten gespeichert");
+    ok((w.begruendungQ || []).length === g.length && w.begruendungQ.every((q) => q === null || (w.quellen[q] && /^https:\/\//.test(w.quellen[q].url))), w.id + ": Quellen je Satz verlinkt");
+    ok(w.begruendungQ.some((q) => q !== null), w.id + ": mindestens ein Satz mit Quelle");
+    const tq = w.trefferquote || {};
+    const jw = (tq.jahre || []).map((x) => x[1]);
+    const abg = jw.length ? [med(jw), jw.reduce((s, v) => s + v, 0) / jw.length, tq.n - tq.k] : [];
+    const belege = werteIn({ f: w.fakten, tq, e: w.einstieg, a: w.ausstieg });
+    for (const satz of g) {
+      const u = unbelegt(satz, belege, abg);
+      ok(u.length === 0, w.id + ": alle Zahlen belegt (" + u.join(", ") + ") in «" + satz.slice(0, 60) + "…»");
+      ok(!/undefined|NaN|null|ß/.test(satz), w.id + ": keine Platzhalter, Schweizer ss");
+      nG++;
+    }
+    ok(!/Gegenargument|Termin der Woche/.test(g.join(" ")), w.id + ": keine alten Formeln");
+  }
+  ok(nG >= 20, "Begründungssätze geprüft: " + nG);
+  // A-Favoriten und D-Themen: nur vorhandene Werte
+  const fav = st.favoriten.welt.titel[0];
+  const gf = grundFavorit(fav, st.stand);
+  ok(gf.length >= 2 && gf.length <= 3 && gf.every((x) => !/undefined|NaN|null/.test(x)), "A-Favorit: 2–3 Sätze");
+  ok(gf.every((x) => unbelegt(x, werteIn({ fav, s: st.stand })).length === 0), "A-Favorit: Zahlen aus den Kennzahlen");
+  const gl = grundFavorit({ n: "Leer", kz: { roe: null, umsW: undefined, kgvF: null, anz: 0, pot: null }, staerken: [] }, null);
+  ok(gl.length === 0, "A-Favorit ohne Daten: kein Satz (keine Füllsätze)");
+  const g2 = grundFavorit({ n: "Teil", kz: { roe: 12.3, anz: 7 }, staerken: [] }, "2026-12-14");
+  ok(g2.length === 2 && !/Kursziel|KGV|Umsatz/.test(g2.join(" ")), "A-Favorit: fehlende Werte fallen weg");
+  for (const t of th.themen) {
+    const gt = grundThema(t);
+    ok(gt.every((x) => !/undefined|NaN|null/.test(x) && unbelegt(x, werteIn({ e: t.einschaetzung })).length === 0), "D " + t.id + ": Zahlen aus der Themenanalyse");
+  }
+  ok(grundThema({ name: "Leer" }).length === 0, "D-Thema ohne Daten: kein Satz");
+}
 console.log("modell.test.mjs: " + n + " Prüfungen ok");

@@ -23,7 +23,7 @@ const heute = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d
 
 export function laden() {
   const s = store.get(KEY);
-  return s && typeof s === "object" ? { an: s.an !== false, abz: s.abz || {}, tage: Array.isArray(s.tage) ? s.tage : [] } : { an: true, abz: {}, tage: [] };
+  return s && typeof s === "object" ? { an: s.an !== false, abz: s.abz || {}, tage: Array.isArray(s.tage) ? s.tage : [] } : { an: false, abz: {}, tage: [] }; // 3.2: neu standardmässig aus (ruhiger)
 }
 const speichern = (s) => store.set(KEY, s);
 export const aktiv = () => laden().an;
