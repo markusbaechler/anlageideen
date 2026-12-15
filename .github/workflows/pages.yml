@@ -151,8 +151,8 @@ jobs:
       - name: Titelindex für Megathemen aktualisieren (ohne Netzwerk)
         run: python3 updater/suchindex.py
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: app
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
