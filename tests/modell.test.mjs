@@ -11,7 +11,7 @@ const uni = j("universum.json"), wd = j("wetten.json"), cfg = readFileSync(new U
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
 // Version
-ok(/version:\s*"3\.0\.0"/.test(cfg), "config.js Version 3.0.0");
+ok(/version:\s*"3\.0\.1"/.test(cfg), "config.js Version 3.0.1");
 
 // Aufteilung: Summe immer 100, Regler verschiebt die anderen proportional
 let a = aufteilungNormal({});

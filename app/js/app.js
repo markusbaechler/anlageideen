@@ -73,7 +73,7 @@ async function viewAufteilung() {
   const zahl = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
   function zeichnen() {
     const bt = betraege(auf);
-    ["a", "b", "c"].forEach((k) => { $("r-" + k).value = auf[k]; $("o-" + k).innerHTML = "<b>" + auf[k] + " %</b> · " + chf(bt[k]); $("b" + k).style.width = auf[k] + "%"; $("r-" + k).setAttribute("aria-valuetext", auf[k] + " Prozent, " + chf(bt[k])); });
+    ["a", "b", "c"].forEach((k) => { $("r-" + k).value = auf[k]; $("r-" + k).style.setProperty("--fill", auf[k] + "%"); $("o-" + k).innerHTML = "<b>" + auf[k] + " %</b> · " + chf(bt[k]); $("b" + k).style.width = auf[k] + "%"; $("r-" + k).setAttribute("aria-valuetext", auf[k] + " Prozent, " + chf(bt[k])); });
     const wb = (liste, budget) => wettenBetraege(liste.filter((w) => w.status !== "abgeschlossen"), budget, auf.tranche);
     const xb = wb(B.liste, bt.b), xc = wb(C.liste, bt.c);
     $("h-a").textContent = "Modellportfolio mit ETF-Kern, Favoriten, Megathemen und Sparplan.";

@@ -64,7 +64,7 @@ with sync_playwright() as p:
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
             check(pg.locator(".spiel").count() == 0, "Spiel-Elemente abschaltbar")
             ver = pg.evaluate("import('./js/config.js').then(m => m.CONFIG.version)")
-            check(ver == "3.0.0", f"Version {ver}")
+            check(ver == "3.0.1", f"Version {ver}")
         ctx.close()
     b.close()
 print(("OK – " if not fehler else f"{len(fehler)} Fehler – ") + "v3_e2e" + ("" if AXE else " (ohne axe)"))

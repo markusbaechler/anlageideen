@@ -141,7 +141,13 @@ a.prow:hover .pn b{color:var(--p2)}
 .rg-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .rg-top label{font-weight:600;color:var(--ink)}
 .rg-top output{font-size:15px}
-input[type=range]{width:100%;height:44px;accent-color:var(--tc,var(--p));cursor:pointer;margin:4px 0}
+/* Eigene Darstellung statt accent-color: Chromium färbt die Spur bei manchen Farben (z. B. #00A08A) dunkel. */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:4px 0;--fill:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;border:1px solid #C9D0E6;background:linear-gradient(to right,var(--tc,var(--p)) 0 var(--fill),#E6E9F3 var(--fill) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--tc,var(--p));border:2px solid #fff;box-shadow:0 1px 4px rgba(18,22,42,.3)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;border:1px solid #C9D0E6;background:#E6E9F3}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--tc,var(--p))}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--tc,var(--p));border:2px solid #fff;box-shadow:0 1px 4px rgba(18,22,42,.3)}
 .aufbar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin-top:6px;background:var(--grey)}
 .aufbar i{display:block;height:100%;transition:width .2s}
 #ba{background:var(--a)}#bb{background:var(--b)}#bc{background:var(--c)}
