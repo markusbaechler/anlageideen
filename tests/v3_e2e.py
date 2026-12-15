@@ -5,6 +5,7 @@ Auswahl speichern, Mindesttranche-Hinweis), A ohne Megathemen, Suche findet Tite
 3.2: Startseite «Diese Woche zu tun» (Zeilen, Erledigt, Töpfe), Navigation unten, Detail mit Begründung und Quellen, Zurück.
 3.3: Sicherungscode (hin und zurück, ungültiger Code), Analysten-Karte, X-Stimmung, «Kurs vom …», Methodik, Version unter Mehr,
      strenge Content-Security-Policy ohne Umgehung (keine Fehler), axe Pflicht mit AXE_PFLICHT=1 (CI).
+3.5: B/C ohne Wetten (nie in «Diese Woche zu tun», Hinweis bei Geld in B/C), Lagebild, Beobachtungsposten, Methodik analyse36, Standard 90/0/0/10.
 Aufruf: python3 tests/v3_e2e.py http://localhost:18563/ [ausgabeordner]   (axe: AXE=/pfad/axe.min.js, sonst wird axe übersprungen)"""
 import sys, os, json, re
 from playwright.sync_api import sync_playwright
@@ -17,7 +18,7 @@ AXE = open(AXE_PFAD).read() if AXE_PFAD else None
 if os.environ.get("AXE_PFLICHT") and not AXE:
     sys.exit("axe.min.js nicht gefunden (AXE_PFLICHT gesetzt)")
 PROFIL = {"v": 1, "antworten": {"ziel": 3, "horizont": 2, "reaktion": 2, "erfahrung": 2, "einzeltitel": 1}, "erstellt": "2026-12-07T10:00:00Z", "geaendert": "2026-12-07T10:00:00Z"}
-SEITEN = ["#/", "#/aufteilung", "#/a", "#/a/sparplan", "#/a/favoriten", "#/b", "#/c", "#/d", "#/d/ki-halbleiter", "#/d/sicherheit", "#/etf/SMHV.SW", "#/bilanz", "#/mehr", "#/methodik",
+SEITEN = ["#/", "#/aufteilung", "#/a", "#/a/sparplan", "#/a/favoriten", "#/b", "#/c", "#/lagebild", "#/beobachtung", "#/methodik/analyse36", "#/d", "#/d/ki-halbleiter", "#/d/sicherheit", "#/etf/SMHV.SW", "#/bilanz", "#/mehr", "#/methodik",
           "#/datenschutz", "#/sicherung", "#/etf/DEFV.SW", "#/profil", "#/profil/quiz", "#/titel/NESN.SW", "#/titel/MELI", "#/titel/2330.TW", "#/etf/CHSPI.SW", "#/thema/ki-halbleiter"]
 ALT = {"#/genius": "#/a", "#/anlage": "#/a", "#/themen": "#/d", "#/a/themen": "#/d", "#/portfolio": "#/aufteilung", "#/start": "#/", "#/info": "#/methodik", "#/impressum": "#/mehr",
        "#/anlage/aktie/ki-halbleiter/NVDA": "#/titel/NVDA", "#/portfolio/etf/CHSPI": "#/etf/CHSPI.SW", "#/titel/ki-halbleiter/NVDA": "#/titel/NVDA"}
@@ -52,7 +53,7 @@ with sync_playwright() as p:
                 pg.add_script_tag(content=AXE)
                 v = pg.evaluate("axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations.map(v => v.id + ' (' + v.impact + '): ' + v.nodes.slice(0,2).map(n => n.target.join(' ')).join(', ')))")
                 check(not v, f"{breite}px {h}: axe {v}")
-            if out and breite == 390 and h in ("#/", "#/b", "#/c", "#/d/ki-halbleiter", "#/aufteilung", "#/mehr", "#/etf/DEFV.SW"):
+            if out and breite == 390 and h in ("#/", "#/b", "#/c", "#/lagebild", "#/beobachtung", "#/d/ki-halbleiter", "#/aufteilung", "#/mehr", "#/etf/DEFV.SW"):
                 pg.screenshot(path=os.path.join(out, f"{breite}-{h.strip('#/').replace('/', '-') or 'start'}.png"))
         for alt, ziel in ALT.items():
             pg.goto(base + alt); pg.wait_for_timeout(700)
@@ -158,11 +159,11 @@ with sync_playwright() as p:
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
             check(pg.locator(".spiel").count() == 0, "Spiel-Elemente abschaltbar")
             ver = pg.evaluate("import('./js/config.js').then(m => m.CONFIG.version)")
-            check(ver == "3.4.0", f"Version {ver}")
+            check(ver == "3.5.0", f"Version {ver}")
             # 3.3: Version und Datenstand unter Mehr
             pg.goto(base + "#/mehr"); pg.wait_for_selector("#version")
             vt = pg.inner_text("#version")
-            check("3.4.0" in vt and "Kurse" in vt and "Private Nutzung" in vt, "Mehr: Version und Datenstand sichtbar")
+            check("3.5.0" in vt and "Lagebild" in vt and "Kurse" in vt and "Private Nutzung" in vt, "Mehr: Version und Datenstand sichtbar")
             check(pg.locator('a[href="#/impressum"]').count() == 0, "kein Impressum-Link mehr")
             # 3.3: Sicherungscode hin und zurück
             pg.evaluate("localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 321000, a: 55, b: 15, c: 15, d: 15, tranche: 5000, sparplan: 700})); localStorage.setItem('anlageideen:sparTag', '12'); localStorage.setItem('anlageideen:themenWahl', JSON.stringify(['wasser']))")
@@ -206,45 +207,50 @@ with sync_playwright() as p:
             mt = pg.inner_text("main")
             check(pg.locator("details.mth").count() >= 6 and all(x in mt for x in ["Trefferquoten", "Rückrechnung", "Ersatzquelle", "Bilanz"]), "Methodik: Abschnitte")
             if out: pg.screenshot(path=os.path.join(out, "390-methodik.png"), full_page=True)
-            pg.locator("details.mth summary").nth(1).click(); pg.wait_for_timeout(200)
+            pg.locator("details.mth summary", has_text="Trefferquoten").first.click(); pg.wait_for_timeout(200)
             check("Überlebens-Verzerrung" in pg.inner_text("main"), "Methodik: Grenzen der Rückrechnung")
             if out: pg.screenshot(path=os.path.join(out, "390-methodik-rueckrechnung.png"), full_page=True)
             pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
-            # 3.4: Aufteilung B 100 % – nichts zu tun, nächster Schritt B-Käufe, richtiger Grund für C ohne Geld, kein Meiden
-            pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 100000, a: 0, b: 100, c: 0, d: 0, tranche: 5000, sparplan: 500})); }", PROFIL)
+            # 3.5: B und C ohne Wetten – nie in «Diese Woche zu tun», Hinweis bei Geld in B/C, Lagebild, Beobachtungsposten
+            nb = lambda t: t.replace("\xa0", " ")
+            pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 100000, a: 0, b: 50, c: 50, d: 0, tranche: 5000, sparplan: 500})); }", PROFIL)
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(500)
-            st = pg.inner_text("main")
-            wd34 = pg.evaluate("fetch('data/wetten.json').then(r => r.json())")
-            hat_b = any(w["bereich"] == "B" and w["status"] == "geplant" and w["richtung"] == "kaufen" for w in wd34["wetten"])
-            heute_kw = pg.evaluate("new Date().toISOString().slice(0,10)")
-            if heute_kw <= "2026-12-27" and hat_b:
-                check(pg.locator("#leer").count() == 1 and "Diese Woche nichts zu tun" in st, "B 100 %: «Diese Woche nichts zu tun»")
-                check("Nächster Schritt: B-Käufe am" in st and pg.locator("#leer .naechst li").count() >= 1, "B 100 %: nächster Schritt B-Käufe mit Titeln")
-                if out: pg.screenshot(path=os.path.join(out, "390-start-b100.png"), full_page=True)
-            check("Meiden" not in pg.inner_text(".todos") if pg.locator(".todos").count() else True, "Start: kein Meiden als Aufgabe")
-            check("Mindesttranche" not in "".join(pg.locator(".ohne").all_inner_texts()), "C auf 0 %: kein falscher Mindesttranche-Grund")
-            if pg.locator(".ohne").count():
-                check("Bereich C steht auf 0 %" in pg.inner_text(".ohne"), "C auf 0 %: richtiger Grund")
-            check("steht auf 0 %" in pg.inner_text(".toepfe"), "Aufteilung: 0 %-Töpfe beschriftet")
-            # B mit Filter-Zusammenfassung, Wette mit Qualitätskarte
-            pg.goto(base + "#/b"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(400)
-            if (wd34.get("kalender") or {}).get("2027-01", {}).get("filter"):
-                check(pg.locator("#b-filter").count() == 1 and "Kandidaten" in pg.inner_text("#b-filter"), "B: Qualitätsfilter-Zusammenfassung")
-            if out: pg.screenshot(path=os.path.join(out, "390-b-januar.png"), full_page=True)
-            neu34 = next((w for w in wd34["wetten"] if w.get("regelwerk") == "3.4"), None)
-            if neu34:
-                pg.goto(base + "#/wette/" + neu34["id"]); pg.wait_for_selector("#w-qual"); pg.wait_for_timeout(400)
-                qt = pg.inner_text("#w-qual")
-                check(all(x in qt for x in ["Trefferquote", "Chance : Risiko", "Erwartungswert", "Bestanden, weil"]) and " von " in qt, "Wette: Qualitätskarte mit n, Chance-Risiko, Erwartungswert und Satz")
-                if out: pg.screenshot(path=os.path.join(out, "390-wette-qualitaet.png"), full_page=True)
-            alt34 = next((w for w in wd34["wetten"] if w.get("regelwerk") != "3.4"), None)
-            if alt34:
-                pg.goto(base + "#/wette/" + alt34["id"]); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
-                check(pg.locator("#w-alt").count() == 1 and "alten Regeln" in pg.inner_text("#w-alt"), "alte Wette: «alte Regeln» beschriftet")
-            pg.goto(base + "#/bilanz"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
-            check("alte Regeln" in pg.inner_text("main") or not alt34, "Bilanz: alte Wetten beschriftet")
-            pg.goto(base + "#/methodik"); pg.wait_for_selector("details.mth")
-            check("Qualitätsfilter" in pg.inner_text("main") and "60 %" in pg.inner_text("main"), "Methodik: neue Regeln")
+            st = nb(pg.inner_text("main"))
+            check(pg.locator(".todos .todo").count() == 0 and pg.locator("#leer").count() == 1 and "Diese Woche nichts zu tun" in st, "B/C 50/50: «Diese Woche nichts zu tun»")
+            check(all(t.strip() not in ("B", "C") for t in pg.locator(".todos .tk").all_inner_texts()), "Start: keine B/C-Aufgabe")
+            check(pg.locator("#bc-geld").count() == 1 and "keine Wetten" in pg.inner_text("#bc-geld") and "A oder D" in pg.inner_text("#bc-geld"), "Start: Hinweis Geld in B/C ohne Wetten")
+            check("Nächster Schritt: B" not in st and "Neue kurze Wetten" not in st, "Start: nächster Schritt nie B/C")
+            check(pg.locator(".ohne").count() == 0, "Start: kein «ohne Geld»-Grund für B/C")
+            if out: pg.screenshot(path=os.path.join(out, "390-start-bc-geld.png"), full_page=True)
+            pg.goto(base + "#/aufteilung"); pg.wait_for_selector("#h-b")
+            check("Keine Wetten" in pg.inner_text("#h-b") and "A oder D" in pg.inner_text("#h-c"), "Aufteilung: B/C-Hinweis")
+            pg.goto(base + "#/b"); pg.wait_for_selector("#b-status"); pg.wait_for_timeout(300)
+            bt_ = nb(pg.inner_text("main"))
+            check("Kein Signal hat den Test bestanden – nichts zu tun" in bt_ and "Rückblick 2015–2026: nach Kosten schlechter als Buy-and-hold" in bt_, "B: kein Signal mit Grund")
+            check(pg.locator("#b-geld, #bc-geld").count() == 1, "B: Hinweis auf Geld in B")
+            check(pg.locator("#lb-b .lb").count() >= 7 and "Stand " in pg.inner_text("#lb-b"), "B: Lagebild mit Stand")
+            check(pg.locator(".wlist").count() == 0 and pg.locator('a[href="#/beobachtung"]').count() >= 1, "B: keine Wetten, Beobachtungsposten verlinkt")
+            if out: pg.screenshot(path=os.path.join(out, "390-b-lagebild.png"), full_page=True)
+            pg.goto(base + "#/c"); pg.wait_for_selector("#c-status"); pg.wait_for_timeout(300)
+            ct = nb(pg.inner_text("main"))
+            check("Kein Signal hat den Test bestanden" in ct and pg.locator("#lb-c").count() == 1 and pg.locator("#lb-sek .lb").count() == 3 and pg.locator("#lb-reg .lb").count() == 3, "C: kein Signal, Lagebild mit Top 3")
+            check("200-Tage-Linie" in ct and "vorläufig" in ct, "C: 200-Tage-Linie und vorläufige Monatsregel")
+            wd35 = pg.evaluate("fetch('data/wetten.json').then(r => r.json())")
+            if any(w["bereich"] == "C" for w in wd35["wetten"]):
+                check(pg.locator("#c-alt").count() == 1 and "alten Regeln" in pg.inner_text("#c-alt") and "ohne Geld" in pg.inner_text("#c-alt"), "C: alte Wetten beschriftet, ohne Geld")
+            pg.goto(base + "#/beobachtung"); pg.wait_for_selector("#beob-stand"); pg.wait_for_timeout(300)
+            bo_ = nb(pg.inner_text("main"))
+            check("nicht gesichert" in bo_.lower() and "Live-Protokoll" in bo_ and "Start" in bo_, "Beobachtungsposten: nicht gesichert, Live-Protokoll")
+            if out: pg.screenshot(path=os.path.join(out, "390-beobachtung.png"), full_page=True)
+            pg.goto(base + "#/lagebild"); pg.wait_for_selector("#lb-c"); pg.wait_for_timeout(300)
+            check(pg.locator("#lb-b").count() == 1 and pg.locator("#lb-c").count() == 1, "Lagebild-Seite: B und C")
+            pg.goto(base + "#/methodik/analyse36"); pg.wait_for_selector("#m-analyse36[open]"); pg.wait_for_timeout(300)
+            mt_ = nb(pg.inner_text("#m-analyse36"))
+            check("115 Regeln" in mt_ and "2015" in mt_ and "0 von 115" in mt_, "Methodik: Rückrechnung analyse36")
+            if out: pg.screenshot(path=os.path.join(out, "390-methodik-analyse36.png"), full_page=True)
+            pg.evaluate("localStorage.clear()")
+            pg.goto(base + "#/aufteilung"); pg.wait_for_selector("#r-a")
+            check(pg.eval_on_selector("#r-a", "e => e.value") == "90" and pg.eval_on_selector("#r-b", "e => e.value") == "0" and pg.eval_on_selector("#r-c", "e => e.value") == "0" and pg.eval_on_selector("#r-d", "e => e.value") == "10", "neue Nutzer: 90/0/0/10")
             pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
             # 3.2: Startseite «Diese Woche zu tun»
             pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
@@ -269,13 +275,16 @@ with sync_playwright() as p:
                 href = pg.locator(".todos .todo-a").first.get_attribute("href")
                 pg.locator(".todos .todo-a").first.click(); pg.wait_for_timeout(600)
                 check(pg.evaluate("location.hash") == href, f"Zeile öffnet Detail {href}")
-                pg.locator("a.back").first.click(); pg.wait_for_timeout(600)
+                # 3.5: erste Zeile kann ein Erstkauf A sein (Seite ohne Zurück-Link) – dann Browser-Zurück
+                if pg.locator("a.back").count(): pg.locator("a.back").first.click()
+                else: pg.go_back()
+                pg.wait_for_timeout(600)
                 check(pg.evaluate("location.hash") in ("#/", ""), f"Zurück führt zur Woche ({pg.evaluate('location.hash')})")
             # Navigation unten
             labels = [x.strip() for x in pg.locator(".botnav a").all_inner_texts()]
             check(len(labels) == 6 and labels[0] == "Woche" and labels[-1] == "Mehr", f"Navigation: {labels}")
             pg.locator('.botnav a[data-nav="c"]').click(); pg.wait_for_timeout(600)
-            check(pg.locator('.botnav a[data-nav="c"]').get_attribute("aria-current") == "page" and "C · Kurze Wetten" in pg.text_content("main .eyebrow"), "Navigation: C aktiv, voller Name im Kopf")
+            check(pg.locator('.botnav a[data-nav="c"]').get_attribute("aria-current") == "page" and "C · Trend & Charts" in pg.text_content("main .eyebrow"), "Navigation: C aktiv, voller Name im Kopf")
             check(pg.locator(".wlist .wz").count() >= 1 and pg.locator(".w-kz").count() == 0, "C: kompakte Zeilen ohne Kennzahl-Raster")
             check(pg.locator("details.risk").count() == 1, "C: Risikohinweis erreichbar")
             pg.locator(".wlist .wz").first.click(); pg.wait_for_timeout(800)
@@ -286,7 +295,7 @@ with sync_playwright() as p:
             pg.locator("details.risk summary").click(); check(pg.locator("details.risk[open] .notice").is_visible(), "Wette: Risikohinweis aufklappbar")
             pg.locator("a.back").first.click(); pg.wait_for_timeout(600)
             check(pg.evaluate("location.hash") == "#/c", "Zurück von der Wette zur Liste C")
-            for h in ["#/a", "#/b", "#/d"]:
+            for h in ["#/a", "#/d"]:
                 pg.goto(base + h); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
                 check(pg.locator("details.risk").count() == 1, f"{h}: Risikohinweis erreichbar")
             pg.goto(base + "#/a/favoriten"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)

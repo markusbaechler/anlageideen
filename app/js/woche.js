@@ -73,18 +73,22 @@ export function naechsteSparung(iso, tag) {
   return null;
 }
 
+// 3.5 (Entscheid 16.12.2026): B und C ohne Wetten – sie erscheinen nie in «Diese Woche zu tun» und nie als nächster Schritt.
+// Die alte Logik bleibt testbar (wettenAktiv: true).
+export const WETTEN_AKTIV = false;
+
 export const PRIO = { verkaufen: 1, kaufenC: 2, kaufenB: 3, sparplan: 4, erstkauf: 5, meiden: 6 };
 
 // Haupt-Funktion. Eingaben:
 //  heute "YYYY-MM-DD"; wetten (aus wetten.json); kurse {sym: {p, d, cur}}; betrag(w) → CHF der Wette oder 0;
 //  spar { betrag, tag } oder null (kein Profil oder 0); erstkaeufe [{ key, titel, chf, href, bereich, text }]; erledigt Set von Schlüsseln
-export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 0, spar = null, erstkaeufe = [], erledigt = new Set(), aktiv = null }) {
+export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 0, spar = null, erstkaeufe = [], erledigt = new Set(), aktiv = null, wettenAktiv = WETTEN_AKTIV }) {
   const wo = isoWoche(heute);
   const inWoche = (iso) => !!iso && iso >= wo.mo && iso <= wo.fr;
   const k = (w) => { const x = kurse[w.symbol]; return x && x.p != null ? { p: x.p, cur: x.cur || w.einstieg?.cur, d: x.d } : null; };
   const href = (w) => "#/wette/" + encodeURIComponent(w.id);
   let z = [];
-  for (const w of wetten) {
+  for (const w of wettenAktiv ? wetten : []) {
     if (w.bereich !== "B" && w.bereich !== "C") continue;
     // 3.4: «Meiden» ist nie eine Aufgabe (keine Position) – solche Wetten erscheinen nicht in der Liste
     if (w.richtung !== "kaufen") continue;
@@ -137,18 +141,18 @@ export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 
   z = z.filter((x) => !ohneBudget.includes(x));
   const offen = z.filter((x) => !erledigt.has(x.key));
   const fertig = z.filter((x) => erledigt.has(x.key));
-  return { woche: wo, zeilen: offen, erledigt: fertig, ohneBudget, naechste: offen.length ? null : naechsterTermin({ heute, wo, wetten, spar, betrag, aktiv }) };
+  return { woche: wo, zeilen: offen, erledigt: fertig, ohneBudget, naechste: offen.length ? null : naechsterTermin({ heute, wo, wetten, spar, betrag, aktiv, wettenAktiv }) };
 }
 
 // Nächster Termin nach dieser Woche (für «Diese Woche nichts zu tun»)
 // 3.4: nur Schritte mit Geld (Bereich > 0 %), B-Käufe eines Tages zusammengefasst mit Titeln und Beträgen; Meiden nie.
 // aktiv: { a, b, c, d } in % (null = alle aktiv)
-export function naechsterTermin({ heute, wo = isoWoche(heute), wetten = [], spar = null, betrag = () => 0, aktiv = null }) {
+export function naechsterTermin({ heute, wo = isoWoche(heute), wetten = [], spar = null, betrag = () => 0, aktiv = null, wettenAktiv = WETTEN_AKTIV }) {
   const nach = wo.fr;
   const an = (b) => !aktiv || (aktiv[b.toLowerCase()] || 0) > 0;
   const kand = [];
   const bKauf = {};
-  for (const w of wetten) {
+  for (const w of wettenAktiv ? wetten : []) {
     if (w.richtung !== "kaufen" || !an(w.bereich)) continue;
     if (w.status === "geplant" && w.einstieg?.datum > nach) {
       const x = (bKauf[w.bereich + w.einstieg.datum] ||= { datum: w.einstieg.datum, typ: "kauf", bereich: w.bereich, text: w.bereich + "-Käufe", posten: [] });
@@ -158,7 +162,7 @@ export function naechsterTermin({ heute, wo = isoWoche(heute), wetten = [], spar
   }
   Object.values(bKauf).forEach((x) => { x.posten.sort((a, b) => b.chf - a.chf || a.titel.localeCompare(b.titel)); kand.push(x); });
   if (spar && spar.betrag > 0) { const d = naechsteSparung(plusTage(nach, 1), spar.tag); if (d) kand.push({ datum: d, typ: "spar", bereich: "A", text: "Sparplan A ausführen", posten: [{ titel: "Sparplan Modellportfolio A", chf: spar.betrag, href: "#/a/sparplan" }] }); }
-  if (an("C")) {
+  if (wettenAktiv && an("C")) {
     const mo = plusTage(wo.mo, 7);
     kand.push({ datum: mo, typ: "neuC", bereich: "C", text: "Neue kurze Wetten (C) für KW " + isoWoche(mo).kw + " – nur falls welche den Qualitätsfilter bestehen", ungefaehr: true, posten: [] });
   }

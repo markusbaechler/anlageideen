@@ -16,13 +16,13 @@ const uni = j("universum.json"), wd = j("wetten.json"), cfg = readFileSync(new U
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
 // Version
-ok(/version:\s*"3\.4\.0"/.test(cfg), "config.js Version 3.4.0");
+ok(/version:\s*"3\.5\.0"/.test(cfg), "config.js Version 3.5.0");
 
 // Aufteilung: vier Töpfe, Summe immer 100, Regler verschiebt die anderen proportional
 const summe = (x) => TOEPFE.reduce((s, k) => s + x[k], 0);
 ok(TOEPFE.join() === "a,b,c,d", "vier Töpfe A–D");
 let a = aufteilungNormal({});
-ok(summe(a) === 100 && a.d === 10 && a.a === 70 && a.vermoegen === AUFTEILUNG_STD.vermoegen, "Standard-Aufteilung 70/10/10/10");
+ok(summe(a) === 100 && a.d === 10 && a.a === 90 && a.b === 0 && a.c === 0 && a.vermoegen === AUFTEILUNG_STD.vermoegen, "Standard-Aufteilung 90/0/0/10 (seit 3.5)");
 for (const [k, v] of [["a", 50], ["b", 0], ["c", 100], ["d", 35], ["a", 33], ["b", 77], ["d", 0], ["d", 100]]) { a = anteilSetzen(a, k, v); ok(summe(a) === 100 && a[k] === Math.round(v / 5) * 5 && TOEPFE.every((x) => a[x] >= 0 && a[x] % 5 === 0), "Summe 100, 5-%-Raster nach " + k + "=" + v); }
 ok(SCHRITT === 5, "Schrittweite 5 %");
 // 3.1.1: Regler rasten auf 5 % ein, auch die übrigen Töpfe; gespeicherte Werte ausserhalb des Rasters bleiben bis zur nächsten Änderung
@@ -150,7 +150,7 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
   const kurseFix = { AAA: { p: 101.5, d: "2026-12-14", cur: "USD" }, CCC: { p: 99, d: "2026-12-14", cur: "USD" } };
   const betrag = (w) => ({ "C-neu": 5000, "C-alt": 5000, "C-ziel": 5000, "B-jan": 5000 })[w.id] || 0;
   const erst = [{ key: "erst-D-ki", titel: "KI & Halbleiter", chf: 10000, href: "#/d/ki", bereich: "D" }, { key: "erst-D-leer", titel: "Ohne Betrag", chf: 0, href: "#/d/x", bereich: "D" }];
-  let r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: erst });
+  let r = wochenAktionen({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: erst });
   const ids = r.zeilen.map((z) => z.key);
   ok(JSON.stringify(ids) === JSON.stringify(["zu-C-ziel", "zu-C-alt", "kauf-C-neu", "erst-D-ki"]), "KW 51: Reihenfolge Verkaufen → Kaufen C → Erstkauf, kein Meiden (" + ids.join(",") + ")");
   ok(r.zeilen[0].frist === "2026-12-15" && /Kursziel erreicht/.test(r.zeilen[0].info) && r.zeilen[0].aktion === "Verkaufen", "Ziel erreicht → sofort verkaufen");
@@ -160,28 +160,28 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
   ok(!r.zeilen.some((z) => z.aktion === "Meiden") && !r.ohneBudget.some((z) => z.aktion === "Meiden"), "3.4: Meiden ist nie eine Aufgabe");
   ok(!ids.includes("zu-C-mzu") && !ids.some((k) => k.includes("C-vorher")) && !ids.some((k) => k.includes("B-jan")), "kein Schliessen bei Meiden, nichts aus früheren Wochen, B noch nicht");
   ok(!ids.some((k) => k.startsWith("spar")), "Sparplan (28.12.) nicht in KW 51");
-  r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag: (w) => (w.id === "C-neu" ? 0 : betrag(w)) });
+  r = wochenAktionen({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag: (w) => (w.id === "C-neu" ? 0 : betrag(w)) });
   ok(!r.zeilen.some((z) => z.key === "kauf-C-neu") && r.ohneBudget.length === 1 && r.ohneBudget[0].key === "kauf-C-neu", "Kaufen ohne Budget ist keine Zeile, wird separat gezählt");
   ok(r.zeilen.some((z) => z.key === "zu-C-alt"), "Verkaufen bleibt auch ohne Betrag sichtbar");
-  r = wochenAktionen({ heute: "2026-12-29", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: [] });
+  r = wochenAktionen({ wettenAktiv: true, heute: "2026-12-29", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: [] });
   const k53 = r.zeilen.map((z) => z.key);
   ok(k53.includes("kauf-B-jan") && !k53.includes("meiden-B-jan-m") && r.zeilen.find((z) => z.key === "kauf-B-jan").frist === "2026-12-31", "KW 53: saisonale Wetten starten (Einstieg 31.12.), Meiden nicht");
   ok(k53.includes("spar-2026-12") && r.zeilen.find((z) => z.key === "spar-2026-12").frist === "2026-12-28" && r.zeilen.find((z) => z.key === "spar-2026-12").chf === 500, "KW 53: Sparplan 28.12. (25.12. ist Feiertag)");
   ok(k53.indexOf("kauf-B-jan") < k53.indexOf("spar-2026-12"), "KW 53: Kaufen B vor Sparplan");
-  r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, erstkaeufe: erst, erledigt: new Set(["kauf-C-neu", "erst-D-ki"]) });
+  r = wochenAktionen({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, erstkaeufe: erst, erledigt: new Set(["kauf-C-neu", "erst-D-ki"]) });
   ok(!r.zeilen.some((z) => z.key === "kauf-C-neu") && r.erledigt.length === 2, "erledigte Zeilen wandern nach unten");
-  r = wochenAktionen({ heute: "2027-02-10", wetten: [], spar: { betrag: 500, tag: 25 } });
+  r = wochenAktionen({ wettenAktiv: true, heute: "2027-02-10", wetten: [], spar: { betrag: 500, tag: 25 } });
   ok(r.zeilen.length === 0 && r.naechste && r.naechste.datum === "2027-02-15" && /KW 7/.test(r.naechste.text), "nichts zu tun → nächster Termin (neue C-Wetten KW 7)");
-  const nt = naechsterTermin({ heute: "2026-12-15", wetten: fix, spar: { betrag: 500, tag: 25 } });
+  const nt = naechsterTermin({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, spar: { betrag: 500, tag: 25 } });
   ok(nt.datum === "2026-12-21" , "nächster Termin nach KW 51: 21.12. (" + nt.datum + ")");
-  r = wochenAktionen({ heute: "2026-12-15", wetten: fix, spar: { betrag: 0, tag: 25 }, kurse: kurseFix, betrag });
+  r = wochenAktionen({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, spar: { betrag: 0, tag: 25 }, kurse: kurseFix, betrag });
   ok(r.zeilen.every((z) => z.titel && z.aktion && z.frist && z.href), "jede Zeile hat Titel, Aktion, Frist und Ziel-Link");
   // echte Daten der laufenden Woche
   const ku = j("kurse.json").werte || {};
-  const bt0 = betraege(aufteilungNormal({}));
+  const bt0 = betraege(aufteilungNormal({ ...AUFTEILUNG_STD, a: 70, b: 10, c: 10, d: 10 }));
   const perC = wd.wetten.filter((w) => w.bereich === "C" && w.periode === "2026-W51");
   const wbC = wettenBetraege(perC, bt0.c, AUFTEILUNG_STD.tranche);
-  r = wochenAktionen({ heute: "2026-12-15", wetten: wd.wetten, kurse: ku, betrag: (w) => wbC.proWette[w.id]?.chf || 0 });
+  r = wochenAktionen({ wettenAktiv: true, heute: "2026-12-15", wetten: wd.wetten, kurse: ku, betrag: (w) => wbC.proWette[w.id]?.chf || 0 });
   ok(r.zeilen.length >= 1 && r.zeilen.every((z) => z.aktion !== "Meiden" && z.chf >= 0), "echte KW 51: " + r.zeilen.length + " Zeilen, kein Meiden");
   ok(r.zeilen.filter((z) => z.kurs).every((z) => z.kurs.p === ku[wd.wetten.find((w) => z.href.endsWith(encodeURIComponent(w.id))).symbol].p), "echte KW 51: Kurse aus kurse.json");
 }
@@ -197,14 +197,14 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
   ];
   const betrag = (w) => (w.bereich === "B" ? 50000 : 0);
   const aktiv = { a: 0, b: 100, c: 0, d: 0 };
-  const r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: {}, betrag, spar: null, aktiv });
+  const r = wochenAktionen({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, kurse: {}, betrag, spar: null, aktiv });
   ok(r.zeilen.length === 0, "B 100 %: diese Woche nichts zu tun (" + r.zeilen.map((z) => z.key).join(",") + ")");
   ok(r.ohneBudget.length === 2 && r.ohneBudget.every((z) => z.bereich === "C"), "B 100 %: C-Wetten ohne Geld separat (Grund: Bereich C 0 %)");
   ok(r.naechste && r.naechste.typ === "kauf" && r.naechste.datum === "2026-12-31" && r.naechste.posten.length === 2 && r.naechste.posten.every((x) => x.chf === 50000), "nächster Schritt: B-Käufe am 31.12.2026 mit Titeln und Beträgen");
   ok(!/Meiden|Stellantis/.test(JSON.stringify(r)), "Meiden-Wette taucht nicht auf");
-  const nt = naechsterTermin({ heute: "2026-12-15", wetten: fix, betrag, aktiv: { a: 0, b: 0, c: 100, d: 0 } });
+  const nt = naechsterTermin({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, betrag, aktiv: { a: 0, b: 0, c: 100, d: 0 } });
   ok(nt && nt.typ === "neuC" && nt.datum === "2026-12-21", "C 100 %: nächster Schritt neue C-Wetten (21.12.)");
-  const nt0 = naechsterTermin({ heute: "2026-12-15", wetten: fix, betrag, aktiv: { a: 100, b: 0, c: 0, d: 0 } });
+  const nt0 = naechsterTermin({ wettenAktiv: true, heute: "2026-12-15", wetten: fix, betrag, aktiv: { a: 100, b: 0, c: 0, d: 0 } });
   ok(nt0 === null, "A 100 % ohne Sparplan: kein Wetten-Termin");
 }
 {
@@ -248,7 +248,7 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
     }
     ok(!/Gegenargument|Termin der Woche/.test(g.join(" ")), w.id + ": keine alten Formeln");
   }
-  ok(nG >= 20, "Begründungssätze geprüft: " + nG);
+  ok(nG >= Math.min(20, 2 * wd.wetten.length), "Begründungssätze geprüft: " + nG); // 3.5: nur noch die 5 C-Wetten der KW 51
   // A-Favoriten und D-Themen: nur vorhandene Werte
   const fav = st.favoriten.welt.titel[0];
   const gf = grundFavorit(fav, st.stand);
@@ -314,5 +314,49 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
   }
   const kj = j("kurse.json");
   ok(Object.values(kj.werte).every((v) => !v.q || v.q === "cnbc"), "Kurse: Herkunft gekennzeichnet");
+}
+// ---------------------------------------------------------------- 3.5.0 · B und C ohne Wetten, Lagebild, Beobachtungsposten
+{
+  const W = (o) => ({ bereich: "C", periode: "2026-W51", richtung: "kaufen", status: "offen", einstieg: { datum: "2026-12-14", kurs: 100, cur: "USD" }, ziel: 110, stopp: 95, ausstieg: "2026-12-23", ...o });
+  const fix = [W({ id: "C1", symbol: "AAA", name: "Alpha" }), W({ id: "C2", symbol: "BBB", name: "Beta", periode: "2026-W50", ausstieg: "2026-12-16" }),
+    W({ id: "C3", symbol: "CCC", name: "Gamma", status: "abgeschlossen", ergebnis: { art: "ziel", datum: "2026-12-15", erfolg: true, kurs: 110, kursPct: 10 } }),
+    { id: "B1", bereich: "B", periode: "2027-01", symbol: "GGG", name: "Eta", richtung: "kaufen", status: "geplant", einstieg: { datum: "2026-12-31", kurs: null, cur: "CHF" }, ausstieg: "2027-01-29" }];
+  const betrag = () => 50000;
+  for (const heute of ["2026-12-15", "2026-12-22", "2026-12-29", "2027-01-05"]) {
+    for (const aktiv of [null, { a: 70, b: 10, c: 10, d: 10 }, { a: 0, b: 50, c: 50, d: 0 }]) {
+      const r = wochenAktionen({ heute, wetten: fix, kurse: {}, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: [], aktiv });
+      ok([...r.zeilen, ...r.erledigt, ...r.ohneBudget].every((z) => z.bereich !== "B" && z.bereich !== "C"), "3.5: keine B/C-Aufgabe (" + heute + ", " + JSON.stringify(aktiv) + ")");
+      ok(!r.naechste || (r.naechste.bereich !== "B" && r.naechste.bereich !== "C"), "3.5: nächster Schritt nie B/C (" + heute + ")");
+    }
+  }
+  const leer = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: {}, betrag, spar: null, erstkaeufe: [], aktiv: { a: 0, b: 50, c: 50, d: 0 } });
+  ok(leer.zeilen.length === 0 && leer.naechste === null, "3.5: nur B/C mit Geld → nichts zu tun, kein Termin mit Geld");
+  const sp = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: {}, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: [] });
+  ok(sp.zeilen.length === 0 && sp.naechste && sp.naechste.typ === "spar" && sp.naechste.datum === "2026-12-28", "3.5: nichts zu tun → nächster Schritt Sparplan A 28.12.");
+  ok(naechsterTermin({ heute: "2026-12-15", wetten: fix, betrag, aktiv: { a: 0, b: 0, c: 100, d: 0 } }) === null, "3.5: C 100 % → kein Termin «neue C-Wetten»");
+  const a35 = aufteilungNormal(null);
+  ok(a35.a === 90 && a35.b === 0 && a35.c === 0 && a35.d === 10, "3.5: neue Nutzer A 90 / B 0 / C 0 / D 10");
+  const alt = aufteilungNormal({ vermoegen: 100000, a: 70, b: 10, c: 10, d: 10, tranche: 5000, sparplan: 500 });
+  ok(alt.a === 70 && alt.b === 10 && alt.c === 10, "3.5: gespeicherte Aufteilung bleibt unverändert");
+  // Daten: keine B-Wetten Januar 2027, keine neuen Wetten seit 16.12.2026, C KW 51 nach alten Regeln
+  ok(!wd.wetten.some((w) => w.bereich === "B" && w.periode === "2027-01"), "3.5: B-Wetten Januar 2027 gestrichen");
+  ok(wd.wetten.every((w) => (w.erstellt || "") < "2026-12-16"), "3.5: keine neuen Wetten seit 16.12.2026");
+  ok(wd.wetten.filter((w) => w.periode === "2026-W51").every((w) => w.regelwerk !== "3.4"), "3.5: C KW 51 nach alten Regeln");
+  const lb = j("lagebild.json");
+  ok(lb.schema === "anlageideen-lagebild-1" && /^\d{4}-\d{2}-\d{2}$/.test(lb.lauf), "Lagebild: Schema und Lauf-Datum");
+  const ind = Object.entries(lb.b.indikatoren);
+  ok(["T10Y3M", "T10Y2Y", "BAA10Y", "CPI", "UNRATE"].every((k) => lb.b.indikatoren[k]), "Lagebild B: alle Indikatoren vorhanden");
+  for (const [k, x] of ind) {
+    ok(x.wert == null || (/^\d{4}-\d{2}-\d{2}$/.test(x.stand) && ["gruen", "gelb", "rot"].includes(x.ampel) && x.erkl && x.name), "Lagebild " + k + ": Wert mit Stand, Ampel und Erklärung");
+  }
+  for (const [k, x] of Object.entries(lb.b.zinsen)) ok(x.wert == null || /^\d{4}-\d{2}-\d{2}$/.test(x.stand), "Lagebild Zins " + k + ": mit Stand");
+  const c = lb.c;
+  ok(!c.acwi || (c.acwi.ueber === c.acwi.kurs > c.acwi.linie200 && Math.abs((c.acwi.kurs / c.acwi.linie200 - 1) * 100 - c.acwi.abstand) < 0.02), "Lagebild C: ACWI über/unter 200-Tage-Linie konsistent");
+  ok(c.sektoren.every((x, i, xs) => i === 0 || xs[i - 1].r12 >= x.r12) && c.regionen.every((x, i, xs) => i === 0 || xs[i - 1].r12 >= x.r12), "Lagebild C: Sektoren und Regionen absteigend");
+  const bo = j("beobachtung.json");
+  ok(bo.log.length >= 1 && bo.log[0].art === "start" && bo.log[0].datum === bo.start && bo.log[0].regel === 100 && bo.log[0].acwi === 100, "Beobachtungsposten: Protokoll beginnt beim Start mit 100 (keine Rückrechnung)");
+  ok(bo.log.every((x, i, xs) => i === 0 || (x.art === "monatsende" && x.datum > xs[i - 1].datum)), "Beobachtungsposten: danach nur Monatsenden, aufsteigend");
+  ok(["welt", "teuerung"].includes(bo.position) && bo.position === bo.log[bo.log.length - 1].position, "Beobachtungsposten: Position = letzter Protokolleintrag");
+  ok(bo.log.every((x) => x.bedingung == null || x.bedingung === (x.teuerung > 3 && x.teuerung > x.vor6)), "Beobachtungsposten: Bedingung = Teuerung > 3 % und höher als vor 6 Monaten");
 }
 console.log("modell.test.mjs: " + n + " Prüfungen ok");

@@ -25,7 +25,7 @@ export function kurs(v, cur) {
   const nd = v >= 1000 ? 0 : v >= 100 ? 1 : v >= 1 ? 2 : 4;
   return num(v, nd) + ' <small>' + esc(curName(cur)) + "</small>";
 }
-export const pct = (v, nd = 1) => (v === null || v === undefined ? '<span class="nodata">keine Daten</span>' : (v > 0 ? "+" : "") + num(v, nd) + " %");
+export const pct = (v, nd = 1) => (v === null || v === undefined ? '<span class="nodata">keine Daten</span>' : (v > 0 ? "+" : "") + num(v, nd) + " %");
 export const chf = (v) => "CHF " + num(Math.round(v || 0), 0);
 
 export function aufteilungLaden() { return aufteilungNormal(store.get("aufteilung")); }

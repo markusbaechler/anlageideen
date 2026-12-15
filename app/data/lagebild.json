@@ -1,0 +1,212 @@
+{
+ "schema": "anlageideen-lagebild-1",
+ "erstellt": "2026-12-16T01:02:54+05:00",
+ "lauf": "2026-12-16",
+ "fehlend": [],
+ "quellen": "FRED (Federal Reserve Bank of St. Louis): T10Y3M, T10Y2Y, BAA10Y, CPIAUCSL, UNRATE, DFF, ECBDFR, IRSTCI01CHM156N (OECD); Yahoo Finance: ETF-Tageskurse inkl. Dividenden und USD/CHF",
+ "b": {
+  "indikatoren": {
+   "T10Y3M": {
+    "name": "Zinskurve 10 Jahre minus 3 Monate (USA)",
+    "erkl": "Liegen kurze Zinsen über langen (invers), folgte oft eine Rezession – meist mit Verzögerung.",
+    "wert": 0.47,
+    "einheit": "Prozentpunkte",
+    "stand": "2026-12-14",
+    "takt": "tag",
+    "ampel": "gruen",
+    "text": "positiv (normal)"
+   },
+   "T10Y2Y": {
+    "name": "Zinskurve 10 Jahre minus 2 Jahre (USA)",
+    "erkl": "Gleiche Idee mit 2-jährigen Zinsen; invers gilt als Warnsignal.",
+    "wert": 0.14,
+    "einheit": "Prozentpunkte",
+    "stand": "2026-12-14",
+    "takt": "tag",
+    "ampel": "gruen",
+    "text": "positiv (normal)"
+   },
+   "BAA10Y": {
+    "name": "Kreditaufschlag Unternehmensanleihen (Moody's Baa minus 10-jährige US-Staatsanleihe)",
+    "erkl": "Steigt der Aufschlag, verlangen Anleger mehr Schutz vor Ausfällen – ein Zeichen von Stress.",
+    "wert": 1.6,
+    "einheit": "Prozentpunkte",
+    "stand": "2026-12-11",
+    "takt": "tag",
+    "mittel6": 1.57,
+    "mittel12": 1.62,
+    "ampel": "gelb",
+    "text": "über einem der beiden Mittel"
+   },
+   "CPI": {
+    "name": "Teuerung USA (Konsumentenpreise gegenüber Vorjahr)",
+    "erkl": "Hohe und steigende Teuerung drückt auf Anleihen und teure Wachstumswerte.",
+    "wert": 3.73,
+    "einheit": "%",
+    "stand": "2026-11-01",
+    "monat": "2026-11",
+    "takt": "monat",
+    "vor6": 4.17,
+    "ampel": "gelb",
+    "text": "nicht steigend, über 3 %"
+   },
+   "UNRATE": {
+    "name": "Arbeitslosenquote USA",
+    "erkl": "Steigt sie deutlich über das Mittel der letzten 12 Monate, begann oft eine Rezession (Sahm-Regel: +0.5 Punkte).",
+    "wert": 4.0,
+    "einheit": "%",
+    "stand": "2026-11-01",
+    "monat": "2026-11",
+    "takt": "monat",
+    "mittel12": 4.23,
+    "sahm": 0.0,
+    "ampel": "gruen",
+    "text": "unter dem 12-Monats-Mittel"
+   }
+  },
+  "zinsen": {
+   "DFF": {
+    "name": "US-Leitzins (Fed, Tagesgeld)",
+    "wert": 4.14,
+    "einheit": "%",
+    "stand": "2026-12-11",
+    "takt": "tag",
+    "vor6": 3.62,
+    "richtung": "steigt"
+   },
+   "ECBDFR": {
+    "name": "EZB-Einlagesatz",
+    "wert": 2.5,
+    "einheit": "%",
+    "stand": "2026-12-15",
+    "takt": "tag",
+    "vor6": 2.0,
+    "richtung": "steigt"
+   },
+   "IRSTCI01CHM156N": {
+    "name": "CHF-Tagesgeld (OECD, Näherung für den SNB-Leitzins)",
+    "wert": -0.33,
+    "einheit": "%",
+    "stand": "2026-10-01",
+    "takt": "monat",
+    "vor6": -0.3,
+    "richtung": "unverändert"
+   }
+  }
+ },
+ "c": {
+  "acwi": {
+   "stand": "2026-12-15",
+   "kurs": 124.27,
+   "linie200": 124.22,
+   "abstand": 0.05,
+   "ueber": true,
+   "mittel8": 127.32,
+   "abstand8": -2.39,
+   "ueber8": false,
+   "monatVorlaeufig": "2026-12"
+  },
+  "sektoren": [
+   {
+    "s": "XLE",
+    "name": "Energie",
+    "ucits": "SXLE.L",
+    "r12": 41.9,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLV",
+    "name": "Gesundheit",
+    "ucits": "SXLV.L",
+    "r12": 25.1,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLP",
+    "name": "Basiskonsum",
+    "ucits": "SXLP.L",
+    "r12": 24.1,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLB",
+    "name": "Rohstoffe",
+    "ucits": "SXLB.L",
+    "r12": 18.8,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLK",
+    "name": "Technologie",
+    "ucits": "SXLK.L",
+    "r12": 18.3,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLI",
+    "name": "Industrie",
+    "ucits": "SXLI.L",
+    "r12": 12.5,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLU",
+    "name": "Versorger",
+    "ucits": "SXLU.L",
+    "r12": 9.3,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLF",
+    "name": "Finanzen",
+    "ucits": "SXLF.L",
+    "r12": 6.9,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "XLY",
+    "name": "Zyklischer Konsum",
+    "ucits": "SXLY.L",
+    "r12": 3.3,
+    "stand": "2026-12-15"
+   }
+  ],
+  "regionen": [
+   {
+    "s": "EWJ",
+    "name": "Japan",
+    "ucits": "SJPA.SW",
+    "r12": 14.5,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "EWL",
+    "name": "Schweiz",
+    "ucits": "CHSPI.SW",
+    "r12": 13.9,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "EEM",
+    "name": "Schwellenländer",
+    "ucits": "EIMI.SW",
+    "r12": 13.2,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "SPY",
+    "name": "USA",
+    "ucits": "CSSPX.SW",
+    "r12": 12.2,
+    "stand": "2026-12-15"
+   },
+   {
+    "s": "EZU",
+    "name": "Eurozone",
+    "ucits": "CSEMU.SW",
+    "r12": 7.8,
+    "stand": "2026-12-15"
+   }
+  ]
+ }
+}

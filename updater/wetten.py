@@ -1,7 +1,6 @@
 """Wetten: saisonale Wetten (Bereich B, monatlich) und kurze Wetten (Bereich C, wöchentlich) plus Bilanz.
 
-  python3 updater/wetten.py neu-b [--monat 2027-01] [--ersetzen]   bis 5 neue B-Wetten für den Monat (Standard: nächster Monat), nur mit Qualitätsfilter
-  python3 updater/wetten.py neu-c [--ersetzen]                       bis 5 neue C-Wetten für die laufende Woche, nur mit Qualitätsfilter
+  python3 updater/wetten.py neu-b / neu-c   seit 3.5 abgeschaltet (keine neuen Wetten in B und C), wertet nur noch aus
 
 Seit 3.4 (Entscheid 15.12.2026): nur Kaufen, Qualitätsfilter siehe updater/qualitaet.py (Trefferquote ≥ 60 % mit derselben
 Ziel-/Stopp-/Haltedauer-Logik, B ≥ 20 Jahre, C ≥ 30 Fälle, Chance-Risiko ≥ 2 : 1, Erwartungswert nach 0.5 % Kosten > 0, höchstens 5).
@@ -939,9 +938,10 @@ def bilanz(wetten):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "auswerten"
-    if cmd == "neu-b":
-        neu_b(arg("--monat"), bool(arg("--ersetzen", False)))
-    elif cmd == "neu-c":
-        neu_c(bool(arg("--ersetzen", False)))
+    if cmd in ("neu-b", "neu-c"):
+        # 3.5 (Entscheid 16.12.2026): keine neuen Wetten in B und C. Die Rückrechnung analyse36 (115 Regeln, 2015–11.2026, CHF,
+        # nach Kosten) fand kein Signal, das Buy-and-hold schlägt. Laufende Wetten werden weiter ausgewertet (Bilanz).
+        print(f"{cmd}: seit 3.5 abgeschaltet – keine neuen Wetten in B und C (kein Signal hat den Test bestanden). Nur Auswertung.")
+        auswerten()
     else:
         auswerten()

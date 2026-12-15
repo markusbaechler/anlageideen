@@ -9,7 +9,7 @@ export function num(v, nd = 1) {
   return (v < 0 ? "−" : "") + s.join(".");
 }
 export const fmt = (v, nd = 1, suf = "") => (num(v, nd) === null ? `<span class="nodata">keine Daten</span>` : num(v, nd) + suf);
-export const fpct = (v, nd = 1) => (v === null || v === undefined ? `<span class="nodata">keine Daten</span>` : (v > 0 ? "+" : "") + num(v, nd) + " %");
+export const fpct = (v, nd = 1) => (v === null || v === undefined ? `<span class="nodata">keine Daten</span>` : (v > 0 ? "+" : "") + num(v, nd) + " %");
 export const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
 export const chf = (v) => "CHF " + num(Math.round(v), 0);
 export function datum(iso) {
@@ -130,7 +130,7 @@ export function lineChart(box, pts, cur) {
 // Ringdiagramm
 export function donut(parts, label) {
   const R = 80, C = 2 * Math.PI * R; let off = 0;
-  const segs = parts.filter((p) => p.w > 0.05).map((p) => { const len = (p.w / 100) * C; const s = `<circle r="${R}" cx="110" cy="110" stroke="${p.c}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 110 110)"><title>${esc(p.n)}: ${num(p.w, 1)} %</title></circle>`; off += len; return s; }).join("");
+  const segs = parts.filter((p) => p.w > 0.05).map((p) => { const len = (p.w / 100) * C; const s = `<circle r="${R}" cx="110" cy="110" stroke="${p.c}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 110 110)"><title>${esc(p.n)}: ${num(p.w, 1)} %</title></circle>`; off += len; return s; }).join("");
   return `<svg class="donut" viewBox="0 0 220 220" role="img" aria-label="${esc(label)}">${segs}<text x="110" y="104" text-anchor="middle" font-size="15" fill="#6b6b6b">${esc(label.split(":")[0])}</text><text x="110" y="130" text-anchor="middle" font-size="26" font-weight="600" fill="#141414">${esc(label.split(":")[1] || "")}</text></svg>`;
 }
 
@@ -138,7 +138,7 @@ export function donut(parts, label) {
 export function balken(liste) {
   if (!liste || !liste.length) return `<p class="nodata">keine Daten</p>`;
   const max = Math.max(...liste.map((x) => x.w), 0.0001);
-  return `<ul class="hbars">${liste.map((x, i) => `<li class="hb${x.rest ? " rest" : ""}" style="--c:${x.c};--d:${i * 70}ms"><span class="hl">${esc(x.n)}</span><b class="hv">${num(x.w, 1)} %</b><span class="ht" aria-hidden="true"><i style="width:${Math.max(1.5, (x.w / max) * 100).toFixed(1)}%"></i></span></li>`).join("")}</ul>`;
+  return `<ul class="hbars">${liste.map((x, i) => `<li class="hb${x.rest ? " rest" : ""}" style="--c:${x.c};--d:${i * 70}ms"><span class="hl">${esc(x.n)}</span><b class="hv">${num(x.w, 1)} %</b><span class="ht" aria-hidden="true"><i style="width:${Math.max(1.5, (x.w / max) * 100).toFixed(1)}%"></i></span></li>`).join("")}</ul>`;
 }
 
 export function toast(msg) {

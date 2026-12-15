@@ -178,6 +178,11 @@ def run(push=False, fokus=True):
         raise
     except Exception as exc:  # die Kurse sollen auch bei einem Fehler in der Auswertung gespeichert bleiben
         print("Wetten nicht ausgewertet:", exc)
+    try:  # 3.5: Lagebild B/C und Beobachtungsposten (nur Information); Fehler dürfen die Kurse nicht verhindern
+        import lagebild
+        lagebild.run()
+    except Exception as exc:  # noqa: BLE001
+        print("Lagebild nicht aktualisiert:", exc)
     if push:
         from git_push import push_data
         push_data("Kurse " + today())

@@ -27,6 +27,9 @@ export const data = {
   themenAktien: () => getJSON("themen-aktien.json").catch(() => ({ themen: {} })),
   etfDetails: () => getJSON("etf-details.json").catch(() => ({ etfs: {} })),
   haus: () => getJSON("hausmeinung.json"),
+  // 3.5: Lagebild B/C und Beobachtungsposten (nur Information)
+  lagebild: () => getJSON("lagebild.json").catch(() => null),
+  beobachtung: () => getJSON("beobachtung.json").catch(() => null),
 };
 
 // Lokaler Speicher (Profil, Aufteilung, Einstellungen). Später pro Benutzer serverseitig ersetzbar.

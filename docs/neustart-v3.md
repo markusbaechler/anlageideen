@@ -117,21 +117,21 @@ Grosse Zwischenstände (volle Saisonstatistik, Ereignislisten der Rückrechnung)
 
 ## Routinen
 
+Seit 3.5 (16.12.2026) entstehen in B und C keine Wetten mehr; die Routinen halten nur die Daten frisch.
+
 ```
-# Montag (Universum, Kennzahlen, Favoriten, 5 neue C-Wetten, Kurse, Prüfung, Push)
+# Montag (Megathemen, Universum, Kennzahlen, Favoriten A, Anreichern der laufenden alten Wetten, Kurse, Lagebild, Prüfung, Push)
 cd /workspace/anlageideen && python3 updater/woechentlich.py
 # Optionen: --ohne-push, --ohne-x, --ohne-themen
-# danach X-Stimmung der neuen C-Wetten: x_stimmung.py --abfragen -> X-Suche -> updater/x-stimmung.json -> x_stimmung.py updater/x-stimmung.json --push
 
-# Monatlich, idealerweise in den letzten Tagen des Vormonats (5 neue B-Wetten für den Folgemonat;
-# bis zum 7. eines Monats für den laufenden Monat)
+# Monatlich (28. bzw. erster Lauf nach Monatsende): Kurse, Lagebild, Monatsende-Status des Beobachtungspostens, Prüfung, Push – keine Wetten
 cd /workspace/anlageideen && python3 updater/monatlich.py
 ```
 
 Themen-ETFs (quartalsweise): `python3 updater/themen_etfs.py --entdecken` (neue Fonds auf den justETF-Themenseiten finden, dann in `config/themen-etfs.json` eintragen), danach `python3 updater/themen_etfs.py` und `python3 updater/kurse.py`.
 
-Einzelschritte: `python3 updater/wetten.py neu-c [--ersetzen]`, `python3 updater/wetten.py neu-b [--monat JJJJ-MM] [--ersetzen]`, `python3 updater/wetten.py auswerten`, `python3 updater/pruefen.py`.
-Täglich wertet die GitHub Action (`pages.yml`, Mo–Fr 22:15 UTC) die Wetten mit den neuen Schlusskursen aus.
+Einzelschritte: `python3 updater/wetten.py auswerten` (neu-b/neu-c sind seit 3.5 abgeschaltet), `python3 updater/lagebild.py`, `python3 updater/pruefen.py`.
+Täglich wertet die GitHub Action (`pages.yml`, Mo–Fr 22:15 UTC) die laufenden Wetten mit den neuen Schlusskursen aus und aktualisiert Lagebild und Beobachtungsposten.
 
 ## Regeln der Wetten
 

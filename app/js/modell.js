@@ -4,9 +4,10 @@ import { anlageklassen, regionsGewichte, etfFuer } from "./genius.js";
 import { mindesttrancheAnwenden, MIN_TRANCHE_STD, clampTranche } from "./tranchen.js";
 
 export const TOEPFE = ["a", "b", "c", "d"];
-// Standard für neue Nutzer: A 70 %, B 10 %, C 10 %, D 10 %. Gespeicherte Stände aus 3.0 (ohne D) behalten ihre
+// Standard für neue Nutzer seit 3.5: A 90 %, B 0 %, C 0 %, D 10 % (B und C ohne Wetten). Gespeicherte Stände bleiben unverändert.
+// Früher (bis 3.4): A 70 %, B 10 %, C 10 %, D 10 %. Gespeicherte Stände aus 3.0 (ohne D) behalten ihre
 // Aufteilung und erhalten D = 0 % (siehe aufteilungNormal), damit sich nichts unbemerkt verschiebt.
-export const AUFTEILUNG_STD = { vermoegen: 100000, a: 70, b: 10, c: 10, d: 10, tranche: MIN_TRANCHE_STD, sparplan: 500 };
+export const AUFTEILUNG_STD = { vermoegen: 100000, a: 90, b: 0, c: 0, d: 10, tranche: MIN_TRANCHE_STD, sparplan: 500 };
 
 export const SCHRITT = 5; // Regler A–D in 5-%-Schritten (seit 3.1.1)
 

@@ -119,6 +119,11 @@ def pruefe_v3(fehler, warn):
         date.fromisoformat(k.get("stand"))
     except Exception:
         fehler.append("Kurse: kein gültiger Stand")
+    # 3.5: keine neuen Wetten in B und C (Entscheid 16.12.2026)
+    for x in w.get("wetten") or []:
+        if (x.get("erstellt") or "") >= "2026-12-16":
+            fehler.append(f"Wette {x.get('id')}: seit 3.5 keine neuen Wetten in B und C")
+    pruefe_lagebild(fehler, warn)
     pruefe_frische(fehler, warn)
     pruefe_wetten33(fehler, warn, w)
     pruefe_d(fehler, warn, k)
@@ -162,6 +167,37 @@ def handelstage_nach(a: str, b: str) -> int:
         if d.weekday() < 5 and d.isoformat() not in fei[d.year]:
             n += 1
     return n
+
+
+def pruefe_lagebild(fehler, warn, streng=False, heute=None):
+    """3.5: Lagebild B/C und Beobachtungsposten vorhanden, mit Datum; veraltete Werte als Hinweis (die App markiert sie)."""
+    heute = heute if isinstance(heute, str) else (heute or date.today()).isoformat()
+    lb = load_json(APP_DATA / "lagebild.json", None)
+    if not lb:
+        fehler.append("Lagebild: lagebild.json fehlt")
+        return
+    lauf = lb.get("lauf") or ""
+    if handelstage_nach(lauf, heute) > 2:
+        (fehler if streng else warn).append(f"Lagebild: letzter Lauf {lauf or '–'} ist älter als 2 Handelstage")
+    b = lb.get("b") or {}
+    for grp in ("indikatoren", "zinsen"):
+        for k, v in (b.get(grp) or {}).items():
+            if v.get("wert") is None:
+                warn.append(f"Lagebild: {k} ohne Wert")
+            elif not v.get("stand"):
+                fehler.append(f"Lagebild: {k} ohne Stand")
+            else:
+                alt = (date.fromisoformat(heute) - date.fromisoformat(v["stand"][:10])).days
+                if alt > (7 if v.get("takt") == "tag" else 100):
+                    warn.append(f"Lagebild: {k} veraltet (Stand {v['stand']})")
+    a = (lb.get("c") or {}).get("acwi")
+    if not a or not a.get("stand"):
+        warn.append("Lagebild: ACWI-Trend ohne Daten")
+    bo = load_json(APP_DATA / "beobachtung.json", None)
+    if not bo:
+        warn.append("Beobachtungsposten: beobachtung.json fehlt")
+    elif not bo.get("log") or bo["log"][0].get("art") != "start" or bo["log"][0].get("datum") != bo.get("start"):
+        fehler.append("Beobachtungsposten: Protokoll beginnt nicht mit dem Start (keine nachträgliche Historie)")
 
 
 def pruefe_frische(fehler, warn, streng=False, heute=None):
@@ -265,6 +301,7 @@ def main() -> int:
     if "--frische" in sys.argv:  # tägliche Action: nur die Frische, streng
         fehler, warn = [], []
         pruefe_frische(fehler, warn, streng=True)
+        pruefe_lagebild(fehler, warn, streng=True)
         for x in warn:
             print("Hinweis:", x)
         for e in fehler:

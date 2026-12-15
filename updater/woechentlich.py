@@ -2,12 +2,13 @@
 
 Ablauf: git pull --rebase → X-Posts zuordnen (falls Rohdateien da) → Megathemen-Analysen → Titeluniversum (ACWI, SPI, ETFs) →
 Aktien je Megathema für Bereich D →
-Marktdaten des Universums (Saison, Kennzahlen, Analysten, Termine, Insider) → Favoriten Bereich A → bis zu 5 neue kurze Wetten (Bereich C, nur Kaufen mit Qualitätsfilter, keine Auffüllung) →
-Anreichern der offenen Wetten (Analysten strukturiert, SEC-Formular 4, SIX-Funktion, Firmentermine) →
-Kurse und Auswertung aller Wetten → Prüfung → Handelbarkeit (Swissquote) → Commit und Push (nur app/data, nie --force).
+Marktdaten des Universums (Saison, Kennzahlen, Analysten, Termine, Insider) → Favoriten Bereich A →
+Anreichern der noch laufenden alten Wetten (Analysten strukturiert, SEC-Formular 4, SIX-Funktion, Firmentermine) →
+Kurse, Auswertung der laufenden Wetten, Lagebild B/C und Beobachtungsposten → Prüfung → Handelbarkeit (Swissquote) → Commit und Push (nur app/data, nie --force).
 
 Aufruf:  python3 updater/woechentlich.py [--ohne-push] [--ohne-x] [--ohne-themen]
 Exit-Codes: 0 ok · 1 Prüfung fehlgeschlagen (nichts gepusht) · 2 einzelne Schritte fehlgeschlagen · 3 Push fehlgeschlagen
+Seit 3.5 (16.12.2026) entstehen keine neuen Wetten in B und C mehr (Schritt «Wetten C» entfernt).
 """
 from __future__ import annotations
 
@@ -52,12 +53,10 @@ def main() -> int:
     if not schritt("Aktien je Megathema (D)", "updater/themen_aktien.py"):
         probleme.append("Aktien je Megathema")
     if not schritt("Marktdaten", "updater/marktdaten.py", "--cache-tage", "0"):
-        print("Marktdaten fehlgeschlagen: ohne frische Daten keine neuen Wetten.")
+        print("Marktdaten fehlgeschlagen: Favoriten A bleiben auf dem alten Stand.")
         return 2
     if not schritt("Favoriten A", "updater/strategie.py"):
         probleme.append("Favoriten A")
-    if not schritt("Wetten C", "updater/wetten.py", "neu-c"):
-        probleme.append("Wetten C")
     if not schritt("Anreichern (Analysten, SEC, SIX, Termine)", "updater/anreichern.py"):
         probleme.append("Anreichern")
     if not schritt("Kurse und Auswertung", "updater/kurse.py"):
@@ -68,7 +67,7 @@ def main() -> int:
     if not schritt("Handelbarkeit", "updater/handelbarkeit.py"):
         probleme.append("Handelbarkeit")
     if "--ohne-push" not in sys.argv:
-        if not push_data(f"wöchentliche Analysen und Wetten C {today()}"):
+        if not push_data(f"wöchentliche Analysen {today()}"):
             print("Push fehlgeschlagen.")
             return 3
     print("\nFertig." + (f" Probleme: {', '.join(probleme)}" if probleme else " Ohne Probleme."))

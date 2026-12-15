@@ -358,3 +358,22 @@ details.mth>summary::after{content:"";margin-left:auto;width:9px;height:9px;bord
 details.mth[open]>summary::after{transform:rotate(225deg)}
 details.mth[open]{padding-bottom:12px}
 
+/* 3.5: Lagebild B/C (nur Information) und Beobachtungsposten */
+.lbl{list-style:none;margin:0;padding:0}
+.lbl .lb{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line,#E3E7F2)}
+.lbl .lb:first-child{border-top:0}
+.lbl .lb .pn{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lbl .lb .pn small{color:var(--muted);font-size:13px;line-height:1.4}
+.lbl .lb .pv{flex:0 0 auto;max-width:36%;text-align:right;display:flex;flex-direction:column;gap:2px}
+.lbl .lb .pv b{white-space:nowrap}
+.lbl .lb .pv small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.amp{flex:0 0 14px;width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--grey)}
+.amp-gruen{background:var(--pos)}
+.amp-gelb{background:#E0A100}
+.amp-rot{background:var(--neg)}
+.amp-info{background:transparent;border:2px solid var(--p2)}
+.card.status .leer-t{margin:0 0 6px;font-size:16px}
+.card.status p{margin:0 0 6px}
+.warn-t{color:var(--warn)}
+.lbl .lb .pn small.lb-st{color:var(--ink);font-weight:600}
+#beob-stand .kgrid dd{overflow-wrap:anywhere}

@@ -1,10 +1,11 @@
-"""Monatliche Aktualisierung (Routine am Monatsanfang): 5 neue saisonale Wetten (Bereich B).
+"""Monatliche Aktualisierung (Routine am 28. bzw. Monatsanfang) – seit 3.5 ohne neue Wetten.
 
-Ablauf: git pull --rebase → Marktdaten, falls älter als 7 Tage → bis zu 5 neue B-Wetten (nur Kaufen mit Qualitätsfilter, keine Auffüllung) → Kurse und Auswertung → Prüfung → Push.
-Monat: bis zum 7. Tag der laufende Monat, danach der nächste (z. B. am 28.12. bereits Januar). Mit --monat JJJJ-MM fest wählbar.
-Der Einstieg ist der Schlusskurs am letzten Handelstag vor Monatsbeginn; liegt er schon vor, setzt ihn die Auswertung sofort.
+Seit 3.5 (Entscheid 16.12.2026) entstehen in B (Konjunktur & Zinsen) keine Wetten mehr: Die Rückrechnung analyse36
+fand kein Signal, das nach Kosten Buy-and-hold schlägt. Der Lauf hält nur noch die Daten frisch:
+git pull --rebase → Kurse, Auswertung der laufenden Wetten, Lagebild und Beobachtungsposten (Monatsende-Status wird
+beim ersten Lauf nach dem letzten Handelstag des Monats protokolliert) → Prüfung → Push (nur app/data, nie --force).
 
-Aufruf:  python3 updater/monatlich.py [--monat 2027-02] [--ohne-push]
+Aufruf:  python3 updater/monatlich.py [--ohne-push]
 Exit-Codes: 0 ok · 1 Prüfung fehlgeschlagen (nichts gepusht) · 2 Schritt fehlgeschlagen · 3 Push fehlgeschlagen
 """
 from __future__ import annotations
@@ -12,7 +13,6 @@ from __future__ import annotations
 import subprocess
 import sys
 import time
-from datetime import date
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
@@ -36,25 +36,14 @@ def main() -> int:
     print("git pull --rebase:", (pr.stdout or pr.stderr).strip()[:200])
     if pr.returncode != 0:
         return 2
-    if "--monat" in sys.argv:
-        monat = sys.argv[sys.argv.index("--monat") + 1]
-    else:
-        h = date.today()
-        y, m = (h.year, h.month) if h.day <= 7 else (h.year + (h.month == 12), h.month % 12 + 1)
-        monat = f"{y}-{m:02d}"
-    saison = HIER / "cache" / "v3" / "saison.json"
-    if not saison.exists() or (time.time() - saison.stat().st_mtime) > 7 * 86400:
-        if not schritt("Marktdaten", "updater/marktdaten.py", "--cache-tage", "0"):
-            return 2
-    if not schritt(f"Wetten B {monat}", "updater/wetten.py", "neu-b", "--monat", monat):
-        return 2
-    if not schritt("Kurse und Auswertung", "updater/kurse.py"):
+    print("Seit 3.5 keine neuen Wetten in B (kein Signal hat den Test bestanden).")
+    if not schritt("Kurse, Auswertung, Lagebild", "updater/kurse.py"):
         return 2
     if not schritt("Prüfung", "updater/pruefen.py"):
         print("Prüfung fehlgeschlagen: nichts wird gepusht.")
         return 1
     if "--ohne-push" not in sys.argv:
-        if not push_data(f"saisonale Wetten B {monat}"):
+        if not push_data(f"Monatslauf {today()} (Lagebild, ohne Wetten)"):
             return 3
     print("\nFertig.")
     return 0
