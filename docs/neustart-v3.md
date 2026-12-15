@@ -3,6 +3,16 @@
 Die App «Anlageideen» wurde von Grund auf neu gebaut und ersetzt Version 2.0 unter derselben Adresse.
 Sicherung des alten Stands: Git-Tag `v2.0.0-vor-neustart`.
 
+## Version 3.1.1 (15.12.2026): Regler weniger empfindlich
+
+Rückmeldung: «Die Regler sind zu sensitiv, verstellen sich zu leicht» (vor allem am Handy).
+
+- **5-%-Schritte:** Der geänderte Regler rastet auf 0, 5, …, 100 ein; die übrigen Töpfe teilen den Rest im bisherigen Verhältnis und landen ebenfalls im 5-%-Raster (grösster Rest), Summe genau 100. Gespeicherte Werte ausserhalb des Rasters bleiben beim Laden unverändert und kommen bei der nächsten Änderung ins Raster.
+- **Kein Verstellen beim Scrollen:** Die Regler haben `touch-action: pan-y`; senkrechtes Wischen scrollt die Seite. Ein Regler bewegt sich nur bei einem waagrechten Zug (mindestens 6 px, mehr waagrecht als senkrecht), der auf dem Griff beginnt (höchstens 24 px vom Griff). Tippen auf die Spur ändert nichts. Wird die Geste vom Browser abgebrochen, gilt der Stand vor dem Zug. (`viewAufteilung` in `app.js`)
+- **Tasten − / +** neben jedem Regler (±5 %, 44 × 44 px, Beschriftung z. B. «A um 5 % verringern»). Steht ein Wert ausserhalb des Rasters, springt die Taste zuerst auf das nächste Raster in dieser Richtung (33 → 35 bzw. 30).
+- **Tastatur:** Pfeile und Bild auf/ab ±5 %, Pos1/Ende 0/100 %. Der Wert wird mit `aria-valuetext` (Prozent und CHF) angesagt.
+- Tests: `modell.test.mjs` (Raster, −/+-Schritte, Summe 100), `v3_e2e.py` (Tasten, Pfeiltasten, Tippen auf die Spur, senkrechtes Wischen per Touch über Griff und Spur, waagrechter Zug am Griff).
+
 ## Version 3.1.0 (15.12.2026): Bereich D · Megathemen
 
 - **Neuer Topf D** neben A, B und C mit eigenem (viertem) Regler und CHF-Betrag. Die vier Regler ergeben immer 100 %; ändert ein Regler, teilen die übrigen den Rest im bisherigen Verhältnis (ganzzahlig, grösster Rest).

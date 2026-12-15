@@ -294,3 +294,12 @@ main h1[tabindex="-1"]:focus{outline:none}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .tags .pill{white-space:normal}
 @media (prefers-reduced-motion:reduce){.dth summary{transition:none}}
+
+/* 3.1.1 · Regler A–D: −/+-Tasten, kein Verstellen beim Scrollen oder Tippen auf die Spur */
+.rg-zeile{display:flex;align-items:center;gap:8px}
+.rg-zeile input[type=range]{flex:1;min-width:0;touch-action:pan-y}
+.rg-zeile input[type=range].zieht{cursor:grabbing}
+.rg-btn{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--tc,var(--p));font:600 24px/1 var(--f);cursor:pointer;display:grid;place-items:center;padding:0}
+.rg-btn:hover{border-color:var(--tc,var(--p))}
+.rg-btn:active{background:var(--info-bg)}
+.rg-hilfe{margin-top:8px}

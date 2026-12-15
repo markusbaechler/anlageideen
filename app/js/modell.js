@@ -8,21 +8,43 @@ export const TOEPFE = ["a", "b", "c", "d"];
 // Aufteilung und erhalten D = 0 % (siehe aufteilungNormal), damit sich nichts unbemerkt verschiebt.
 export const AUFTEILUNG_STD = { vermoegen: 100000, a: 70, b: 10, c: 10, d: 10, tranche: MIN_TRANCHE_STD, sparplan: 500 };
 
-// Ganzzahlige Prozente, Summe immer 100. Ändert ein Regler seinen Wert, teilen die übrigen Töpfe den Rest im bisherigen
-// Verhältnis (Rundung nach grösstem Rest); stehen alle übrigen auf 0, erhalten sie den Rest zu gleichen Teilen.
-export function anteilSetzen(auf, key, wert) {
-  const v = Math.max(0, Math.min(100, Math.round(Number(wert) || 0)));
-  const andere = TOEPFE.filter((k) => k !== key);
-  const rest = 100 - v;
-  const sum = andere.reduce((s, k) => s + (auf[k] || 0), 0);
-  const out = { ...auf, [key]: v };
-  const roh = andere.map((k) => (sum > 0 ? (rest * (auf[k] || 0)) / sum : rest / andere.length));
+export const SCHRITT = 5; // Regler A–D in 5-%-Schritten (seit 3.1.1)
+
+// Verteilt «rest» Prozent auf «keys» im bisherigen Verhältnis dieser Töpfe (alle 0: zu gleichen Teilen).
+// Alle Werte ganzzahlig, Summe genau «rest». «raster» = Schrittweite der übrigen Töpfe (5), ausser der Rest selbst
+// ist kein Vielfaches davon (gespeicherter Wert nicht im 5er-Raster) – dann ganze Prozente.
+function verteilen(auf, keys, rest, raster) {
+  const sum = keys.reduce((s, k) => s + (auf[k] || 0), 0);
+  const r = rest % raster === 0 ? raster : 1;
+  const einh = rest / r;
+  const roh = keys.map((k) => (sum > 0 ? (einh * (auf[k] || 0)) / sum : einh / keys.length));
   const ganz = roh.map(Math.floor);
-  let fehlt = rest - ganz.reduce((s, x) => s + x, 0);
+  let fehlt = einh - ganz.reduce((s, x) => s + x, 0);
   const reihe = roh.map((x, i) => [x - ganz[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   for (let j = 0; fehlt > 0; j++, fehlt--) ganz[reihe[j % reihe.length][1]]++;
-  andere.forEach((k, i) => (out[k] = ganz[i]));
+  const out = {};
+  keys.forEach((k, i) => (out[k] = ganz[i] * r));
   return out;
+}
+
+// Summe immer 100. Der geänderte Regler rastet auf das 5-%-Raster ein (0, 5, …, 100); die übrigen Töpfe teilen den Rest
+// im bisherigen Verhältnis und landen dabei ebenfalls im 5-%-Raster (grösster Rest).
+export function anteilSetzen(auf, key, wert) {
+  const v = Math.max(0, Math.min(100, Math.round((Number(wert) || 0) / SCHRITT) * SCHRITT));
+  const andere = TOEPFE.filter((k) => k !== key);
+  return { ...auf, [key]: v, ...verteilen(auf, andere, 100 - v, SCHRITT) };
+}
+
+// −/+-Tasten und Pfeiltasten: ein 5-%-Schritt. Steht der Regler nicht im Raster (alter gespeicherter Wert), springt er
+// zuerst auf das nächste Raster in dieser Richtung (z. B. 33 → 35 bzw. 30). Ist die Änderung nicht möglich (0 % bzw. 100 %,
+// oder die übrigen Töpfe können nichts mehr abgeben), bleibt alles unverändert.
+export function anteilSchritt(auf, key, richtung) {
+  const cur = Math.max(0, Math.min(100, Math.round(Number(auf[key]) || 0)));
+  const ziel = richtung > 0 ? Math.min(100, (Math.floor(cur / SCHRITT) + 1) * SCHRITT) : Math.max(0, (Math.ceil(cur / SCHRITT) - 1) * SCHRITT);
+  if (ziel === cur) return { ...auf };
+  const andere = TOEPFE.filter((k) => k !== key);
+  if (ziel > cur && andere.every((k) => !(auf[k] > 0))) return { ...auf };
+  return anteilSetzen(auf, key, ziel);
 }
 
 export function aufteilungNormal(auf) {

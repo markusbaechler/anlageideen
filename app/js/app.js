@@ -4,7 +4,7 @@ import { data, store, safeSym } from "./data.js";
 import { esc, num, datum, icon, reveal, toast, reduced, donut } from "./ui.js";
 import { FRAGEN, profil } from "./genius.js";
 import { profilLaden, profilSpeichern, profilLoeschen } from "./profilstore.js";
-import { anteilSetzen, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege, TOEPFE } from "./modell.js";
+import { anteilSetzen, anteilSchritt, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege, TOEPFE } from "./modell.js";
 import { clampTranche } from "./tranchen.js";
 import * as spiel from "./spiel.js";
 import { main, set, DISCLAIMER, RISIKO_WETTEN, RISIKO_A, RISIKO_D, kurs, pct, chf, curName, aufteilungLaden, aufteilungSpeichern, MONATE, MON_K, periodeText, SIGNAL, ring, richtungPill, kursChart, saisonBalken, animieren } from "./comp.js";
@@ -79,10 +79,14 @@ async function viewAufteilung() {
   let auf = aufteilungLaden();
   const dl = dThemen(idx, te, ta), wahl = themenWahl();
   const B = aktuellePeriode(wd.wetten, "B"), C = aktuellePeriode(wd.wetten, "C");
-  const regler = (k) => '<div class="regler" style="--tc:' + ABC[k].c + '"><div class="rg-top"><label for="r-' + k + '"><span class="tk" aria-hidden="true">' + ABC[k].k + "</span> " + ABC[k].n + '</label><output id="o-' + k + '" for="r-' + k + '"></output></div><input type="range" id="r-' + k + '" min="0" max="100" step="5" value="' + auf[k] + '" aria-describedby="h-' + k + '"><p class="src" id="h-' + k + '"></p></div>';
-  set(zurueck("#/", "Übersicht") + kopf("Aufteilung", "Wie viel in welchen Topf?", "Verschiebe die Regler. Die Summe bleibt immer 100 %. Gespeichert wird nur auf diesem Gerät.") +
+  const regler = (k) => '<div class="regler" style="--tc:' + ABC[k].c + '"><div class="rg-top"><label for="r-' + k + '"><span class="tk" aria-hidden="true">' + ABC[k].k + "</span> " + ABC[k].n + '</label><output id="o-' + k + '" for="r-' + k + '"></output></div>' +
+    '<div class="rg-zeile"><button type="button" class="rg-btn" id="m-' + k + '" data-k="' + k + '" data-r="-1" aria-label="' + ABC[k].k + ' um 5 % verringern" aria-controls="r-' + k + '">−</button>' +
+    '<input type="range" id="r-' + k + '" min="0" max="100" step="5" value="' + auf[k] + '" aria-describedby="h-' + k + '">' +
+    '<button type="button" class="rg-btn" id="p-' + k + '" data-k="' + k + '" data-r="1" aria-label="' + ABC[k].k + ' um 5 % erhöhen" aria-controls="r-' + k + '">+</button></div>' +
+    '<p class="src" id="h-' + k + '"></p></div>';
+  set(zurueck("#/", "Übersicht") + kopf("Aufteilung", "Wie viel in welchen Topf?", "Verschiebe den Griff eines Reglers waagrecht oder nutze die Tasten − und +. Jeder Schritt sind 5 %. Die Summe bleibt immer 100 %. Gespeichert wird nur auf diesem Gerät.") +
     '<div class="wrap stack"><div class="card"><label class="fld" for="verm">Vermögen in CHF</label><input id="verm" class="inp" inputmode="numeric" autocomplete="off" value="' + num(auf.vermoegen, 0) + '"><p class="src">Beispielwert, bitte anpassen. Die App überträgt nichts.</p></div>' +
-    '<div class="card">' + TOEPFE.map(regler).join("") + '<div class="aufbar" aria-hidden="true">' + TOEPFE.map((k) => '<i id="b' + k + '"></i>').join("") + "</div></div>" +
+    '<div class="card">' + TOEPFE.map(regler).join("") + '<div class="aufbar" aria-hidden="true">' + TOEPFE.map((k) => '<i id="b' + k + '"></i>').join("") + '</div><p class="src rg-hilfe">Damit sich beim Scrollen nichts verstellt: Ein Regler bewegt sich nur, wenn du seinen Griff waagrecht ziehst. Tippen auf die Spur ändert nichts.</p></div>' +
     '<div class="card"><label class="fld" for="tr">Mindesttranche je Position (CHF)</label><input id="tr" class="inp" inputmode="numeric" autocomplete="off" value="' + num(auf.tranche, 0) + '"><p class="src">Kleinere Positionen lohnen sich wegen Courtagen kaum. Standard CHF 5’000.</p><button type="button" class="btn ghost small" id="std">Standard wiederherstellen</button></div>' +
     '<div class="card" id="folgen" aria-live="polite"></div></div>' + DISCLAIMER, "Aufteilung");
   const $ = (id) => document.getElementById(id);
@@ -100,8 +104,56 @@ async function viewAufteilung() {
     $("folgen").innerHTML = "<h2 class=\"h3\">Was daraus folgt</h2><ul class=\"plain\"><li><b>A:</b> " + chf(bt.a) + ' fürs <a href="#/a">Modellportfolio</a>.</li><li><b>B:</b> ' + chf(bt.b) + " → " + esc($("h-b").textContent) + '</li><li><b>C:</b> ' + chf(bt.c) + " → " + esc($("h-c").textContent) + '</li><li><b>D:</b> ' + chf(bt.d) + " → " + esc($("h-d").textContent) + ' <a href="#/d">Themen wählen</a></li></ul><p class="src">Meiden-Wetten binden kein Geld. Reicht ein Topf nicht für alle Wetten, erhalten die Wetten mit der höchsten Trefferquote eine Tranche. In D erhalten bei knappem Betrag die attraktivsten gewählten Themen eine Tranche.</p>';
   }
   const speichern = () => { aufteilungSpeichern(auf); belohnen("aufteilung"); };
-  TOEPFE.forEach((k) => $("r-" + k).addEventListener("input", (e) => { auf = anteilSetzen(auf, k, e.target.value); zeichnen(); }));
-  TOEPFE.forEach((k) => $("r-" + k).addEventListener("change", speichern));
+  const schritt = (k, r) => { const neu = anteilSchritt(auf, k, r); if (TOEPFE.some((x) => neu[x] !== auf[x])) { auf = neu; zeichnen(); speichern(); } };
+  // Regler: nur ein waagrechter Zug, der auf dem Griff beginnt, verschiebt den Wert (in 5-%-Schritten). Tippen auf die Spur
+  // und senkrechtes Scrollen ändern nichts. Tastatur: Pfeile, Bild auf/ab ±5 %, Pos1/Ende 0/100 %.
+  const GRIFF = 14, SCHWELLE = 6;
+  const griffX = (inp) => { const r = inp.getBoundingClientRect(); return r.left + GRIFF + ((Number(inp.value) || 0) / 100) * (r.width - 2 * GRIFF); };
+  TOEPFE.forEach((k) => {
+    const inp = $("r-" + k);
+    let z = null;
+    inp.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      e.preventDefault(); // kein Sprung beim Tippen auf die Spur, kein natives Ziehen
+      inp.focus({ preventScroll: true });
+      const aufGriff = Math.abs(e.clientX - griffX(inp)) <= 24 && Math.abs(e.clientY - (inp.getBoundingClientRect().top + inp.getBoundingClientRect().height / 2)) <= 24;
+      z = { id: e.pointerId, x: e.clientX, y: e.clientY, aktiv: aufGriff, zieht: false, dx: e.clientX - griffX(inp), start: { ...auf } };
+    });
+    inp.addEventListener("pointermove", (e) => {
+      if (!z || e.pointerId !== z.id || !z.aktiv) return;
+      const dx = e.clientX - z.x, dy = e.clientY - z.y;
+      if (!z.zieht) {
+        if (Math.abs(dy) > SCHWELLE && Math.abs(dy) >= Math.abs(dx)) { z.aktiv = false; return; } // senkrecht: Scrollen
+        if (Math.abs(dx) < SCHWELLE || Math.abs(dx) <= Math.abs(dy)) return;
+        z.zieht = true;
+        try { inp.setPointerCapture(e.pointerId); } catch {}
+        inp.classList.add("zieht");
+      }
+      const r = inp.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (e.clientX - z.dx - r.left - GRIFF) / (r.width - 2 * GRIFF)));
+      const neu = anteilSetzen(auf, k, Math.round(p * 100));
+      if (TOEPFE.some((x) => neu[x] !== auf[x])) { auf = neu; zeichnen(); }
+    });
+    const ende = (e, abbruch) => {
+      if (!z || e.pointerId !== z.id) return;
+      if (abbruch && z.zieht) auf = z.start; // vom Browser abgebrochen (z. B. Geste): Stand vor dem Zug
+      const geaendert = z.zieht && TOEPFE.some((x) => auf[x] !== z.start[x]);
+      z = null; inp.classList.remove("zieht");
+      zeichnen();
+      if (geaendert) speichern();
+    };
+    inp.addEventListener("pointerup", (e) => ende(e, false));
+    inp.addEventListener("pointercancel", (e) => ende(e, true));
+    inp.addEventListener("keydown", (e) => {
+      const r = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[e.key];
+      if (r) { e.preventDefault(); schritt(k, r); }
+      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); const neu = anteilSetzen(auf, k, e.key === "Home" ? 0 : 100); if (TOEPFE.some((x) => neu[x] !== auf[x])) { auf = neu; zeichnen(); speichern(); } }
+    });
+    // Änderung ohne Zeiger (z. B. Hilfstechnik, die den Wert direkt setzt): übernehmen, falls sie nicht vom eigenen Zug stammt
+    inp.addEventListener("input", () => { if (z) return; const v = Number(inp.value); if (v !== auf[k]) { auf = anteilSetzen(auf, k, v); zeichnen(); } });
+    inp.addEventListener("change", () => { if (!z) speichern(); });
+  });
+  main().querySelectorAll(".rg-btn").forEach((b) => b.addEventListener("click", () => schritt(b.dataset.k, Number(b.dataset.r))));
   $("verm").addEventListener("change", (e) => { auf.vermoegen = zahl(e.target.value); e.target.value = num(auf.vermoegen, 0); zeichnen(); speichern(); });
   $("tr").addEventListener("change", (e) => { auf.tranche = clampTranche(e.target.value); e.target.value = num(auf.tranche, 0); zeichnen(); speichern(); });
   $("std").addEventListener("click", () => { auf.tranche = 5000; $("tr").value = num(5000, 0); zeichnen(); speichern(); toast("Mindesttranche auf CHF 5’000 gesetzt"); });

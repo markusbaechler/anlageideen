@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { profil, anlageklassen } from "../app/js/genius.js";
-import { AUFTEILUNG_STD, TOEPFE, anteilSetzen, aufteilungNormal, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege } from "../app/js/modell.js";
+import { AUFTEILUNG_STD, TOEPFE, SCHRITT, anteilSetzen, anteilSchritt, aufteilungNormal, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege } from "../app/js/modell.js";
 import { clampTranche } from "../app/js/tranchen.js";
 
 const j = (f) => JSON.parse(readFileSync(new URL("../app/data/" + f, import.meta.url)));
@@ -13,16 +13,30 @@ const uni = j("universum.json"), wd = j("wetten.json"), cfg = readFileSync(new U
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
 // Version
-ok(/version:\s*"3\.1\.0"/.test(cfg), "config.js Version 3.1.0");
+ok(/version:\s*"3\.1\.1"/.test(cfg), "config.js Version 3.1.1");
 
 // Aufteilung: vier Töpfe, Summe immer 100, Regler verschiebt die anderen proportional
 const summe = (x) => TOEPFE.reduce((s, k) => s + x[k], 0);
 ok(TOEPFE.join() === "a,b,c,d", "vier Töpfe A–D");
 let a = aufteilungNormal({});
 ok(summe(a) === 100 && a.d === 10 && a.a === 70 && a.vermoegen === AUFTEILUNG_STD.vermoegen, "Standard-Aufteilung 70/10/10/10");
-for (const [k, v] of [["a", 50], ["b", 0], ["c", 100], ["d", 35], ["a", 33], ["b", 77], ["d", 0], ["d", 100]]) { a = anteilSetzen(a, k, v); ok(summe(a) === 100 && a[k] === v && TOEPFE.every((x) => a[x] >= 0 && Number.isInteger(a[x])), "Summe 100 nach " + k + "=" + v); }
-a = anteilSetzen({ ...AUFTEILUNG_STD, a: 100, b: 0, c: 0, d: 0 }, "a", 61); ok(summe(a) === 100 && a.b + a.c + a.d === 39 && Math.max(a.b, a.c, a.d) - Math.min(a.b, a.c, a.d) <= 1, "bei 0/0/0 zu gleichen Teilen");
-a = anteilSetzen({ ...AUFTEILUNG_STD, a: 60, b: 20, c: 20, d: 0 }, "d", 20); ok(a.a === 48 && a.b === 16 && a.c === 16 && a.d === 20, "D nimmt proportional von A/B/C");
+for (const [k, v] of [["a", 50], ["b", 0], ["c", 100], ["d", 35], ["a", 33], ["b", 77], ["d", 0], ["d", 100]]) { a = anteilSetzen(a, k, v); ok(summe(a) === 100 && a[k] === Math.round(v / 5) * 5 && TOEPFE.every((x) => a[x] >= 0 && a[x] % 5 === 0), "Summe 100, 5-%-Raster nach " + k + "=" + v); }
+ok(SCHRITT === 5, "Schrittweite 5 %");
+// 3.1.1: Regler rasten auf 5 % ein, auch die übrigen Töpfe; gespeicherte Werte ausserhalb des Rasters bleiben bis zur nächsten Änderung
+a = anteilSetzen({ a: 70, b: 10, c: 10, d: 10 }, "b", 37); ok(a.b === 35 && summe(a) === 100 && TOEPFE.every((k) => a[k] % 5 === 0), "37 rastet auf 35 ein, übrige im 5-%-Raster");
+a = anteilSetzen({ a: 33, b: 33, c: 17, d: 17 }, "c", 20); ok(a.c === 20 && summe(a) === 100 && a.a % 5 === 0 && a.b % 5 === 0 && a.d % 5 === 0, "Änderung bringt alte Werte ins 5-%-Raster");
+const altRaster = aufteilungNormal({ vermoegen: 100000, a: 33, b: 33, c: 17, d: 17 });
+ok(altRaster.a === 33 && altRaster.b === 33 && altRaster.c === 17 && altRaster.d === 17, "gespeicherte Werte ausserhalb des Rasters bleiben beim Laden");
+a = anteilSchritt(altRaster, "a", 1); ok(a.a === 35 && summe(a) === 100, "+5 von 33 → 35");
+a = anteilSchritt(altRaster, "b", -1); ok(a.b === 30 && summe(a) === 100, "−5 von 33 → 30");
+a = anteilSchritt({ a: 70, b: 10, c: 10, d: 10 }, "d", 1); ok(a.d === 15 && a.a === 65 && a.b === 10 && a.c === 10, "+5 auf D nimmt 5 von A");
+a = anteilSchritt({ a: 70, b: 10, c: 10, d: 10 }, "b", -1); ok(a.b === 5 && summe(a) === 100 && TOEPFE.every((k) => a[k] % 5 === 0), "−5 auf B, Summe 100, Raster");
+a = anteilSchritt({ a: 0, b: 50, c: 50, d: 0 }, "a", -1); ok(a.a === 0 && a.b === 50 && a.c === 50, "− bei 0 % ändert nichts");
+a = anteilSchritt({ a: 100, b: 0, c: 0, d: 0 }, "a", 1); ok(a.a === 100, "+ bei 100 % ändert nichts");
+a = anteilSchritt({ a: 100, b: 0, c: 0, d: 0 }, "b", 1); ok(a.b === 5 && a.a === 95, "+ auf B nimmt von A");
+for (let v = 0; v <= 100; v += 5) for (const k of TOEPFE) { const x = anteilSetzen({ a: 45, b: 25, c: 20, d: 10 }, k, v); ok(summe(x) === 100 && x[k] === v && TOEPFE.every((q) => x[q] % 5 === 0 && x[q] >= 0), "Raster " + k + "=" + v); }
+a = anteilSetzen({ ...AUFTEILUNG_STD, a: 100, b: 0, c: 0, d: 0 }, "a", 61); ok(summe(a) === 100 && a.a === 60 && a.b + a.c + a.d === 40 && Math.max(a.b, a.c, a.d) - Math.min(a.b, a.c, a.d) <= 5 && TOEPFE.every((k) => a[k] % 5 === 0), "bei 0/0/0 zu gleichen Teilen (5-%-Raster)");
+a = anteilSetzen({ ...AUFTEILUNG_STD, a: 60, b: 20, c: 20, d: 0 }, "d", 20); ok(a.a === 50 && a.b === 15 && a.c === 15 && a.d === 20, "D nimmt proportional von A/B/C (5-%-Raster)");
 // Migration: Stand aus 3.0 (drei Töpfe) behält seine Aufteilung, D startet bei 0 %
 const alt = aufteilungNormal({ vermoegen: 50000, a: 80, b: 10, c: 10, tranche: 5000 });
 ok(alt.a === 80 && alt.b === 10 && alt.c === 10 && alt.d === 0 && summe(alt) === 100, "Migration 3.0 → 3.1: D = 0 %");
