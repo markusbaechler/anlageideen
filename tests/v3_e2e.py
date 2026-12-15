@@ -158,11 +158,11 @@ with sync_playwright() as p:
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
             check(pg.locator(".spiel").count() == 0, "Spiel-Elemente abschaltbar")
             ver = pg.evaluate("import('./js/config.js').then(m => m.CONFIG.version)")
-            check(ver == "3.3.0", f"Version {ver}")
+            check(ver == "3.4.0", f"Version {ver}")
             # 3.3: Version und Datenstand unter Mehr
             pg.goto(base + "#/mehr"); pg.wait_for_selector("#version")
             vt = pg.inner_text("#version")
-            check("3.3.0" in vt and "Kurse" in vt and "Private Nutzung" in vt, "Mehr: Version und Datenstand sichtbar")
+            check("3.4.0" in vt and "Kurse" in vt and "Private Nutzung" in vt, "Mehr: Version und Datenstand sichtbar")
             check(pg.locator('a[href="#/impressum"]').count() == 0, "kein Impressum-Link mehr")
             # 3.3: Sicherungscode hin und zurück
             pg.evaluate("localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 321000, a: 55, b: 15, c: 15, d: 15, tranche: 5000, sparplan: 700})); localStorage.setItem('anlageideen:sparTag', '12'); localStorage.setItem('anlageideen:themenWahl', JSON.stringify(['wasser']))")
@@ -209,6 +209,42 @@ with sync_playwright() as p:
             pg.locator("details.mth summary").nth(1).click(); pg.wait_for_timeout(200)
             check("Überlebens-Verzerrung" in pg.inner_text("main"), "Methodik: Grenzen der Rückrechnung")
             if out: pg.screenshot(path=os.path.join(out, "390-methodik-rueckrechnung.png"), full_page=True)
+            pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
+            # 3.4: Aufteilung B 100 % – nichts zu tun, nächster Schritt B-Käufe, richtiger Grund für C ohne Geld, kein Meiden
+            pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 100000, a: 0, b: 100, c: 0, d: 0, tranche: 5000, sparplan: 500})); }", PROFIL)
+            pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(500)
+            st = pg.inner_text("main")
+            wd34 = pg.evaluate("fetch('data/wetten.json').then(r => r.json())")
+            hat_b = any(w["bereich"] == "B" and w["status"] == "geplant" and w["richtung"] == "kaufen" for w in wd34["wetten"])
+            heute_kw = pg.evaluate("new Date().toISOString().slice(0,10)")
+            if heute_kw <= "2026-12-27" and hat_b:
+                check(pg.locator("#leer").count() == 1 and "Diese Woche nichts zu tun" in st, "B 100 %: «Diese Woche nichts zu tun»")
+                check("Nächster Schritt: B-Käufe am" in st and pg.locator("#leer .naechst li").count() >= 1, "B 100 %: nächster Schritt B-Käufe mit Titeln")
+                if out: pg.screenshot(path=os.path.join(out, "390-start-b100.png"), full_page=True)
+            check("Meiden" not in pg.inner_text(".todos") if pg.locator(".todos").count() else True, "Start: kein Meiden als Aufgabe")
+            check("Mindesttranche" not in "".join(pg.locator(".ohne").all_inner_texts()), "C auf 0 %: kein falscher Mindesttranche-Grund")
+            if pg.locator(".ohne").count():
+                check("Bereich C steht auf 0 %" in pg.inner_text(".ohne"), "C auf 0 %: richtiger Grund")
+            check("steht auf 0 %" in pg.inner_text(".toepfe"), "Aufteilung: 0 %-Töpfe beschriftet")
+            # B mit Filter-Zusammenfassung, Wette mit Qualitätskarte
+            pg.goto(base + "#/b"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(400)
+            if (wd34.get("kalender") or {}).get("2027-01", {}).get("filter"):
+                check(pg.locator("#b-filter").count() == 1 and "Kandidaten" in pg.inner_text("#b-filter"), "B: Qualitätsfilter-Zusammenfassung")
+            if out: pg.screenshot(path=os.path.join(out, "390-b-januar.png"), full_page=True)
+            neu34 = next((w for w in wd34["wetten"] if w.get("regelwerk") == "3.4"), None)
+            if neu34:
+                pg.goto(base + "#/wette/" + neu34["id"]); pg.wait_for_selector("#w-qual"); pg.wait_for_timeout(400)
+                qt = pg.inner_text("#w-qual")
+                check(all(x in qt for x in ["Trefferquote", "Chance : Risiko", "Erwartungswert", "Bestanden, weil"]) and " von " in qt, "Wette: Qualitätskarte mit n, Chance-Risiko, Erwartungswert und Satz")
+                if out: pg.screenshot(path=os.path.join(out, "390-wette-qualitaet.png"), full_page=True)
+            alt34 = next((w for w in wd34["wetten"] if w.get("regelwerk") != "3.4"), None)
+            if alt34:
+                pg.goto(base + "#/wette/" + alt34["id"]); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
+                check(pg.locator("#w-alt").count() == 1 and "alten Regeln" in pg.inner_text("#w-alt"), "alte Wette: «alte Regeln» beschriftet")
+            pg.goto(base + "#/bilanz"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
+            check("alte Regeln" in pg.inner_text("main") or not alt34, "Bilanz: alte Wetten beschriftet")
+            pg.goto(base + "#/methodik"); pg.wait_for_selector("details.mth")
+            check("Qualitätsfilter" in pg.inner_text("main") and "60 %" in pg.inner_text("main"), "Methodik: neue Regeln")
             pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
             # 3.2: Startseite «Diese Woche zu tun»
             pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)

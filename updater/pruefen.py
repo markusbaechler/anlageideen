@@ -85,11 +85,24 @@ def pruefe_v3(fehler, warn):
             fehler.append(f"Wette {wid}: abgeschlossen ohne Ergebnis")
         if x.get("status") not in ("geplant", "offen", "abgeschlossen", "keine Daten"):
             fehler.append(f"Wette {wid}: Status {x.get('status')!r}")
+        # 3.4: Qualitätsfilter für neue Wetten
+        if x.get("regelwerk") == "3.4":
+            q = x.get("qualitaet") or {}
+            if r != "kaufen":
+                fehler.append(f"Wette {wid}: nach Regeln 3.4 nur Kaufen")
+            if not q or (q.get("n") or 0) < (q.get("minN") or 99) or (q.get("quote") or 0) < 60 or (q.get("ev") or -1) <= 0:
+                fehler.append(f"Wette {wid}: Qualitätsfilter nicht erfüllt ({q.get('quote')} %, n={q.get('n')}, EV {q.get('ev')})")
+            if zp is not None and sp and zp / -sp < 2 - 0.01:
+                fehler.append(f"Wette {wid}: Chance-Risiko {zp / -sp:.2f} < 2")
+            if not q.get("satz"):
+                fehler.append(f"Wette {wid}: Satz zum Filter fehlt")
+        elif not x.get("regelwerk"):
+            fehler.append(f"Wette {wid}: Regelwerk fehlt")
     for (b, per), n in proPeriode.items():
         if n > 5:
             fehler.append(f"Wetten {b} {per}: {n} statt höchstens 5")
         if n < 5:
-            warn.append(f"Wetten {b} {per}: nur {n} (zu wenige Signale)")
+            warn.append(f"Wetten {b} {per}: nur {n} (Qualitätsfilter, keine Auffüllung)")
     bil = (w.get("bilanz") or {}).get("alle") or {}
     fertig = [x for x in w.get("wetten") or [] if x.get("status") == "abgeschlossen"]
     if w.get("wetten") and bil.get("abgeschlossen") != len(fertig):

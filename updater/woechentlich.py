@@ -2,7 +2,7 @@
 
 Ablauf: git pull --rebase → X-Posts zuordnen (falls Rohdateien da) → Megathemen-Analysen → Titeluniversum (ACWI, SPI, ETFs) →
 Aktien je Megathema für Bereich D →
-Marktdaten des Universums (Saison, Kennzahlen, Analysten, Termine, Insider) → Favoriten Bereich A → 5 neue kurze Wetten (Bereich C) →
+Marktdaten des Universums (Saison, Kennzahlen, Analysten, Termine, Insider) → Favoriten Bereich A → bis zu 5 neue kurze Wetten (Bereich C, nur Kaufen mit Qualitätsfilter, keine Auffüllung) →
 Anreichern der offenen Wetten (Analysten strukturiert, SEC-Formular 4, SIX-Funktion, Firmentermine) →
 Kurse und Auswertung aller Wetten → Prüfung → Handelbarkeit (Swissquote) → Commit und Push (nur app/data, nie --force).
 

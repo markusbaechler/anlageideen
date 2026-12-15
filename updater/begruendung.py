@@ -145,6 +145,9 @@ def saetze(w):
         subj = "der Sektor" if s.get("proxy") else n_
         verb = "stieg" if w["richtung"] == "kaufen" else "fiel"
         t = (f"{wer}{verb} {subj}" if wer else f"{n_} {verb}") + f" im {mon} in {k} der letzten {n} Jahre"
+        if tq.get("art") == "rueckrechnung":  # 3.4: Rückrechnung mit derselben Ziel-/Stopp-Regel
+            t = ((f"{wer}wäre" if wer else f"Bei {n_} wäre") + f" dieselbe Wette – Einstieg Ende Vormonat, Ziel doppelt so weit weg wie der Stopp, "
+                 f"Ausstieg Ende {mon} – in {k} der letzten {n} Jahre aufgegangen")
         if sw:
             t += f" ({sw['von']}–{sw['bis']}), im Median um {proz(sw['median'])} (Mittel {proz(sw['mittel'])})"
             t += (f"; das schwächste Jahr war {sw['schlechtJahr']} mit {proz(sw['schlecht'])}." if w["richtung"] == "kaufen"
@@ -191,6 +194,10 @@ def saetze(w):
         verb = "stieg" if w["richtung"] == "kaufen" else "fiel"
         rq = (f"in unserer Rückrechnung (alle Titel, letzte 12 Monate) {verb} der Kurs danach in {zahl(tq['k'], 0)} von {zahl(tq['n'], 0)} Fällen "
               f"innert 10 Handelstagen ({tq['wert']} %)")
+        if w.get("regelwerk") == "3.4" and w.get("qualitaet"):
+            qq = w["qualitaet"]
+            rq = (f"in unserer Rückrechnung (alle Titel, letzte 12 Monate, gleiche Regel: Ziel doppelt so weit wie der Stopp, {qq.get('haltedauer')} Handelstage) "
+                  f"ging dieselbe Wette in {zahl(tq['k'], 0)} von {zahl(tq['n'], 0)} Fällen auf ({tq['wert']} %)")
         if (tq.get("wert") or 0) < 50:
             rq += " – für sich allein also kein verlässliches Signal"
         elif (tq.get("wert") or 0) < 55:

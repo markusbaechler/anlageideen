@@ -81,36 +81,49 @@ async function viewStart() {
   dl.filter((x) => wahl.has(x.id) && db.proThema[x.id]?.chf > 0).forEach((x) => erst.push({ key: "erst-D-" + x.id, titel: x.t.name + " (" + x.etf.linie.ticker + ")", chf: db.proThema[x.id].chf, href: "#/d/" + x.id, bereich: "D",
     kurs: kw[x.etf.linie.s] ? { p: kw[x.etf.linie.s].p, cur: kw[x.etf.linie.s].cur, d: kw[x.etf.linie.s].d } : null, text: "Erstkauf Thema" }));
   const erledigt = erledigtLaden();
-  const spar = m ? { betrag: auf.sparplan ?? 500, tag: sparTag() } : null;
-  const r = wochenAktionen({ heute: heuteIso(), wetten: wd.wetten, kurse: kw, betrag: (w) => proWette[w.id]?.chf || 0, spar, erstkaeufe: erst, erledigt: new Set(Object.keys(erledigt)) });
+  const spar = m && bt.a > 0 ? { betrag: auf.sparplan ?? 500, tag: sparTag() } : null;
+  const aktiv = { a: auf.a, b: auf.b, c: auf.c, d: auf.d || 0 };
+  const r = wochenAktionen({ heute: heuteIso(), wetten: wd.wetten, kurse: kw, betrag: (w) => proWette[w.id]?.chf || 0, spar, erstkaeufe: erst, erledigt: new Set(Object.keys(erledigt)), aktiv });
   const wo = r.woche;
   const span = wo.mo.slice(0, 7) === wo.fr.slice(0, 7) ? wo.mo.slice(8) + ".–" + datum(wo.fr) : datum(wo.mo) + "–" + datum(wo.fr);
   const zeile = (z, fertig) => {
     const farbe = ABC[z.bereich.toLowerCase()]?.c || "#545D78";
     const kursTxt = z.kurs ? kurs(z.kurs.p, z.kurs.cur) + " (" + datum(z.kurs.d).slice(0, 6) + ")" + kursAlt(z.kurs.d) : z.typ === "erstkauf" || z.typ === "sparplan" ? esc(z.info) : '<span class="nodata">kein Kurs</span>';
     return '<li class="todo' + (fertig ? " done" : "") + '"><a class="todo-a" href="' + z.href + '"><span class="tk sm" style="--tc:' + farbe + '" aria-hidden="true">' + esc(z.bereich) + "</span>" +
-      '<span class="pn"><b>' + esc(z.titel) + '</b><small><span class="act act-' + z.typ + '">' + esc(z.aktion) + "</span> " + (z.typ === "meiden" ? "bis " : "bis ") + wtag(z.frist) + " · " + kursTxt + "</small></span>" +
-      '<span class="pv"><b>' + (z.chf > 0 ? chf(z.chf) : z.chf === null ? '<small>keine Position</small>' : '<span class="nodata">kein Budget</span>') + '</b></span></a>' +
+      '<span class="pn"><b>' + esc(z.titel) + '</b><small><span class="act act-' + z.typ + '">' + esc(z.aktion) + "</span> bis " + wtag(z.frist) + " · " + kursTxt + "</small></span>" +
+      '<span class="pv"><b>' + (z.chf > 0 ? chf(z.chf) : '<span class="nodata">kein Budget</span>') + '</b></span></a>' +
       '<button type="button" class="todo-ok" data-key="' + esc(z.key) + '" aria-pressed="' + !!fertig + '" aria-label="' + (fertig ? "Wieder offen: " : "Erledigt: ") + esc(z.aktion + " " + z.titel) + '">' + HAKEN + "</button></li>";
   };
   const nt = r.naechste;
-  const leer = !r.zeilen.length ? '<div class="card leer"><p><b>' + (r.erledigt.length ? "Alles erledigt für diese Woche." : "Diese Woche nichts zu tun.") + "</b></p>" + (nt ? "<p>Nächster Termin: <b>" + wtag(nt.datum) + " " + datum(nt.datum).slice(6) + "</b> · " + esc(nt.text) + (nt.ungefaehr ? " (sobald erzeugt)" : "") + "</p>" : "") + "</div>" : "";
+  const ntTag = (iso) => wtag(iso) + iso.slice(0, 4);
+  const posten = (xs) => (xs.length ? '<ul class="plist naechst">' + xs.map((x) => '<li><a class="prow" href="' + x.href + '"><span class="pn"><b>' + esc(x.titel) + '</b></span><span class="pv"><b>' + (x.chf > 0 ? chf(x.chf) : '<span class="nodata">kein Budget</span>') + "</b></span></a></li>").join("") + "</ul>" : "");
+  const leer = !r.zeilen.length ? '<div class="card leer" id="leer"><p class="leer-t"><b>' + (r.erledigt.length ? "Alles erledigt für diese Woche." : "Diese Woche nichts zu tun.") + "</b></p>" +
+    (nt ? '<p class="naechst-t">Nächster Schritt: <b>' + esc(nt.typ === "kauf" ? nt.text + " am " + ntTag(nt.datum) : nt.text) + "</b>" + (nt.typ === "kauf" ? "" : " · " + ntTag(nt.datum) + (nt.ungefaehr ? " (sobald erzeugt)" : "")) + "</p>" +
+      (nt.typ === "kauf" ? '<p class="src">Einstieg zum Schlusskurs; Beträge aus deiner Aufteilung (Topf ' + esc(nt.bereich) + ").</p>" : "") + posten(nt.posten || []) : '<p class="src">Kein Termin mit Geld geplant. <a href="#/aufteilung">Aufteilung prüfen</a></p>') + "</div>" : "";
+  // 3.4: richtiger Grund, wenn Kaufen-Wetten kein Geld erhalten (Bereich auf 0 % oder Mindesttranche)
+  const ohneNach = {};
+  r.ohneBudget.forEach((z) => { (ohneNach[z.bereich] ||= []).push(z); });
+  const ohneTxt = Object.entries(ohneNach).map(([b, xs]) => {
+    const n = xs.length, wort = n === 1 ? "Wette" : "Wetten";
+    if (!(auf[b.toLowerCase()] > 0)) return '<p class="src ohne">Bereich ' + b + " steht auf 0 % – " + (n === 1 ? "die laufende Kaufen-Wette" : "die " + n + " Kaufen-Wetten") + " dort " + (n === 1 ? "erhält" : "erhalten") + ' kein Geld. <a href="#/aufteilung">Aufteilung ändern</a></p>';
+    return '<p class="src ohne">' + n + " Kaufen-" + wort + " in " + b + " " + (n === 1 ? "erhält" : "erhalten") + " kein Geld, weil Topf " + b + " (" + chf(bt[b.toLowerCase()]) + ") mit der Mindesttranche von " + chf(auf.tranche) + " nicht für alle reicht (" + xs.map((z) => esc(z.titel)).join(", ") + '). <a href="#/aufteilung">Aufteilung ändern</a></p>';
+  }).join("");
   const Bp = aktuellePeriode(wd.wetten, "B"), Cp = aktuellePeriode(wd.wetten, "C");
   const offenePos = (per) => per.liste.filter((w) => w.richtung === "kaufen" && ["offen", "geplant"].includes(w.status) && proWette[w.id]?.chf > 0);
   const nB = offenePos(Bp), nC = offenePos(Cp);
-  const posTxt = (xs) => (!xs.length ? "keine offene Position" : xs.length + (xs.every((w) => w.status === "geplant") ? " geplant" : " offen"));
+  const posTxt = (xs, k) => (!(auf[k] > 0) ? "steht auf 0 % – keine Wetten mit Geld" : !xs.length ? "keine offene Position" : xs.length + (xs.every((w) => w.status === "geplant") ? " geplant" : " offen"));
   const nD = Object.values(db.proThema).filter((x) => x.chf > 0).length;
   const topf = (k, sub) => '<li><a class="prow" href="' + ABC[k].href + '"><span class="tk sm" style="--tc:' + ABC[k].c + '" aria-hidden="true">' + ABC[k].k + '</span><span class="pn"><b>' + ABC[k].k + " · " + ABC[k].n + "</b><small>" + sub + '</small></span><span class="pv"><b>' + chf(bt[k]) + "</b><small>" + auf[k] + " %</small></span></a></li>";
-  set('<header class="phead wrap"><p class="eyebrow">KW ' + wo.kw + " · " + span + "</p><h1>Diese Woche zu tun</h1></header>" +
+  set('<header class="phead wrap"><p class="eyebrow">KW ' + wo.kw + " · " + span + '</p><h1>Diese Woche zu tun</h1><p class="lead">Was du diese Woche kaufen oder verkaufen solltest – passend zu deiner Aufteilung.</p></header>' +
     '<div class="wrap stack">' +
     (p ? "" : '<a class="card cta" href="#/profil/quiz"><span class="ico">' + icon("ziel") + '</span><span><b>Profil bestimmen</b><small>5 Karten, 1 Minute. Danach erscheinen Modellportfolio A und Sparplan in der Liste.</small></span>' + icon("chevron", "go") + "</a>") +
     (r.zeilen.length ? '<ol class="card todos" aria-label="Aktionen dieser Woche">' + r.zeilen.map((z) => zeile(z, false)).join("") + "</ol>" : leer) +
-    (r.ohneBudget.length ? '<p class="src">' + r.ohneBudget.length + (r.ohneBudget.length === 1 ? " weitere Kaufen-Wette erhält" : " weitere Kaufen-Wetten erhalten") + " kein Geld, weil die Mindesttranche von " + chf(auf.tranche) + ' nicht für alle reicht (' + r.ohneBudget.map((z) => esc(z.titel)).join(", ") + '). <a href="#/aufteilung">Aufteilung ändern</a></p>' : "") +
+    ohneTxt +
     (r.erledigt.length ? '<details class="card mehr"><summary>Erledigt (' + r.erledigt.length + ')</summary><ol class="todos">' + r.erledigt.map((z) => zeile(z, true)).join("") + "</ol></details>" : "") +
-    '<h2 class="lh">Deine Töpfe</h2><ul class="card plist toepfe">' +
-    topf("a", m ? m.positionen.length + " Positionen" : "Profil fehlt") + topf("b", posTxt(nB)) + topf("c", posTxt(nC)) + topf("d", nD ? nD + (nD === 1 ? " Thema" : " Themen") + " mit Betrag" : "kein Thema gewählt") + "</ul>" +
+    '<h2 class="lh">Deine Aufteilung</h2><ul class="card plist toepfe">' +
+    topf("a", !(auf.a > 0) ? "steht auf 0 %" : m ? m.positionen.length + " Positionen" : "Profil fehlt") + topf("b", posTxt(nB, "b")) + topf("c", posTxt(nC, "c")) + topf("d", !(auf.d > 0) ? "steht auf 0 %" : nD ? nD + (nD === 1 ? " Thema" : " Themen") + " mit Betrag" : "kein Thema gewählt") + "</ul>" +
     '<p class="row"><a class="btn ghost small" href="#/aufteilung">' + icon("regler") + 'Aufteilung</a><a class="btn ghost small" href="#/bilanz">' + icon("pokal") + "Bilanz</a></p>" +
-    '<details class="mehr-txt"><summary>Mehr erfahren: Wie entsteht die Liste?</summary><p>Die Liste zeigt nur, was aus echten Daten für diese Woche (Montag bis Freitag) folgt: neue kurze Wetten (C), Wetten mit Ausstiegsdatum oder erreichtem Ziel/Stopp, saisonale Wetten (B), die mit dem Monatswechsel starten, den Sparplan A an deinem Ausführungstag (' + sparTag() + '. des Monats, bei Wochenende oder Feiertag am nächsten Handelstag; <a href="#/a/sparplan">ändern</a>) und Erstkäufe für A und gewählte Themen in D, bis du sie als erledigt markierst. Beträge aus deiner Aufteilung und der Mindesttranche, Kurse mit Datum aus Yahoo Finance (verzögert).</p></details>' +
+    '<details class="mehr-txt"><summary>Mehr erfahren: Wie entsteht die Liste?</summary><p>Die Liste zeigt nur, was du diese Woche (Montag bis Freitag) wirklich tun musst – nur für Töpfe mit mehr als 0 % und nur Käufe und Verkäufe (kein «Meiden»): neue kurze Wetten (C), Wetten mit Ausstiegsdatum oder erreichtem Ziel/Stopp, saisonale Wetten (B), die mit dem Monatswechsel starten, den Sparplan A an deinem Ausführungstag (' + sparTag() + '. des Monats, bei Wochenende oder Feiertag am nächsten Handelstag; <a href="#/a/sparplan">ändern</a>) und Erstkäufe für A und gewählte Themen in D, bis du sie als erledigt markierst. Beträge aus deiner Aufteilung und der Mindesttranche, Kurse mit Datum aus Yahoo Finance (verzögert).</p></details>' +
     "</div>" + DISCLAIMER, "Diese Woche");
   main().querySelectorAll(".todo-ok").forEach((b) => b.addEventListener("click", () => {
     const e = erledigtLaden(); const k = b.dataset.key;
@@ -330,9 +343,10 @@ function wetteKarte(w, betrag) {
   const tq = w.trefferquote || {};
   const b = betrag?.proWette?.[w.id];
   const geld = w.richtung === "meiden" ? "<small>keine Position</small>" : b && b.chf > 0 ? chf(b.chf) : '<span class="nodata">kein Budget</span>';
-  const kennzahl = tq.art === "saison" ? tq.k + " von " + tq.n + " Jahren" : tq.wert != null ? "Treffer " + tq.wert + " %" : "";
+  const qq = w.regelwerk === "3.4" ? w.qualitaet : null;
+  const kennzahl = qq ? "Treffer " + num(qq.quote, 0) + " % (n = " + qq.n + ") · EV " + pct(qq.ev) : (tq.art === "saison" ? tq.k + " von " + tq.n + " Jahren" : tq.wert != null ? "Treffer " + tq.wert + " %" : "") + " · alte Regeln";
   const verlauf = w.ergebnis ? pct(w.ergebnis.kursPct) : w.aktuell ? pct(w.aktuell.pct) : "";
-  return '<li><a class="prow wz" href="#/wette/' + encodeURIComponent(w.id) + '"><span class="pn"><b>' + esc(w.anzeigeName || w.name) + '</b><small><span class="act act-' + (w.richtung === "kaufen" ? "kaufenC" : "meiden") + '">' + (w.richtung === "kaufen" ? "Kaufen" : "Meiden") + "</span> " + esc(kennzahl) + "</small></span>" +
+  return '<li><a class="prow wz" href="#/wette/' + encodeURIComponent(w.id) + '"><span class="pn"><b>' + esc(w.anzeigeName || w.name) + '</b><small><span class="act act-' + (w.richtung === "kaufen" ? "kaufenC" : "meiden") + '">' + (w.richtung === "kaufen" ? "Kaufen" : "Meiden") + "</span> " + kennzahl + "</small></span>" +
     '<span class="pv"><b>' + geld + '</b><small><span class="pill ' + st.cls + '">' + st.txt + "</span>" + (verlauf ? " " + verlauf : "") + "</small></span></a></li>";
 }
 
@@ -347,6 +361,8 @@ async function viewB(periodeWahl = null) {
   const mon = per ? +per.slice(5) : new Date().getMonth() + 1;
   const wb = wettenBetraege(liste, bt.b, auf.tranche);
   const kal = (wd.kalender || {})[per];
+  const fil = kal?.filter;
+  const filHtml = fil ? '<p class="src filter" id="b-filter">Qualitätsfilter: ' + fil.kandidaten + " Kandidaten mit Monatsmuster geprüft, " + fil.bestanden + " bestanden, " + fil.gewaehlt + " gewählt (höchstens 5, keine Auffüllung). " + '<a href="#/methodik">Regeln</a></p>' : "";
   const ein = liste[0]?.einstieg?.datum, aus = liste[0]?.ausstieg;
   const kalHtml = kal ? '<h3 class="lh">Kalendereffekte im ' + esc(kal.monat) + '</h3><div class="tscroll" tabindex="0" role="region" aria-label="Kalendereffekte je Markt"><table class="tbl2"><thead><tr><th scope="col">Markt</th><th scope="col">Jahre im Plus</th><th scope="col">Mittel</th></tr></thead><tbody>' +
     kal.indizes.map((x) => '<tr><th scope="row">' + esc(x.name) + "</th><td>" + x.auf + " von " + x.n + " (seit " + esc(x.von) + ")</td><td>" + pct(x.mittel) + "</td></tr>").join("") + "</tbody></table></div>" +
@@ -360,7 +376,7 @@ async function viewB(periodeWahl = null) {
     rotEtfs.map((e) => { const s = rot.werte[e.proxy] || rot.werte[e.s]; return '<tr><th scope="row"><a href="#/etf/' + encodeURIComponent(e.s) + '">' + esc(e.kurz || e.n) + "</a></th>" + (s ? s.m.map((v, i) => zelle(v).replace('class="hm', 'class="hm' + (i + 1 === mon ? " mk" : ""))).join("") : '<td colspan="12" class="nodata">keine Daten</td>') + "</tr>"; }).join("") + "</tbody></table></div>";
   const frueher = (akt.alle || []).filter((x) => x !== per);
   set(kopf("B · Saisonale Wetten", per ? MONATE[mon - 1] + " " + per.slice(0, 4) : "Saisonale Wetten", per ? "Einstieg " + datum(ein) + " (Schlusskurs) · Ausstieg " + datum(aus) + "." : "Noch keine Wetten erzeugt.") +
-    '<div class="wrap stack">' + (liste.length ? '<p class="src">Topf B: ' + chf(bt.b) + " · " + (wb.n ? wb.n + " × " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="card plist wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") +
+    '<div class="wrap stack">' + (fil && !liste.length ? '<p class="notice">Für diesen Monat hat keine Wette den Qualitätsfilter bestanden – bewusst keine Auffüllung mit schwächeren Wetten.</p>' : "") + (liste.length ? '<p class="src">Topf B: ' + chf(bt.b) + " · " + (wb.n ? wb.n + " × " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="card plist wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") + filHtml +
     mehr("Mehr erfahren: Kalendereffekte und Rotation", '<p>Jede Wette beruht auf einem Monatsmuster der letzten bis zu 20 Jahre. Die Begründung steht in der Wette; hier die Muster ganzer Märkte.</p>' + kalHtml + hm) +
     (frueher.length ? mehr("Frühere Monate", '<ul class="plain">' + frueher.map((x) => '<li><a href="#/b/' + x + '">' + MONATE[+x.slice(5) - 1] + " " + x.slice(0, 4) + "</a></li>").join("") + "</ul>") : "") +
     risiko(RISIKO_WETTEN, "spekulativ, Verluste bis Totalverlust möglich") + "</div>" + DISCLAIMER, "B · Saisonale Wetten");
@@ -380,12 +396,23 @@ async function viewC(periodeWahl = null) {
   const q = (x, txt) => (x ? "<li><b>" + x.wert + " %</b> " + txt + " <small>(" + num(x.n, 0) + " Fälle)</small></li>" : "");
   const termine = (wo.notenbanken || []).map((x) => "<li>" + icon("kalender") + "<span><b>" + esc(x.bank) + "</b> Zinsentscheid am " + datum(x.datum) + "</span></li>").join("");
   const frueher = (akt.alle || []).filter((x) => x !== per);
+  // 3.4: jüngste Woche ohne bestandene Wette (keine Einträge in der Liste) ehrlich zeigen
+  const wKeys = Object.keys(wd.wochen || {}).sort();
+  const jung = wKeys[wKeys.length - 1];
+  const leerC = !periodeWahl && jung && (!per || jung > per) && (wd.wochen[jung].filter?.gewaehlt === 0) ? jung : null;
+  const alt = liste.length && liste.every((w) => w.regelwerk !== "3.4");
+  const fil = wo.filter;
+  const sig = fil?.signale || {};
+  const sigName = { insider: "Insider- und Management-Käufe", analysten: "Analysten-Hochstufungen", ueberverkauft: "stark überverkaufte Titel", zahlen: "Quartalszahlen (zu wenige Fälle)" };
+  const sigHtml = fil ? '<h3 class="lh">Rückrechnung je Signal (gleiche Regel wie die Wette)</h3><ul class="plain">' + Object.entries(sig).map(([t, x]) => "<li><b>" + esc(sigName[t] || t) + ":</b> " + (x.n ? num(x.quote, 0) + " % Treffer (n = " + num(x.n, 0) + "), Erwartungswert " + pct(x.ev) + " nach Kosten" : "keine Rückrechnung") + " – " + (x.bestanden ? "bestanden" : "nicht bestanden") + "</li>").join("") + "</ul>" : "";
   set(kopf("C · Kurze Wetten", per ? periodeText({ bereich: "C", periode: per }) : "Kurze Wetten", liste.length ? "Ausstieg spätestens am " + datum(liste[0].ausstieg) + " (Schlusskurs)." : "Noch keine Wetten erzeugt.") +
-    '<div class="wrap stack">' + (liste.length ? '<p class="src">Topf C: ' + chf(bt.c) + " · " + (wb.n ? wb.n + " × " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="card plist wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") +
+    '<div class="wrap stack">' + (leerC ? '<p class="notice" id="c-leer">' + esc(periodeText({ bereich: "C", periode: leerC })) + ": keine Wette hat den Qualitätsfilter bestanden – bewusst keine Auffüllung.</p>" : "") +
+    (alt ? '<p class="notice" id="c-alt">Diese Wetten entstanden noch nach den alten Regeln (bis Version 3.3) und laufen für eine ehrliche Bilanz unverändert weiter. Neue Wetten ab KW 52 nur noch «Kaufen» mit Qualitätsfilter.</p>' : "") +
+    (liste.length ? '<p class="src">Topf C: ' + chf(bt.c) + " · " + (wb.n ? wb.n + " × " + chf(wb.jeWette) : "kein Budget für eine Tranche") + ' · <a href="#/aufteilung">ändern</a></p><ul class="card plist wlist">' + liste.map((w) => wetteKarte(w, wb)).join("") + "</ul>" : "") +
     mehr("Mehr erfahren: Auslöser, Treffsicherheit und Termine", "<p>Auslöser der kurzen Wetten: Insider- und Management-Käufe, Analysten-Änderungen, stark überverkaufte Titel und Quartalszahlen. Haltedauer rund zwei Wochen.</p>" +
       '<h3 class="lh">Wie treffsicher sind die Signale?</h3><p class="src">Rückrechnung über alle Titel des Universums in den letzten 12 Monaten: Anteil der Fälle, in denen sich der Kurs in den 10 Handelstagen danach in die erwartete Richtung bewegte.</p><ul class="plain">' +
       q(rr.managementSIX, "Management-Käufe an der SIX") + q(rr.ueberverkauft, "stark überverkaufte Titel (RSI unter 30) stiegen danach") + q(rr.hochstufung, "Analysten-Hochstufungen: Kurs stieg danach") + q(rr.herabstufung, "Analysten-Herabstufungen: Kurs fiel danach") + q(rr.insiderUSA, "Insider-Käufe in den USA (SEC Form 4): Kurs stieg danach") +
-      '</ul><p class="notice">Ehrlich gesagt: Viele Signale liegen nahe bei 50 %. Deshalb kleine Beträge, klare Stopps und die Bilanz im Blick behalten.</p>' +
+      '</ul>' + sigHtml + '<p class="notice">Ehrlich gesagt: Viele Signale liegen nahe bei 50 %. Seit Version 3.4 entsteht eine Wette nur, wenn ihr Signal in der Rückrechnung mindestens 60 % trifft (mindestens 30 Fälle), das Ziel doppelt so weit weg ist wie der Stopp und nach Kosten ein Plus bleibt.</p>' +
       (termine ? '<h3 class="lh">Termine im Haltezeitraum</h3><ul class="terms">' + termine + '</ul><p class="src">Offizielle Kalender von Fed, EZB, BoJ, BoE und SNB.</p>' : "")) +
     (frueher.length ? mehr("Frühere Wochen", '<ul class="plain">' + frueher.map((x) => '<li><a href="#/c/' + x + '">' + periodeText({ bereich: "C", periode: x }) + "</a></li>").join("") + "</ul>") : "") +
     risiko(RISIKO_WETTEN, "spekulativ, Verluste bis Totalverlust möglich") + "</div>" + DISCLAIMER, "C · Kurze Wetten");
@@ -408,7 +435,7 @@ async function viewWette(id) {
   const ind = w.zielIndikativ ? ' <small class="nodata">indikativ</small>' : "";
   const einstieg = e.kurs != null ? kurs(e.kurs, cur) + "<small> am " + datum(e.festDatum || e.datum) + "</small>" : '<span class="nodata">wird gesetzt</span><br><small>Schlusskurs am ' + datum(e.datum) + (e.indikativ ? "; aktuell " + num(e.indikativ, 2) + " " + esc(curName(cur)) + " (" + datum(e.indikativDatum) + ")" : "") + "</small>";
   const jahre = (tq.jahre || []);
-  const jb = jahre.length ? '<ul class="jahre" aria-label="Monatsrendite je Jahr">' + jahre.map(([j, r]) => { const h = Math.min(46, Math.abs(r) * 3 + 2); return '<li title="' + j + ": " + num(r, 1) + ' %"><span class="jb"><i class="' + (r > 0 ? "pos" : "neg") + '" style="height:' + h.toFixed(0) + "px;" + (r > 0 ? "bottom:50%" : "top:50%") + '"></i></span><small>' + j.slice(2) + "</small></li>"; }).join("") + '</ul><p class="src">' + jahre.map(([j, r]) => j + ": " + num(r, 1) + " %").join(" · ") + "</p>" : "";
+  const jb = jahre.length ? '<ul class="jahre" aria-label="' + (tq.art === "rueckrechnung" ? "Ergebnis der Rückrechnung je Jahr" : "Monatsrendite je Jahr") + '">' + jahre.map(([j, r]) => { const h = Math.min(46, Math.abs(r) * 3 + 2); return '<li title="' + j + ": " + num(r, 1) + ' %"><span class="jb"><i class="' + (r > 0 ? "pos" : "neg") + '" style="height:' + h.toFixed(0) + "px;" + (r > 0 ? "bottom:50%" : "top:50%") + '"></i></span><small>' + String(j).slice(2) + "</small></li>"; }).join("") + '</ul><p class="src">' + jahre.map(([j, r]) => j + ": " + num(r, 1) + " %").join(" · ") + "</p>" : "";
   const qs = w.quellen || [];
   const quellen = qs.map((q) => "<li>" + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' + esc(q.text) + "</a>" : esc(q.text)) + "<small>" + esc(q.quelle || "") + (q.datum ? " · " + datum(q.datum) : "") + "</small></li>").join("");
   const gq = w.begruendungQ || [];
@@ -419,6 +446,7 @@ async function viewWette(id) {
     '<header class="phead wrap"><p class="eyebrow">' + (w.bereich === "B" ? "B · Saisonale Wette · " : "C · Kurze Wette · ") + esc(periodeText(w)) + '</p><h1>' + esc(w.anzeigeName || w.name) + '</h1><p class="w-top">' + richtungPill(w.richtung) + '<span class="pill ' + st.cls + '">' + st.txt + "</span> <b>" + geld + "</b></p></header>" +
     '<div class="wrap stack">' +
     '<div class="card"><h2 class="h3">Warum?</h2><p class="grund">' + (grund || '<span class="nodata">keine Begründung</span>') + "</p>" + xStimmung(w.xStimmung) + "</div>" +
+    qualitaetKarte(w) +
     analystenKarte(w) +
     '<div class="card"><dl class="kgrid">' +
     "<div><dt>Einstieg</dt><dd>" + einstieg + "</dd></div>" +
@@ -446,6 +474,19 @@ async function viewWette(id) {
   }
 }
 
+// 3.4: Qualitätsfilter in der Wette (Trefferquote mit n, Chance-Risiko, Erwartungswert, ein Satz) bzw. Hinweis «alte Regeln»
+function qualitaetKarte(w) {
+  const q = w.regelwerk === "3.4" ? w.qualitaet : null;
+  if (!q) return '<p class="notice" id="w-alt">Nach den alten Regeln (bis Version 3.3) erstellt – ohne Qualitätsfilter' + (w.richtung === "meiden" ? "; «Meiden»-Wetten gibt es seit 3.4 nicht mehr" : "") + ". Sie läuft bzw. zählt für eine ehrliche Bilanz unverändert.</p>";
+  const rr = q.rrWette ?? q.rr;
+  return '<div class="card qual" id="w-qual"><h2 class="h3">Warum diese Wette den Filter bestanden hat</h2><dl class="kgrid">' +
+    "<div><dt>Trefferquote</dt><dd>" + num(q.quote, 0) + " %<small> " + q.k + " von " + q.n + (w.bereich === "B" ? " Jahren" : " Fällen") + " (mind. " + q.minN + ")</small></dd></div>" +
+    "<div><dt>Chance : Risiko</dt><dd>" + num(rr, 1) + " : 1<small> Ziel " + pct(w.zielPct) + " / Stopp " + pct(w.stoppPct) + "</small></dd></div>" +
+    "<div><dt>Erwartungswert</dt><dd>" + pct(q.ev) + "<small> je Wette nach rund " + num(q.kosten, 1) + " % Kosten</small></dd></div>" +
+    "<div><dt>Haltedauer</dt><dd>" + q.haltedauer + "<small> Handelstage, wie in der Rückrechnung</small></dd></div></dl>" +
+    '<p class="satz">' + esc(q.satz || "") + '</p><p class="src">Rückrechnung, keine Garantie. <a href="#/methodik">Regeln</a></p></div>';
+}
+
 async function viewBilanz() {
   const wd = await data.wetten();
   belohnen("bilanz");
@@ -455,8 +496,8 @@ async function viewBilanz() {
   set(zurueck("#/", "Woche") + kopf("Bilanz", "Wie gut waren die Wetten?", "Jede Wette wird mit Datum und Einstiegskurs gespeichert und täglich nach Börsenschluss ausgewertet.") +
     '<div class="wrap stack"><p class="notice" role="note"><b>Startet ehrlich bei null.</b> Die Bilanz beginnt am ' + datum(wd.start) + " mit den ersten Wetten. Es gibt keine nachträglich erfundene Vergangenheit; Trefferquoten in den Wetten sind Rückrechnungen, die Bilanz hier zählt nur echte Wetten der App.</p>" +
     '<div class="grid g3">' + kach("alle", "Alle Wetten") + kach("B", "B · Saisonal") + kach("C", "C · Kurz") + "</div>" +
-    '<div class="card"><h2 class="h3">Alle Wetten</h2><ul class="plist">' + alle.map((w) => { const s = wetteStatus(w); return '<li><a class="prow" href="#/wette/' + encodeURIComponent(w.id) + '"><span class="pn"><b>' + esc(w.name) + "</b><small>" + w.bereich + " · " + esc(periodeText(w)) + " · " + (w.richtung === "kaufen" ? "Kaufen" : "Meiden") + '</small></span><span class="pv"><span class="pill ' + s.cls + '">' + s.txt + "</span><small>" + (w.ergebnis ? pct(w.ergebnis.kursPct) : w.aktuell ? pct(w.aktuell.pct) : "") + "</small></span></a></li>"; }).join("") + "</ul></div>" +
-    '<div class="card"><h2 class="h3">Regeln</h2><ul class="plain"><li><b>Kaufen:</b> ' + esc(wd.regeln?.kaufen || "") + "</li><li><b>Meiden:</b> " + esc(wd.regeln?.meiden || "") + "</li><li>" + esc(wd.regeln?.kurse || "") + "</li><li>" + esc(wd.regeln?.rendite || "") + "</li></ul></div></div>" + DISCLAIMER, "Bilanz");
+    '<div class="card"><h2 class="h3">Alle Wetten</h2><ul class="plist">' + alle.map((w) => { const s = wetteStatus(w); return '<li><a class="prow" href="#/wette/' + encodeURIComponent(w.id) + '"><span class="pn"><b>' + esc(w.name) + "</b><small>" + w.bereich + " · " + esc(periodeText(w)) + " · " + (w.richtung === "kaufen" ? "Kaufen" : "Meiden") + (w.regelwerk === "3.4" ? "" : " · alte Regeln") + '</small></span><span class="pv"><span class="pill ' + s.cls + '">' + s.txt + "</span><small>" + (w.ergebnis ? pct(w.ergebnis.kursPct) : w.aktuell ? pct(w.aktuell.pct) : "") + "</small></span></a></li>"; }).join("") + "</ul></div>" +
+    '<div class="card"><h2 class="h3">Regeln</h2><ul class="plain"><li><b>Kaufen:</b> ' + esc(wd.regeln?.kaufen || "") + "</li><li><b>Meiden (nur alte Regeln bis 3.3):</b> " + esc(wd.regeln?.meiden || "") + "</li><li>" + esc(wd.regeln?.kurse || "") + "</li><li>" + esc(wd.regeln?.rendite || "") + "</li></ul></div></div>" + DISCLAIMER, "Bilanz");
 }
 
 
@@ -718,19 +759,22 @@ async function viewMethodik() {
   set(zurueck("#/mehr", "Mehr") + kopf("Methodik", "Wie die App rechnet", "Alle Zahlen stammen aus öffentlichen Quellen und tragen ein Datum. Fehlt ein Wert, steht «keine Daten» – geschätzt wird nicht.") +
     '<div class="wrap stack legal">' +
     '<div class="card"><h2 class="h3">Kurz gesagt</h2><ul class="plain">' +
-    "<li><b>Wetten</b> entstehen nach festen Regeln aus Daten (Monatsmuster, Analysten, Insider, Kennzahlen), nicht aus Bauchgefühl.</li>" +
+    "<li><b>Wetten</b> entstehen nach festen Regeln aus Daten (Monatsmuster, Analysten, Insider, Kennzahlen), nicht aus Bauchgefühl. Seit 3.4 nur «Kaufen» und nur, wenn sie den Qualitätsfilter bestehen – lieber keine Wette als eine schwache.</li>" +
     "<li><b>Trefferquoten</b> sind Rückrechnungen über die Vergangenheit – ein Hinweis, keine Garantie.</li>" +
     "<li><b>Die Bilanz</b> zählt nur echte, abgeschlossene Wetten seit " + datum(wd.start) + " (heute " + nAbg + " abgeschlossen).</li>" +
     "<li><b>Veraltete Kurse</b> (älter als 2 Handelstage) sind mit «Kurs vom …» markiert" + (nAlt ? " – aktuell " + (nAlt === 1 ? "1 Kurs" : nAlt + " Kurse") : " – aktuell keiner") + ".</li></ul></div>" +
     abschnitt("Wetten B und C: Regeln",
-      "<p><b>B · Saisonal (5 pro Monat).</b> Für jeden Titel und ETF mit mindestens 10 Jahren Historie: Anteil der Jahre mit Kursplus im Zielmonat, mittlere und mediane Monatsrendite (Monatsschlusskurse inklusive Dividenden, bis 20 Jahre). «Kaufen»: mindestens 70 % der Jahre im Plus, Mittel ≥ 1 %, Median ≥ 0.5 % und besser als der Durchschnittsmonat; «Meiden» spiegelbildlich. Rangfolge nach der unteren Grenze des 90-%-Konfidenzintervalls (Wilson) der Trefferquote, damit wenige Jahre nicht überbewertet werden. Streuung: ein Rotations-ETF, ein Schwellenland, ein Schweizer Titel, Länder- und Branchengrenzen. Kursziel = mittlere Rendite der positiven Jahre (2–15 %), Stopp = 1.5 × mittlerer Verlust der negativen Jahre (4–20 %).</p>" +
-      "<p><b>C · Kurz (5 pro Woche).</b> Auslöser: Insider-Käufe (USA ab USD 250’000 in 14 Tagen, direkt bei der SEC geprüft; Schweiz: Management-Käufe ab CHF 100’000 bei der SIX, ohne Vergütungsfälle), Analysten-Hoch- und Herabstufungen der letzten 7 Tage, stark überverkaufte Titel (RSI 14 unter 30, mindestens 15 % unter dem 52-Wochen-Hoch, Analysten positiv) und Quartalszahlen im Haltezeitraum. Charttechnik und Momentum sind kein eigenes Signal. Haltedauer rund zwei Wochen; Kursziel = 1.5 × und Stopp = 1 × die übliche Schwankung über die Haltedauer.</p>" +
-      "<p><b>Meiden</b> heisst: nicht kaufen bzw. nicht halten – keine Leerverkäufe.</p>", true) +
+      "<p><b>Qualitätsfilter (seit 3.4, Entscheid vom 15.12.2026).</b> Jede neue Wette in B und C muss alle Punkte erfüllen: nur «Kaufen»; Trefferquote in der Rückrechnung mindestens 60 %; genug Fälle (B: mindestens 20 Jahre, C: mindestens 30 Fälle); Chance-Risiko mindestens 2 : 1 (Abstand zum Ziel mindestens doppelt so gross wie zum Stopp); Erwartungswert nach groben Kosten von 0.5 % je Wette (Courtage, Spread, Währungstausch, hin und zurück) über null. Höchstens 5 Wetten je Monat bzw. Woche – es werden keine Plätze mit schwächeren Wetten aufgefüllt, notfalls gibt es keine.</p>" +
+      "<p><b>Ziel und Stopp</b> folgen einer festen Regel, die vorher feststeht: Stopp = 1.5 × die übliche Schwankung über die Haltedauer (Standardabweichung der Tagesrenditen der letzten 250 Handelstage × Wurzel der Haltedauer; B: 3–15 %, C: 2.5–12 %), Ziel = 2 × Stopp. So kann niemand die Trefferquote mit kleinen Zielen schönen.</p>" +
+      "<p><b>B · Saisonal (bis 5 pro Monat).</b> Vorfilter wie bisher: Titel und ETFs mit mindestens 10 Jahren Monatskursen, mindestens 70 % der Jahre im Zielmonat im Plus, Mittel ≥ 1 %, Median ≥ 0.5 % und besser als der Durchschnittsmonat. Dann die Rückrechnung mit Tageskursen über die ganze Historie: jedes Jahr Einstieg am letzten Handelstag des Vormonats, Ziel und Stopp nach der Regel oben, Ausstieg am letzten Handelstag des Monats. Rangfolge nach der unteren Grenze der Trefferquote (Wilson, 90 %); Streuung: Rotations-ETF, Schwellenland, Schweiz, Länder- und Branchengrenzen.</p>" +
+      "<p><b>C · Kurz (bis 5 pro Woche).</b> Auslöser: Insider-Käufe (USA ab USD 250’000 in 14 Tagen, direkt bei der SEC geprüft; Schweiz: Management-Käufe ab CHF 100’000 bei der SIX, ohne Vergütungsfälle), Analysten-Hochstufungen der letzten 7 Tage, stark überverkaufte Titel (RSI 14 unter 30, mindestens 15 % unter dem 52-Wochen-Hoch, Analysten positiv) und Quartalszahlen. Eine Wette entsteht nur, wenn ihr Signal die Rückrechnung besteht: alle Fälle dieses Signals im Universum der letzten 12 Monate, Einstieg zum Schlusskurs am Signaltag, gleiche Haltedauer in Handelstagen wie die Wette, Ziel und Stopp nach der Regel oben. Quartalszahlen haben zu wenige Fälle und begründen allein keine Wette mehr.</p>" +
+      "<p><b>Erfolg</b> wie bisher: Ziel vor Stopp (Schlusskurse) oder Schlusskurs am Ausstieg über dem Einstieg. Der Erwartungswert ist die mittlere Rendite der zurückgerechneten Fälle minus Kosten.</p>" +
+      "<p><b>Alte Wetten:</b> Wetten bis Version 3.3 (darunter «Meiden», Chance-Risiko 1.5 : 1) laufen unverändert weiter und bleiben in der Bilanz, beschriftet mit «alte Regeln». «Meiden» hiess: nicht kaufen bzw. nicht halten – keine Leerverkäufe.</p>", true) +
     abschnitt("Trefferquoten und Rückrechnung",
-      "<p><b>B:</b> Anteil der Jahre, in denen der Titel im Zielmonat stieg (bzw. fiel), über höchstens 20 Jahre. <b>C:</b> Anteil der Fälle in den letzten 12 Monaten über alle Titel des Universums, in denen der Kurs nach demselben Signal innert 10 Handelstagen stieg (bzw. fiel). Ein Wert um 50 % entspricht einem Münzwurf und ist so beschriftet.</p>" +
-      '<p><b>Grenzen der Rückrechnung:</b></p><ul class="plain"><li>Das Universum besteht aus heutigen Indexmitgliedern; Firmen, die verschwunden sind, fehlen (Überlebens-Verzerrung, Quoten eher zu gut).</li><li>Keine Gebühren, Spreads, Steuern und Währungseffekte eingerechnet.</li><li>Signale überlappen zeitlich; die Fälle sind nicht unabhängig.</li><li>20 Jahre sind höchstens 20 Beobachtungen – ein Monatsmuster kann Zufall sein.</li><li>Die Vergangenheit sagt die Zukunft nicht voraus.</li></ul>') +
+      "<p><b>Seit 3.4</b> ist die Trefferquote der Anteil erfolgreicher Fälle mit genau der Logik der Wette (Ziel, Stopp, Haltedauer) und steht immer mit der Zahl der Fälle (n). <b>B:</b> ein Fall je Jahr (Tageskurse, bis über 30 Jahre). <b>C:</b> alle Fälle des Signals in den letzten 12 Monaten über alle Titel des Universums. Alte Wetten zeigen noch die frühere Quote (Jahre mit Kursplus bzw. Kurs nach 10 Handelstagen höher).</p>" +
+      '<p><b>Grenzen der Rückrechnung:</b></p><ul class="plain"><li>Das Universum besteht aus heutigen Indexmitgliedern; Firmen, die verschwunden sind, fehlen (Überlebens-Verzerrung, Quoten eher zu gut).</li><li>Kosten nur grob mit 0.5 % je Wette eingerechnet; Steuern und Währungsschwankungen nicht.</li><li>Bei C stammen alle Fälle aus den letzten 12 Monaten, also aus einer einzigen Marktphase.</li><li>Viele Titel werden geprüft; einige bestehen den Filter auch zufällig. Die Bilanz zeigt, ob es trägt.</li><li>Signale überlappen zeitlich; die Fälle sind nicht unabhängig.</li><li>20 bis 30 Jahre sind nur 20 bis 30 Beobachtungen – ein Monatsmuster kann Zufall sein.</li><li>Die Vergangenheit sagt die Zukunft nicht voraus.</li></ul>') +
     abschnitt("Bilanz (Track Record)",
-      '<ul class="plain"><li><b>Kaufen:</b> ' + esc(wd.regeln?.kaufen || "") + "</li><li><b>Meiden:</b> " + esc(wd.regeln?.meiden || "") + "</li><li>" + esc(wd.regeln?.kurse || "") + "</li></ul>" +
+      '<ul class="plain"><li><b>Kaufen:</b> ' + esc(wd.regeln?.kaufen || "") + "</li><li><b>Meiden (nur alte Regeln bis 3.3):</b> " + esc(wd.regeln?.meiden || "") + "</li><li>" + esc(wd.regeln?.kurse || "") + "</li></ul>" +
       "<p>Die Bilanz beginnt bei null und wächst nur mit abgeschlossenen Wetten. Einstieg, Ziel und Stopp werden bei der Veröffentlichung festgelegt und danach nicht mehr verändert." + (bil.alle?.abgeschlossen ? " Bisher: " + bil.alle.abgeschlossen + " abgeschlossene Wetten." : " Noch keine Wette abgeschlossen.") + "</p>") +
     abschnitt("Quellen und Ersatzquellen",
       '<ul class="plain">' +

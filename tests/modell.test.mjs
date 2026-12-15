@@ -16,7 +16,7 @@ const uni = j("universum.json"), wd = j("wetten.json"), cfg = readFileSync(new U
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
 // Version
-ok(/version:\s*"3\.3\.0"/.test(cfg), "config.js Version 3.3.0");
+ok(/version:\s*"3\.4\.0"/.test(cfg), "config.js Version 3.4.0");
 
 // Aufteilung: vier Töpfe, Summe immer 100, Regler verschiebt die anderen proportional
 const summe = (x) => TOEPFE.reduce((s, k) => s + x[k], 0);
@@ -152,12 +152,12 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
   const erst = [{ key: "erst-D-ki", titel: "KI & Halbleiter", chf: 10000, href: "#/d/ki", bereich: "D" }, { key: "erst-D-leer", titel: "Ohne Betrag", chf: 0, href: "#/d/x", bereich: "D" }];
   let r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: erst });
   const ids = r.zeilen.map((z) => z.key);
-  ok(JSON.stringify(ids) === JSON.stringify(["zu-C-ziel", "zu-C-alt", "kauf-C-neu", "erst-D-ki", "meiden-C-mei"]), "KW 51: Reihenfolge Verkaufen → Kaufen C → Erstkauf → Meiden (" + ids.join(",") + ")");
+  ok(JSON.stringify(ids) === JSON.stringify(["zu-C-ziel", "zu-C-alt", "kauf-C-neu", "erst-D-ki"]), "KW 51: Reihenfolge Verkaufen → Kaufen C → Erstkauf, kein Meiden (" + ids.join(",") + ")");
   ok(r.zeilen[0].frist === "2026-12-15" && /Kursziel erreicht/.test(r.zeilen[0].info) && r.zeilen[0].aktion === "Verkaufen", "Ziel erreicht → sofort verkaufen");
   ok(r.zeilen[1].frist === "2026-12-16" && r.zeilen[1].chf === 5000, "Ausstiegsdatum in der Woche → schliessen mit Betrag");
   const kn = r.zeilen[2];
   ok(kn.chf === 5000 && kn.kurs.p === 101.5 && kn.kurs.d === "2026-12-14" && kn.frist === "2026-12-18" && kn.einstieg === 100 && kn.ziel === 110 && kn.stopp === 95, "neue C-Wette: Betrag, Kurs mit Datum, Frist Freitag, Einstieg/Ziel/Stopp");
-  ok(r.zeilen[4].chf === null && r.zeilen[4].aktion === "Meiden" && r.zeilen[4].kurs === null, "Meiden ohne Betrag; fehlender Kurs bleibt leer (nicht erfunden)");
+  ok(!r.zeilen.some((z) => z.aktion === "Meiden") && !r.ohneBudget.some((z) => z.aktion === "Meiden"), "3.4: Meiden ist nie eine Aufgabe");
   ok(!ids.includes("zu-C-mzu") && !ids.some((k) => k.includes("C-vorher")) && !ids.some((k) => k.includes("B-jan")), "kein Schliessen bei Meiden, nichts aus früheren Wochen, B noch nicht");
   ok(!ids.some((k) => k.startsWith("spar")), "Sparplan (28.12.) nicht in KW 51");
   r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag: (w) => (w.id === "C-neu" ? 0 : betrag(w)) });
@@ -165,9 +165,9 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
   ok(r.zeilen.some((z) => z.key === "zu-C-alt"), "Verkaufen bleibt auch ohne Betrag sichtbar");
   r = wochenAktionen({ heute: "2026-12-29", wetten: fix, kurse: kurseFix, betrag, spar: { betrag: 500, tag: 25 }, erstkaeufe: [] });
   const k53 = r.zeilen.map((z) => z.key);
-  ok(k53.includes("kauf-B-jan") && k53.includes("meiden-B-jan-m") && r.zeilen.find((z) => z.key === "kauf-B-jan").frist === "2026-12-31", "KW 53: saisonale Wetten starten (Einstieg 31.12.)");
+  ok(k53.includes("kauf-B-jan") && !k53.includes("meiden-B-jan-m") && r.zeilen.find((z) => z.key === "kauf-B-jan").frist === "2026-12-31", "KW 53: saisonale Wetten starten (Einstieg 31.12.), Meiden nicht");
   ok(k53.includes("spar-2026-12") && r.zeilen.find((z) => z.key === "spar-2026-12").frist === "2026-12-28" && r.zeilen.find((z) => z.key === "spar-2026-12").chf === 500, "KW 53: Sparplan 28.12. (25.12. ist Feiertag)");
-  ok(k53.indexOf("kauf-B-jan") < k53.indexOf("spar-2026-12") && k53.indexOf("spar-2026-12") < k53.indexOf("meiden-B-jan-m"), "KW 53: Kaufen B vor Sparplan vor Meiden");
+  ok(k53.indexOf("kauf-B-jan") < k53.indexOf("spar-2026-12"), "KW 53: Kaufen B vor Sparplan");
   r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: kurseFix, betrag, erstkaeufe: erst, erledigt: new Set(["kauf-C-neu", "erst-D-ki"]) });
   ok(!r.zeilen.some((z) => z.key === "kauf-C-neu") && r.erledigt.length === 2, "erledigte Zeilen wandern nach unten");
   r = wochenAktionen({ heute: "2027-02-10", wetten: [], spar: { betrag: 500, tag: 25 } });
@@ -182,8 +182,45 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
   const perC = wd.wetten.filter((w) => w.bereich === "C" && w.periode === "2026-W51");
   const wbC = wettenBetraege(perC, bt0.c, AUFTEILUNG_STD.tranche);
   r = wochenAktionen({ heute: "2026-12-15", wetten: wd.wetten, kurse: ku, betrag: (w) => wbC.proWette[w.id]?.chf || 0 });
-  ok(r.zeilen.length >= 1 && r.zeilen.every((z) => (z.aktion === "Meiden" ? z.chf === null : z.chf >= 0)), "echte KW 51: " + r.zeilen.length + " Zeilen");
+  ok(r.zeilen.length >= 1 && r.zeilen.every((z) => z.aktion !== "Meiden" && z.chf >= 0), "echte KW 51: " + r.zeilen.length + " Zeilen, kein Meiden");
   ok(r.zeilen.filter((z) => z.kurs).every((z) => z.kurs.p === ku[wd.wetten.find((w) => z.href.endsWith(encodeURIComponent(w.id))).symbol].p), "echte KW 51: Kurse aus kurse.json");
+}
+
+// ---------------------------------------------------------------- 3.4.0 · Woche mit Aufteilung B 100 %, Qualitätsfilter
+{
+  const W = (o) => ({ bereich: "C", periode: "2026-W51", richtung: "kaufen", status: "offen", einstieg: { datum: "2026-12-14", kurs: 100, cur: "USD" }, ziel: 110, stopp: 95, ausstieg: "2026-12-23", ...o });
+  const fix = [
+    W({ id: "C1", symbol: "AAA", name: "Alpha" }), W({ id: "C2", symbol: "BBB", name: "Beta" }),
+    W({ id: "C-mei", symbol: "STL", name: "Stellantis", richtung: "meiden", ziel: 90, stopp: 105 }),
+    { id: "B1", bereich: "B", periode: "2027-01", symbol: "GGG", name: "Eta", richtung: "kaufen", status: "geplant", einstieg: { datum: "2026-12-31", kurs: null, cur: "CHF" }, ausstieg: "2027-01-29" },
+    { id: "B2", bereich: "B", periode: "2027-01", symbol: "HHH", name: "Theta", richtung: "kaufen", status: "geplant", einstieg: { datum: "2026-12-31", kurs: null, cur: "CHF" }, ausstieg: "2027-01-29" },
+  ];
+  const betrag = (w) => (w.bereich === "B" ? 50000 : 0);
+  const aktiv = { a: 0, b: 100, c: 0, d: 0 };
+  const r = wochenAktionen({ heute: "2026-12-15", wetten: fix, kurse: {}, betrag, spar: null, aktiv });
+  ok(r.zeilen.length === 0, "B 100 %: diese Woche nichts zu tun (" + r.zeilen.map((z) => z.key).join(",") + ")");
+  ok(r.ohneBudget.length === 2 && r.ohneBudget.every((z) => z.bereich === "C"), "B 100 %: C-Wetten ohne Geld separat (Grund: Bereich C 0 %)");
+  ok(r.naechste && r.naechste.typ === "kauf" && r.naechste.datum === "2026-12-31" && r.naechste.posten.length === 2 && r.naechste.posten.every((x) => x.chf === 50000), "nächster Schritt: B-Käufe am 31.12.2026 mit Titeln und Beträgen");
+  ok(!/Meiden|Stellantis/.test(JSON.stringify(r)), "Meiden-Wette taucht nicht auf");
+  const nt = naechsterTermin({ heute: "2026-12-15", wetten: fix, betrag, aktiv: { a: 0, b: 0, c: 100, d: 0 } });
+  ok(nt && nt.typ === "neuC" && nt.datum === "2026-12-21", "C 100 %: nächster Schritt neue C-Wetten (21.12.)");
+  const nt0 = naechsterTermin({ heute: "2026-12-15", wetten: fix, betrag, aktiv: { a: 100, b: 0, c: 0, d: 0 } });
+  ok(nt0 === null, "A 100 % ohne Sparplan: kein Wetten-Termin");
+}
+{
+  const neu = wd.wetten.filter((x) => x.regelwerk === "3.4");
+  const proPer = {};
+  for (const x of neu) {
+    const q = x.qualitaet || {};
+    ok(x.richtung === "kaufen", x.id + " 3.4: nur Kaufen");
+    ok(q.quote >= 60 && q.n >= q.minN && q.minN >= 20 && q.ev > 0 && q.satz, x.id + " 3.4: Filter (Quote " + q.quote + " %, n " + q.n + ", EV " + q.ev + ")");
+    ok(x.zielPct / -x.stoppPct >= 1.99, x.id + " 3.4: Chance-Risiko ≥ 2 : 1");
+    ok(x.trefferquote.n === q.n && x.trefferquote.k === q.k, x.id + " 3.4: Trefferquote = Rückrechnung");
+    proPer[x.bereich + x.periode] = (proPer[x.bereich + x.periode] || 0) + 1;
+  }
+  ok(Object.values(proPer).every((n) => n <= 5), "3.4: höchstens 5 je Periode");
+  ok(wd.wetten.every((x) => x.regelwerk), "jede Wette mit Regelwerk (alte beschriftet)");
+  ok(!wd.wetten.some((x) => x.bereich === "B" && x.periode === "2027-01" && x.regelwerk !== "3.4"), "B Januar 2027 neu nach Regeln 3.4");
 }
 
 // ---------------------------------------------------------------- 3.2.0 · Begründungen ohne erfundene Zahlen

@@ -1,6 +1,6 @@
 """Monatliche Aktualisierung (Routine am Monatsanfang): 5 neue saisonale Wetten (Bereich B).
 
-Ablauf: git pull --rebase → Marktdaten, falls älter als 7 Tage → 5 neue B-Wetten → Kurse und Auswertung → Prüfung → Push.
+Ablauf: git pull --rebase → Marktdaten, falls älter als 7 Tage → bis zu 5 neue B-Wetten (nur Kaufen mit Qualitätsfilter, keine Auffüllung) → Kurse und Auswertung → Prüfung → Push.
 Monat: bis zum 7. Tag der laufende Monat, danach der nächste (z. B. am 28.12. bereits Januar). Mit --monat JJJJ-MM fest wählbar.
 Der Einstieg ist der Schlusskurs am letzten Handelstag vor Monatsbeginn; liegt er schon vor, setzt ihn die Auswertung sofort.
 

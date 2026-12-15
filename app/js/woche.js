@@ -78,7 +78,7 @@ export const PRIO = { verkaufen: 1, kaufenC: 2, kaufenB: 3, sparplan: 4, erstkau
 // Haupt-Funktion. Eingaben:
 //  heute "YYYY-MM-DD"; wetten (aus wetten.json); kurse {sym: {p, d, cur}}; betrag(w) → CHF der Wette oder 0;
 //  spar { betrag, tag } oder null (kein Profil oder 0); erstkaeufe [{ key, titel, chf, href, bereich, text }]; erledigt Set von Schlüsseln
-export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 0, spar = null, erstkaeufe = [], erledigt = new Set() }) {
+export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 0, spar = null, erstkaeufe = [], erledigt = new Set(), aktiv = null }) {
   const wo = isoWoche(heute);
   const inWoche = (iso) => !!iso && iso >= wo.mo && iso <= wo.fr;
   const k = (w) => { const x = kurse[w.symbol]; return x && x.p != null ? { p: x.p, cur: x.cur || w.einstieg?.cur, d: x.d } : null; };
@@ -86,6 +86,8 @@ export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 
   let z = [];
   for (const w of wetten) {
     if (w.bereich !== "B" && w.bereich !== "C") continue;
+    // 3.4: «Meiden» ist nie eine Aufgabe (keine Position) – solche Wetten erscheinen nicht in der Liste
+    if (w.richtung !== "kaufen") continue;
     const e = w.einstieg || {};
     const kauf = w.richtung === "kaufen";
     const chf = kauf ? betrag(w) || 0 : 0;
@@ -135,20 +137,31 @@ export function wochenAktionen({ heute, wetten = [], kurse = {}, betrag = () => 
   z = z.filter((x) => !ohneBudget.includes(x));
   const offen = z.filter((x) => !erledigt.has(x.key));
   const fertig = z.filter((x) => erledigt.has(x.key));
-  return { woche: wo, zeilen: offen, erledigt: fertig, ohneBudget, naechste: offen.length ? null : naechsterTermin({ heute, wo, wetten, spar }) };
+  return { woche: wo, zeilen: offen, erledigt: fertig, ohneBudget, naechste: offen.length ? null : naechsterTermin({ heute, wo, wetten, spar, betrag, aktiv }) };
 }
 
 // Nächster Termin nach dieser Woche (für «Diese Woche nichts zu tun»)
-export function naechsterTermin({ heute, wo = isoWoche(heute), wetten = [], spar = null }) {
+// 3.4: nur Schritte mit Geld (Bereich > 0 %), B-Käufe eines Tages zusammengefasst mit Titeln und Beträgen; Meiden nie.
+// aktiv: { a, b, c, d } in % (null = alle aktiv)
+export function naechsterTermin({ heute, wo = isoWoche(heute), wetten = [], spar = null, betrag = () => 0, aktiv = null }) {
   const nach = wo.fr;
+  const an = (b) => !aktiv || (aktiv[b.toLowerCase()] || 0) > 0;
   const kand = [];
+  const bKauf = {};
   for (const w of wetten) {
-    if (w.status === "geplant" && w.einstieg?.datum > nach) kand.push({ datum: w.einstieg.datum, text: (w.bereich === "B" ? "Saisonale Wette startet: " : "Wette startet: ") + w.name });
-    if (w.status === "offen" && w.richtung === "kaufen" && w.ausstieg > nach) kand.push({ datum: w.ausstieg, text: "Wette schliessen: " + w.name });
+    if (w.richtung !== "kaufen" || !an(w.bereich)) continue;
+    if (w.status === "geplant" && w.einstieg?.datum > nach) {
+      const x = (bKauf[w.bereich + w.einstieg.datum] ||= { datum: w.einstieg.datum, typ: "kauf", bereich: w.bereich, text: w.bereich + "-Käufe", posten: [] });
+      x.posten.push({ titel: w.anzeigeName || w.name, chf: betrag(w) || 0, href: "#/wette/" + encodeURIComponent(w.id) });
+    }
+    if (w.status === "offen" && w.ausstieg > nach && (betrag(w) || 0) > 0) kand.push({ datum: w.ausstieg, typ: "verkauf", bereich: w.bereich, text: "Verkaufen: " + (w.anzeigeName || w.name) + " (Ausstieg)", posten: [] });
   }
-  if (spar && spar.betrag > 0) { const d = naechsteSparung(plusTage(nach, 1), spar.tag); if (d) kand.push({ datum: d, text: "Sparplan A ausführen" }); }
-  const mo = plusTage(wo.mo, 7);
-  kand.push({ datum: mo, text: "Neue kurze Wetten (C) für KW " + isoWoche(mo).kw, ungefaehr: true });
-  kand.sort((a, b) => a.datum.localeCompare(b.datum));
+  Object.values(bKauf).forEach((x) => { x.posten.sort((a, b) => b.chf - a.chf || a.titel.localeCompare(b.titel)); kand.push(x); });
+  if (spar && spar.betrag > 0) { const d = naechsteSparung(plusTage(nach, 1), spar.tag); if (d) kand.push({ datum: d, typ: "spar", bereich: "A", text: "Sparplan A ausführen", posten: [{ titel: "Sparplan Modellportfolio A", chf: spar.betrag, href: "#/a/sparplan" }] }); }
+  if (an("C")) {
+    const mo = plusTage(wo.mo, 7);
+    kand.push({ datum: mo, typ: "neuC", bereich: "C", text: "Neue kurze Wetten (C) für KW " + isoWoche(mo).kw + " – nur falls welche den Qualitätsfilter bestehen", ungefaehr: true, posten: [] });
+  }
+  kand.sort((a, b) => a.datum.localeCompare(b.datum) || (a.ungefaehr ? 1 : 0) - (b.ungefaehr ? 1 : 0));
   return kand[0] || null;
 }

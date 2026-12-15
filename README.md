@@ -1,4 +1,4 @@
-# Anlageideen · mb (Version 3.3)
+# Anlageideen · mb (Version 3.4)
 
 Statische Web-App ohne Build-Schritt, mobil zuerst, Marke **mb**. Information und Modellrechnungen – **keine Anlageberatung**.
 Eigenständig, unabhängig von Advisor Bae (`markusbaechler/anlage-app`).
@@ -27,8 +27,8 @@ Alle Titel des MSCI ACWI (iShares-ACWI-Positionen, inkl. Schwellenländer) und d
 | Was | Befehl | Wann |
 | --- | --- | --- |
 | Kurse + Auswertung der Wetten | `python3 updater/kurse.py` (GitHub Action `pages.yml`) | täglich Mo–Fr 22:15 UTC |
-| Universum, Kennzahlen, Favoriten A, 5 neue C-Wetten | `python3 updater/woechentlich.py` | Montag |
-| 5 neue B-Wetten | `python3 updater/monatlich.py` | Monatsende/-anfang |
+| Universum, Kennzahlen, Favoriten A, bis 5 neue C-Wetten (Qualitätsfilter) | `python3 updater/woechentlich.py` | Montag |
+| bis 5 neue B-Wetten (Qualitätsfilter) | `python3 updater/monatlich.py` | Monatsende/-anfang |
 | Datenprüfung | `python3 updater/pruefen.py` | in jeder Routine und in der Action |
 | Frische der Kurse (Issue «Daten veraltet» bei Fehler) | `python3 updater/pruefen.py --frische` | täglich in der Action |
 | Wetten anreichern (Analysten, SEC, SIX, Termine) | `python3 updater/anreichern.py` | wöchentlich (in `woechentlich.py`) |

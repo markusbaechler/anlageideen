@@ -1,7 +1,19 @@
-# Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D (3.1), die Wochenliste (3.2) und Robustheit/Datentiefe (3.3)
+# Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D (3.1), die Wochenliste (3.2) und Robustheit/Datentiefe (3.3) und Qualitätsfilter (3.4)
 
 Die App «Anlageideen» wurde von Grund auf neu gebaut und ersetzt Version 2.0 unter derselben Adresse.
 Sicherung des alten Stands: Git-Tag `v2.0.0-vor-neustart`.
+
+## Version 3.4.0 (15.12.2026): weniger, aber bessere Wetten; klarere Wochenliste
+
+Rückmeldung: Wetten «nicht prickelnd», Startseite verwirrend (Meiden als Aufgabe, falscher Grund «Mindesttranche» bei C = 0 %).
+Entscheide von Markus (15.12.2026):
+
+- **Nur noch Kaufen** in B und C, kein «Meiden» mehr.
+- **Qualitätsfilter** für jede neue Wette (`updater/qualitaet.py`): Trefferquote ≥ 60 % in einer Rückrechnung mit genau der Logik der Wette (Einstieg Schlusskurs, Stopp = 1.5 × Schwankung über die Haltedauer, Ziel = 2 × Stopp, gleiche Haltedauer, Erfolg = Ziel vor Stopp oder Plus am Ausstieg), Stichprobe B ≥ 20 Jahre (Tageskurse über die ganze Historie), C ≥ 30 Fälle (alle Fälle des Signals im Universum, 12 Monate), Chance-Risiko ≥ 2 : 1, Erwartungswert nach 0.5 % Kosten > 0. Höchstens 5, keine Auffüllung – notfalls keine Wette.
+- **B Januar 2027** neu erzeugt (alte SXLY.L, 2383.TW, AEVS.SW Meiden, CIPLA.NS Meiden, CAH ersetzt): 158 Kandidaten mit Monatsmuster, 51 bestehen, 5 gewählt.
+- **C KW 51** läuft unverändert (alte Regeln, inkl. Stellantis Meiden); ab KW 52 erzeugt `woechentlich.py` automatisch nach den neuen Regeln (`wetten.py neu-c` rechnet die Signale selbst zurück). Keine Änderung der Routine nötig.
+- **Wochenliste:** Meiden nie als Aufgabe; «Diese Woche nichts zu tun» mit «Nächster Schritt» (z. B. B-Käufe am 31.12.2026 mit Titeln und Beträgen); richtiger Grund bei Wetten ohne Geld («Bereich C steht auf 0 % – Aufteilung ändern» bzw. Mindesttranche); Töpfe mit 0 % beschriftet; Sparplan nur, wenn A > 0 %.
+- **Wette:** Karte «Warum diese Wette den Filter bestanden hat» (Trefferquote mit n, Chance-Risiko, Erwartungswert, ein Satz). Alte Wetten als «alte Regeln» beschriftet, auch in der Bilanz. Methodik mit den neuen Regeln.
 
 ## Version 3.3.0 (15.12.2026): robuster, tiefere Daten, Sicherungscode, Methodik
 

@@ -205,7 +205,8 @@
       "text": "$MELI is an absolute monster. I think these analyst top-line estimates are accurate. $MELI is dominating LatAm and building lasting infrastructure for decades. Exceptional long-term compounder. https:"
      }
     ]
-   }
+   },
+   "regelwerk": "bis 3.3"
   },
   {
    "id": "C-2026-W51-2",
@@ -419,7 +420,8 @@
       "text": "🚨 3 YEARS FROM NOW, SOME OF TODAY'S BIGGEST OPPORTUNITIES MAY LOOK OBVIOUS IN HINDSIGHT. The key isn't chasing every short-term rally. It's identifying companies with strong competitive advantages, g"
      }
     ]
-   }
+   },
+   "regelwerk": "bis 3.3"
   },
   {
    "id": "C-2026-W51-3",
@@ -534,7 +536,8 @@
     "quelleKonsens": "Yahoo Finance (financialData)",
     "urlKonsens": "https://finance.yahoo.com/quote/RY.TO/analysis/",
     "aenderungen": []
-   }
+   },
+   "regelwerk": "bis 3.3"
   },
   {
    "id": "C-2026-W51-4",
@@ -757,7 +760,8 @@
       "text": "EDITORIAL: Government subsidies won't save Stellantis Even a maximum of $1.23 billion from Ottawa and Queen’s Park is a drop in the bucket compared to Stellantis’ bottom line. It lost $26.3 billion US"
      }
     ]
-   }
+   },
+   "regelwerk": "bis 3.3"
   },
   {
    "id": "C-2026-W51-5",
@@ -793,7 +797,7 @@
     "text": "Rückrechnung Insider-Käufe: in 152 von 248 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Am 07.12.2026 meldete ein nicht exekutives Mitglied des Verwaltungsrats von PSP Swiss Property bei der SIX einen Kauf über CHF 0.26 Mio.",
+    "Am 07.12.2026 meldete eine meldepflichtige Person (Funktion unbekannt) von PSP Swiss Property bei der SIX einen Kauf über CHF 0.26 Mio.",
     "Management-Käufe mit eigenem Geld gelten als Vertrauenssignal; in unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 152 von 248 Fällen innert 10 Handelstagen (61 %)."
    ],
    "quellen": [
@@ -820,7 +824,7 @@
      "anzahl": 1,
      "chf": 260000,
      "letzte": "2026-12-07",
-     "funktion": "2",
+     "funktion": "unbekannt",
      "nahestehend": false
     },
     {
@@ -853,133 +857,11 @@
     "datum": "2026-12-15",
     "kurs": 149.0,
     "pct": -0.13
-   }
+   },
+   "regelwerk": "bis 3.3"
   },
   {
    "id": "B-2027-01-1",
-   "bereich": "B",
-   "periode": "2027-01",
-   "erstellt": "2026-12-15",
-   "symbol": "SXLY.L",
-   "name": "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF",
-   "art": "etf",
-   "region": "ETF",
-   "land": null,
-   "richtung": "kaufen",
-   "signal": [
-    "Monatsmuster",
-    "Rotation"
-   ],
-   "haltedauer": "1 Monat (Januar 2027)",
-   "einstieg": {
-    "datum": "2026-12-31",
-    "kurs": null,
-    "cur": "USD",
-    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
-    "indikativ": 73.24,
-    "indikativDatum": "2026-12-14"
-   },
-   "zielPct": 5.43,
-   "stoppPct": -10.74,
-   "ziel": 77.22,
-   "stopp": 65.38,
-   "ausstieg": "2027-01-29",
-   "trefferquote": {
-    "wert": 73,
-    "k": 8,
-    "n": 11,
-    "art": "saison",
-    "text": "Kursplus im Januar in 8 von 11 Jahren",
-    "jahre": [
-     [
-      "2016",
-      -7.0
-     ],
-     [
-      "2017",
-      2.5
-     ],
-     [
-      "2018",
-      9.1
-     ],
-     [
-      "2019",
-      9.6
-     ],
-     [
-      "2020",
-      0.9
-     ],
-     [
-      "2021",
-      1.8
-     ],
-     [
-      "2022",
-      -10.7
-     ],
-     [
-      "2023",
-      14.7
-     ],
-     [
-      "2024",
-      -3.8
-     ],
-     [
-      "2025",
-      3.4
-     ],
-     [
-      "2026",
-      1.5
-     ]
-    ],
-    "proxy": null
-   },
-   "begruendung": [
-    "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF stieg im Januar in 8 der letzten 11 Jahre (2016–2026), im Median um +1.8 % (Mittel +2.0 %); das schwächste Jahr war 2022 mit −10.7 %.",
-    "Im Januar lag der Sektor im Mittel 0.8 Prozentpunkte über dem Durchschnittsmonat – ein Hinweis, dass Anleger zu dieser Zeit regelmässig in diesen Bereich umschichten.",
-    "Eine Garantie ist das nicht: In 3 der 11 Jahre ging die Rechnung nicht auf."
-   ],
-   "quellen": [
-    {
-     "typ": "daten",
-     "text": "Monatskurse SXLY.L, 2015-08 bis 2026-11",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/SXLY.L/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "Monatskurse SXLY.L (Historie)",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/SXLY.L/history/"
-    }
-   ],
-   "status": "geplant",
-   "zielIndikativ": true,
-   "fakten": [
-    {
-     "typ": "saison",
-     "basis": "SXLY.L",
-     "proxy": null
-    },
-    {
-     "typ": "rotation",
-     "vorsprung": 0.8
-    }
-   ],
-   "begruendungQ": [
-    0,
-    0,
-    null
-   ]
-  },
-  {
-   "id": "B-2027-01-2",
    "bereich": "B",
    "periode": "2027-01",
    "erstellt": "2026-12-15",
@@ -998,120 +880,164 @@
     "kurs": null,
     "cur": "TWD",
     "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
-    "indikativ": 3660.0,
-    "indikativDatum": "2026-12-14"
+    "indikativ": 3550.0,
+    "indikativDatum": "2026-12-15"
    },
-   "zielPct": 10.14,
-   "stoppPct": -4.0,
-   "ziel": 4031.0,
-   "stopp": 3514.0,
+   "zielPct": 30.0,
+   "stoppPct": -15.0,
+   "ziel": 4615.0,
+   "stopp": 3018.0,
    "ausstieg": "2027-01-29",
    "trefferquote": {
-    "wert": 95,
-    "k": 19,
-    "n": 20,
-    "art": "saison",
-    "text": "Kursplus im Januar in 19 von 20 Jahren",
+    "wert": 62,
+    "k": 16,
+    "n": 26,
+    "art": "rueckrechnung",
+    "text": "Rückrechnung 2383.TW mit derselben Regel (Einstieg Ende Dezember, Ziel = 2 × Stopp, Ausstieg Ende Januar): Erfolg in 16 von 26 Jahren (2001–2026)",
     "jahre": [
      [
+      "2001",
+      34.3
+     ],
+     [
+      "2002",
+      23.3
+     ],
+     [
+      "2003",
+      11.81
+     ],
+     [
+      "2004",
+      8.33
+     ],
+     [
+      "2005",
+      -17.89
+     ],
+     [
+      "2006",
+      34.62
+     ],
+     [
       "2007",
-      -1.9
+      -12.18
      ],
      [
       "2008",
-      12.4
+      -17.73
      ],
      [
       "2009",
-      29.7
+      6.97
      ],
      [
       "2010",
-      13.5
+      -11.52
      ],
      [
       "2011",
-      4.4
+      -0.81
      ],
      [
       "2012",
-      14.5
+      17.65
      ],
      [
       "2013",
-      1.4
+      2.61
      ],
      [
       "2014",
-      4.6
+      4.0
      ],
      [
       "2015",
-      4.5
+      4.28
      ],
      [
       "2016",
-      5.2
+      0.0
      ],
      [
       "2017",
-      2.7
+      23.89
      ],
      [
       "2018",
-      6.8
+      0.99
      ],
      [
       "2019",
-      19.0
+      21.77
      ],
      [
       "2020",
-      3.9
+      -15.69
      ],
      [
       "2021",
-      12.3
+      -4.14
      ],
      [
       "2022",
-      2.1
+      -4.86
      ],
      [
       "2023",
-      5.5
+      5.56
      ],
      [
       "2024",
-      7.4
+      20.68
      ],
      [
       "2025",
-      2.9
+      -0.65
      ],
      [
       "2026",
-      39.8
+      6.08
      ]
     ],
-    "proxy": null
+    "proxy": null,
+    "monatsmuster": {
+     "auf": 19,
+     "n": 20,
+     "mittel": 9.54,
+     "median": 5.38
+    }
+   },
+   "qualitaet": {
+    "n": 26,
+    "k": 16,
+    "quote": 61.5,
+    "mittel": 5.44,
+    "ev": 4.94,
+    "rr": 2.0,
+    "kosten": 0.5,
+    "minN": 20,
+    "minQuote": 60.0,
+    "minRR": 2.0,
+    "haltedauer": 20,
+    "regelwerk": "3.4",
+    "zielTreffer": 3,
+    "stoppTreffer": 3,
+    "von": 2001,
+    "bis": 2026,
+    "rrWette": 2.0,
+    "sigma": 21.26,
+    "satz": "Bestanden, weil dieselbe Wette im Januar der letzten Jahre in 16 von 26 Fällen (62 %) erfolgreich war – mit derselben Regel (Ziel = 2 × Stopp, gleiche Haltedauer) – und im Mittel +5.4 % brachte; nach rund 0.5 % Kosten bleiben +4.9 % je Wette. Mindestens nötig: 20 Fälle, 60 % Treffer, 2 : 1, Erwartungswert über null."
    },
    "begruendung": [
-    "Elite Material stieg im Januar in 19 der letzten 20 Jahre (2007–2026), im Median um +5.3 % (Mittel +9.5 %); das schwächste Jahr war 2007 mit −1.9 %.",
+    "Bei Elite Material wäre dieselbe Wette – Einstieg Ende Vormonat, Ziel doppelt so weit weg wie der Stopp, Ausstieg Ende Januar – in 16 der letzten 26 Jahre aufgegangen (2001–2026), im Median um +4.1 % (Mittel +5.4 %); das schwächste Jahr war 2005 mit −17.9 %.",
     "Bis 10.01.2027 muss Elite Material den Dezember-Umsatz melden (Meldefrist der Taiwaner Börse für Monatsumsätze; im Vorjahr am 05.01.2026) – eine starke Zahl kann das Muster stützen, eine schwache es brechen.",
-    "Eine Garantie ist das nicht: In 1 der 20 Jahre ging die Rechnung nicht auf."
+    "Eine Garantie ist das nicht: In 10 der 26 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
      "typ": "daten",
      "text": "Monatskurse 2383.TW, 2007-01 bis 2026-11",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/2383.TW/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "Monatskurse 2383.TW (Historie)",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15",
      "url": "https://finance.yahoo.com/quote/2383.TW/history/"
@@ -1145,11 +1071,6 @@
      "abgerufen": "2026-12-15"
     }
    ],
-   "begruendungQ": [
-    0,
-    2,
-    null
-   ],
    "analysten": {
     "stand": "2026-12-15",
     "quelle": "Yahoo Finance",
@@ -1164,19 +1085,25 @@
     "quelleKonsens": "Yahoo Finance (financialData)",
     "urlKonsens": "https://finance.yahoo.com/quote/2383.TW/analysis/",
     "aenderungen": []
-   }
+   },
+   "begruendungQ": [
+    0,
+    1,
+    null
+   ],
+   "regelwerk": "3.4"
   },
   {
-   "id": "B-2027-01-3",
+   "id": "B-2027-01-2",
    "bereich": "B",
    "periode": "2027-01",
    "erstellt": "2026-12-15",
-   "symbol": "AEVS.SW",
-   "name": "Aevis N",
+   "symbol": "GRKP.SW",
+   "name": "Graub Kb Ps",
    "art": "aktie",
    "region": "Schweiz",
    "land": "Schweiz",
-   "richtung": "meiden",
+   "richtung": "kaufen",
    "signal": [
     "Monatsmuster"
    ],
@@ -1186,130 +1113,187 @@
     "kurs": null,
     "cur": "CHF",
     "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
-    "indikativ": 12.8,
+    "indikativ": 2230.0,
     "indikativDatum": "2026-12-11"
    },
-   "zielPct": -2.71,
-   "stoppPct": 7.35,
-   "ziel": 12.45,
-   "stopp": 13.74,
+   "zielPct": 20.74,
+   "stoppPct": -10.37,
+   "ziel": 2693.0,
+   "stopp": 1999.0,
    "ausstieg": "2027-01-29",
    "trefferquote": {
-    "wert": 85,
-    "k": 17,
-    "n": 20,
-    "art": "saison",
-    "text": "Kursminus im Januar in 17 von 20 Jahren",
+    "wert": 77,
+    "k": 24,
+    "n": 31,
+    "art": "rueckrechnung",
+    "text": "Rückrechnung GRKP.SW mit derselben Regel (Einstieg Ende Dezember, Ziel = 2 × Stopp, Ausstieg Ende Januar): Erfolg in 24 von 31 Jahren (1996–2026)",
     "jahre": [
      [
+      "1996",
+      2.32
+     ],
+     [
+      "1997",
+      -3.72
+     ],
+     [
+      "1998",
+      7.67
+     ],
+     [
+      "1999",
+      3.52
+     ],
+     [
+      "2000",
+      1.26
+     ],
+     [
+      "2001",
+      -0.66
+     ],
+     [
+      "2002",
+      0.0
+     ],
+     [
+      "2003",
+      -2.97
+     ],
+     [
+      "2004",
+      0.51
+     ],
+     [
+      "2005",
+      1.91
+     ],
+     [
+      "2006",
+      1.37
+     ],
+     [
       "2007",
-      -1.8
+      9.87
      ],
      [
       "2008",
-      -3.5
+      0.2
      ],
      [
       "2009",
-      0.0
+      4.28
      ],
      [
       "2010",
-      1.4
+      3.43
      ],
      [
       "2011",
-      0.0
+      0.99
      ],
      [
       "2012",
-      -3.1
+      1.96
      ],
      [
       "2013",
-      7.5
+      1.65
      ],
      [
       "2014",
-      -1.0
+      -0.49
      ],
      [
       "2015",
-      -0.9
+      5.14
      ],
      [
       "2016",
-      -3.7
+      2.56
      ],
      [
       "2017",
-      -9.1
+      -0.14
      ],
      [
       "2018",
-      -3.2
+      6.07
      ],
      [
       "2019",
-      -1.7
+      8.65
      ],
      [
       "2020",
-      -5.7
+      2.69
      ],
      [
       "2021",
-      -3.6
+      -2.67
      ],
      [
       "2022",
-      5.9
+      2.27
      ],
      [
       "2023",
-      -1.1
+      3.24
      ],
      [
       "2024",
-      -3.0
+      1.18
      ],
      [
       "2025",
-      -2.5
+      4.6
      ],
      [
       "2026",
-      -2.2
+      8.99
      ]
     ],
-    "proxy": null
+    "proxy": null,
+    "monatsmuster": {
+     "auf": 16,
+     "n": 20,
+     "mittel": 1.11,
+     "median": 1.37
+    }
+   },
+   "qualitaet": {
+    "n": 31,
+    "k": 24,
+    "quote": 77.4,
+    "mittel": 2.44,
+    "ev": 1.94,
+    "rr": 2.0,
+    "kosten": 0.5,
+    "minN": 20,
+    "minQuote": 60.0,
+    "minRR": 2.0,
+    "haltedauer": 21,
+    "regelwerk": "3.4",
+    "zielTreffer": 2,
+    "stoppTreffer": 0,
+    "von": 1996,
+    "bis": 2026,
+    "rrWette": 2.0,
+    "sigma": 6.91,
+    "satz": "Bestanden, weil dieselbe Wette im Januar der letzten Jahre in 24 von 31 Fällen (77 %) erfolgreich war – mit derselben Regel (Ziel = 2 × Stopp, gleiche Haltedauer) – und im Mittel +2.4 % brachte; nach rund 0.5 % Kosten bleiben +1.9 % je Wette. Mindestens nötig: 20 Fälle, 60 % Treffer, 2 : 1, Erwartungswert über null."
    },
    "begruendung": [
-    "Aevis Victoria fiel im Januar in 17 der letzten 20 Jahre (2007–2026), im Median um −2.0 % (Mittel −1.6 %); im besten Jahr waren es +7.5 % (2013).",
-    "Für den Januar hat Aevis Victoria keinen Firmentermin angekündigt (Stand 15.12.2026); der nächste ist am 08.04.2027 (Jahresergebnis) – das Muster hängt also an keinem bekannten Termin.",
-    "Eine Garantie ist das nicht: In 3 der 20 Jahre ging die Rechnung nicht auf."
+    "Bei Graubündner Kantonalbank wäre dieselbe Wette – Einstieg Ende Vormonat, Ziel doppelt so weit weg wie der Stopp, Ausstieg Ende Januar – in 24 der letzten 31 Jahre aufgegangen (1996–2026), im Median um +2.0 % (Mittel +2.4 %); das schwächste Jahr war 1997 mit −3.7 %.",
+    "Zu Jahresbeginn fliesst oft neues Geld in die Märkte (Pensionskassen, Boni, neue Jahresbudgets der Fonds), und Titel, die im Dezember aus Steuergründen verkauft wurden, werden zurückgekauft.",
+    "Eine Garantie ist das nicht: In 7 der 31 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
      "typ": "daten",
-     "text": "Monatskurse AEVS.SW, 2007-01 bis 2026-11",
+     "text": "Monatskurse GRKP.SW, 2007-01 bis 2026-11",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/AEVS.SW/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "Monatskurse AEVS.SW (Historie)",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/AEVS.SW/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "EQS News, Termine Aevis Victoria",
-     "quelle": "EQS News, Termine Aevis Victoria",
-     "datum": "2026-12-15",
-     "url": "https://www.eqs-news.com/company/aevis-victoria-sa/events/5b996bf1-ea7c-11e8-902f-2c44fd856d8c"
+     "url": "https://finance.yahoo.com/quote/GRKP.SW/history/"
     }
    ],
    "status": "geplant",
@@ -1317,239 +1301,46 @@
    "fakten": [
     {
      "typ": "saison",
-     "basis": "AEVS.SW",
+     "basis": "GRKP.SW",
      "proxy": null
-    },
-    {
-     "typ": "termin",
-     "monat": "2027-01",
-     "art": "keiner",
-     "naechster": "2027-04-08",
-     "naechsterText": "Jahresergebnis",
-     "quelle": "EQS News, Termine Aevis Victoria",
-     "url": "https://www.eqs-news.com/company/aevis-victoria-sa/events/5b996bf1-ea7c-11e8-902f-2c44fd856d8c",
-     "abgerufen": "2026-12-15"
     }
    ],
-   "begruendungQ": [
-    0,
-    2,
-    null
-   ],
-   "anzeigeName": "Aevis Victoria",
    "analysten": {
     "stand": "2026-12-15",
     "quelle": "Yahoo Finance",
-    "url": "https://finance.yahoo.com/quote/AEVS.SW/analysis/",
+    "url": "https://finance.yahoo.com/quote/GRKP.SW/analysis/",
     "konsens": "none",
     "mittel": null,
     "anz": 1,
-    "kz": 17.0,
-    "kzH": 17.0,
-    "kzT": 17.0,
+    "kz": 2100.0,
+    "kzH": 2100.0,
+    "kzT": 2100.0,
     "cur": "CHF",
     "quelleKonsens": "Yahoo Finance (financialData)",
-    "urlKonsens": "https://finance.yahoo.com/quote/AEVS.SW/analysis/",
+    "urlKonsens": "https://finance.yahoo.com/quote/GRKP.SW/analysis/",
     "aenderungen": []
-   }
-  },
-  {
-   "id": "B-2027-01-4",
-   "bereich": "B",
-   "periode": "2027-01",
-   "erstellt": "2026-12-15",
-   "symbol": "CIPLA.NS",
-   "name": "Cipla Ltd",
-   "art": "aktie",
-   "region": "Schwellenländer",
-   "land": "Indien",
-   "richtung": "meiden",
-   "signal": [
-    "Monatsmuster",
-    "Zahlen"
-   ],
-   "haltedauer": "1 Monat (Januar 2027)",
-   "einstieg": {
-    "datum": "2026-12-31",
-    "kurs": null,
-    "cur": "INR",
-    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
-    "indikativ": 1496.0,
-    "indikativDatum": "2026-12-11"
    },
-   "zielPct": -6.17,
-   "stoppPct": 8.85,
-   "ziel": 1404.0,
-   "stopp": 1628.0,
-   "ausstieg": "2027-01-29",
-   "trefferquote": {
-    "wert": 75,
-    "k": 15,
-    "n": 20,
-    "art": "saison",
-    "text": "Kursminus im Januar in 15 von 20 Jahren",
-    "jahre": [
-     [
-      "2007",
-      -5.8
-     ],
-     [
-      "2008",
-      9.4
-     ],
-     [
-      "2009",
-      -0.2
-     ],
-     [
-      "2010",
-      -0.3
-     ],
-     [
-      "2011",
-      -9.8
-     ],
-     [
-      "2012",
-      -9.5
-     ],
-     [
-      "2013",
-      -11.6
-     ],
-     [
-      "2014",
-      -6.4
-     ],
-     [
-      "2015",
-      -3.7
-     ],
-     [
-      "2016",
-      -12.1
-     ],
-     [
-      "2017",
-      1.5
-     ],
-     [
-      "2018",
-      -0.4
-     ],
-     [
-      "2019",
-      7.2
-     ],
-     [
-      "2020",
-      -10.0
-     ],
-     [
-      "2021",
-      -4.7
-     ],
-     [
-      "2022",
-      -2.1
-     ],
-     [
-      "2023",
-      -11.0
-     ],
-     [
-      "2024",
-      9.6
-     ],
-     [
-      "2025",
-      -4.9
-     ],
-     [
-      "2026",
-      1.8
-     ]
-    ],
-    "proxy": null
-   },
-   "begruendung": [
-    "Cipla fiel im Januar in 15 der letzten 20 Jahre (2007–2026), im Median um −4.2 % (Mittel −3.1 %); im besten Jahr waren es +9.6 % (2024).",
-    "Am 21.01.2027 legt Cipla voraussichtlich Quartalszahlen vor (Termin laut Yahoo Finance, kann sich verschieben); solche Termine können das Muster verstärken oder brechen.",
-    "Eine Garantie ist das nicht: In 5 der 20 Jahre ging die Rechnung nicht auf."
-   ],
-   "quellen": [
-    {
-     "typ": "daten",
-     "text": "Monatskurse CIPLA.NS, 2007-01 bis 2026-11",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/CIPLA.NS/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "Monatskurse CIPLA.NS (Historie)",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/CIPLA.NS/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "Termine CIPLA.NS",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/CIPLA.NS/"
-    }
-   ],
-   "status": "geplant",
-   "zielIndikativ": true,
-   "fakten": [
-    {
-     "typ": "saison",
-     "basis": "CIPLA.NS",
-     "proxy": null
-    },
-    {
-     "typ": "zahlen",
-     "datum": "2027-01-21",
-     "stand": "2026-12-15"
-    }
-   ],
+   "anzeigeName": "Graubündner Kantonalbank",
    "begruendungQ": [
     0,
-    2,
+    null,
     null
    ],
-   "anzeigeName": "Cipla",
-   "analysten": {
-    "stand": "2026-12-15",
-    "quelle": "Yahoo Finance",
-    "url": "https://finance.yahoo.com/quote/CIPLA.NS/analysis/",
-    "konsens": "buy",
-    "mittel": 2.08333,
-    "anz": 36,
-    "kz": 1504.5278,
-    "kzH": 1800.0,
-    "kzT": 1214.0,
-    "cur": "INR",
-    "quelleKonsens": "Yahoo Finance (financialData)",
-    "urlKonsens": "https://finance.yahoo.com/quote/CIPLA.NS/analysis/",
-    "aenderungen": []
-   }
+   "regelwerk": "3.4"
   },
   {
-   "id": "B-2027-01-5",
+   "id": "B-2027-01-3",
    "bereich": "B",
    "periode": "2027-01",
    "erstellt": "2026-12-15",
-   "symbol": "CAH",
-   "name": "Cardinal Health",
+   "symbol": "COR",
+   "name": "Cencora",
    "art": "aktie",
    "region": "USA",
    "land": "USA",
    "richtung": "kaufen",
    "signal": [
-    "Monatsmuster",
-    "Dividende"
+    "Monatsmuster"
    ],
    "haltedauer": "1 Monat (Januar 2027)",
    "einstieg": {
@@ -1557,126 +1348,187 @@
     "kurs": null,
     "cur": "USD",
     "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
-    "indikativ": 265.0,
+    "indikativ": 357.7,
     "indikativDatum": "2026-12-14"
    },
-   "zielPct": 5.08,
-   "stoppPct": -13.27,
-   "ziel": 278.5,
-   "stopp": 229.8,
+   "zielPct": 27.69,
+   "stoppPct": -13.84,
+   "ziel": 456.8,
+   "stopp": 308.2,
    "ausstieg": "2027-01-29",
    "trefferquote": {
-    "wert": 95,
-    "k": 18,
-    "n": 19,
-    "art": "saison",
-    "text": "Kursplus im Januar in 18 von 19 Jahren",
+    "wert": 77,
+    "k": 24,
+    "n": 31,
+    "art": "rueckrechnung",
+    "text": "Rückrechnung COR mit derselben Regel (Einstieg Ende Dezember, Ziel = 2 × Stopp, Ausstieg Ende Januar): Erfolg in 24 von 31 Jahren (1996–2026)",
     "jahre": [
      [
+      "1996",
+      -5.3
+     ],
+     [
+      "1997",
+      1.55
+     ],
+     [
+      "1998",
+      -2.79
+     ],
+     [
+      "1999",
+      19.23
+     ],
+     [
+      "2000",
+      32.51
+     ],
+     [
+      "2001",
+      -16.71
+     ],
+     [
+      "2002",
+      1.86
+     ],
+     [
+      "2003",
+      7.16
+     ],
+     [
+      "2004",
+      -3.98
+     ],
+     [
+      "2005",
+      -0.68
+     ],
+     [
+      "2006",
+      5.41
+     ],
+     [
+      "2007",
+      17.93
+     ],
+     [
       "2008",
-      0.4
+      3.81
      ],
      [
       "2009",
-      9.2
+      1.85
      ],
      [
       "2010",
-      2.6
+      4.56
      ],
      [
       "2011",
-      8.4
+      5.1
      ],
      [
       "2012",
-      6.0
+      4.79
      ],
      [
       "2013",
-      6.4
+      5.07
      ],
      [
       "2014",
-      1.8
+      -4.39
      ],
      [
       "2015",
-      3.0
+      5.42
      ],
      [
       "2016",
-      -8.8
+      -9.3
      ],
      [
       "2017",
-      4.2
+      11.63
      ],
      [
       "2018",
-      17.2
+      8.55
      ],
      [
       "2019",
-      12.0
+      12.06
      ],
      [
       "2020",
-      1.2
+      0.64
      ],
      [
       "2021",
-      0.3
+      6.59
      ],
      [
       "2022",
-      0.2
+      2.49
      ],
      [
       "2023",
-      0.5
+      1.96
      ],
      [
       "2024",
-      8.3
+      13.29
      ],
      [
       "2025",
-      5.0
+      13.14
      ],
      [
       "2026",
-      4.8
+      6.36
      ]
     ],
-    "proxy": null
+    "proxy": null,
+    "monatsmuster": {
+     "auf": 17,
+     "n": 19,
+     "mittel": 4.7,
+     "median": 5.07
+    }
+   },
+   "qualitaet": {
+    "n": 31,
+    "k": 24,
+    "quote": 77.4,
+    "mittel": 4.83,
+    "ev": 4.33,
+    "rr": 2.0,
+    "kosten": 0.5,
+    "minN": 20,
+    "minQuote": 60.0,
+    "minRR": 2.0,
+    "haltedauer": 20,
+    "regelwerk": "3.4",
+    "zielTreffer": 2,
+    "stoppTreffer": 2,
+    "von": 1996,
+    "bis": 2026,
+    "rrWette": 2.0,
+    "sigma": 9.23,
+    "satz": "Bestanden, weil dieselbe Wette im Januar der letzten Jahre in 24 von 31 Fällen (77 %) erfolgreich war – mit derselben Regel (Ziel = 2 × Stopp, gleiche Haltedauer) – und im Mittel +4.8 % brachte; nach rund 0.5 % Kosten bleiben +4.3 % je Wette. Mindestens nötig: 20 Fälle, 60 % Treffer, 2 : 1, Erwartungswert über null."
    },
    "begruendung": [
-    "Cardinal Health stieg im Januar in 18 der letzten 19 Jahre (2008–2026), im Median um +4.2 % (Mittel +4.4 %); das schwächste Jahr war 2016 mit −8.8 %.",
-    "Am 04.01.2027 ist Ex-Dividende-Tag: Viele Anleger kaufen vorher, um die Dividende zu erhalten; am Ex-Tag sinkt der Kurs um den Dividendenbetrag (in der Statistik eingerechnet).",
-    "Eine Garantie ist das nicht: In 1 der 19 Jahre ging die Rechnung nicht auf."
+    "Bei Cencora wäre dieselbe Wette – Einstieg Ende Vormonat, Ziel doppelt so weit weg wie der Stopp, Ausstieg Ende Januar – in 24 der letzten 31 Jahre aufgegangen (1996–2026), im Median um +4.8 % (Mittel +4.8 %); das schwächste Jahr war 2001 mit −16.7 %.",
+    "Zu Jahresbeginn fliesst oft neues Geld in die Märkte (Pensionskassen, Boni, neue Jahresbudgets der Fonds), und Titel, die im Dezember aus Steuergründen verkauft wurden, werden zurückgekauft.",
+    "Eine Garantie ist das nicht: In 7 der 31 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
     {
      "typ": "daten",
-     "text": "Monatskurse CAH, 2007-02 bis 2026-11",
+     "text": "Monatskurse COR, 2007-02 bis 2026-11",
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/CAH/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "Monatskurse CAH (Historie)",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/CAH/history/"
-    },
-    {
-     "typ": "daten",
-     "text": "Termine CAH",
-     "quelle": "Yahoo Finance",
-     "datum": "2026-12-15",
-     "url": "https://finance.yahoo.com/quote/CAH/"
+     "url": "https://finance.yahoo.com/quote/COR/history/"
     }
    ],
    "status": "geplant",
@@ -1684,41 +1536,41 @@
    "fakten": [
     {
      "typ": "saison",
-     "basis": "CAH",
+     "basis": "COR",
      "proxy": null
-    },
-    {
-     "typ": "exdiv",
-     "datum": "2027-01-04",
-     "stand": "2026-12-15"
     }
-   ],
-   "begruendungQ": [
-    0,
-    2,
-    null
    ],
    "analysten": {
     "stand": "2026-12-15",
     "quelle": "Finviz",
-    "url": "https://finviz.com/quote.ashx?t=CAH&p=d",
+    "url": "https://finviz.com/quote.ashx?t=COR&p=d",
     "konsens": "buy",
-    "mittel": 1.52941,
-    "anz": 15,
-    "kz": 301.13333,
-    "kzH": 330.0,
-    "kzT": 260.0,
+    "mittel": 1.78571,
+    "anz": 12,
+    "kz": 391.83334,
+    "kzH": 425.0,
+    "kzT": 330.0,
     "cur": "USD",
     "quelleKonsens": "Yahoo Finance (financialData)",
-    "urlKonsens": "https://finance.yahoo.com/quote/CAH/analysis/",
+    "urlKonsens": "https://finance.yahoo.com/quote/COR/analysis/",
     "aenderungen": [
      {
-      "d": "2026-01-09",
-      "haus": "Citigroup",
+      "d": "2026-01-29",
+      "haus": "Morgan Stanley",
       "akt": "up",
-      "von": "Neutral",
+      "von": "Equal-Weight",
+      "zu": "Overweight",
+      "kz": 400.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-01-22",
+      "haus": "Jefferies",
+      "akt": "up",
+      "von": "Hold",
       "zu": "Buy",
-      "kz": null,
+      "kz": 440.0,
       "kzVor": null,
       "cur": "USD"
      },
@@ -1728,48 +1580,451 @@
       "akt": "up",
       "von": "Equal Weight",
       "zu": "Overweight",
-      "kz": 179.0,
-      "kzVor": null,
-      "cur": "USD"
-     },
-     {
-      "d": "2025-02-05",
-      "haus": "Jefferies",
-      "akt": "up",
-      "von": "Hold",
-      "zu": "Buy",
-      "kz": 150.0,
-      "kzVor": 140.0,
-      "cur": "USD"
-     },
-     {
-      "d": "2025-01-08",
-      "haus": "TD Cowen",
-      "akt": "up",
-      "von": "Hold",
-      "zu": "Buy",
-      "kz": 144.0,
-      "kzVor": 130.0,
-      "cur": "USD"
-     },
-     {
-      "d": "2025-01-07",
-      "haus": "Evercore ISI",
-      "akt": "up",
-      "von": "In-line",
-      "zu": "Outperform",
-      "kz": 140.0,
+      "kz": 337.0,
       "kzVor": null,
       "cur": "USD"
      }
     ]
-   }
+   },
+   "begruendungQ": [
+    0,
+    null,
+    null
+   ],
+   "regelwerk": "3.4"
+  },
+  {
+   "id": "B-2027-01-4",
+   "bereich": "B",
+   "periode": "2027-01",
+   "erstellt": "2026-12-15",
+   "symbol": "FGR.PA",
+   "name": "Eiffage Sa",
+   "art": "aktie",
+   "region": "Europa",
+   "land": "Frankreich",
+   "richtung": "kaufen",
+   "signal": [
+    "Monatsmuster"
+   ],
+   "haltedauer": "1 Monat (Januar 2027)",
+   "einstieg": {
+    "datum": "2026-12-31",
+    "kurs": null,
+    "cur": "EUR",
+    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
+    "indikativ": 111.1,
+    "indikativDatum": "2026-12-11"
+   },
+   "zielPct": 21.51,
+   "stoppPct": -10.76,
+   "ziel": 135.0,
+   "stopp": 99.15,
+   "ausstieg": "2027-01-29",
+   "trefferquote": {
+    "wert": 73,
+    "k": 19,
+    "n": 26,
+    "art": "rueckrechnung",
+    "text": "Rückrechnung FGR.PA mit derselben Regel (Einstieg Ende Dezember, Ziel = 2 × Stopp, Ausstieg Ende Januar): Erfolg in 19 von 26 Jahren (2001–2026)",
+    "jahre": [
+     [
+      "2001",
+      -2.54
+     ],
+     [
+      "2002",
+      16.81
+     ],
+     [
+      "2003",
+      -0.77
+     ],
+     [
+      "2004",
+      5.21
+     ],
+     [
+      "2005",
+      9.82
+     ],
+     [
+      "2006",
+      -7.01
+     ],
+     [
+      "2007",
+      4.3
+     ],
+     [
+      "2008",
+      -17.81
+     ],
+     [
+      "2009",
+      4.01
+     ],
+     [
+      "2010",
+      -4.06
+     ],
+     [
+      "2011",
+      13.08
+     ],
+     [
+      "2012",
+      30.02
+     ],
+     [
+      "2013",
+      -1.91
+     ],
+     [
+      "2014",
+      2.97
+     ],
+     [
+      "2015",
+      2.64
+     ],
+     [
+      "2016",
+      5.91
+     ],
+     [
+      "2017",
+      0.5
+     ],
+     [
+      "2018",
+      6.92
+     ],
+     [
+      "2019",
+      12.28
+     ],
+     [
+      "2020",
+      2.7
+     ],
+     [
+      "2021",
+      -5.19
+     ],
+     [
+      "2022",
+      2.54
+     ],
+     [
+      "2023",
+      6.57
+     ],
+     [
+      "2024",
+      0.06
+     ],
+     [
+      "2025",
+      1.89
+     ],
+     [
+      "2026",
+      2.08
+     ]
+    ],
+    "proxy": null,
+    "monatsmuster": {
+     "auf": 14,
+     "n": 20,
+     "mittel": 4.46,
+     "median": 3.44
+    }
+   },
+   "qualitaet": {
+    "n": 26,
+    "k": 19,
+    "quote": 73.1,
+    "mittel": 3.5,
+    "ev": 3.0,
+    "rr": 2.0,
+    "kosten": 0.5,
+    "minN": 20,
+    "minQuote": 60.0,
+    "minRR": 2.0,
+    "haltedauer": 22,
+    "regelwerk": "3.4",
+    "zielTreffer": 1,
+    "stoppTreffer": 1,
+    "von": 2001,
+    "bis": 2026,
+    "rrWette": 2.0,
+    "sigma": 7.17,
+    "satz": "Bestanden, weil dieselbe Wette im Januar der letzten Jahre in 19 von 26 Fällen (73 %) erfolgreich war – mit derselben Regel (Ziel = 2 × Stopp, gleiche Haltedauer) – und im Mittel +3.5 % brachte; nach rund 0.5 % Kosten bleiben +3.0 % je Wette. Mindestens nötig: 20 Fälle, 60 % Treffer, 2 : 1, Erwartungswert über null."
+   },
+   "begruendung": [
+    "Bei Eiffage wäre dieselbe Wette – Einstieg Ende Vormonat, Ziel doppelt so weit weg wie der Stopp, Ausstieg Ende Januar – in 19 der letzten 26 Jahre aufgegangen (2001–2026), im Median um +2.7 % (Mittel +3.5 %); das schwächste Jahr war 2008 mit −17.8 %.",
+    "Zu Jahresbeginn fliesst oft neues Geld in die Märkte (Pensionskassen, Boni, neue Jahresbudgets der Fonds), und Titel, die im Dezember aus Steuergründen verkauft wurden, werden zurückgekauft.",
+    "Eine Garantie ist das nicht: In 7 der 26 Jahre ging die Rechnung nicht auf."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Monatskurse FGR.PA, 2007-01 bis 2026-11",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/FGR.PA/history/"
+    }
+   ],
+   "status": "geplant",
+   "zielIndikativ": true,
+   "fakten": [
+    {
+     "typ": "saison",
+     "basis": "FGR.PA",
+     "proxy": null
+    }
+   ],
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/FGR.PA/analysis/",
+    "konsens": "buy",
+    "mittel": 2.0,
+    "anz": 18,
+    "kz": 148.05556,
+    "kzH": 187.0,
+    "kzT": 110.0,
+    "cur": "EUR",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/FGR.PA/analysis/",
+    "aenderungen": []
+   },
+   "anzeigeName": "Eiffage",
+   "begruendungQ": [
+    0,
+    null,
+    null
+   ],
+   "regelwerk": "3.4"
+  },
+  {
+   "id": "B-2027-01-5",
+   "bereich": "B",
+   "periode": "2027-01",
+   "erstellt": "2026-12-15",
+   "symbol": "DANSKE.CO",
+   "name": "Danske Bank",
+   "art": "aktie",
+   "region": "Europa",
+   "land": "Dänemark",
+   "richtung": "kaufen",
+   "signal": [
+    "Monatsmuster"
+   ],
+   "haltedauer": "1 Monat (Januar 2027)",
+   "einstieg": {
+    "datum": "2026-12-31",
+    "kurs": null,
+    "cur": "DKK",
+    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
+    "indikativ": 361.8,
+    "indikativDatum": "2026-12-11"
+   },
+   "zielPct": 18.43,
+   "stoppPct": -9.22,
+   "ziel": 428.5,
+   "stopp": 328.4,
+   "ausstieg": "2027-01-29",
+   "trefferquote": {
+    "wert": 72,
+    "k": 18,
+    "n": 25,
+    "art": "rueckrechnung",
+    "text": "Rückrechnung DANSKE.CO mit derselben Regel (Einstieg Ende Dezember, Ziel = 2 × Stopp, Ausstieg Ende Januar): Erfolg in 18 von 25 Jahren (2002–2026)",
+    "jahre": [
+     [
+      "2002",
+      -1.87
+     ],
+     [
+      "2003",
+      -3.85
+     ],
+     [
+      "2004",
+      2.17
+     ],
+     [
+      "2005",
+      -0.6
+     ],
+     [
+      "2006",
+      -2.82
+     ],
+     [
+      "2007",
+      4.98
+     ],
+     [
+      "2008",
+      -10.01
+     ],
+     [
+      "2009",
+      13.46
+     ],
+     [
+      "2010",
+      10.59
+     ],
+     [
+      "2011",
+      2.1
+     ],
+     [
+      "2012",
+      13.78
+     ],
+     [
+      "2013",
+      10.19
+     ],
+     [
+      "2014",
+      0.32
+     ],
+     [
+      "2015",
+      2.21
+     ],
+     [
+      "2016",
+      -0.48
+     ],
+     [
+      "2017",
+      7.05
+     ],
+     [
+      "2018",
+      0.79
+     ],
+     [
+      "2019",
+      -6.52
+     ],
+     [
+      "2020",
+      4.73
+     ],
+     [
+      "2021",
+      4.57
+     ],
+     [
+      "2022",
+      13.24
+     ],
+     [
+      "2023",
+      3.5
+     ],
+     [
+      "2024",
+      2.91
+     ],
+     [
+      "2025",
+      5.6
+     ],
+     [
+      "2026",
+      0.91
+     ]
+    ],
+    "proxy": null,
+    "monatsmuster": {
+     "auf": 14,
+     "n": 20,
+     "mittel": 1.59,
+     "median": 2.41
+    }
+   },
+   "qualitaet": {
+    "n": 25,
+    "k": 18,
+    "quote": 72.0,
+    "mittel": 3.08,
+    "ev": 2.58,
+    "rr": 2.0,
+    "kosten": 0.5,
+    "minN": 20,
+    "minQuote": 60.0,
+    "minRR": 2.0,
+    "haltedauer": 22,
+    "regelwerk": "3.4",
+    "zielTreffer": 0,
+    "stoppTreffer": 1,
+    "von": 2002,
+    "bis": 2026,
+    "rrWette": 2.0,
+    "sigma": 6.14,
+    "satz": "Bestanden, weil dieselbe Wette im Januar der letzten Jahre in 18 von 25 Fällen (72 %) erfolgreich war – mit derselben Regel (Ziel = 2 × Stopp, gleiche Haltedauer) – und im Mittel +3.1 % brachte; nach rund 0.5 % Kosten bleiben +2.6 % je Wette. Mindestens nötig: 20 Fälle, 60 % Treffer, 2 : 1, Erwartungswert über null."
+   },
+   "begruendung": [
+    "Bei Danske Bank A/S wäre dieselbe Wette – Einstieg Ende Vormonat, Ziel doppelt so weit weg wie der Stopp, Ausstieg Ende Januar – in 18 der letzten 25 Jahre aufgegangen (2002–2026), im Median um +2.2 % (Mittel +3.1 %); das schwächste Jahr war 2008 mit −10.0 %.",
+    "Zu Jahresbeginn fliesst oft neues Geld in die Märkte (Pensionskassen, Boni, neue Jahresbudgets der Fonds), und Titel, die im Dezember aus Steuergründen verkauft wurden, werden zurückgekauft.",
+    "Eine Garantie ist das nicht: In 7 der 25 Jahre ging die Rechnung nicht auf."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Monatskurse DANSKE.CO, 2007-01 bis 2026-11",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/DANSKE.CO/history/"
+    }
+   ],
+   "status": "geplant",
+   "zielIndikativ": true,
+   "fakten": [
+    {
+     "typ": "saison",
+     "basis": "DANSKE.CO",
+     "proxy": null
+    }
+   ],
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DANSKE.CO/analysis/",
+    "konsens": "buy",
+    "mittel": 1.86667,
+    "anz": 15,
+    "kz": 420.73334,
+    "kzH": 465.0,
+    "kzT": 320.0,
+    "cur": "DKK",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/DANSKE.CO/analysis/",
+    "aenderungen": []
+   },
+   "anzeigeName": "Danske Bank A/S",
+   "begruendungQ": [
+    0,
+    null,
+    null
+   ],
+   "regelwerk": "3.4"
   }
  ],
  "regeln": {
   "kaufen": "Erfolg, wenn der Schlusskurs das Kursziel erreicht, bevor er den Stopp-Loss erreicht, oder wenn er am Ausstiegsdatum über dem Einstieg liegt. Sonst Misserfolg.",
-  "meiden": "Erfolg, wenn der Schlusskurs das tiefere Kursziel erreicht, bevor er den Stopp (höher) erreicht, oder wenn er am Ausstiegsdatum unter dem Einstieg liegt. Sonst Misserfolg. «Meiden» heisst: in dieser Zeit nicht kaufen bzw. nicht aufstocken; es gibt keine Short-Positionen, CFDs oder inversen ETFs.",
+  "meiden": "Nur Wetten nach alten Regeln (bis 3.3): Erfolg, wenn der Schlusskurs das tiefere Kursziel erreicht, bevor er den Stopp (höher) erreicht, oder wenn er am Ausstiegsdatum unter dem Einstieg liegt. Sonst Misserfolg. «Meiden» heisst: in dieser Zeit nicht kaufen bzw. nicht aufstocken; es gibt keine Short-Positionen, CFDs oder inversen ETFs.",
   "kurse": "Ausgewertet werden Schlusskurse in Handelswährung (Yahoo Finance), täglich nach US-Börsenschluss. Ziel und Stopp gelten als erreicht, wenn ein Schlusskurs sie berührt; Kursbewegungen während des Tages zählen nicht.",
+  "filter": "Seit 3.4 (15.12.2026): nur Kaufen; neue Wetten nur mit Trefferquote ≥ 60 % in der Rückrechnung mit derselben Ziel-/Stopp-/Haltedauer-Logik (B: mindestens 20 Jahre, C: mindestens 30 Fälle), Chance-Risiko ≥ 2 : 1 und positivem Erwartungswert nach rund 0.5 % Kosten; höchstens 5 je Monat bzw. Woche, keine Auffüllung.",
   "rendite": "Rendite einer Kaufen-Wette = Kursänderung vom Einstieg bis zum Ausstieg (bzw. bis Ziel oder Stopp). Bei Meiden wird die vermiedene Kursänderung gezeigt (Kursrückgang = Erfolg)."
  },
  "kalender": {
@@ -1852,11 +2107,71 @@
     "auf": 12,
     "mittel": 0.55,
     "name": "S&P 500 im Dezember"
+   },
+   "filter": {
+    "kandidaten": 158,
+    "geprueft": 158,
+    "bestanden": 51,
+    "gewaehlt": 5,
+    "stand": "2026-12-15",
+    "regel": "Trefferquote ≥ 60 %, mindestens 20 Jahre, Chance-Risiko ≥ 2 : 1, Erwartungswert nach 0.5 % Kosten > 0, höchstens 5",
+    "knapp": [
+     {
+      "symbol": "P",
+      "name": "Everpure Inc Class A",
+      "quote": 90.0,
+      "n": 10,
+      "ev": 5.94,
+      "nein": [
+       "Stichprobe 10 < 20"
+      ]
+     },
+     {
+      "symbol": "ATZ.TO",
+      "name": "Aritzia Subordinate Voting",
+      "quote": 88.9,
+      "n": 9,
+      "ev": 9.88,
+      "nein": [
+       "Stichprobe 9 < 20"
+      ]
+     },
+     {
+      "symbol": "LPLA",
+      "name": "Lpl Financial Holdings",
+      "quote": 80.0,
+      "n": 15,
+      "ev": 5.37,
+      "nein": [
+       "Stichprobe 15 < 20"
+      ]
+     },
+     {
+      "symbol": "FTNT",
+      "name": "Fortinet",
+      "quote": 75.0,
+      "n": 16,
+      "ev": 3.86,
+      "nein": [
+       "Stichprobe 16 < 20"
+      ]
+     },
+     {
+      "symbol": "SDLF.L",
+      "name": "Standard Life Plc",
+      "quote": 75.0,
+      "n": 16,
+      "ev": 2.06,
+      "nein": [
+       "Stichprobe 16 < 20"
+      ]
+     }
+    ]
    }
   }
  },
  "stand": "2026-12-15",
- "erstellt": "2026-12-15T16:29:59+05:00",
+ "erstellt": "2026-12-15T19:56:15+05:00",
  "bilanz": {
   "B": {
    "total": 5,

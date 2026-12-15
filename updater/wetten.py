@@ -1,7 +1,10 @@
 """Wetten: saisonale Wetten (Bereich B, monatlich) und kurze Wetten (Bereich C, wöchentlich) plus Bilanz.
 
-  python3 updater/wetten.py neu-b [--monat 2027-01] [--ersetzen]   5 neue B-Wetten für den Monat (Standard: nächster Monat)
-  python3 updater/wetten.py neu-c [--ersetzen]                       5 neue C-Wetten für die laufende Woche
+  python3 updater/wetten.py neu-b [--monat 2027-01] [--ersetzen]   bis 5 neue B-Wetten für den Monat (Standard: nächster Monat), nur mit Qualitätsfilter
+  python3 updater/wetten.py neu-c [--ersetzen]                       bis 5 neue C-Wetten für die laufende Woche, nur mit Qualitätsfilter
+
+Seit 3.4 (Entscheid 15.12.2026): nur Kaufen, Qualitätsfilter siehe updater/qualitaet.py (Trefferquote ≥ 60 % mit derselben
+Ziel-/Stopp-/Haltedauer-Logik, B ≥ 20 Jahre, C ≥ 30 Fälle, Chance-Risiko ≥ 2 : 1, Erwartungswert nach 0.5 % Kosten > 0, höchstens 5).
   python3 updater/wetten.py auswerten                                offene Wetten auswerten (läuft täglich in kurse.py)
 
 Datengrundlage (keine erfundenen Zahlen):
@@ -41,6 +44,7 @@ sys.path.insert(0, str(HIER))
 from lib import APP_DATA, CONFIG, UA, load_json, now_iso, today, write_json  # noqa: E402
 import begruendung as BG  # noqa: E402
 import anreichern as ANR  # noqa: E402
+import qualitaet as Q  # noqa: E402
 
 
 def TERMINE():
@@ -51,8 +55,9 @@ MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August"
 REGION = {"CH": "Schweiz", "USA": "USA", "Europa": "Europa", "Japan": "Japan", "Uebrige": "Übrige Industrieländer", "EM": "Schwellenländer"}
 REGELN = {
     "kaufen": "Erfolg, wenn der Schlusskurs das Kursziel erreicht, bevor er den Stopp-Loss erreicht, oder wenn er am Ausstiegsdatum über dem Einstieg liegt. Sonst Misserfolg.",
-    "meiden": "Erfolg, wenn der Schlusskurs das tiefere Kursziel erreicht, bevor er den Stopp (höher) erreicht, oder wenn er am Ausstiegsdatum unter dem Einstieg liegt. Sonst Misserfolg. «Meiden» heisst: in dieser Zeit nicht kaufen bzw. nicht aufstocken; es gibt keine Short-Positionen, CFDs oder inversen ETFs.",
+    "meiden": "Nur Wetten nach alten Regeln (bis 3.3): Erfolg, wenn der Schlusskurs das tiefere Kursziel erreicht, bevor er den Stopp (höher) erreicht, oder wenn er am Ausstiegsdatum unter dem Einstieg liegt. Sonst Misserfolg. «Meiden» heisst: in dieser Zeit nicht kaufen bzw. nicht aufstocken; es gibt keine Short-Positionen, CFDs oder inversen ETFs.",
     "kurse": "Ausgewertet werden Schlusskurse in Handelswährung (Yahoo Finance), täglich nach US-Börsenschluss. Ziel und Stopp gelten als erreicht, wenn ein Schlusskurs sie berührt; Kursbewegungen während des Tages zählen nicht.",
+    "filter": "Seit 3.4 (15.12.2026): nur Kaufen; neue Wetten nur mit Trefferquote ≥ 60 % in der Rückrechnung mit derselben Ziel-/Stopp-/Haltedauer-Logik (B: mindestens 20 Jahre, C: mindestens 30 Fälle), Chance-Risiko ≥ 2 : 1 und positivem Erwartungswert nach rund 0.5 % Kosten; höchstens 5 je Monat bzw. Woche, keine Auffüllung.",
     "rendite": "Rendite einer Kaufen-Wette = Kursänderung vom Einstieg bis zum Ausstieg (bzw. bis Ziel oder Stopp). Bei Meiden wird die vermiedene Kursänderung gezeigt (Kursrückgang = Erfolg).",
 }
 
@@ -342,11 +347,29 @@ def neu_b(monat=None, ersetzen=False):
     rows = []
     for sym, x, s, art, name, reg, land, proxy in kand:
         n, auf = x["n"], x["auf"]
+        # 3.4: nur noch Kaufen (kein Meiden); Vorfilter Monatsmuster wie bisher
         if x["mittel"] >= 1.0 and x["median"] >= 0.5 and x["vorsprung"] > 0 and auf / n >= 0.7:
             rows.append(("kaufen", wilson(auf, n), sym, x, s, art, name, reg, land, proxy))
-        elif x["mittel"] <= -1.0 and x["median"] <= -0.5 and x["vorsprung"] < 0 and (n - auf) / n >= 0.7:
-            rows.append(("meiden", wilson(n - auf, n), sym, x, s, art, name, reg, land, proxy))
     rows.sort(key=lambda r: (-r[1], -abs(r[3]["median"])))
+    # 3.4: Qualitätsfilter – Rückrechnung mit derselben Ziel-/Stopp-/Haltedauer-Logik (Tageskurse, ganze Historie)
+    vor_n = len(rows)
+    geprueft, bestanden, qual, reihen, abgelehnt = 0, [], {}, {}, {}
+    for r in rows:
+        basis_sym = r[9] or r[2]
+        if basis_sym not in qual:
+            q, reihe = Q.b_rueckrechnung(basis_sym, m)
+            qual[basis_sym], reihen[basis_sym] = q, reihe
+        q = qual[basis_sym]
+        geprueft += 1
+        ok, nein = Q.pruefe(q)
+        if ok:
+            bestanden.append(r)
+        else:
+            abgelehnt[r[2]] = nein
+    print(f"B {mkey}: {vor_n} Kandidaten mit Monatsmuster, {geprueft} zurückgerechnet, {len(bestanden)} bestehen den Filter")
+    sorted_rows_all = list(rows)
+    # Reihenfolge: verlässlichste zuerst (untere Grenze der Trefferquote, Wilson 90 %), dann Erwartungswert
+    rows = sorted(bestanden, key=lambda r: (-wilson(qual[r[9] or r[2]]["k"], qual[r[9] or r[2]]["n"]), -(qual[r[9] or r[2]]["ev"])))
     gewaehlt, laender, sektoren = [], set(), {}
 
     def nimm(pred, maxn=1):
@@ -371,7 +394,6 @@ def neu_b(monat=None, ersetzen=False):
     nimm(lambda r: r[5] == "etf" and etfs[r[2]].get("bs") in ("sektor", "land", "stil"))  # Rotation
     nimm(lambda r: r[7] == "EM")                     # Schwellenland
     nimm(lambda r: r[7] == "CH")                     # Schweiz
-    nimm(lambda r: r[0] == "meiden" and r[1] >= 0.5)  # klares Meiden-Muster, falls vorhanden
     nimm(lambda r: r[5] == "aktie", 5)               # Rest: beste Einzeltitel, verschiedene Länder
     nimm(lambda r: True, 5)
     ein = monatsende(y - (m == 1), 12 if m == 1 else m - 1)
@@ -382,13 +404,12 @@ def neu_b(monat=None, ersetzen=False):
     neue = []
     for i, (richt, wl, sym, x, s, art, name, reg, land, proxy) in enumerate(gewaehlt, 1):
         p, pd, cur = letzter_kurs(sym, kenn)
-        mpos, mneg = x.get("mPos") or 2.0, x.get("mNeg") or -2.0
-        if richt == "kaufen":
-            ziel = min(15.0, max(2.0, mpos))
-            stopp = -min(20.0, max(4.0, abs(mneg) * 1.5))
-        else:
-            ziel = -min(15.0, max(2.0, abs(mneg)))
-            stopp = min(20.0, max(4.0, mpos * 1.5))
+        q = qual[proxy or sym]
+        st = Q.b_stufen_jetzt(reihen[proxy or sym], q["haltedauer"])
+        if not st:
+            print(f"{sym}: keine aktuelle Schwankung berechenbar – übersprungen")
+            continue
+        ziel, stopp, sig_jetzt = st
         k = kenn.get(sym) or {}
         basis_txt = f"{proxy} (US-Proxy, gleicher Index-Ansatz)" if proxy else sym
         quote = f"{x['auf']} von {x['n']} Jahren" if richt == "kaufen" else f"{x['n'] - x['auf']} von {x['n']} Jahren"
@@ -424,9 +445,13 @@ def neu_b(monat=None, ersetzen=False):
             "zielPct": r2(ziel), "stoppPct": r2(stopp),
             "ziel": None, "stopp": None,
             "ausstieg": aus.isoformat(),
-            "trefferquote": {"wert": round((x["auf"] if richt == "kaufen" else x["n"] - x["auf"]) / x["n"] * 100), "k": x["auf"] if richt == "kaufen" else x["n"] - x["auf"],
-                             "n": x["n"], "art": "saison", "text": f"{'Kursplus' if richt == 'kaufen' else 'Kursminus'} im {MONATE[m - 1]} in {quote}",
-                             "jahre": jahre_reihe, "proxy": proxy},
+            "trefferquote": {"wert": round(q["quote"]), "k": q["k"], "n": q["n"], "art": "rueckrechnung",
+                             "text": f"Rückrechnung {proxy or sym} mit derselben Regel (Einstieg Ende {MONATE[m - 2]}, Ziel = 2 × Stopp, Ausstieg Ende {MONATE[m - 1]}): "
+                                     f"Erfolg in {q['k']} von {q['n']} Jahren ({q['von']}–{q['bis']})",
+                             "jahre": [[str(j), r_] for j, r_, _ in q["jahre"]], "proxy": proxy,
+                             "monatsmuster": {"auf": x["auf"], "n": x["n"], "mittel": x["mittel"], "median": x["median"]}},
+            "qualitaet": dict({k_: v_ for k_, v_ in q.items() if k_ != "jahre"}, rrWette=round(ziel / -stopp, 2), sigma=sig_jetzt,
+                              satz=Q.satz(q, f"dieselbe Wette im {MONATE[m - 1]} der letzten Jahre")),
             "begruendung": grund,
             "quellen": [{"typ": "daten", "text": f"Monatskurse {basis_txt}, {s['von']} bis {s['bis']}", "quelle": "Yahoo Finance", "datum": today()}],
             "status": "geplant",
@@ -438,12 +463,24 @@ def neu_b(monat=None, ersetzen=False):
         # 2–3 Sätze mit Fakten, Datum und Quelle (alte Signalzeilen dienen nur als Faktenträger)
         w["fakten"] = BG.fakten_rueckbau(w, kenn)
         ANR.anreichern_wette(w, titel, TERMINE())  # 3.3: Analysten strukturiert, SEC, SIX-Funktion, Firmentermine, Links
+        w["regelwerk"] = Q.REGELWERK
         neue.append(w)
+    for i, w in enumerate(neue, 1):
+        w["id"] = f"B-{mkey}-{i}"
     d["wetten"].extend(neue)
+    kal["filter"] = {"kandidaten": vor_n, "geprueft": geprueft, "bestanden": len(bestanden), "gewaehlt": len(neue), "stand": today(),
+                     "regel": f"Trefferquote ≥ {Q.MIN_QUOTE:.0f} %, mindestens {Q.MIN_N['B']} Jahre, Chance-Risiko ≥ 2 : 1, Erwartungswert nach {Q.KOSTEN} % Kosten > 0, höchstens {Q.MAX_WETTEN}",
+                     "knapp": [{"symbol": r[2], "name": r[6], "quote": (qual[r[9] or r[2]] or {}).get("quote"), "n": (qual[r[9] or r[2]] or {}).get("n"),
+                                "ev": (qual[r[9] or r[2]] or {}).get("ev"), "nein": abgelehnt.get(r[2])} for r in
+                               sorted([r for r in sorted_rows_all if r[2] in abgelehnt and (qual[r[9] or r[2]] or {}).get("n")],
+                                      key=lambda r: -((qual[r[9] or r[2]] or {}).get("quote") or 0))[:5]]}
     d.setdefault("kalender", {})[mkey] = kal
     speichern(d)
     for w in neue:
-        print(f"{w['id']}: {w['richtung']:6} {w['symbol']:10} {w['name'][:34]:34} Treffer {w['trefferquote']['text']}")
+        qq = w["qualitaet"]
+        print(f"{w['id']}: {w['symbol']:10} {w['name'][:34]:34} Ziel {w['zielPct']:+.1f} % Stopp {w['stoppPct']:+.1f} % Treffer {qq['quote']:.0f} % (n={qq['n']}) EV {qq['ev']:+.2f} %")
+    if not neue:
+        print(f"Keine B-Wette für {mkey} besteht den Qualitätsfilter – bewusst keine Auffüllung.")
     return d
 
 
@@ -552,6 +589,11 @@ def neu_c(ersetzen=False):
     while aus.isoformat() in fei or aus.weekday() >= 5:
         aus -= timedelta(days=1)
     nb = [x for x in (term.get("notenbanken") or []) if heute.isoformat() <= x["datum"] <= aus.isoformat()]
+    # 3.4: Haltedauer in Handelstagen (letzter Schlusskurs vor heute bis Ausstieg) – gleich in Wette und Rückrechnung
+    letzt = heute - timedelta(days=1)
+    while letzt.weekday() >= 5 or letzt.isoformat() in fei:
+        letzt -= timedelta(days=1)
+    H = Q.handelstage(letzt.isoformat(), aus.isoformat(), fei)
     # Rückrechnungen über das Universum
     os_ev, up_ev, dn_ev, ins_ev = [], [], [], []
     for sym, k in kenn.items():
@@ -584,6 +626,9 @@ def neu_c(ersetzen=False):
             ser_neu.setdefault(sym, []).append({"datum": diso, "chf": x["transactionAmountCHF"], "firma": x.get("notificationSubmitter"),
                                                 "funktion": x.get("obligorFunctionCode")})
     q_ser = quote(ser_ev)
+    sig_q, _ = c_signal_rueckrechnungen(titel, kenn, H, ser)
+    print("C-Rückrechnung (Haltedauer " + str(H) + " Handelstage): " + "; ".join(
+        f"{t_}: {q_.get('quote')} % (n={q_['n']}, EV {q_.get('ev')}) {'ok' if q_['bestanden'] else 'nein'}" for t_, q_ in sig_q.items()))
     g7 = (heute - timedelta(days=7)).isoformat()
     g14i = (heute - timedelta(days=14)).isoformat()
     kand = {}
@@ -646,14 +691,20 @@ def neu_c(ersetzen=False):
                     add(sym, "zahlen", "meiden", 1.0, f"Quartalszahlen am {zt}; Gewinnschätzungen nur in {beats} von 4 Quartalen übertroffen.",
                         {"k": 4 - beats, "n": 4, "wert": (4 - beats) * 25, "art": "zahlen"}, "Yahoo Finance (Termine, Gewinnhistorie)")
     rows = []
+    c_kand, c_ohne = 0, 0
     for sym, sigs in kand.items():
         pro = sum(s["staerke"] for s in sigs if s["richtung"] == "kaufen")
         contra = sum(s["staerke"] for s in sigs if s["richtung"] == "meiden")
         richt = "kaufen" if pro >= contra else "meiden"
         netto = abs(pro - contra)
-        if netto < 1.0:
+        if netto < 1.0 or richt != "kaufen":  # 3.4: nur noch Kaufen
             continue
-        haupt = max((s for s in sigs if s["richtung"] == richt), key=lambda s: (s["staerke"], (s["q"] or {}).get("wert") or 0))
+        c_kand += 1
+        gute = [s for s in sigs if s["richtung"] == "kaufen" and sig_q.get(s["typ"], {}).get("bestanden")]
+        if not gute:  # 3.4: kein Kaufsignal mit bestandener Rückrechnung
+            c_ohne += 1
+            continue
+        haupt = max(gute, key=lambda s: (s["staerke"], sig_q[s["typ"]].get("quote") or 0))
         typen = {s["typ"] for s in sigs if s["richtung"] == richt}
         rows.append((netto + 0.25 * (len(typen) - 1), richt, sym, sigs, haupt))
     rows.sort(key=lambda r: (-r[0], -((r[4]["q"] or {}).get("wert") or 0)))
@@ -674,9 +725,6 @@ def neu_c(ersetzen=False):
         r = next((r for r in rows if r[4]["typ"] == typ and r[1] == "kaufen" and passt(r)), None)
         if r and len(gew) < 5:
             nimm(r)
-    r = next((r for r in rows if r[1] == "meiden" and passt(r)), None)
-    if r and len(gew) < 5:
-        nimm(r)
     for r in rows:
         if len(gew) >= 5:
             break
@@ -691,11 +739,12 @@ def neu_c(ersetzen=False):
         fr = frischer_schluss(sym)
         if fr and (not pd or fr[1] >= pd):
             p, pd = fr[0], fr[1]
-        vol = wochen_vol(sym) or 4.0
-        bew = vol * math.sqrt(max(1.0, tw))
-        zp = min(15.0, max(3.0, 1.5 * bew))
-        sp = min(12.0, max(2.5, 1.0 * bew))
-        ziel, stopp = (zp, -sp) if richt == "kaufen" else (-zp, sp)
+        st = Q.c_stufen_jetzt(tages_reihe(sym), H)
+        if not st:
+            print(f"{sym}: keine Schwankung berechenbar – übersprungen")
+            continue
+        ziel, stopp, sig_jetzt = st
+        vol = sig_jetzt / math.sqrt(max(1, H) / 5)
         grund = [s["text"] for s in sigs if s["richtung"] == richt]
         gegen = [s["text"] for s in sigs if s["richtung"] != richt]
         if gegen:
@@ -705,6 +754,7 @@ def neu_c(ersetzen=False):
             if x["bank"] == reg_nb.get(t["r"]) or (x["bank"] == "BoE" and t["l"] == "Grossbritannien") or (x["bank"] == "EZB" and t["r"] == "Europa"):
                 grund.append(f"Termin der Woche: Zinsentscheid {x['bank']} am {datetime.fromisoformat(x['datum']).strftime('%d.%m.%Y')} kann den Markt bewegen.")
         q = haupt["q"] or {}
+        sq = sig_q[haupt["typ"]]
         qart = {"analysten": "Rückrechnung Analysten-Änderungen", "insider": "Rückrechnung Insider-Käufe", "ueberverkauft": "Rückrechnung überverkaufte Titel",
                 "zahlen": "Gewinnschätzungen übertroffen"}[haupt["typ"]]
         if haupt["typ"] == "zahlen":
@@ -725,24 +775,80 @@ def neu_c(ersetzen=False):
             "zielPct": r2(ziel), "stoppPct": r2(stopp),
             "ziel": kursrund(p * (1 + ziel / 100)) if p else None, "stopp": kursrund(p * (1 + stopp / 100)) if p else None,
             "ausstieg": aus.isoformat(),
-            "trefferquote": {"wert": q.get("wert"), "k": q.get("k"), "n": q.get("n"), "art": haupt["typ"], "text": qtext},
+            "trefferquote": {"wert": round(sq["quote"]), "k": sq["k"], "n": sq["n"], "art": haupt["typ"],
+                             "text": f"{qart} mit derselben Regel (Stopp = 1.5 × Schwankung, Ziel = 2 × Stopp, {H} Handelstage): Erfolg in {sq['k']} von {sq['n']} Fällen "
+                                     "(Titel des Universums, letzte 12 Monate)"},
+            "qualitaet": dict({k_: v_ for k_, v_ in sq.items() if k_ not in ("bestanden", "nein")}, rrWette=round(ziel / -stopp, 2), sigma=sig_jetzt,
+                              satz=Q.satz(sq, {"analysten": "eine Analysten-Hochstufung", "insider": "ein Insider-Kauf", "ueberverkauft": "ein stark überverkaufter Titel"}.get(haupt["typ"], "dieses Signal"))),
+            "regelwerk": Q.REGELWERK,
             "begruendung": grund, "quellen": quellen, "status": "offen" if p else "keine Daten",
             "volWoche": round(vol, 2),
         }
         w["fakten"] = BG.fakten_rueckbau(w, kenn)
         ANR.anreichern_wette(w, titel, TERMINE())  # 3.3: Analysten strukturiert, SEC, SIX-Funktion, Firmentermine, Links
         neue.append(w)
+    for i, w in enumerate(neue, 1):
+        w["id"] = f"C-{wkey}-{i}"
     d["wetten"].extend(neue)
     d.setdefault("wochen", {})[wkey] = {
         "notenbanken": nb, "rueckrechnung": {"ueberverkauft": q_os, "hochstufung": q_up, "herabstufung": q_dn, "insiderUSA": q_ins, "managementSIX": q_ser},
         "kandidaten": len(rows), "erstellt": today(),
+        "filter": {"kandidaten": c_kand, "ohneBestandenesSignal": c_ohne, "bestanden": len(rows), "gewaehlt": len(neue), "haltedauer": H,
+                   "signale": {t_: {x_: q_.get(x_) for x_ in ("n", "k", "quote", "mittel", "ev", "bestanden", "nein")} for t_, q_ in sig_q.items()},
+                   "regel": f"Trefferquote ≥ {Q.MIN_QUOTE:.0f} %, mindestens {Q.MIN_N['C']} Fälle, Chance-Risiko ≥ 2 : 1, Erwartungswert nach {Q.KOSTEN} % Kosten > 0, höchstens {Q.MAX_WETTEN}"},
     }
     speichern(d)
     for w in neue:
         print(f"{w['id']}: {w['richtung']:6} {w['symbol']:10} {w['name'][:30]:30} {','.join(w['signal'])} Treffer {w['trefferquote']['wert']}% ({w['trefferquote']['text'][:60]})")
     if len(neue) < 5:
-        print(f"Hinweis: nur {len(neue)} Wetten mit ausreichendem Signal gefunden (keine Auffüllung mit schwachen Signalen).")
+        print(f"Hinweis: nur {len(neue)} Wetten bestehen den Qualitätsfilter (keine Auffüllung mit schwächeren Wetten).")
     return d
+
+
+# ------------------------------------------------------------------ 3.4: Rückrechnung der C-Signale mit Ziel/Stopp-Logik
+def c_signal_rueckrechnungen(titel, kenn, H, ser=None, nur_gross=True):
+    """Je Kaufsignal alle Fälle der letzten rund 12 Monate im Universum, simuliert mit derselben Regel wie die Wette
+    (Einstieg Schlusskurs am Signaltag, Stopp = 1.5 × Schwankung über H Tage, Ziel = 2 × Stopp, Ausstieg nach H Handelstagen)."""
+    from marktdaten import rsi_serie
+    ev = {"analysten": [], "insider": [], "ueberverkauft": [], "zahlen": []}
+    reihen = {}
+    for sym, t in titel.items():
+        k = kenn.get(sym) or {}
+        if nur_gross and not gross_genug(t, k):
+            continue
+        r = tages_reihe(sym)
+        if len(r) < 80:
+            continue
+        reihen[sym] = r
+        inf = load_json(APP_DATA / "info" / f"{safe(sym)}.json", {}) or {}
+        for u in inf.get("ups") or []:
+            if u.get("akt") == "up" and u.get("d"):
+                ev["analysten"].append((sym, u["d"]))
+        for i in inf.get("insider") or []:
+            if i.get("art") == "kauf" and i.get("d") and (i.get("wert") or 0) >= 250000:
+                ev["insider"].append((sym, i["d"]))
+        closes = [c for _, c in r]
+        rs = rsi_serie(closes)
+        for j in range(15, len(closes)):
+            if rs[j] is not None and rs[j] < 30 and (rs[j - 1] is None or rs[j - 1] >= 30):
+                hoch = max(closes[max(0, j - 250):j + 1])
+                if (closes[j] / hoch - 1) * 100 <= -15:
+                    ev["ueberverkauft"].append((sym, r[j][0]))
+    isin_sym = {t.get("isin"): s for s, t in titel.items() if t.get("isin")}
+    for x in ser or []:
+        sym = isin_sym.get(x.get("ISIN"))
+        if not sym or sym not in reihen or x.get("buySellIndicator") != "1" or (x.get("transactionConditions") or "").strip() \
+                or (x.get("securityDescription") or "").strip() or (x.get("transactionSize") or 0) <= 1 or (x.get("transactionAmountCHF") or 0) < 100000:
+            continue
+        dd = str(x["transactionDate"])
+        ev["insider"].append((sym, f"{dd[:4]}-{dd[4:6]}-{dd[6:]}"))
+    out = {}
+    for typ, e in ev.items():
+        q = Q.c_rueckrechnung(e, reihen, H)
+        ok, nein = Q.pruefe(q)
+        q["bestanden"], q["nein"] = ok, nein
+        out[typ] = q
+    return out, reihen
 
 
 # ------------------------------------------------------------------ Auswertung (täglich)
