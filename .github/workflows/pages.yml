@@ -34,7 +34,7 @@ jobs:
       - name: Analysen (nur bei manueller Auswahl)
         if: github.event_name == 'workflow_dispatch' && inputs.analysen
         run: python3 updater/analysen.py --ohne-cache --ohne-kurse
-      - name: Kurse
+      - name: Kurse und Auswertung der Wetten
         run: python3 updater/kurse.py
       - name: Daten committen
         run: |
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rechen-Tests (ohne Browser)
+      - name: Rechen- und Datentests (ohne Browser)
         run: for t in tests/*.test.mjs; do node "$t"; done
       - name: Datenprüfung
         run: python3 updater/pruefen.py
@@ -76,7 +76,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Titelindex für Suche und Portfolio aktualisieren (ohne Netzwerk)
+      - name: Titelindex für Megathemen aktualisieren (ohne Netzwerk)
         run: python3 updater/suchindex.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

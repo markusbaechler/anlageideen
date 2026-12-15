@@ -1,9 +1,8 @@
-// Zentrale Einstellungen. Für spätere persönliche Logins: auth.modus auf z. B. "token" stellen
-// und in auth.js einen Anbieter ergänzen (siehe README, Abschnitt «Logins nachrüsten»).
+// Zentrale Einstellungen. Für spätere persönliche Logins: auth.modus auf z. B. "token" stellen und in auth.js einen Anbieter ergänzen.
 export const CONFIG = {
   appName: "Anlageideen",
-  version: "2.0.0",
+  version: "3.0.0",
   datenBasis: "data/",
-  auth: { modus: "offen" }, // "offen" = wer den Link kennt; später z. B. "token" oder "oidc"
+  auth: { modus: "offen" }, // "offen" = wer den Link kennt
   speicherPrefix: "anlageideen:",
 };

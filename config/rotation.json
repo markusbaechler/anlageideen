@@ -1,0 +1,190 @@
+{
+ "schema": "anlageideen-rotation-1",
+ "hinweis": "Sektor-, Stil- und Länder-ETFs für die Rotation im Jahreslauf (Bereich B). Umsetzung über die UCITS-Linie (über Saxo handelbar, teils LSE/Xetra statt SIX); die Saisonstatistik nutzt die längere Historie des US-Proxys, wenn die UCITS-Linie weniger als 10 Jahre hat. Namen und Symbole geprüft über Yahoo Finance am 15.12.2026.",
+ "etfs": [
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLK.L",
+   "name": "SPDR S&P U.S. Technology Select Sector UCITS ETF",
+   "proxy": "XLK",
+   "kurz": "Technologie USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLF.L",
+   "name": "SPDR S&P U.S. Financials Select Sector UCITS ETF",
+   "proxy": "XLF",
+   "kurz": "Finanzen USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLV.L",
+   "name": "SPDR S&P U.S. Health Care Select Sector UCITS ETF",
+   "proxy": "XLV",
+   "kurz": "Gesundheit USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLE.L",
+   "name": "SPDR S&P U.S. Energy Select Sector UCITS ETF",
+   "proxy": "XLE",
+   "kurz": "Energie USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLI.L",
+   "name": "SPDR S&P U.S. Industrials Select Sector UCITS ETF",
+   "proxy": "XLI",
+   "kurz": "Industrie USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLY.L",
+   "name": "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF",
+   "proxy": "XLY",
+   "kurz": "Zyklischer Konsum USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLP.L",
+   "name": "SPDR S&P U.S. Consumer Staples Select Sector UCITS ETF",
+   "proxy": "XLP",
+   "kurz": "Basiskonsum USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLU.L",
+   "name": "SPDR S&P U.S. Utilities Select Sector UCITS ETF",
+   "proxy": "XLU",
+   "kurz": "Versorger USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLB.L",
+   "name": "SPDR S&P U.S. Materials Select Sector UCITS ETF",
+   "proxy": "XLB",
+   "kurz": "Rohstoffe USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "sektor",
+   "yahoo": "SXLC.L",
+   "name": "SPDR S&P U.S. Communication Services Select Sector UCITS ETF",
+   "proxy": "XLC",
+   "kurz": "Kommunikation USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "stil",
+   "yahoo": "R2US.L",
+   "name": "SPDR Russell 2000 US Small Cap UCITS ETF",
+   "proxy": "IWM",
+   "kurz": "Nebenwerte USA",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "stil",
+   "yahoo": "CSNDX.SW",
+   "name": "iShares NASDAQ 100 UCITS ETF USD (Acc)",
+   "proxy": "QQQ",
+   "kurz": "Nasdaq 100",
+   "boerse": "SIX"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "NDIA.L",
+   "name": "iShares MSCI India UCITS ETF USD Acc",
+   "proxy": "INDA",
+   "kurz": "Indien",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "XCS6.DE",
+   "name": "Xtrackers MSCI China UCITS ETF 1C",
+   "proxy": "MCHI",
+   "kurz": "China",
+   "boerse": "Xetra"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "CSKR.L",
+   "name": "iShares MSCI Korea UCITS ETF USD Acc",
+   "proxy": "EWY",
+   "kurz": "Südkorea",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "XMTW.L",
+   "name": "Xtrackers MSCI Taiwan UCITS ETF 1C",
+   "proxy": "EWT",
+   "kurz": "Taiwan",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "IBZL.L",
+   "name": "iShares MSCI Brazil UCITS ETF USD (Dist)",
+   "proxy": "EWZ",
+   "kurz": "Brasilien",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "XMEX.L",
+   "name": "Xtrackers MSCI Mexico UCITS ETF 1C",
+   "proxy": "EWW",
+   "kurz": "Mexiko",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "CEBL.DE",
+   "name": "iShares MSCI EM Asia UCITS ETF USD Acc",
+   "proxy": "AAXJ",
+   "kurz": "Schwellenländer Asien",
+   "boerse": "Xetra"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "EXS1.DE",
+   "name": "iShares Core DAX UCITS ETF (DE)",
+   "proxy": "EWG",
+   "kurz": "Deutschland",
+   "boerse": "Xetra"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "ISF.L",
+   "name": "iShares Core FTSE 100 UCITS ETF GBP (Dist)",
+   "proxy": "EWU",
+   "kurz": "Grossbritannien",
+   "boerse": "LSE"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "CSEMU.SW",
+   "name": "iShares Core MSCI EMU UCITS ETF EUR (Acc)",
+   "proxy": "EZU",
+   "kurz": "Eurozone",
+   "boerse": "SIX"
+  },
+  {
+   "gruppe": "land",
+   "yahoo": "IDJP.L",
+   "name": "iShares MSCI Japan Small Cap UCITS ETF USD (Dist)",
+   "proxy": "SCJ",
+   "kurz": "Japan Nebenwerte",
+   "boerse": "LSE"
+  }
+ ]
+}

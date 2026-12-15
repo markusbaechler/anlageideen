@@ -2,7 +2,10 @@
 
 Prüft: Margen/Renditen ohne Ausreisser (|Wert| > 100 % bzw. ROE > 200 %), kein Potenzial unter 3 Analysten,
 Signal passt zum Score und ist in allen Themen gleich, nur bekannte Signale, Kategorien vorhanden, Insider nur
-Käufe/Verkäufe, Stand nicht älter als 9 Tage. Exit-Code 1 bei Fehlern.
+Käufe/Verkäufe, Stand nicht älter als 9 Tage.
+Ab 3.0 zusätzlich: Titeluniversum (Abdeckung inkl. Schwellenländer), Wetten (Pflichtfelder, Richtung, Ziel/Stopp passend zur
+Richtung, Trefferquote mit Basis, höchstens 5 je Periode, eindeutige IDs, Bilanz stimmt), Favoriten Bereich A, Kurse.
+Exit-Code 1 bei Fehlern.
 
 Aufruf:  python3 updater/pruefen.py
 """
@@ -23,6 +26,87 @@ def signal_von(score):
     if score is None:
         return None
     return "Positiv" if score >= 60 else "Neutral" if score >= 40 else "Vorsicht"
+
+
+PFLICHT = ("id", "bereich", "periode", "erstellt", "symbol", "name", "richtung", "einstieg", "zielPct", "stoppPct", "ausstieg",
+           "trefferquote", "begruendung", "quellen", "status")
+
+
+def pruefe_v3(fehler, warn):
+    uni = load_json(APP_DATA / "universum.json", {}) or {}
+    ab = uni.get("abdeckung") or {}
+    if (ab.get("titel") or 0) < 1500:
+        fehler.append(f"Universum: nur {ab.get('titel')} Titel")
+    if (ab.get("proRegion") or {}).get("EM", 0) < 500:
+        fehler.append(f"Universum: nur {(ab.get('proRegion') or {}).get('EM')} Schwellenländer-Titel")
+    for land in ("China", "Indien", "Taiwan", "Südkorea", "Brasilien"):
+        if (ab.get("schwellenlaender") or {}).get(land, 0) < 20:
+            fehler.append(f"Universum: {land} mit weniger als 20 Titeln")
+    if (ab.get("proRegion") or {}).get("CH", 0) < 150:
+        fehler.append("Universum: weniger als 150 Schweizer Titel")
+    if (ab.get("etfs") or 0) < 40:
+        fehler.append("Universum: weniger als 40 ETFs")
+    w = load_json(APP_DATA / "wetten.json", {}) or {}
+    ids, proPeriode = set(), {}
+    for x in w.get("wetten") or []:
+        wid = x.get("id")
+        for k in PFLICHT:
+            if k not in x:
+                fehler.append(f"Wette {wid}: Feld {k} fehlt")
+        if wid in ids:
+            fehler.append(f"Wette {wid}: doppelte ID")
+        ids.add(wid)
+        key = (x.get("bereich"), x.get("periode"))
+        proPeriode[key] = proPeriode.get(key, 0) + 1
+        if x.get("bereich") not in ("B", "C"):
+            fehler.append(f"Wette {wid}: Bereich {x.get('bereich')!r}")
+        r = x.get("richtung")
+        if r not in ("kaufen", "meiden"):
+            fehler.append(f"Wette {wid}: Richtung {r!r}")
+        zp, sp = x.get("zielPct"), x.get("stoppPct")
+        if zp is None or sp is None or (r == "kaufen" and not (zp > 0 > sp)) or (r == "meiden" and not (zp < 0 < sp)):
+            fehler.append(f"Wette {wid}: Ziel {zp} / Stopp {sp} passen nicht zur Richtung {r}")
+        e = x.get("einstieg") or {}
+        if e.get("kurs") is not None and x.get("ziel") is not None:
+            if (r == "kaufen" and not (x["ziel"] > e["kurs"] > x["stopp"])) or (r == "meiden" and not (x["ziel"] < e["kurs"] < x["stopp"])):
+                fehler.append(f"Wette {wid}: Kurse Ziel/Einstieg/Stopp inkonsistent")
+        if e.get("datum") and x.get("ausstieg") and x["ausstieg"] <= e["datum"]:
+            fehler.append(f"Wette {wid}: Ausstieg vor Einstieg")
+        tq = x.get("trefferquote") or {}
+        if tq.get("wert") is not None and not tq.get("n"):
+            fehler.append(f"Wette {wid}: Trefferquote ohne Basis")
+        if tq.get("wert") is not None and not (0 <= tq["wert"] <= 100):
+            fehler.append(f"Wette {wid}: Trefferquote {tq['wert']}")
+        if not x.get("begruendung"):
+            fehler.append(f"Wette {wid}: keine Begründung")
+        if x.get("status") == "abgeschlossen" and not x.get("ergebnis"):
+            fehler.append(f"Wette {wid}: abgeschlossen ohne Ergebnis")
+        if x.get("status") not in ("geplant", "offen", "abgeschlossen", "keine Daten"):
+            fehler.append(f"Wette {wid}: Status {x.get('status')!r}")
+    for (b, per), n in proPeriode.items():
+        if n > 5:
+            fehler.append(f"Wetten {b} {per}: {n} statt höchstens 5")
+        if n < 5:
+            warn.append(f"Wetten {b} {per}: nur {n} (zu wenige Signale)")
+    bil = (w.get("bilanz") or {}).get("alle") or {}
+    fertig = [x for x in w.get("wetten") or [] if x.get("status") == "abgeschlossen"]
+    if w.get("wetten") and bil.get("abgeschlossen") != len(fertig):
+        fehler.append("Bilanz stimmt nicht mit den abgeschlossenen Wetten überein")
+    st = load_json(APP_DATA / "strategie.json", {}) or {}
+    for g in ("ch", "welt", "em"):
+        n = len(((st.get("favoriten") or {}).get(g) or {}).get("titel") or [])
+        if n == 0:
+            fehler.append(f"Favoriten A: Gruppe {g} leer")
+        elif n < 10:
+            warn.append(f"Favoriten A: Gruppe {g} mit {n} Titeln")
+    k = load_json(APP_DATA / "kurse.json", {}) or {}
+    try:
+        alter = (date.today() - date.fromisoformat(k.get("stand"))).days
+        if alter > 5:
+            warn.append(f"Kurse: Stand {k.get('stand')} ist {alter} Tage alt")
+    except Exception:
+        fehler.append("Kurse: kein gültiger Stand")
+    return len(ids)
 
 
 def main() -> int:
@@ -73,11 +157,12 @@ def main() -> int:
                     fehler.append(f"{tid}/{s}: Insider-Eintrag ohne Kauf/Verkauf")
     if not idx.get("themen"):
         fehler.append("themen.json ohne Themen")
+    n_wetten = pruefe_v3(fehler, warn)
     for w in warn:
         print("Hinweis:", w)
     for e in fehler[:60]:
         print("FEHLER:", e)
-    print(f"Prüfung: {len(signal)} Titel, {len(fehler)} Fehler, {len(warn)} Hinweise")
+    print(f"Prüfung: {len(signal)} Themen-Titel, {n_wetten} Wetten, {len(fehler)} Fehler, {len(warn)} Hinweise")
     return 1 if fehler else 0
 
 

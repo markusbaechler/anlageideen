@@ -1,3 +1,5 @@
+> **Hinweis:** Diese Funktionsliste beschreibt Version 2.0. Für Version 3.0 siehe [neustart-v3.md](neustart-v3.md).
+
 # Funktionsliste – Umbau 2.0 (mobile first)
 
 Zweck: Beim Umbau auf die neue Struktur (Start · Themen · Portfolio · Mehr) darf keine Funktion verloren gehen.

@@ -1,0 +1,173 @@
+{
+ "schema": "anlageideen-termine-1",
+ "hinweis": "Notenbank-Entscheide (Tag der Bekanntgabe). Quellen: offizielle Kalender, abgerufen am 15.12.2026. Bitte jährlich ergänzen.",
+ "quellen": {
+  "Fed": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm und Medienmitteilung vom 12.11.2026 (Termine 2027)",
+  "EZB": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+  "BoJ": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+  "BoE": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+  "SNB": "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/decisions (geldpolitische Lagebeurteilung 10.12.2026)"
+ },
+ "notenbanken": [
+  {
+   "bank": "Fed",
+   "datum": "2026-12-09"
+  },
+  {
+   "bank": "SNB",
+   "datum": "2026-12-10"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2026-12-17"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2026-12-17"
+  },
+  {
+   "bank": "BoJ",
+   "datum": "2026-12-18"
+  },
+  {
+   "bank": "BoJ",
+   "datum": "2027-01-22"
+  },
+  {
+   "bank": "Fed",
+   "datum": "2027-01-27"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2027-02-04"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-02-04"
+  },
+  {
+   "bank": "Fed",
+   "datum": "2027-03-17"
+  },
+  {
+   "bank": "BoJ",
+   "datum": "2027-03-18"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2027-03-18"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-03-18"
+  },
+  {
+   "bank": "Fed",
+   "datum": "2027-04-28"
+  },
+  {
+   "bank": "BoJ",
+   "datum": "2027-04-28"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2027-04-29"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-04-29"
+  },
+  {
+   "bank": "Fed",
+   "datum": "2027-06-09"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2027-06-10"
+  },
+  {
+   "bank": "BoJ",
+   "datum": "2027-06-11"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-06-17"
+  },
+  {
+   "bank": "BoJ",
+   "datum": "2027-07-22"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2027-07-22"
+  },
+  {
+   "bank": "Fed",
+   "datum": "2027-07-28"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-07-29"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2027-09-09"
+  },
+  {
+   "bank": "Fed",
+   "datum": "2027-09-15"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-09-16"
+  },
+  {
+   "bank": "BoJ",
+   "datum": "2027-09-22"
+  },
+  {
+   "bank": "EZB",
+   "datum": "2027-10-28"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-11-04"
+  },
+  {
+   "bank": "Fed",
+   "datum": "2027-11-17"
+  },
+  {
+   "bank": "BoE",
+   "datum": "2027-12-16"
+  }
+ ],
+ "boersenfeiertage": {
+  "XNYS": [
+   "2026-12-25",
+   "2027-01-01",
+   "2027-01-18",
+   "2027-02-15",
+   "2027-03-26",
+   "2027-05-31",
+   "2027-06-18",
+   "2027-07-05",
+   "2027-09-06",
+   "2027-11-25",
+   "2027-12-24"
+  ],
+  "XSWX": [
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-31",
+   "2027-01-01",
+   "2027-03-26",
+   "2027-03-29",
+   "2027-05-06",
+   "2027-05-17",
+   "2027-12-24",
+   "2027-12-31"
+  ],
+  "hinweis": "Nur zur Berechnung von Ausstiegsdaten; massgeblich ist der erste Schlusskurs am oder nach dem Ausstiegsdatum."
+ }
+}

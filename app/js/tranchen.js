@@ -22,9 +22,9 @@ export function mindesttrancheAnwenden(pos, betrag, minChf) {
   const inv = pos.filter((p) => p.typ !== "konto");
   const entfernt = [];
   const behalten = [];
-  // Gruppen: Anlageklasse, beim Aktienteil zusätzlich Regionen-Kern und Megathemen-Satellit getrennt,
+  // Gruppen: Anlageklasse, beim Aktienteil zusätzlich ETF-Kern, Einzeltitel und Megathemen-Satellit getrennt,
   // damit die Gewichtung der Megathemen durch das Entfernen kleiner Positionen nicht verschoben wird.
-  const gruppe = (p) => p.klasse + (p.klasse === "aktien" ? (p.satellit || p.themen?.length ? "|sat" : "|kern") : "");
+  const gruppe = (p) => p.klasse + (p.klasse === "aktien" ? (p.satellit || p.themen?.length ? "|sat" : p.typ === "aktie" ? "|titel" : "|kern") : "");
   const klassen = [...new Set(inv.map(gruppe))];
   klassen.forEach((k) => {
     const liste = inv.filter((p) => gruppe(p) === k).sort((a, b) => b.w - a.w);

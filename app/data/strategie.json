@@ -1,0 +1,904 @@
+{
+ "schema": "anlageideen-strategie-1",
+ "stand": "2026-12-15",
+ "erstellt": "2026-12-15T04:59:11+05:00",
+ "quelle": "Kennzahlen und Analystendaten: Yahoo Finance (kennzahlen.json); Universum: iShares MSCI ACWI, SIX",
+ "regeln": {
+  "gewichte": {
+   "qualitaet": 30,
+   "wachstum": 20,
+   "bewertung": 20,
+   "bilanz": 10,
+   "analysten": 20
+  },
+  "filter": "mind. 5 Analysten, Konsens ≤ 2.6, Kennzahlen vorhanden; Welt/Schwellenländer ACWI-Gewicht ≥ 0.02 %, Schweiz Börsenwert ≥ 2 Mrd. CHF",
+  "streuung": "höchstens 3 je Branche, 4 je Land (USA in «Welt» 5)"
+ },
+ "favoriten": {
+  "ch": {
+   "pool": 38,
+   "titel": [
+    {
+     "s": "BAER.SW",
+     "n": "Julius Baer Gruppe Ag",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Finanzen",
+     "score": 75,
+     "teil": {
+      "qualitaet": 68,
+      "wachstum": 93,
+      "bewertung": 96,
+      "bilanz": 50,
+      "analysten": 57
+     },
+     "kz": {
+      "roe": 16.2,
+      "opM": 36.6,
+      "umsW": 25.7,
+      "kgvF": 10.3,
+      "mittel": 2.29,
+      "anz": 17,
+      "pot": 25.9,
+      "div": 4.34
+     },
+     "staerken": [
+      "Bewertung",
+      "Wachstum"
+     ]
+    },
+    {
+     "s": "SQN.SW",
+     "n": "Swissquote N",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Dienstleistungen",
+     "score": 75,
+     "teil": {
+      "qualitaet": 88,
+      "wachstum": 42,
+      "bewertung": 88,
+      "bilanz": 87,
+      "analysten": 70
+     },
+     "kz": {
+      "roe": 28.0,
+      "opM": 46.3,
+      "umsW": 2.3,
+      "kgvF": 13.4,
+      "mittel": 2.09,
+      "anz": 11,
+      "pot": 40.9,
+      "div": 2.28
+     },
+     "staerken": [
+      "Qualität",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "SMG.SW",
+     "n": "Smg N",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Dienstleistungen",
+     "score": 69,
+     "teil": {
+      "qualitaet": 62,
+      "wachstum": 75,
+      "bewertung": 59,
+      "bilanz": 79,
+      "analysten": 78
+     },
+     "kz": {
+      "roe": 11.0,
+      "opM": 35.0,
+      "umsW": 11.3,
+      "kgvF": 17.8,
+      "mittel": 1.82,
+      "anz": 11,
+      "pot": 35.2,
+      "div": 1.38
+     },
+     "staerken": [
+      "Bilanz",
+      "Analysten"
+     ]
+    },
+    {
+     "s": "UBSG.SW",
+     "n": "Ubs Group Ag",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Finanzen",
+     "score": 66,
+     "teil": {
+      "qualitaet": 58,
+      "wachstum": 78,
+      "bewertung": 99,
+      "bilanz": 50,
+      "analysten": 39
+     },
+     "kz": {
+      "roe": 10.9,
+      "opM": 31.8,
+      "umsW": 11.9,
+      "kgvF": 10.1,
+      "mittel": 2.47,
+      "anz": 17,
+      "pot": 22.0,
+      "div": 2.32
+     },
+     "staerken": [
+      "Bewertung",
+      "Wachstum"
+     ]
+    },
+    {
+     "s": "TEMN.SW",
+     "n": "Temenos N",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Technologie",
+     "score": 66,
+     "teil": {
+      "qualitaet": 86,
+      "wachstum": 80,
+      "bewertung": 78,
+      "bilanz": 10,
+      "analysten": 39
+     },
+     "kz": {
+      "roe": 43.1,
+      "opM": 26.4,
+      "umsW": 13.1,
+      "kgvF": 16.5,
+      "mittel": 2.5,
+      "anz": 15,
+      "pot": 23.7,
+      "div": 1.99
+     },
+     "staerken": [
+      "Qualität",
+      "Wachstum"
+     ]
+    },
+    {
+     "s": "CFR.SW",
+     "n": "Compagnie Financiere Richemont Sa",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Zyklischer Konsum",
+     "score": 65,
+     "teil": {
+      "qualitaet": 62,
+      "wachstum": 83,
+      "bewertung": 43,
+      "bilanz": 61,
+      "analysten": 75
+     },
+     "kz": {
+      "roe": 18.4,
+      "opM": 22.5,
+      "umsW": 15.7,
+      "kgvF": 21.3,
+      "mittel": 1.78,
+      "anz": 27,
+      "pot": 23.3,
+      "div": 1.94
+     },
+     "staerken": [
+      "Wachstum",
+      "Analysten"
+     ]
+    },
+    {
+     "s": "IFCN.SW",
+     "n": "Inficon N",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Industrie",
+     "score": 64,
+     "teil": {
+      "qualitaet": 62,
+      "wachstum": 86,
+      "bewertung": 30,
+      "bilanz": 81,
+      "analysten": 72
+     },
+     "kz": {
+      "roe": 24.5,
+      "opM": 17.4,
+      "umsW": 16.4,
+      "kgvF": 23.3,
+      "mittel": 2.0,
+      "anz": 9,
+      "pot": 39.7,
+      "div": 1.38
+     },
+     "staerken": [
+      "Wachstum",
+      "Bilanz"
+     ]
+    },
+    {
+     "s": "LOGN.SW",
+     "n": "Logitech International",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Technologie",
+     "score": 63,
+     "teil": {
+      "qualitaet": 72,
+      "wachstum": 49,
+      "bewertung": 72,
+      "bilanz": 99,
+      "analysten": 37
+     },
+     "kz": {
+      "roe": 38.2,
+      "opM": 18.0,
+      "umsW": 2.8,
+      "kgvF": 17.0,
+      "mittel": 2.42,
+      "anz": 12,
+      "pot": 12.3,
+      "div": 1.67
+     },
+     "staerken": [
+      "Bilanz",
+      "Qualität"
+     ]
+    },
+    {
+     "s": "ACLN.SW",
+     "n": "Accelleron N",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Technologie",
+     "score": 61,
+     "teil": {
+      "qualitaet": 86,
+      "wachstum": 91,
+      "bewertung": 28,
+      "bilanz": 19,
+      "analysten": 47
+     },
+     "kz": {
+      "roe": 68.3,
+      "opM": 25.9,
+      "umsW": 21.3,
+      "kgvF": 23.4,
+      "mittel": 2.45,
+      "anz": 11,
+      "pot": 30.1,
+      "div": 2.26
+     },
+     "staerken": [
+      "Wachstum",
+      "Qualität"
+     ]
+    },
+    {
+     "s": "ALSN.SW",
+     "n": "Also N",
+     "l": "Schweiz",
+     "r": "CH",
+     "sek": "Dienstleistungen",
+     "score": 60,
+     "teil": {
+      "qualitaet": 21,
+      "wachstum": 88,
+      "bewertung": 80,
+      "bilanz": 67,
+      "analysten": 66
+     },
+     "kz": {
+      "roe": 11.3,
+      "opM": 1.7,
+      "umsW": 19.6,
+      "kgvF": 15.8,
+      "mittel": 2.0,
+      "anz": 5,
+      "pot": 25.3,
+      "div": 2.85
+     },
+     "staerken": [
+      "Wachstum",
+      "Bewertung"
+     ]
+    }
+   ]
+  },
+  "welt": {
+   "pool": 642,
+   "titel": [
+    {
+     "s": "MU",
+     "n": "Micron Technology",
+     "l": "USA",
+     "r": "USA",
+     "sek": "Technologie",
+     "score": 98,
+     "teil": {
+      "qualitaet": 98,
+      "wachstum": 100,
+      "bewertung": 99,
+      "bilanz": 96,
+      "analysten": 97
+     },
+     "kz": {
+      "roe": 88.3,
+      "opM": 74.6,
+      "umsW": 379.3,
+      "kgvF": 3.6,
+      "mittel": 1.37,
+      "anz": 45,
+      "pot": 88.5,
+      "div": 0.08
+     },
+     "staerken": [
+      "Wachstum",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "SNDK",
+     "n": "Sandisk",
+     "l": "USA",
+     "r": "USA",
+     "sek": "Technologie",
+     "score": 98,
+     "teil": {
+      "qualitaet": 99,
+      "wachstum": 100,
+      "bewertung": 100,
+      "bilanz": 99,
+      "analysten": 94
+     },
+     "kz": {
+      "roe": 141.2,
+      "opM": 72.7,
+      "umsW": 377.9,
+      "kgvF": 2.4,
+      "mittel": 1.48,
+      "anz": 24,
+      "pot": 170.6,
+      "div": null
+     },
+     "staerken": [
+      "Wachstum",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "NVDA",
+     "n": "Nvidia",
+     "l": "USA",
+     "r": "USA",
+     "sek": "Technologie",
+     "score": 94,
+     "teil": {
+      "qualitaet": 98,
+      "wachstum": 99,
+      "bewertung": 94,
+      "bilanz": 90,
+      "analysten": 84
+     },
+     "kz": {
+      "roe": 117.4,
+      "opM": 66.1,
+      "umsW": 103.2,
+      "kgvF": 7.4,
+      "mittel": 1.66,
+      "anz": 58,
+      "pot": 87.7,
+      "div": 0.78
+     },
+     "staerken": [
+      "Wachstum",
+      "Qualität"
+     ]
+    },
+    {
+     "s": "5803.T",
+     "n": "Fujikura",
+     "l": "Japan",
+     "r": "Japan",
+     "sek": "Industrie",
+     "score": 84,
+     "teil": {
+      "qualitaet": 74,
+      "wachstum": 96,
+      "bewertung": 94,
+      "bilanz": 90,
+      "analysten": 74
+     },
+     "kz": {
+      "roe": 45.1,
+      "opM": 22.4,
+      "umsW": 59.9,
+      "kgvF": 7.4,
+      "mittel": 1.83,
+      "anz": 12,
+      "pot": 80.9,
+      "div": 2.7
+     },
+     "staerken": [
+      "Wachstum",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "ABX.TO",
+     "n": "Barrick Mining",
+     "l": "Kanada",
+     "r": "Uebrige",
+     "sek": "Rohstoffe",
+     "score": 81,
+     "teil": {
+      "qualitaet": 86,
+      "wachstum": 78,
+      "bewertung": 90,
+      "bilanz": 91,
+      "analysten": 63
+     },
+     "kz": {
+      "roe": 27.0,
+      "opM": 52.0,
+      "umsW": 22.3,
+      "kgvF": 8.4,
+      "mittel": 1.88,
+      "anz": 10,
+      "pot": 34.1,
+      "div": 1.99
+     },
+     "staerken": [
+      "Bilanz",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "DVN",
+     "n": "Devon Energy",
+     "l": "USA",
+     "r": "USA",
+     "sek": "Energie",
+     "score": 79,
+     "teil": {
+      "qualitaet": 49,
+      "wachstum": 98,
+      "bewertung": 92,
+      "bilanz": 82,
+      "analysten": 92
+     },
+     "kz": {
+      "roe": 12.6,
+      "opM": 24.0,
+      "umsW": 74.0,
+      "kgvF": 8.1,
+      "mittel": 1.31,
+      "anz": 28,
+      "pot": 45.3,
+      "div": 3.13
+     },
+     "staerken": [
+      "Wachstum",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "GOOG",
+     "n": "Alphabet Class C",
+     "l": "USA",
+     "r": "USA",
+     "sek": "Kommunikation",
+     "score": 78,
+     "teil": {
+      "qualitaet": 85,
+      "wachstum": 80,
+      "bewertung": 48,
+      "bilanz": 86,
+      "analysten": 90
+     },
+     "kz": {
+      "roe": 44.3,
+      "opM": 33.3,
+      "umsW": 24.7,
+      "kgvF": 17.1,
+      "mittel": 1.44,
+      "anz": 15,
+      "pot": 48.0,
+      "div": 0.33
+     },
+     "staerken": [
+      "Analysten",
+      "Bilanz"
+     ]
+    },
+    {
+     "s": "CVE.TO",
+     "n": "Cenovus Energy",
+     "l": "Kanada",
+     "r": "Uebrige",
+     "sek": "Energie",
+     "score": 78,
+     "teil": {
+      "qualitaet": 65,
+      "wachstum": 76,
+      "bewertung": 94,
+      "bilanz": 75,
+      "analysten": 86
+     },
+     "kz": {
+      "roe": 27.4,
+      "opM": 20.7,
+      "umsW": 21.1,
+      "kgvF": 7.9,
+      "mittel": 1.47,
+      "anz": 16,
+      "pot": 41.5,
+      "div": 2.39
+     },
+     "staerken": [
+      "Bewertung",
+      "Analysten"
+     ]
+    },
+    {
+     "s": "SU.TO",
+     "n": "Suncor Energy",
+     "l": "Kanada",
+     "r": "Uebrige",
+     "sek": "Energie",
+     "score": 74,
+     "teil": {
+      "qualitaet": 67,
+      "wachstum": 94,
+      "bewertung": 87,
+      "bilanz": 78,
+      "analysten": 51
+     },
+     "kz": {
+      "roe": 23.5,
+      "opM": 24.0,
+      "umsW": 50.4,
+      "kgvF": 9.0,
+      "mittel": 2.0,
+      "anz": 20,
+      "pot": 26.0,
+      "div": 2.86
+     },
+     "staerken": [
+      "Wachstum",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "WPM.TO",
+     "n": "Wheaton Precious Metals",
+     "l": "Kanada",
+     "r": "Uebrige",
+     "sek": "Rohstoffe",
+     "score": 74,
+     "teil": {
+      "qualitaet": 84,
+      "wachstum": 97,
+      "bewertung": 15,
+      "bilanz": 89,
+      "analysten": 87
+     },
+     "kz": {
+      "roe": 23.1,
+      "opM": 72.5,
+      "umsW": 62.0,
+      "kgvF": 27.1,
+      "mittel": 1.31,
+      "anz": 7,
+      "pot": 32.9,
+      "div": 0.58
+     },
+     "staerken": [
+      "Wachstum",
+      "Bilanz"
+     ]
+    }
+   ]
+  },
+  "em": {
+   "pool": 115,
+   "titel": [
+    {
+     "s": "402340.KS",
+     "n": "Sk Square",
+     "l": "Südkorea",
+     "r": "EM",
+     "sek": "Industrie",
+     "score": 96,
+     "teil": {
+      "qualitaet": 100,
+      "wachstum": 99,
+      "bewertung": 100,
+      "bilanz": 97,
+      "analysten": 85
+     },
+     "kz": {
+      "roe": 93.7,
+      "opM": 96.5,
+      "umsW": 175.6,
+      "kgvF": 1.5,
+      "mittel": 1.4,
+      "anz": 10,
+      "pot": 152.1,
+      "div": 0.23
+     },
+     "staerken": [
+      "Qualität",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "000660.KS",
+     "n": "Sk Hynix",
+     "l": "Südkorea",
+     "r": "EM",
+     "sek": "Technologie",
+     "score": 95,
+     "teil": {
+      "qualitaet": 98,
+      "wachstum": 100,
+      "bewertung": 99,
+      "bilanz": 82,
+      "analysten": 88
+     },
+     "kz": {
+      "roe": 92.5,
+      "opM": 74.5,
+      "umsW": 327.9,
+      "kgvF": 2.2,
+      "mittel": 1.34,
+      "anz": 39,
+      "pot": 129.1,
+      "div": 1.94
+     },
+     "staerken": [
+      "Wachstum",
+      "Bewertung"
+     ]
+    },
+    {
+     "s": "005930.KS",
+     "n": "Samsung Electronics Ltd",
+     "l": "Südkorea",
+     "r": "EM",
+     "sek": "Technologie",
+     "score": 90,
+     "teil": {
+      "qualitaet": 82,
+      "wachstum": 97,
+      "bewertung": 98,
+      "bilanz": 91,
+      "analysten": 88
+     },
+     "kz": {
+      "roe": 41.6,
+      "opM": 46.1,
+      "umsW": 126.9,
+      "kgvF": 2.3,
+      "mittel": 1.36,
+      "anz": 36,
+      "pot": 141.5,
+      "div": 10.46
+     },
+     "staerken": [
+      "Bewertung",
+      "Wachstum"
+     ]
+    },
+    {
+     "s": "2330.TW",
+     "n": "Taiwan Semiconductor Manufacturing",
+     "l": "Taiwan",
+     "r": "EM",
+     "sek": "Technologie",
+     "score": 74,
+     "teil": {
+      "qualitaet": 89,
+      "wachstum": 83,
+      "bewertung": 35,
+      "bilanz": 75,
+      "analysten": 83
+     },
+     "kz": {
+      "roe": 41.9,
+      "opM": 58.0,
+      "umsW": 50.9,
+      "kgvF": 13.7,
+      "mittel": 1.31,
+      "anz": 35,
+      "pot": 66.7,
+      "div": 1.29
+     },
+     "staerken": [
+      "Qualität",
+      "Wachstum"
+     ]
+    },
+    {
+     "s": "PETR4.SA",
+     "n": "Petroleo Brasileiro Pref Sa",
+     "l": "Brasilien",
+     "r": "EM",
+     "sek": "Energie",
+     "score": 70,
+     "teil": {
+      "qualitaet": 75,
+      "wachstum": 71,
+      "bewertung": 97,
+      "bilanz": 25,
+      "analysten": 58
+     },
+     "kz": {
+      "roe": 30.2,
+      "opM": 38.1,
+      "umsW": 32.4,
+      "kgvF": 2.5,
+      "mittel": 1.54,
+      "anz": 12,
+      "pot": 45.4,
+      "div": 9.21
+     },
+     "staerken": [
+      "Bewertung",
+      "Qualität"
+     ]
+    },
+    {
+     "s": "VAL.JO",
+     "n": "Valterra Platinum Ltd",
+     "l": "Südafrika",
+     "r": "EM",
+     "sek": "Rohstoffe",
+     "score": 67,
+     "teil": {
+      "qualitaet": 75,
+      "wachstum": 93,
+      "bewertung": 67,
+      "bilanz": 90,
+      "analysten": 18
+     },
+     "kz": {
+      "roe": 37.8,
+      "opM": 32.8,
+      "umsW": 93.2,
+      "kgvF": 8.8,
+      "mittel": 2.54,
+      "anz": 13,
+      "pot": 19.1,
+      "div": 9.78
+     },
+     "staerken": [
+      "Wachstum",
+      "Bilanz"
+     ]
+    },
+    {
+     "s": "GFI.JO",
+     "n": "Gold Fields",
+     "l": "Südafrika",
+     "r": "EM",
+     "sek": "Rohstoffe",
+     "score": 66,
+     "teil": {
+      "qualitaet": 89,
+      "wachstum": 91,
+      "bewertung": 72,
+      "bilanz": 56,
+      "analysten": 7
+     },
+     "kz": {
+      "roe": 58.7,
+      "opM": 53.1,
+      "umsW": 78.9,
+      "kgvF": 8.2,
+      "mittel": 2.5,
+      "anz": 10,
+      "pot": 8.1,
+      "div": 4.83
+     },
+     "staerken": [
+      "Wachstum",
+      "Qualität"
+     ]
+    },
+    {
+     "s": "034730.KS",
+     "n": "Sk Inc",
+     "l": "Südkorea",
+     "r": "EM",
+     "sek": "Industrie",
+     "score": 65,
+     "teil": {
+      "qualitaet": 55,
+      "wachstum": 77,
+      "bewertung": 96,
+      "bilanz": 35,
+      "analysten": 54
+     },
+     "kz": {
+      "roe": 38.9,
+      "opM": 8.8,
+      "umsW": 38.4,
+      "kgvF": 3.0,
+      "mittel": 1.5,
+      "anz": 12,
+      "pot": 32.2,
+      "div": 1.4
+     },
+     "staerken": [
+      "Bewertung",
+      "Wachstum"
+     ]
+    },
+    {
+     "s": "NU",
+     "n": "Nu Holdings Class A",
+     "l": "Brasilien",
+     "r": "EM",
+     "sek": "Finanzen",
+     "score": 64,
+     "teil": {
+      "qualitaet": 83,
+      "wachstum": 73,
+      "bewertung": 48,
+      "bilanz": 50,
+      "analysten": 51
+     },
+     "kz": {
+      "roe": 31.5,
+      "opM": 50.9,
+      "umsW": 34.4,
+      "kgvF": 12.0,
+      "mittel": 1.61,
+      "anz": 23,
+      "pot": 37.1,
+      "div": null
+     },
+     "staerken": [
+      "Qualität",
+      "Wachstum"
+     ]
+    },
+    {
+     "s": "2899.HK",
+     "n": "Zijin Mining Group Ltd H",
+     "l": "China",
+     "r": "EM",
+     "sek": "Rohstoffe",
+     "score": 64,
+     "teil": {
+      "qualitaet": 72,
+      "wachstum": 17,
+      "bewertung": 86,
+      "bilanz": 32,
+      "analysten": 94
+     },
+     "kz": {
+      "roe": 36.1,
+      "opM": 30.5,
+      "umsW": 3.2,
+      "kgvF": 6.4,
+      "mittel": 1.21,
+      "anz": 14,
+      "pot": 84.8,
+      "div": 3.7
+     },
+     "staerken": [
+      "Analysten",
+      "Bewertung"
+     ]
+    }
+   ]
+  }
+ }
+}

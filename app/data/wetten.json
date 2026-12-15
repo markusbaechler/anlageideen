@@ -1,0 +1,1135 @@
+{
+ "schema": "anlageideen-wetten-1",
+ "start": "2026-12-15",
+ "wetten": [
+  {
+   "id": "C-2026-W51-1",
+   "bereich": "C",
+   "periode": "2026-W51",
+   "erstellt": "2026-12-15",
+   "symbol": "MELI",
+   "name": "Mercadolibre",
+   "art": "aktie",
+   "region": "USA",
+   "land": "USA",
+   "richtung": "kaufen",
+   "signal": [
+    "insider"
+   ],
+   "haltedauer": "bis 23.12.2026 (rund 1 Wochen)",
+   "einstieg": {
+    "datum": "2026-12-14",
+    "kurs": 1424.0,
+    "cur": "USD",
+    "regel": "Letzter Schlusskurs vor Veröffentlichung (14.12.2026)"
+   },
+   "zielPct": 9.18,
+   "stoppPct": -6.12,
+   "ziel": 1555.0,
+   "stopp": 1337.0,
+   "ausstieg": "2026-12-23",
+   "trefferquote": {
+    "wert": 51,
+    "k": 277,
+    "n": 548,
+    "art": "insider",
+    "text": "Rückrechnung Insider-Käufe: in 277 von 548 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
+   },
+   "begruendung": [
+    "SANDERS RICHARD A (Director) kauft für 5.03 Mio. USD am 08.12."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "SANDERS RICHARD A (Director) kauft für 5.03 Mio. USD am 08.12.",
+     "quelle": "SEC Form 4 (über Yahoo Finance)",
+     "datum": "2026-12-15"
+    },
+    {
+     "typ": "medien",
+     "text": "MercadoLibre (MELI) Stock Has Made Investors Rich Before. Could It Do It Again?",
+     "quelle": "Nasdaq",
+     "datum": "2026-12-08",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNd0JSU2JSenhMSTZmX0JTQWs0bE1LMmNBdU51Si1kUWFCSUxvN3RkZGNjeE1MQVd4ZUV4TDBaTGpsVU5yREhvVEVuY1ExMnJSbDB0LTZXclNTSXFlNFUzVG5xbE5uT1hsd2pUbWZLMjJXeHdkM3ZWZkxYXzI3TjVOSG1odG1mV2IzdWg5ODloZzJCdXNiYVFEX3k4ZzljWGtzNVE?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "MercadoLibre (MELI) Stock for the Next 3 Years: Buy, Hold, or Avoid?",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-07",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQ3NCMk1CZWQ0U2ZPVDdBbWNhUlV6VE1sOHV3bUxPbFRidEVzUVA2MW1mYzFLd2J0a0dRX2thM2x6NFdJcmJSS3c0dU91ZDY3a3RLVjFzcVp3QXhzN0dyMUNOa1MzMF9sd3ZvSVJDNFNmSXBzWmJLTk1ZUmRMLXphWXc1WnVxRG1lUjdrRHdiSUZwVjNtYk5mZ2NIaw?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "MercadoLibre Stock Continues to Struggle. Here's How History Paves the Way for a Massive Rebound.",
+     "quelle": "The Motley Fool",
+     "datum": "2026-12-13",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbm1NcXhYdXR4cnVkaVdFMHNoUDEtSXJ4eklPV0xpV2NlX3poTWRvNHpOWFBFeFRkR0M3eWpBb1pleFotenFKMzNkQ2ZxNTd0Q1FWcFFsS2o5MEZPcWo5djgySDc0cWtJc1hvVG1nazR3ZGJQd0hRNnZyUldTMTNQZnVpQ0RNNGNFcWtsbmJiMTBJU0paaUVUTk9jSEFCc3pwTFhyalBLdlprbmRwZmpXdUM0c0VhTktiUllFaUhxZjlfYm9KS2ZyTEUyMTZtSXAyWTRLTw?oc=5"
+    }
+   ],
+   "status": "offen",
+   "volWoche": 5.4
+  },
+  {
+   "id": "C-2026-W51-2",
+   "bereich": "C",
+   "periode": "2026-W51",
+   "erstellt": "2026-12-15",
+   "symbol": "UNH",
+   "name": "Unitedhealth Group",
+   "art": "aktie",
+   "region": "USA",
+   "land": "USA",
+   "richtung": "kaufen",
+   "signal": [
+    "analysten"
+   ],
+   "haltedauer": "bis 23.12.2026 (rund 1 Wochen)",
+   "einstieg": {
+    "datum": "2026-12-14",
+    "kurs": 339.8,
+    "cur": "USD",
+    "regel": "Letzter Schlusskurs vor Veröffentlichung (14.12.2026)"
+   },
+   "zielPct": 9.22,
+   "stoppPct": -6.14,
+   "ziel": 371.1,
+   "stopp": 318.9,
+   "ausstieg": "2026-12-23",
+   "trefferquote": {
+    "wert": 52,
+    "k": 122,
+    "n": 233,
+    "art": "analysten",
+    "text": "Rückrechnung Analysten-Änderungen: in 122 von 233 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
+   },
+   "begruendung": [
+    "Raymond James hebt auf «Strong Buy» am 14.12."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Raymond James hebt auf «Strong Buy» am 14.12.",
+     "quelle": "Schlagzeilen über Google News: scanx.trade",
+     "datum": "2026-12-15"
+    },
+    {
+     "typ": "medien",
+     "text": "Raymond James upgrades UnitedHealth Group to Strong Buy, holds $450 target",
+     "quelle": "scanx.trade",
+     "datum": "2026-12-14",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRnVYdUM3YXJhUkV5cjA5Qm9ZckpUWGQwS2VvMnZsOWZOUUlETEVQSXpidzZnNWxPTHRyNFlaTURKalpPZl9xaTFEUlN4NFMxQUM3Rm5QLVB3NUtBTTBzTUlNTUdEbTM3UENtZUQ0VVZfcmtmTUVzbkpDT1dyYUowcjVSMUVnNXFqR1NrSFlGLVgtYnFOdzQxak5CblA4ekFVVm1xcVprMUh5b1NZeXpMSk9aQ3Bmc0IxalBTOVRVd2NORlQz?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "UNH Stock Quote Price and Forecast",
+     "quelle": "CNN",
+     "datum": "2026-12-12",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBhZjVIOG9BMkZjYWxoUWlSZE9JM1lGZWU5TGIzUE5ZcFBmcC1BTWxUdVJNWS1HOXc5RXlNZUM1Yk4zS2pGQU5pLUkxRGVBdUU?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "UnitedHealth Group (UNH) Stock Sinks As Market Gains: What You Should Know",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-11",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZ3labVNhY0VUYm9PVF9Ddnl4c1VuMDRFZHZDMDAzbFFQT0pfRV9UNGxrREpkam9MSGQwcWFoMGFSWHFhOFRSZFZfYUswcjZRdDZkWUNuUzUzU0dfaWhCc2RERnBkaHVzcTRuSWJNbi0zYkxmcUI3VHZiX1dXUWxWQmxFb0pnVnIzWC0xcXo2YUQ3ekZ5MTNmdzNyZ3o2V09k?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "UnitedHealth: A Selloff For A Clawback That May Never Come (NYSE:UNH)",
+     "quelle": "Seeking Alpha",
+     "datum": "2026-12-01",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUG5tSFY3VzYxVVlpcFpBWDYyRWRZREZfN3Z1UkhtQ3ZRX25XQUFNYVF2SXhTNkhrODU2c3NmVHBNVkhtR2JDTzNCUXFfSWQ1SUVMUkV1NlNhMmhnbk0wTndNUGRMd3lkZzdzREpWU2VnTU5ZYXZ4bHZJeEh6V2RRekFvd0lfN1J1OW80VjZ3Zmh4VS1qMjN3SXJ0RjE0Mi12anc?oc=5"
+    }
+   ],
+   "status": "offen",
+   "volWoche": 5.42
+  },
+  {
+   "id": "C-2026-W51-3",
+   "bereich": "C",
+   "periode": "2026-W51",
+   "erstellt": "2026-12-15",
+   "symbol": "RY.TO",
+   "name": "Royal Bank Of Canada",
+   "art": "aktie",
+   "region": "Übrige Industrieländer",
+   "land": "Kanada",
+   "richtung": "kaufen",
+   "signal": [
+    "ueberverkauft"
+   ],
+   "haltedauer": "bis 23.12.2026 (rund 1 Wochen)",
+   "einstieg": {
+    "datum": "2026-12-14",
+    "kurs": 257.4,
+    "cur": "CAD",
+    "regel": "Letzter Schlusskurs vor Veröffentlichung (14.12.2026)"
+   },
+   "zielPct": 4.17,
+   "stoppPct": -2.78,
+   "ziel": 268.1,
+   "stopp": 250.3,
+   "ausstieg": "2026-12-23",
+   "trefferquote": {
+    "wert": 54,
+    "k": 3407,
+    "n": 6292,
+    "art": "ueberverkauft",
+    "text": "Rückrechnung überverkaufte Titel: in 3407 von 6292 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
+   },
+   "begruendung": [
+    "Stark überverkauft: RSI 14 bei 30, 16 % unter dem 52-Wochen-Hoch; Analysten weiter positiv (Konsens 1.9, 14 Analysten, Kursziel +17 %)."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Stark überverkauft: RSI 14 bei 30, 16 % unter dem 52-Wochen-Hoch; Analysten weiter positiv (Konsens 1.9, 14 Analysten, Kursziel +17 %).",
+     "quelle": "Berechnet aus Yahoo-Tageskursen und -Analystendaten",
+     "datum": "2026-12-15"
+    },
+    {
+     "typ": "medien",
+     "text": "Higher Bond Yields Are Testing Royal Bank Of Canada Stock And Global Banks",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-05",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPeE5yOFlnSnhOU3dzb2p5UzN0M0N6VUVybUc3MlRKWWc2R3RfeWZKMkxLZDlDb3pqRENBTk5SaHIzTjc2U0xDOUpZWWhvaldnLXY5U0hTQzVRM29OcTFwZmFWMjRBdWdlRllqN1BwVjFXU3d4UjdVbGhha3hneklSc2t3b2NOdEFyWUk3NjBzY3g0NkFyS1ozdldHd3pMZw?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "Canada's top banks RBC, TD record rare earnings miss",
+     "quelle": "Reuters",
+     "datum": "2026-12-03",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQX2pNNXQ4dVliQmJPNDJLYzdNblRqQ2FXN1BrOUtaWjR4V28zaTNtUnY1dVRPNHcySll1andaeGxrVUhCeEo0Q3pUN2RSLXB2RDhrd1MwQ3R6VjhfbU9vMlNtMHpJZ0RmcUkwMjk5dF9WWmREQ0c2bU9DQXdHM19BV3ZxSmRpa1lHRW1FTDVTQl9aYzhJempHQg?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "Royal Bank of Canada Reports Net Income of $23.1 billion for Fiscal 2026",
+     "quelle": "Nasdaq",
+     "datum": "2026-12-03",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSngzY21OU3VFVGVfeVNYZmpzZVNpUExhSTZmQVpnLW4zYnZvVUhBY2VqcW5lX05HWVgzWmVlSFM3ZV9rdG9yRlJJRkhWVzdyQy1XdXUyTzdyUk1vWjl6ZXltTjdzVEZLYUxmbjkyWjBodmVRWG1feHhwbF9PUWd2VFh2YmdKeXpBN0VvbE9SWjlYR0xBYzZZ?oc=5"
+    }
+   ],
+   "status": "offen",
+   "volWoche": 2.45
+  },
+  {
+   "id": "C-2026-W51-4",
+   "bereich": "C",
+   "periode": "2026-W51",
+   "erstellt": "2026-12-15",
+   "symbol": "STLAM.MI",
+   "name": "Stellantis",
+   "art": "aktie",
+   "region": "Europa",
+   "land": "Italien",
+   "richtung": "meiden",
+   "signal": [
+    "analysten"
+   ],
+   "haltedauer": "bis 23.12.2026 (rund 1 Wochen)",
+   "einstieg": {
+    "datum": "2026-12-11",
+    "kurs": 3.11,
+    "cur": "EUR",
+    "regel": "Letzter Schlusskurs vor Veröffentlichung (11.12.2026)"
+   },
+   "zielPct": -13.28,
+   "stoppPct": 8.86,
+   "ziel": 2.69,
+   "stopp": 3.38,
+   "ausstieg": "2026-12-23",
+   "trefferquote": {
+    "wert": 47,
+    "k": 94,
+    "n": 202,
+    "art": "analysten",
+    "text": "Rückrechnung Analysten-Änderungen: in 94 von 202 Fällen fiel der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
+   },
+   "begruendung": [
+    "Barclays senkt auf «Underweight» (von «Equal-Weight») am 14.12.",
+    "Termin der Woche: Zinsentscheid EZB am 17.12.2026 kann den Markt bewegen."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Barclays senkt auf «Underweight» (von «Equal-Weight») am 14.12.",
+     "quelle": "Schlagzeilen über Google News: TradingView",
+     "datum": "2026-12-15"
+    },
+    {
+     "typ": "medien",
+     "text": "Barclays downgrades Stellantis to Underweight from Equal-Weight",
+     "quelle": "TradingView",
+     "datum": "2026-12-14",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRGppN0F6UzJ6OGVkMWhQN3NlLTFTbXVfQk5xUU1FZmdnSi1BMkdhUDV0WlpJU3gwMUFPY2swM1NXMGFLeU1pdmh3a2R1eHlOZEEtbElCRHI5dEZ2Xzk4X3pWa2t5VzNqdkNTbkNremRIaWstdnBHeXk5YW1OSHBjTHFvZlA4SEJPUWdFN0MtMmx2RHNKd2ExSEFzYlFpTzdSTlhfbXh5NHdLa0RwSTJoZWNKZTgyejdxdzJjM0pZbFdwS2s?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "A 70% plunge: What is behind Stellantis' stock price collapse?",
+     "quelle": "Detroit Free Press",
+     "datum": "2026-12-04",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQdS13R081dHhSYXhsdTJwTW5DM1BVYVZPbHVzaDFoX1ZhZHJPdkFXay01N014Z2VGcVpxcU0yX25qT2MtSmJUZkRiNkNsekc1bk1TeXVWeG5fT2lKOTV4ZWJtVmNyWFVCWkUxSWVkSkt6OWxOVE9VMjVPNm9iTGphelVvdFJJYkM0cjRYalJmcVlmWGhqcE1GMEhGdlRTZDFrZFZJWWpDMEhWM0Q3Wkd1Q1JWS205OGZFYUVfR3RXdXBqVS10d0tYRnhFY3U4aWpQV1UwVWN3?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "Stellantis shares fall below €3, their lowest since carmaker's inception in 2021",
+     "quelle": "Reuters",
+     "datum": "2026-12-08",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRUNZSnRiRGd6d1oycHVSSVU2SmR5ek5nUXk0Z3V2Z3hVRlRoTExfVEZJd29TOU15OGJzazVTRWRLUWJXd0FVZkw4SlBSVlFsYkRDckxDaTdQYnJxZVppcFo5cU5tb00yNzJTXzNxNDVEemk3d3R4ZUs2eTY3NWhNM3VydXplM1VnemY1WHZWeUJtMkt5cm9LRkFyUWEzTzZjV2FuMHA2b0FKUEJoS1dhNlNBdVZNOXl0VTdWcVA3NGE4QQ?oc=5"
+    },
+    {
+     "typ": "medien",
+     "text": "Stellantis stock falls as automaker cuts North American production to reduce inventories, costs",
+     "quelle": "CNBC",
+     "datum": "2026-12-14",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1xVmh3YnR6MDA2SkR5Qy1aTXh3R3hpVHFZeEJnNkNwY0ZPNGh2aG5QZnpROG43blRIR19BWEs3Nk9PSFgxTHZheDBYMnJ0cndpSWttU3hiWEhpaGM1SE5Db1dEaHJ5elBkZVBkUkxoLXBJYWI2WDZ5dFA2X0QwWU3SAYQBQVVfeXFMT25LQlNLNzZ5SzBnR2ZVa3dRUmpEZFNYbXdMVk5WSUZraFN5eWhMTHB1YVBmdkFjZVlxc3Noall4alNSXzhVUUd4VFlxY21UaUxMYjZCb3FtUlRKcDJZNlIydnRWSlozTHQwcWVmTktNS0VMR1o2UWVZZ2phejV3U2U1aWl4?oc=5"
+    }
+   ],
+   "status": "offen",
+   "volWoche": 7.81
+  },
+  {
+   "id": "C-2026-W51-5",
+   "bereich": "C",
+   "periode": "2026-W51",
+   "erstellt": "2026-12-15",
+   "symbol": "PSPN.SW",
+   "name": "Psp N",
+   "art": "aktie",
+   "region": "Schweiz",
+   "land": "Schweiz",
+   "richtung": "kaufen",
+   "signal": [
+    "insider"
+   ],
+   "haltedauer": "bis 23.12.2026 (rund 1 Wochen)",
+   "einstieg": {
+    "datum": "2026-12-11",
+    "kurs": 149.2,
+    "cur": "CHF",
+    "regel": "Letzter Schlusskurs vor Veröffentlichung (11.12.2026)"
+   },
+   "zielPct": 3.66,
+   "stoppPct": -2.5,
+   "ziel": 154.7,
+   "stopp": 145.5,
+   "ausstieg": "2026-12-23",
+   "trefferquote": {
+    "wert": 61,
+    "k": 152,
+    "n": 248,
+    "art": "insider",
+    "text": "Rückrechnung Insider-Käufe: in 152 von 248 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
+   },
+   "begruendung": [
+    "Management-Kauf gemeldet bei SIX: 1 Transaktion(en), zusammen CHF 0.26 Mio. (letzte am 07.12.)"
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Management-Kauf gemeldet bei SIX: 1 Transaktion(en), zusammen CHF 0.26 Mio. (letzte am 07.12.)",
+     "quelle": "SIX Exchange Regulation, Management-Transaktionen",
+     "datum": "2026-12-15"
+    }
+   ],
+   "status": "offen",
+   "volWoche": 2.15
+  },
+  {
+   "id": "B-2027-01-1",
+   "bereich": "B",
+   "periode": "2027-01",
+   "erstellt": "2026-12-15",
+   "symbol": "SXLY.L",
+   "name": "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF",
+   "art": "etf",
+   "region": "ETF",
+   "land": null,
+   "richtung": "kaufen",
+   "signal": [
+    "Monatsmuster",
+    "Rotation"
+   ],
+   "haltedauer": "1 Monat (Januar 2027)",
+   "einstieg": {
+    "datum": "2026-12-31",
+    "kurs": null,
+    "cur": "USD",
+    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
+    "indikativ": 73.24,
+    "indikativDatum": "2026-12-14"
+   },
+   "zielPct": 5.43,
+   "stoppPct": -10.74,
+   "ziel": 77.22,
+   "stopp": 65.38,
+   "ausstieg": "2027-01-29",
+   "trefferquote": {
+    "wert": 73,
+    "k": 8,
+    "n": 11,
+    "art": "saison",
+    "text": "Kursplus im Januar in 8 von 11 Jahren",
+    "jahre": [
+     [
+      "2016",
+      -7.0
+     ],
+     [
+      "2017",
+      2.5
+     ],
+     [
+      "2018",
+      9.1
+     ],
+     [
+      "2019",
+      9.6
+     ],
+     [
+      "2020",
+      0.9
+     ],
+     [
+      "2021",
+      1.8
+     ],
+     [
+      "2022",
+      -10.7
+     ],
+     [
+      "2023",
+      14.7
+     ],
+     [
+      "2024",
+      -3.8
+     ],
+     [
+      "2025",
+      3.4
+     ],
+     [
+      "2026",
+      1.5
+     ]
+    ],
+    "proxy": null
+   },
+   "begruendung": [
+    "Im Januar gestiegen in 8 von 11 Jahren (2015–2026, Basis SXLY.L).",
+    "Mittlere Monatsrendite im Januar +2.0 % (Median +1.8 %), +0.8 Prozentpunkte gegenüber dem Durchschnittsmonat.",
+    "Sektor-/Länder-Rotation: Dieser Markt schnitt in diesem Monat historisch besser ab als in seinen übrigen Monaten."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Monatskurse SXLY.L, 2015-08 bis 2026-11",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15"
+    }
+   ],
+   "status": "geplant",
+   "zielIndikativ": true
+  },
+  {
+   "id": "B-2027-01-2",
+   "bereich": "B",
+   "periode": "2027-01",
+   "erstellt": "2026-12-15",
+   "symbol": "2383.TW",
+   "name": "Elite Material",
+   "art": "aktie",
+   "region": "Schwellenländer",
+   "land": "Taiwan",
+   "richtung": "kaufen",
+   "signal": [
+    "Monatsmuster"
+   ],
+   "haltedauer": "1 Monat (Januar 2027)",
+   "einstieg": {
+    "datum": "2026-12-31",
+    "kurs": null,
+    "cur": "TWD",
+    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
+    "indikativ": 3660.0,
+    "indikativDatum": "2026-12-14"
+   },
+   "zielPct": 10.14,
+   "stoppPct": -4.0,
+   "ziel": 4031.0,
+   "stopp": 3514.0,
+   "ausstieg": "2027-01-29",
+   "trefferquote": {
+    "wert": 95,
+    "k": 19,
+    "n": 20,
+    "art": "saison",
+    "text": "Kursplus im Januar in 19 von 20 Jahren",
+    "jahre": [
+     [
+      "2007",
+      -1.9
+     ],
+     [
+      "2008",
+      12.4
+     ],
+     [
+      "2009",
+      29.7
+     ],
+     [
+      "2010",
+      13.5
+     ],
+     [
+      "2011",
+      4.4
+     ],
+     [
+      "2012",
+      14.5
+     ],
+     [
+      "2013",
+      1.4
+     ],
+     [
+      "2014",
+      4.6
+     ],
+     [
+      "2015",
+      4.5
+     ],
+     [
+      "2016",
+      5.2
+     ],
+     [
+      "2017",
+      2.7
+     ],
+     [
+      "2018",
+      6.8
+     ],
+     [
+      "2019",
+      19.0
+     ],
+     [
+      "2020",
+      3.9
+     ],
+     [
+      "2021",
+      12.3
+     ],
+     [
+      "2022",
+      2.1
+     ],
+     [
+      "2023",
+      5.5
+     ],
+     [
+      "2024",
+      7.4
+     ],
+     [
+      "2025",
+      2.9
+     ],
+     [
+      "2026",
+      39.8
+     ]
+    ],
+    "proxy": null
+   },
+   "begruendung": [
+    "Im Januar gestiegen in 19 von 20 Jahren (2007–2026, Basis 2383.TW).",
+    "Mittlere Monatsrendite im Januar +9.5 % (Median +5.4 %), +6.0 Prozentpunkte gegenüber dem Durchschnittsmonat."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Monatskurse 2383.TW, 2007-01 bis 2026-11",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15"
+    }
+   ],
+   "status": "geplant",
+   "zielIndikativ": true
+  },
+  {
+   "id": "B-2027-01-3",
+   "bereich": "B",
+   "periode": "2027-01",
+   "erstellt": "2026-12-15",
+   "symbol": "AEVS.SW",
+   "name": "Aevis N",
+   "art": "aktie",
+   "region": "Schweiz",
+   "land": "Schweiz",
+   "richtung": "meiden",
+   "signal": [
+    "Monatsmuster"
+   ],
+   "haltedauer": "1 Monat (Januar 2027)",
+   "einstieg": {
+    "datum": "2026-12-31",
+    "kurs": null,
+    "cur": "CHF",
+    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
+    "indikativ": 12.8,
+    "indikativDatum": "2026-12-11"
+   },
+   "zielPct": -2.71,
+   "stoppPct": 7.35,
+   "ziel": 12.45,
+   "stopp": 13.74,
+   "ausstieg": "2027-01-29",
+   "trefferquote": {
+    "wert": 85,
+    "k": 17,
+    "n": 20,
+    "art": "saison",
+    "text": "Kursminus im Januar in 17 von 20 Jahren",
+    "jahre": [
+     [
+      "2007",
+      -1.8
+     ],
+     [
+      "2008",
+      -3.5
+     ],
+     [
+      "2009",
+      0.0
+     ],
+     [
+      "2010",
+      1.4
+     ],
+     [
+      "2011",
+      0.0
+     ],
+     [
+      "2012",
+      -3.1
+     ],
+     [
+      "2013",
+      7.5
+     ],
+     [
+      "2014",
+      -1.0
+     ],
+     [
+      "2015",
+      -0.9
+     ],
+     [
+      "2016",
+      -3.7
+     ],
+     [
+      "2017",
+      -9.1
+     ],
+     [
+      "2018",
+      -3.2
+     ],
+     [
+      "2019",
+      -1.7
+     ],
+     [
+      "2020",
+      -5.7
+     ],
+     [
+      "2021",
+      -3.6
+     ],
+     [
+      "2022",
+      5.9
+     ],
+     [
+      "2023",
+      -1.1
+     ],
+     [
+      "2024",
+      -3.0
+     ],
+     [
+      "2025",
+      -2.5
+     ],
+     [
+      "2026",
+      -2.2
+     ]
+    ],
+    "proxy": null
+   },
+   "begruendung": [
+    "Im Januar gefallen in 17 von 20 Jahren (2007–2026, Basis AEVS.SW).",
+    "Mittlere Monatsrendite im Januar -1.6 % (Median -2.0 %), -2.1 Prozentpunkte gegenüber dem Durchschnittsmonat."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Monatskurse AEVS.SW, 2007-01 bis 2026-11",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15"
+    }
+   ],
+   "status": "geplant",
+   "zielIndikativ": true
+  },
+  {
+   "id": "B-2027-01-4",
+   "bereich": "B",
+   "periode": "2027-01",
+   "erstellt": "2026-12-15",
+   "symbol": "CIPLA.NS",
+   "name": "Cipla Ltd",
+   "art": "aktie",
+   "region": "Schwellenländer",
+   "land": "Indien",
+   "richtung": "meiden",
+   "signal": [
+    "Monatsmuster",
+    "Zahlen"
+   ],
+   "haltedauer": "1 Monat (Januar 2027)",
+   "einstieg": {
+    "datum": "2026-12-31",
+    "kurs": null,
+    "cur": "INR",
+    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
+    "indikativ": 1496.0,
+    "indikativDatum": "2026-12-11"
+   },
+   "zielPct": -6.17,
+   "stoppPct": 8.85,
+   "ziel": 1404.0,
+   "stopp": 1628.0,
+   "ausstieg": "2027-01-29",
+   "trefferquote": {
+    "wert": 75,
+    "k": 15,
+    "n": 20,
+    "art": "saison",
+    "text": "Kursminus im Januar in 15 von 20 Jahren",
+    "jahre": [
+     [
+      "2007",
+      -5.8
+     ],
+     [
+      "2008",
+      9.4
+     ],
+     [
+      "2009",
+      -0.2
+     ],
+     [
+      "2010",
+      -0.3
+     ],
+     [
+      "2011",
+      -9.8
+     ],
+     [
+      "2012",
+      -9.5
+     ],
+     [
+      "2013",
+      -11.6
+     ],
+     [
+      "2014",
+      -6.4
+     ],
+     [
+      "2015",
+      -3.7
+     ],
+     [
+      "2016",
+      -12.1
+     ],
+     [
+      "2017",
+      1.5
+     ],
+     [
+      "2018",
+      -0.4
+     ],
+     [
+      "2019",
+      7.2
+     ],
+     [
+      "2020",
+      -10.0
+     ],
+     [
+      "2021",
+      -4.7
+     ],
+     [
+      "2022",
+      -2.1
+     ],
+     [
+      "2023",
+      -11.0
+     ],
+     [
+      "2024",
+      9.6
+     ],
+     [
+      "2025",
+      -4.9
+     ],
+     [
+      "2026",
+      1.8
+     ]
+    ],
+    "proxy": null
+   },
+   "begruendung": [
+    "Im Januar gefallen in 15 von 20 Jahren (2007–2026, Basis CIPLA.NS).",
+    "Mittlere Monatsrendite im Januar -3.2 % (Median -4.2 %), -4.2 Prozentpunkte gegenüber dem Durchschnittsmonat.",
+    "Quartalszahlen voraussichtlich am 21.01.2027 (Yahoo-Termin, kann sich verschieben)."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Monatskurse CIPLA.NS, 2007-01 bis 2026-11",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15"
+    }
+   ],
+   "status": "geplant",
+   "zielIndikativ": true
+  },
+  {
+   "id": "B-2027-01-5",
+   "bereich": "B",
+   "periode": "2027-01",
+   "erstellt": "2026-12-15",
+   "symbol": "CAH",
+   "name": "Cardinal Health",
+   "art": "aktie",
+   "region": "USA",
+   "land": "USA",
+   "richtung": "kaufen",
+   "signal": [
+    "Monatsmuster",
+    "Dividende"
+   ],
+   "haltedauer": "1 Monat (Januar 2027)",
+   "einstieg": {
+    "datum": "2026-12-31",
+    "kurs": null,
+    "cur": "USD",
+    "regel": "Schlusskurs am letzten Handelstag bis 31.12.2026 (wird automatisch gesetzt)",
+    "indikativ": 265.0,
+    "indikativDatum": "2026-12-14"
+   },
+   "zielPct": 5.08,
+   "stoppPct": -13.27,
+   "ziel": 278.5,
+   "stopp": 229.8,
+   "ausstieg": "2027-01-29",
+   "trefferquote": {
+    "wert": 95,
+    "k": 18,
+    "n": 19,
+    "art": "saison",
+    "text": "Kursplus im Januar in 18 von 19 Jahren",
+    "jahre": [
+     [
+      "2008",
+      0.4
+     ],
+     [
+      "2009",
+      9.2
+     ],
+     [
+      "2010",
+      2.6
+     ],
+     [
+      "2011",
+      8.4
+     ],
+     [
+      "2012",
+      6.0
+     ],
+     [
+      "2013",
+      6.4
+     ],
+     [
+      "2014",
+      1.8
+     ],
+     [
+      "2015",
+      3.0
+     ],
+     [
+      "2016",
+      -8.8
+     ],
+     [
+      "2017",
+      4.2
+     ],
+     [
+      "2018",
+      17.2
+     ],
+     [
+      "2019",
+      12.0
+     ],
+     [
+      "2020",
+      1.2
+     ],
+     [
+      "2021",
+      0.3
+     ],
+     [
+      "2022",
+      0.2
+     ],
+     [
+      "2023",
+      0.5
+     ],
+     [
+      "2024",
+      8.3
+     ],
+     [
+      "2025",
+      5.0
+     ],
+     [
+      "2026",
+      4.8
+     ]
+    ],
+    "proxy": null
+   },
+   "begruendung": [
+    "Im Januar gestiegen in 18 von 19 Jahren (2007–2026, Basis CAH).",
+    "Mittlere Monatsrendite im Januar +4.3 % (Median +4.2 %), +3.2 Prozentpunkte gegenüber dem Durchschnittsmonat.",
+    "Ex-Dividende am 04.01.2027: Der Kurs sinkt am Ex-Tag um die Dividende (die Statistik enthält Dividenden)."
+   ],
+   "quellen": [
+    {
+     "typ": "daten",
+     "text": "Monatskurse CAH, 2007-02 bis 2026-11",
+     "quelle": "Yahoo Finance",
+     "datum": "2026-12-15"
+    }
+   ],
+   "status": "geplant",
+   "zielIndikativ": true
+  }
+ ],
+ "regeln": {
+  "kaufen": "Erfolg, wenn der Schlusskurs das Kursziel erreicht, bevor er den Stopp-Loss erreicht, oder wenn er am Ausstiegsdatum über dem Einstieg liegt. Sonst Misserfolg.",
+  "meiden": "Erfolg, wenn der Schlusskurs das tiefere Kursziel erreicht, bevor er den Stopp (höher) erreicht, oder wenn er am Ausstiegsdatum unter dem Einstieg liegt. Sonst Misserfolg. «Meiden» heisst: in dieser Zeit nicht kaufen bzw. nicht aufstocken; es gibt keine Short-Positionen, CFDs oder inversen ETFs.",
+  "kurse": "Ausgewertet werden Schlusskurse in Handelswährung (Yahoo Finance), täglich nach US-Börsenschluss. Ziel und Stopp gelten als erreicht, wenn ein Schlusskurs sie berührt; Kursbewegungen während des Tages zählen nicht.",
+  "rendite": "Rendite einer Kaufen-Wette = Kursänderung vom Einstieg bis zum Ausstieg (bzw. bis Ziel oder Stopp). Bei Meiden wird die vermiedene Kursänderung gezeigt (Kursrückgang = Erfolg)."
+ },
+ "kalender": {
+  "2027-01": {
+   "monat": "Januar",
+   "indizes": [
+    {
+     "symbol": "^GSPC",
+     "name": "S&P 500",
+     "n": 19,
+     "auf": 10,
+     "mittel": 0.11,
+     "median": 1.37,
+     "von": "2007"
+    },
+    {
+     "symbol": "^SSMI",
+     "name": "SMI",
+     "n": 20,
+     "auf": 11,
+     "mittel": 0.07,
+     "median": 1.48,
+     "von": "2007"
+    },
+    {
+     "symbol": "ACWI",
+     "name": "MSCI ACWI (ETF)",
+     "n": 18,
+     "auf": 10,
+     "mittel": 0.36,
+     "median": 0.67,
+     "von": "2008"
+    },
+    {
+     "symbol": "EEM",
+     "name": "Schwellenländer (ETF)",
+     "n": 19,
+     "auf": 8,
+     "mittel": 0.19,
+     "median": -0.29,
+     "von": "2007"
+    },
+    {
+     "symbol": "IWM",
+     "name": "US-Nebenwerte (Russell 2000)",
+     "n": 19,
+     "auf": 9,
+     "mittel": -0.07,
+     "median": -0.37,
+     "von": "2007"
+    }
+   ],
+   "sellInMay": [
+    {
+     "name": "S&P 500",
+     "sommer": 0.63,
+     "winter": 0.93,
+     "von": "2007"
+    },
+    {
+     "name": "SMI",
+     "sommer": 0.26,
+     "winter": 0.29,
+     "von": "2007"
+    },
+    {
+     "name": "MSCI ACWI",
+     "sommer": 0.38,
+     "winter": 1.11,
+     "von": "2008"
+    }
+   ],
+   "januarEffekt": {
+    "jahre": 19,
+    "nebenwerteBesser": 7,
+    "mittelDiff": -0.28
+   },
+   "jahresendrally": {
+    "n": 19,
+    "auf": 12,
+    "mittel": 0.55,
+    "name": "S&P 500 im Dezember"
+   }
+  }
+ },
+ "stand": "2026-12-15",
+ "erstellt": "2026-12-15T05:16:13+05:00",
+ "bilanz": {
+  "B": {
+   "total": 5,
+   "abgeschlossen": 0,
+   "erfolge": 0,
+   "quote": null,
+   "mittelRendite": null,
+   "offen": 5
+  },
+  "C": {
+   "total": 5,
+   "abgeschlossen": 0,
+   "erfolge": 0,
+   "quote": null,
+   "mittelRendite": null,
+   "offen": 5
+  },
+  "alle": {
+   "total": 10,
+   "abgeschlossen": 0,
+   "erfolge": 0,
+   "quote": null,
+   "mittelRendite": null,
+   "offen": 10
+  }
+ },
+ "wochen": {
+  "2026-W51": {
+   "notenbanken": [
+    {
+     "bank": "EZB",
+     "datum": "2026-12-17"
+    },
+    {
+     "bank": "BoE",
+     "datum": "2026-12-17"
+    },
+    {
+     "bank": "BoJ",
+     "datum": "2026-12-18"
+    }
+   ],
+   "rueckrechnung": {
+    "ueberverkauft": {
+     "k": 3407,
+     "n": 6292,
+     "wert": 54
+    },
+    "hochstufung": {
+     "k": 122,
+     "n": 233,
+     "wert": 52
+    },
+    "herabstufung": {
+     "k": 94,
+     "n": 202,
+     "wert": 47
+    },
+    "insiderUSA": {
+     "k": 277,
+     "n": 548,
+     "wert": 51
+    },
+    "managementSIX": {
+     "k": 152,
+     "n": 248,
+     "wert": 61
+    }
+   },
+   "kandidaten": 103,
+   "erstellt": "2026-12-15"
+  }
+ }
+}

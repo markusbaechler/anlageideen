@@ -1,11 +1,10 @@
-"""Wöchentliche Aktualisierung in einem Schritt (für die Routine am Montag 08:00 Zürich).
+"""Wöchentliche Aktualisierung in einem Schritt (Routine Montag 08:00 Zürich).
 
-Ablauf: git pull --rebase → X-Posts zuordnen (falls Rohdateien da) → Analysen neu (ohne Cache) →
-Plausibilitätsprüfung → Kurse → Titelindex → Handelbarkeit (Swissquote) → Commit und Push.
-Bricht ein Thema ab, bleibt dessen alte Datei bestehen; der Lauf meldet das mit Exit-Code ≠ 0 und pusht
-trotzdem die gültigen Teile nur, wenn die Prüfung bestanden ist.
+Ablauf: git pull --rebase → X-Posts zuordnen (falls Rohdateien da) → Megathemen-Analysen → Titeluniversum (ACWI, SPI, ETFs) →
+Marktdaten des Universums (Saison, Kennzahlen, Analysten, Termine, Insider) → Favoriten Bereich A → 5 neue kurze Wetten (Bereich C) →
+Kurse und Auswertung aller Wetten → Prüfung → Handelbarkeit (Swissquote) → Commit und Push (nur app/data, nie --force).
 
-Aufruf:  python3 updater/woechentlich.py [--ohne-push] [--ohne-x]
+Aufruf:  python3 updater/woechentlich.py [--ohne-push] [--ohne-x] [--ohne-themen]
 Exit-Codes: 0 ok · 1 Prüfung fehlgeschlagen (nichts gepusht) · 2 einzelne Schritte fehlgeschlagen · 3 Push fehlgeschlagen
 """
 from __future__ import annotations
@@ -23,14 +22,12 @@ from lib import ROOT, today  # noqa: E402
 PY = sys.executable
 
 
-def schritt(name: str, *args: str, pflicht: bool = False) -> bool:
+def schritt(name: str, *args: str) -> bool:
     t0 = time.time()
     print(f"\n=== {name}: {' '.join(args)}", flush=True)
     r = subprocess.run([PY, *args], cwd=ROOT)
     ok = r.returncode == 0
     print(f"=== {name}: {'ok' if ok else f'Fehler (Exit {r.returncode})'} nach {round(time.time() - t0)} s", flush=True)
-    if not ok and pflicht:
-        raise SystemExit(f"Abbruch: {name} fehlgeschlagen")
     return ok
 
 
@@ -45,17 +42,27 @@ def main() -> int:
     if rohe and "--ohne-x" not in sys.argv:
         if not schritt("X-Posts", "updater/x_import.py", *map(str, rohe)):
             probleme.append("X-Import")
-    if not schritt("Analysen", "updater/analysen.py", "--ohne-cache", "--ohne-kurse"):
-        probleme.append("Analysen (einzelne Themen mit alten Daten)")
+    if "--ohne-themen" not in sys.argv:
+        if not schritt("Megathemen-Analysen", "updater/analysen.py", "--ohne-cache", "--ohne-kurse"):
+            probleme.append("Megathemen (einzelne Themen mit alten Daten)")
+    if not schritt("Universum", "updater/universum.py"):
+        probleme.append("Universum (bisherige Liste bleibt)")
+    if not schritt("Marktdaten", "updater/marktdaten.py", "--cache-tage", "0"):
+        print("Marktdaten fehlgeschlagen: ohne frische Daten keine neuen Wetten.")
+        return 2
+    if not schritt("Favoriten A", "updater/strategie.py"):
+        probleme.append("Favoriten A")
+    if not schritt("Wetten C", "updater/wetten.py", "neu-c"):
+        probleme.append("Wetten C")
+    if not schritt("Kurse und Auswertung", "updater/kurse.py"):
+        probleme.append("Kurse")
     if not schritt("Prüfung", "updater/pruefen.py"):
         print("Prüfung fehlgeschlagen: nichts wird gepusht. Bitte Log ansehen.")
         return 1
-    for name, args in (("Kurse", ["updater/kurse.py"]), ("Titelindex", ["updater/suchindex.py"]),
-                       ("Handelbarkeit", ["updater/handelbarkeit.py"])):
-        if not schritt(name, *args):
-            probleme.append(name)
+    if not schritt("Handelbarkeit", "updater/handelbarkeit.py"):
+        probleme.append("Handelbarkeit")
     if "--ohne-push" not in sys.argv:
-        if not push_data(f"wöchentliche Analysen {today()}"):
+        if not push_data(f"wöchentliche Analysen und Wetten C {today()}"):
             print("Push fehlgeschlagen.")
             return 3
     print("\nFertig." + (f" Probleme: {', '.join(probleme)}" if probleme else " Ohne Probleme."))
