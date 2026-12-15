@@ -3,7 +3,7 @@
 1. Schlusskurse für das ganze Universum (Titel und ETFs aus app/data/universum.json, dazu alle SIX-Handelslinien der
    Themen-ETFs aus app/data/themen-etfs.json für Bereich D) über die Yahoo-Spark-Schnittstelle
    (20 Symbole je Abruf) -> app/data/kurse.json
-2. Tageskurse 1 Jahr für die Fokus-Titel (ETFs, offene und geplante Wetten, Favoriten in Bereich A, Titel der Megathemen,
+2. Tageskurse 1 Jahr für die Fokus-Titel (ETFs, offene und geplante Wetten, Titel der Megathemen,
    Wunschliste) -> app/data/charts/<SYM>.json (Feld d1; Wochen-/Monatskurse und Saison bleiben aus marktdaten.py erhalten)
 3. Wetten auswerten (Einstieg setzen, Ziel/Stopp/Ausstieg prüfen, Bilanz) -> app/data/wetten.json
 
@@ -75,9 +75,6 @@ def fokus_symbole(uni) -> set[str]:
     for x in w.get("wetten") or []:
         if x.get("status") in ("geplant", "offen") or (x.get("ergebnis") or {}).get("datum", "") >= today()[:8]:
             s.add(x["symbol"])
-    st = load_json(APP_DATA / "strategie.json", {}) or {}
-    for g in (st.get("favoriten") or {}).values():
-        s |= {t["s"] for t in g.get("titel") or []}
     for f in sorted((APP_DATA / "themen").glob("*.json")):
         d = load_json(f, {}) or {}
         s |= {t["symbol"] for t in d.get("titel") or []}

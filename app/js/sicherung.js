@@ -95,8 +95,8 @@ export function codeLesen(code) {
 export function zusammenfassung(daten) {
   const z = [];
   if (daten.nutzerprofil) z.push("Profil");
-  if (daten.aufteilung) z.push("Aufteilung (Vermögen CHF " + Math.round(daten.aufteilung.vermoegen).toLocaleString("de-CH") + ", A/B/C/D " + [daten.aufteilung.a, daten.aufteilung.b, daten.aufteilung.c, daten.aufteilung.d].join("/") + " %)");
-  if (daten.themenWahl) z.push(daten.themenWahl.length + (daten.themenWahl.length === 1 ? " Thema" : " Themen") + " in D");
+  if (daten.aufteilung) z.push("Aufteilung (Vermögen CHF " + Math.round(daten.aufteilung.vermoegen).toLocaleString("de-CH") + ", Kern " + daten.aufteilung.a + " %, Megathemen " + daten.aufteilung.d + " %)");
+  if (daten.themenWahl) z.push(daten.themenWahl.length + (daten.themenWahl.length === 1 ? " Megathema" : " Megathemen"));
   if (daten.sparTag) z.push("Sparplan am " + daten.sparTag + ".");
   if (daten.erledigt) z.push(Object.keys(daten.erledigt).length + " erledigte Aufgaben");
   if (daten.spiel3) z.push("Spiel-Einstellungen");

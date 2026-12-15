@@ -87,7 +87,7 @@ jobs:
         run: |
           python3 -m http.server 18563 -d app > /tmp/server.log 2>&1 &
           sleep 2
-          AXE=node_modules/axe-core/axe.min.js AXE_PFLICHT=1 python3 tests/v3_e2e.py http://localhost:18563/ shots
+          AXE=node_modules/axe-core/axe.min.js AXE_PFLICHT=1 python3 tests/v4_e2e.py http://localhost:18563/ shots
       - name: Bildschirmfotos bei Fehler
         if: failure()
         uses: actions/upload-artifact@v4

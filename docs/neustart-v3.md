@@ -1,4 +1,5 @@
 # Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D (3.1), die Wochenliste (3.2) und Robustheit/Datentiefe (3.3) und Qualitätsfilter (3.4)
+> Seit 4.0.0 ersetzt durch [neustart-v4.md](neustart-v4.md). Dieses Dokument beschreibt den Stand 3.x.
 
 Die App «Anlageideen» wurde von Grund auf neu gebaut und ersetzt Version 2.0 unter derselben Adresse.
 Sicherung des alten Stands: Git-Tag `v2.0.0-vor-neustart`.
@@ -120,7 +121,7 @@ Grosse Zwischenstände (volle Saisonstatistik, Ereignislisten der Rückrechnung)
 Seit 3.5 (16.12.2026) entstehen in B und C keine Wetten mehr; die Routinen halten nur die Daten frisch.
 
 ```
-# Montag (Megathemen, Universum, Kennzahlen, Favoriten A, Anreichern der laufenden alten Wetten, Kurse, Lagebild, Prüfung, Push)
+# Montag (seit 4.0 ohne Favoriten A; Megathemen, Universum, Kennzahlen, Anreichern der laufenden alten Wetten, Kurse, Lagebild, Prüfung, Push)
 cd /workspace/anlageideen && python3 updater/woechentlich.py
 # Optionen: --ohne-push, --ohne-x, --ohne-themen
 

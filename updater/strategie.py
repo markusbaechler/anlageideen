@@ -1,4 +1,5 @@
-"""Bereich A: langfristige Einzeltitel-Favoriten (wöchentlich, ohne Netzwerk, nach marktdaten.py).
+"""SEIT 4.0 NICHT MEHR IN BETRIEB (analyse37: Favoriten-Regel nicht bestanden; die App liest strategie.json nicht mehr).
+Früher Bereich A: langfristige Einzeltitel-Favoriten (wöchentlich, ohne Netzwerk, nach marktdaten.py).
 
 Neutrale, datenbasierte Auswahl aus dem ganzen Universum (Schweiz, Welt, Schwellenländer), je 10 Titel:
   Filter: mindestens 5 Analysten, Konsens ≤ 2.6 (1 = Kaufen, 5 = Verkaufen), Kennzahlen vorhanden, Grösse

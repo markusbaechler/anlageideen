@@ -1,4 +1,4 @@
-/* Anlageideen 3.0 · mb – mobil zuerst, ruhig und klar. Titel: Fraunces, Text: Manrope (beide SIL OFL). */
+/* Anlageideen 4.0 · mb – mobil zuerst, ruhig und klar. Schrift: Manrope (SIL OFL). Ab 4.0: Lavendel, weisse Hauptkarte, Violett-Pink-Verlauf. */
 @font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(../fonts/manrope-500.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(../fonts/manrope-600.woff2) format("woff2")}
 @font-face{font-family:Fraunces;font-weight:500;font-display:swap;src:url(../fonts/fraunces-500.woff2) format("woff2")}
@@ -377,3 +377,91 @@ details.mth[open]{padding-bottom:12px}
 .warn-t{color:var(--warn)}
 .lbl .lb .pn small.lb-st{color:var(--ink);font-weight:600}
 #beob-stand .kgrid dd{overflow-wrap:anywhere}
+
+/* ---------------------------------------------------------------- 4.0 · Gestaltung (Lavendel, weisse Hauptkarte, Verlauf) */
+:root{
+  --p:#6D28D9;--p2:#5B21B6;--ink:#1E1B3A;--text:#383452;--muted:#57536F;--line:#E3DCF1;--grey:#EFEAF8;--bg:#F4F1FA;--info-bg:#EFE8FF;
+  --grad:linear-gradient(100deg,#6D28D9 0%,#9D174D 100%);--grad-hero:linear-gradient(110deg,#6D28D9 0%,#A21CAF 55%,#DB2777 100%);
+  --r:22px;--r-sm:14px;--shadow:0 14px 40px rgba(76,29,149,.09);
+  --h:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+h1,h2,h3,.h3{font-family:var(--h);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+h1{font-size:clamp(27px,7.2vw,40px);line-height:1.15}
+.hdr{background:rgba(244,241,250,.94);border-bottom:0}
+.brand span:not(.sr-only):not(.logo){font:600 17px/1.1 var(--f);color:var(--ink)}
+.logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--grad);color:#fff;font:600 15px/1 var(--f);letter-spacing:-.02em;box-shadow:0 6px 16px rgba(109,40,217,.25)}
+main{max-width:760px;margin:6px auto 0;background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:4px 0 18px}
+main .wrap{max-width:none;padding:0 16px}
+.card{box-shadow:none;border:1px solid var(--line);border-radius:var(--r)}
+.foot{max-width:760px;margin:18px auto 0;border-top:0;padding:8px 16px 22px}
+.foot .wrap{padding:0}
+.foot p{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.foot-links{align-items:center}
+.botnav{grid-template-columns:repeat(4,1fr)}
+.botnav a{color:#4C4868;font-size:12px}
+.botnav a[aria-current=page]{color:var(--p2)}
+.topnav a[aria-current=page]{background:var(--info-bg);color:var(--p2)}
+/* Hero */
+.hero{padding-top:12px;padding-bottom:4px}
+.hero-bild{height:118px;border-radius:22px;background:var(--grad-hero);overflow:hidden;margin:0 0 16px}
+.hero-bild svg{width:100%;height:100%;display:block}
+.hero .lead{color:var(--text)}
+/* Knöpfe */
+.btn{background:var(--grad);border-radius:999px;min-height:50px;padding:0 22px;box-shadow:0 8px 20px rgba(109,40,217,.22)}
+.btn:hover{background:linear-gradient(100deg,#5B21B6 0%,#831843 100%)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #CFC6E4;box-shadow:none}
+.btn.ghost:hover{background:var(--grey);color:var(--ink)}
+.btn.small{min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Aufgabe, Liste */
+.aufgabe{background:var(--info-bg);border:0}
+.aufgabe-t{font-size:18px;margin:0 0 4px}
+.tdot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--p)}
+.tdot.mega{background:#BE185D}
+.act{font-weight:600;color:var(--ink)}
+.naechst-t{font-size:16px;margin:0 0 4px;color:var(--ink)}
+/* Kacheln */
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kachel{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:20px;text-decoration:none;color:var(--ink);min-height:112px}
+.kachel b{font-size:15.5px}.kachel small{color:#423E5C;font-size:13px;line-height:1.4}
+.k-ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#fff;margin-bottom:4px}
+.k-ico svg{width:19px;height:19px}
+.k-lav{background:#EFE9FF}.k-lav .k-ico{color:#6D28D9}
+.k-pink{background:#FDE8F1}.k-pink .k-ico{color:#BE185D}
+.k-peach{background:#FFECDF}.k-peach .k-ico{color:#C2410C}
+.k-blue{background:#E4EEFF}.k-blue .k-ico{color:#1D4ED8}
+.kachel:hover{filter:brightness(.98)}
+/* Regler Kern ↔ Megathemen */
+.rg-kopf{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.rk{display:flex;flex-direction:column}.rk small{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.rk output{font-size:15px;color:var(--ink)}.rk output b{font-size:20px;margin-right:4px}
+.rk.mega{text-align:right}
+#b-kern{background:var(--p)}#b-mega{background:#BE185D}
+/* Lage */
+.ampeln{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ampel{display:flex;gap:14px;align-items:flex-start;border:0}
+.ak-gruen{background:#E4F5EC}.ak-gelb{background:#FFF3D6}.ak-rot{background:#FDE8EB}
+.amp-gross{flex:none;width:30px;height:30px;border-radius:50%;margin-top:2px;box-shadow:0 0 0 5px rgba(255,255,255,.8)}
+.amp-gross.amp-gruen{background:#0A7A43}.amp-gross.amp-gelb{background:#C98F00}.amp-gross.amp-rot{background:#C02636}.amp-gross.amp-leer{background:#B8B3C9}
+.ampel-in{min-width:0}.ampel-in p{margin:0 0 6px}.ampel h2{margin:0 0 6px}
+.amp-wort{font:600 12.5px/1 var(--f);color:var(--muted);margin-left:6px}
+.ampel .src{color:#4A4662}
+.ng{display:flex;gap:6px;flex-wrap:wrap}
+details.mehr .card{border:0;padding:0;margin:0 0 14px}
+.tbl-wrap{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:13px}
+.tbl caption{text-align:left;font-weight:600;color:var(--ink);padding:6px 0}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--grey);text-align:left;white-space:nowrap}
+.notice{background:var(--info-bg)}
+.src,.pn small,.pv small{color:var(--muted)}
+.seg{background:var(--grey)}
+@media (min-width:900px){
+  main{margin-top:14px;padding:10px 12px 26px}
+  .kacheln{grid-template-columns:repeat(4,1fr)}
+  .hero-bild{height:150px}
+  .botnav{display:none}
+  body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.aufbar i{transition:none}}
+.hdr-in{max-width:760px}
+[hidden]{display:none!important}

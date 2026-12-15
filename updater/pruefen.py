@@ -4,7 +4,7 @@ Prüft: Margen/Renditen ohne Ausreisser (|Wert| > 100 % bzw. ROE > 200 %), kein 
 Signal passt zum Score und ist in allen Themen gleich, nur bekannte Signale, Kategorien vorhanden, Insider nur
 Käufe/Verkäufe, Stand nicht älter als 9 Tage.
 Ab 3.0 zusätzlich: Titeluniversum (Abdeckung inkl. Schwellenländer), Wetten (Pflichtfelder, Richtung, Ziel/Stopp passend zur
-Richtung, Trefferquote mit Basis, höchstens 5 je Periode, eindeutige IDs, Bilanz stimmt), Favoriten Bereich A, Kurse.
+Richtung, Trefferquote mit Basis, höchstens 5 je Periode, eindeutige IDs, Bilanz stimmt), Kurse. (Favoriten-Prüfung seit 4.0 entfernt.)
 Ab 3.1 zusätzlich Bereich D: alle Themen in themen-etfs.json (Schema 2) und themen-aktien.json, ETF-Pflichtfelder (ISIN, Quelle,
 mindestens eine SIX-Linie mit Yahoo-Symbol), Kriterium 200 Mio. CHF richtig gesetzt, Kurse für die ETF-Linien vorhanden.
 Exit-Code 1 bei Fehlern.
@@ -107,13 +107,6 @@ def pruefe_v3(fehler, warn):
     fertig = [x for x in w.get("wetten") or [] if x.get("status") == "abgeschlossen"]
     if w.get("wetten") and bil.get("abgeschlossen") != len(fertig):
         fehler.append("Bilanz stimmt nicht mit den abgeschlossenen Wetten überein")
-    st = load_json(APP_DATA / "strategie.json", {}) or {}
-    for g in ("ch", "welt", "em"):
-        n = len(((st.get("favoriten") or {}).get(g) or {}).get("titel") or [])
-        if n == 0:
-            fehler.append(f"Favoriten A: Gruppe {g} leer")
-        elif n < 10:
-            warn.append(f"Favoriten A: Gruppe {g} mit {n} Titeln")
     k = load_json(APP_DATA / "kurse.json", {}) or {}
     try:
         date.fromisoformat(k.get("stand"))

@@ -1,4 +1,5 @@
-// Rechenkern von Anlageideen 3.1: Aufteilung A/B/C/D, Modellportfolio (Bereich A), Beträge für Wetten (B/C), Megathemen (D), Sparplan.
+// Rechenkern von Anlageideen 4.0: zwei Teile – Kern (ETF-Kern nach Profil + Sparplan) und Megathemen (bewusste Wette).
+// Intern bleiben die Schlüssel a (Kern) und d (Megathemen); b und c (bis 3.5 Konjunktur und Trend) sind immer 0 und werden beim Laden in den Kern verschoben.
 // Reine Funktionen ohne DOM, in Node testbar (tests/modell.test.mjs). Keine Anlageberatung: Modellrechnungen.
 import { anlageklassen, regionsGewichte, etfFuer } from "./genius.js";
 import { mindesttrancheAnwenden, MIN_TRANCHE_STD, clampTranche } from "./tranchen.js";
@@ -55,6 +56,8 @@ export function aufteilungNormal(auf) {
   a.tranche = clampTranche(a.tranche);
   a.sparplan = Math.max(0, Math.round(Number(a.sparplan) || 0));
   TOEPFE.forEach((k) => (a[k] = Math.max(0, Math.min(100, Math.round(Number(a[k]) || 0)))));
+  // 4.0: B und C gibt es nicht mehr – ihr Anteil geht in den Kern
+  a.a = a.a + a.b + a.c; a.b = 0; a.c = 0;
   const s = a.a + a.b + a.c + a.d;
   if (s !== 100) { // reparieren: Abweichung in A
     a.a = Math.max(0, a.a + 100 - s);
@@ -62,6 +65,18 @@ export function aufteilungNormal(auf) {
     if (s2 !== 100) { a.a = AUFTEILUNG_STD.a; a.b = AUFTEILUNG_STD.b; a.c = AUFTEILUNG_STD.c; a.d = AUFTEILUNG_STD.d; }
   }
   return a;
+}
+
+// 4.0: ein Regler Kern ↔ Megathemen. wert = Anteil Megathemen in %, rastet auf 5 % ein; Kern = Rest.
+export function megaSetzen(auf, wert) {
+  const d = Math.max(0, Math.min(100, Math.round((Number(wert) || 0) / SCHRITT) * SCHRITT));
+  return { ...auf, a: 100 - d, b: 0, c: 0, d };
+}
+// −/+ und Pfeiltasten: ein 5-%-Schritt; ausserhalb des Rasters zuerst aufs nächste Raster in dieser Richtung
+export function megaSchritt(auf, richtung) {
+  const cur = Math.max(0, Math.min(100, Math.round(Number(auf.d) || 0)));
+  const ziel = richtung > 0 ? Math.min(100, (Math.floor(cur / SCHRITT) + 1) * SCHRITT) : Math.max(0, (Math.ceil(cur / SCHRITT) - 1) * SCHRITT);
+  return ziel === cur ? { ...auf } : megaSetzen(auf, ziel);
 }
 
 export const betraege = (auf) => ({ a: (auf.vermoegen * auf.a) / 100, b: (auf.vermoegen * auf.b) / 100, c: (auf.vermoegen * auf.c) / 100, d: (auf.vermoegen * (auf.d || 0)) / 100 });
@@ -82,13 +97,13 @@ export function wettenBetraege(wetten, budget, tranche) {
 
 const REG = { usa: "USA", europa: "Europa & übrige Industrieländer", schweiz: "Schweiz", japan: "Japan", em: "Schwellenländer" };
 
-// Modellportfolio Bereich A: ETF-Kern nach Regionen, Einzeltitel-Favoriten, Obligationen, Gold, Liquidität.
-// Seit 3.1 ohne Megathemen-Beimischung (die Megathemen stehen nur noch in Bereich D). ctx: { haus, etfs (etf-universum.etfs), favoriten (strategie.favoriten) }
+// Kern (früher Bereich A): ETF-Kern nach Regionen, Obligationen, Gold, Liquidität. Seit 4.0 ohne Einzeltitel.
+// Seit 3.1 ohne Megathemen-Beimischung (die stehen separat). ctx: { haus, etfs (etf-universum.etfs) }; Favoriten werden seit 4.0 ignoriert
 export function modellA(ctx, p, betrag, tranche = MIN_TRANCHE_STD) {
   const { haus, etfs, favoriten } = ctx;
   const ak = anlageklassen(haus, p);
   const { w } = regionsGewichte(haus, { markus: false });
-  const etPct = p.etAnteil;
+  const etPct = 0; // 4.0: keine Einzeltitel-Favoriten mehr (strenger Test analyse37 nicht bestanden) – Aktien nur über ETFs
   const aktien = ak.aktien;
   const etW = (aktien * etPct) / 100;
   const kernW = aktien - etW;
@@ -143,7 +158,7 @@ export function sparplan(positionen, monat) {
   return rows;
 }
 
-// ---------------------------------------------------------------- Bereich D · Megathemen
+// ---------------------------------------------------------------- Megathemen (früher Bereich D)
 // Bevorzugter ETF eines Themas für den Vorschlag: zuerst Fonds, die das Kriterium erfüllen (SIX, ≥ 200 Mio. CHF),
 // dann Passung «passend» vor «teilweise», dann mit CHF-Linie, dann grösserer Fonds. Rückgabe { etf, linie } oder null.
 // 3.3: hatKurs(symbol) – optional; Linien ohne Kurs werden nicht vorgeschlagen (z. B. wenn keine Quelle einen Kurs liefert)
