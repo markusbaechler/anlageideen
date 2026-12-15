@@ -8,7 +8,8 @@ export const STUFEN = [
 ];
 export const ABZEICHEN = [
   { id: "profil", name: "Profil gepackt", text: "Dein Anlegerprofil steht.", xp: 30 },
-  { id: "aufteilung", name: "Drei Töpfe", text: "Du hast A, B und C aufgeteilt.", xp: 20 },
+  { id: "aufteilung", name: "Vier Töpfe", text: "Du hast A, B, C und D aufgeteilt.", xp: 20 },
+  { id: "themen", name: "Themen-Kenner", text: "Die Megathemen in D angesehen.", xp: 10 },
   { id: "strategie", name: "Langfrist-Blick", text: "Modellportfolio angesehen.", xp: 10 },
   { id: "saison", name: "Saison-Spürnase", text: "Saisonale Wetten angesehen.", xp: 10 },
   { id: "kurz", name: "Wochen-Scout", text: "Kurze Wetten angesehen.", xp: 10 },

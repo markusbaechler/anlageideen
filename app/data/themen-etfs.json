@@ -1,188 +1,3760 @@
 {
- "schema": 1,
- "stand": "2026-12-07",
- "erstellt": "2026-12-07T13:28:26+01:00",
- "quelle": "justETF-Profilseiten (TER, Fondsgrösse, Kotierung), abgerufen am Erstellungsdatum; Fondsgrösse in CHF mit EZB-Referenzkurs umgerechnet",
- "kriterium": "An der SIX kotiert und Fondsgrösse mindestens 200 Mio. CHF. Kleinere oder nicht an der SIX gehandelte Fonds stehen als Kandidaten und werden nicht verwendet.",
+ "schema": 2,
+ "stand": "2026-12-15",
+ "erstellt": "2026-12-15T10:27:08+05:00",
+ "quelle": "justETF-Profilseiten (TER, Fondsgrösse, Ertrag) und SIX-Referenzdaten (Handelslinien)",
+ "kriterium": "Vorschlag nur für Fonds mit SIX-Kotierung und Fondsgrösse ab 200 Mio. CHF; kleinere Fonds sind markiert.",
+ "fx": {
+  "eurChf": 0.9223,
+  "quelle": "frankfurter.dev (EZB-Referenzkurse), Stichtag 04.12.2026"
+ },
+ "gruppen": "ETF CHF / ETF USD / ETF übrige = Handelslinie an der SIX Swiss Exchange in CHF, USD bzw. einer anderen Währung (EUR, GBP …)",
  "themen": {
   "ki-halbleiter": {
    "passung": "passend",
-   "hinweis": "Hält die grössten Halbleiterfirmen (Chips, Anlagen, Design). Software und Rechenzentrum-Zulieferer sind nur am Rand enthalten.",
-   "etf": "th-smhv"
+   "hinweis": "Halbleiter-, Speicherchip- und KI-ETFs. KI-Fonds enthalten neben Chips auch Software und Plattformen; Robotik-lastige Fonds decken das Thema nur teilweise ab.",
+   "etfs": [
+    {
+     "isin": "IE00BGV5VN51",
+     "name": "Xtrackers Artificial Intelligence & Big Data UCITS ETF 1C",
+     "ter": 0.35,
+     "groesseEurMio": 7496.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nasdaq Global Artificial Intelligence and Big Data",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "XAIX",
+       "s": "XAIX.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 6914,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BGV5VN51"
+    },
+    {
+     "isin": "IE00BMC38736",
+     "name": "VanEck Semiconductor UCITS ETF",
+     "ter": 0.35,
+     "groesseEurMio": 7119.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector US Listed Semiconductor 10% Capped Screened",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "SMHV",
+       "s": "SMHV.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 6566,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BMC38736"
+    },
+    {
+     "isin": "IE000I8KRLL9",
+     "name": "iShares MSCI Global Semiconductors UCITS ETF USD (Acc)",
+     "ter": 0.35,
+     "groesseEurMio": 4968.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI ACWI IMI Semiconductors & Semiconductor Equipment ESG Screened Select Capped",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "SEMI",
+       "s": "SEMI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 4582,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000I8KRLL9"
+    },
+    {
+     "isin": "IE00BK5BCD43",
+     "name": "L&G Artificial Intelligence UCITS ETF",
+     "ter": 0.49,
+     "groesseEurMio": 1636.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "ROBO Global Artificial Intelligence",
+     "anbieter": "Legal & General (LGIM)",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "AIAI",
+       "s": "AIAI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1509,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BCD43"
+    },
+    {
+     "isin": "IE000X59ZHE2",
+     "name": "iShares AI Infrastructure UCITS ETF USD (Acc)",
+     "ter": 0.35,
+     "groesseEurMio": 1196.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX Global AI Infrastructure",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "AINF",
+       "s": "AINF.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1103,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000X59ZHE2"
+    },
+    {
+     "isin": "IE00BDVPNG13",
+     "name": "WisdomTree Artificial Intelligence UCITS ETF USD Acc",
+     "ter": 0.4,
+     "groesseEurMio": 1064.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nasdaq CTA Artificial Intelligence",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WTAI",
+       "s": "WTAI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 981,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BDVPNG13"
+    },
+    {
+     "isin": "LU2023678282",
+     "name": "Amundi Global Memory Chips UCITS ETF Acc",
+     "ter": 0.45,
+     "groesseEurMio": 403.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Luxemburg",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Memory Chips",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "QBIT",
+       "s": "QBIT.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 372,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU2023678282"
+    },
+    {
+     "isin": "IE000Q9W2IR3",
+     "name": "iShares AI Adopters & Applications UCITS ETF USD (Acc)",
+     "ter": 0.35,
+     "groesseEurMio": 303.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX Global AI Adopters & Applications",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "AIAA",
+       "s": "AIAA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 279,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000Q9W2IR3"
+    },
+    {
+     "isin": "IE000G0E83X3",
+     "name": "iShares AI Innovation Active UCITS ETF USD (Acc)",
+     "ter": 0.73,
+     "groesseEurMio": 239.0,
+     "ertrag": "thesaurierend",
+     "replikation": null,
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": null,
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "IART",
+       "s": "IART.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 220,
+     "kriterienOk": true,
+     "passung": "passend",
+     "hinweis": "Aktiv verwaltet.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000G0E83X3"
+    },
+    {
+     "isin": "LU1861132840",
+     "name": "Amundi MSCI Robotics & AI UCITS ETF Acc",
+     "ter": 0.4,
+     "groesseEurMio": 1127.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Luxemburg",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "MSCI ACWI IMI Robotics & AI Filtered",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "GOAI",
+       "s": "GOAI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1039,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU1861132840"
+    },
+    {
+     "isin": "IE0003A512E4",
+     "name": "ARK Artificial Intelligence & Robotics UCITS ETF USD Accumulating",
+     "ter": 0.75,
+     "groesseEurMio": 247.0,
+     "ertrag": "thesaurierend",
+     "replikation": null,
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": null,
+     "anbieter": "ARK Invest International",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ARKI",
+       "s": "ARKI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 228,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003A512E4"
+    },
+    {
+     "isin": "IE000CEUZ052",
+     "name": "HANetf Defiance Memory UCITS ETF Accumulating",
+     "ter": 0.69,
+     "groesseEurMio": 119.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Defiance Global Memory Chip Select",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "DRAM",
+       "s": "DRAM.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 110,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000CEUZ052"
+    },
+    {
+     "isin": "LU2090063327",
+     "name": "Amundi MSCI Semiconductors UCITS ETF Dist",
+     "ter": 0.35,
+     "groesseEurMio": 92.0,
+     "ertrag": "ausschüttend",
+     "replikation": "physisch (voll)",
+     "domizil": "Luxemburg",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "MSCI ACWI Semiconductors & Semiconductor Equipment Filtered",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "SEMD",
+       "s": "SEMD.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 85,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU2090063327"
+    },
+    {
+     "isin": "IE0000XTDDA8",
+     "name": "Global X Artificial Intelligence UCITS ETF USD Accumulating",
+     "ter": 0.4,
+     "groesseEurMio": 77.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Artificial Intelligence",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "QAIU",
+       "s": "QAIU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 71,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0000XTDDA8"
+    },
+    {
+     "isin": "IE0000ZL1RD2",
+     "name": "Global X AI Semiconductor & Quantum UCITS ETF USD Acc",
+     "ter": 0.35,
+     "groesseEurMio": 51.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Mirae Asset AI Semiconductor & Quantum",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "CHPX",
+       "s": "CHPX.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 47,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0000ZL1RD2"
+    },
+    {
+     "isin": "IE000LGWDNE5",
+     "name": "Invesco Artificial Intelligence Enablers UCITS ETF Acc",
+     "ter": 0.35,
+     "groesseEurMio": 31.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Kensho Global Artificial Intelligence Enablers Screened",
+     "anbieter": "Invesco",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "IVAI",
+       "s": "IVAI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 29,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000LGWDNE5"
+    },
+    {
+     "isin": "IE000KXTLDE2",
+     "name": "First Trust Bloomberg Global Semiconductor Supply Chain UCITS ETF Class A USD ACC",
+     "ter": 0.6,
+     "groesseEurMio": 26.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Bloomberg Semiconductor Supply Chain Select",
+     "anbieter": "First Trust",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "CHPS",
+       "s": "CHPS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 24,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000KXTLDE2"
+    },
+    {
+     "isin": "IE000XHZP7D3",
+     "name": "WisdomTree AI Infrastructure UCITS ETF - USD Acc",
+     "ter": 0.5,
+     "groesseEurMio": 15.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree SemiAnalysis Artificial General Intelligence Infrastructure UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WAGI",
+       "s": "WAGI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 14,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000XHZP7D3"
+    },
+    {
+     "isin": "IE000YIQZ0H6",
+     "name": "First Trust Bloomberg Artificial Intelligence UCITS ETF Class A USD ACC",
+     "ter": 0.65,
+     "groesseEurMio": 6.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Bloomberg Artificial Intelligence Select",
+     "anbieter": "First Trust",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "FGPT",
+       "s": "FGPT.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 6,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000YIQZ0H6"
+    },
+    {
+     "isin": "IE000TS4B6Y3",
+     "name": "VanEck China Semiconductor UCITS ETF",
+     "ter": 0.65,
+     "groesseEurMio": 5.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector China Semiconductor 10% Capped Screened",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "SMHC",
+       "s": "SMHC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 5,
+     "kriterienOk": false,
+     "passung": "passend",
+     "hinweis": "Nur chinesische Halbleiterfirmen.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000TS4B6Y3"
+    },
+    {
+     "isin": "IE00BLCHJB90",
+     "name": "Global X Robotics & Artificial Intelligence UCITS ETF USD Accumulating",
+     "ter": 0.5,
+     "groesseEurMio": 108.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Global Robotics & Artificial Intelligence Thematic",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "BOTZ",
+       "s": "BOTZ.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 100,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLCHJB90"
+    },
+    {
+     "isin": "IE000WUTBLT5",
+     "name": "Defiance AI & Power Infrastructure UCITS ETF Acc",
+     "ter": 0.69,
+     "groesseEurMio": 49.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector Defiance US Listed AI and Power Infrastructure",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "AIPO",
+       "s": "AIPO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 45,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000WUTBLT5"
+    },
+    {
+     "isin": "IE000IM4K4K2",
+     "name": "Franklin AI, Metaverse and Blockchain UCITS ETF",
+     "ter": 0.3,
+     "groesseEurMio": 12.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Metaverse Innovation",
+     "anbieter": "Franklin Templeton",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "METE",
+       "s": "METE.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 11,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000IM4K4K2"
+    }
+   ]
   },
   "quantencomputing": {
    "passung": "passend",
-   "hinweis": "Junger, schwankungsreicher Fonds mit Unternehmen aus Quantencomputing und Zulieferern.",
-   "etf": "th-qntm"
+   "hinweis": "Junge, kleine Fonds mit Quantencomputing-Firmen und Zulieferern; sehr schwankungsreich.",
+   "etfs": [
+    {
+     "isin": "IE0007Y8Y157",
+     "name": "VanEck Quantum Computing UCITS ETF A",
+     "ter": 0.55,
+     "groesseEurMio": 679.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector Global Quantum Leaders",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "QNTM",
+       "s": "QNTM.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 626,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0007Y8Y157"
+    },
+    {
+     "isin": "IE000W8WMSL2",
+     "name": "WisdomTree Quantum Computing UCITS ETF USD Unhedged Acc",
+     "ter": 0.5,
+     "groesseEurMio": 289.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Classiq Quantum Computing",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WQTM",
+       "s": "WQTM.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 267,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000W8WMSL2"
+    },
+    {
+     "isin": "IE000C6ITGC8",
+     "name": "iShares Quantum Computing UCITS ETF USD (Acc)",
+     "ter": 0.5,
+     "groesseEurMio": 64.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX® Global Quantum Computing",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "QANT",
+       "s": "QANT.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 59,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000C6ITGC8"
+    }
+   ]
   },
   "robotik": {
    "passung": "passend",
-   "hinweis": "Automatisierung, Robotik und Industrie-KI weltweit; an der SIX in USD.",
-   "etf": "th-rbot"
+   "hinweis": "Robotik- und Automatisierungs-ETFs; Fonds mit Schwerpunkt KI decken das Thema teilweise ab.",
+   "etfs": [
+    {
+     "isin": "IE00BYZK4552",
+     "name": "iShares Automation & Robotics UCITS ETF",
+     "ter": 0.4,
+     "groesseEurMio": 4221.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "iSTOXX® FactSet Automation & Robotics",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "RBOT",
+       "s": "RBOT.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 3893,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYZK4552"
+    },
+    {
+     "isin": "IE00BMW3QX54",
+     "name": "L&G ROBO Global Robotics and Automation UCITS ETF",
+     "ter": 0.8,
+     "groesseEurMio": 1340.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "ROBO-STOX® Global Robotics and Automation",
+     "anbieter": "Legal & General (LGIM)",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ROBO",
+       "s": "ROBO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1236,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BMW3QX54"
+    },
+    {
+     "isin": "LU1861132840",
+     "name": "Amundi MSCI Robotics & AI UCITS ETF Acc",
+     "ter": 0.4,
+     "groesseEurMio": 1127.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Luxemburg",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "MSCI ACWI IMI Robotics & AI Filtered",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "GOAI",
+       "s": "GOAI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1039,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU1861132840"
+    },
+    {
+     "isin": "IE0003A512E4",
+     "name": "ARK Artificial Intelligence & Robotics UCITS ETF USD Accumulating",
+     "ter": 0.75,
+     "groesseEurMio": 247.0,
+     "ertrag": "thesaurierend",
+     "replikation": null,
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": null,
+     "anbieter": "ARK Invest International",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ARKI",
+       "s": "ARKI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 228,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003A512E4"
+    },
+    {
+     "isin": "IE000LCKJ888",
+     "name": "WisdomTree Physical AI, Humanoids and Drones UCITS ETF USD Unhedged Acc",
+     "ter": 0.45,
+     "groesseEurMio": 180.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Physical AI UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WPAI",
+       "s": "WPAI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 166,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000LCKJ888"
+    },
+    {
+     "isin": "IE00BLCHJB90",
+     "name": "Global X Robotics & Artificial Intelligence UCITS ETF USD Accumulating",
+     "ter": 0.5,
+     "groesseEurMio": 108.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Global Robotics & Artificial Intelligence Thematic",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "BOTZ",
+       "s": "BOTZ.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 100,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLCHJB90"
+    },
+    {
+     "isin": "IE000TMA3NX9",
+     "name": "HSBC MSCI China Robotics UCITS ETF USD (Acc)",
+     "ter": 0.5,
+     "groesseEurMio": 14.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI China All Shares IMI Robotics Select",
+     "anbieter": "HSBC ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "HBOT",
+       "s": "HBOT.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 13,
+     "kriterienOk": false,
+     "passung": "passend",
+     "hinweis": "Nur chinesische Robotik-Firmen.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000TMA3NX9"
+    }
+   ]
   },
   "cybersecurity": {
    "passung": "passend",
-   "hinweis": "Reiner Cybersecurity-Fonds, an der SIX in CHF.",
-   "etf": "th-ispy"
+   "hinweis": "Reine Cybersecurity-ETFs; eine Linie ist gegen CHF währungsgesichert.",
+   "etfs": [
+    {
+     "isin": "IE00BYPLS672",
+     "name": "L&G Cyber Security UCITS ETF",
+     "ter": 0.69,
+     "groesseEurMio": 4734.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "ISE Cyber Security UCITS",
+     "anbieter": "Legal & General (LGIM)",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ISPY",
+       "s": "ISPY.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 4366,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYPLS672"
+    },
+    {
+     "isin": "IE00BG0J4C88",
+     "name": "iShares Digital Security UCITS ETF USD (Acc)",
+     "ter": 0.4,
+     "groesseEurMio": 2264.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX® Global Digital Security",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "LOCK",
+       "s": "LOCK.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2088,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BG0J4C88"
+    },
+    {
+     "isin": "IE00BF16M727",
+     "name": "First Trust Nasdaq Cybersecurity UCITS ETF Acc",
+     "ter": 0.6,
+     "groesseEurMio": 1957.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nasdaq CTA Cybersecurity",
+     "anbieter": "First Trust",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "CIBR",
+       "s": "CIBR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1805,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BF16M727"
+    },
+    {
+     "isin": "IE00BLPK3577",
+     "name": "WisdomTree Cybersecurity UCITS ETF USD Acc",
+     "ter": 0.45,
+     "groesseEurMio": 844.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Team8 Cybersecurity UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WCBR",
+       "s": "WCBR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 778,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLPK3577"
+    },
+    {
+     "isin": "IE00BJXRZJ40",
+     "name": "Rize Cybersecurity and Data Privacy UCITS ETF",
+     "ter": 0.45,
+     "groesseEurMio": 148.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Cybersecurity Leaders",
+     "anbieter": "ARK Invest International",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "CYBR",
+       "s": "CYBR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 137,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BJXRZJ40"
+    },
+    {
+     "isin": "IE00BMH5Y871",
+     "name": "Global X Cybersecurity UCITS ETF USD Accumulating",
+     "ter": 0.5,
+     "groesseEurMio": 109.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Cybersecurity",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "BUGU",
+       "s": "BUGU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 101,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BMH5Y871"
+    },
+    {
+     "isin": "IE000ST40PX8",
+     "name": "L&G Cyber Security Innovation UCITS ETF USD Acc",
+     "ter": 0.49,
+     "groesseEurMio": 51.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Cyber Security Innovation",
+     "anbieter": "Legal & General (LGIM)",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ESPY",
+       "s": "ESPY.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 47,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000ST40PX8"
+    },
+    {
+     "isin": "IE000SC8O430",
+     "name": "L&G Cyber Security UCITS ETF CHF Hedged Acc",
+     "ter": 0.72,
+     "groesseEurMio": 39.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "CHF",
+     "waehrungsgesichert": true,
+     "index": "ISE Cyber Security UCITS (CHF Hedged)",
+     "anbieter": "Legal & General (LGIM)",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "USPC",
+       "s": "USPC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 36,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000SC8O430"
+    },
+    {
+     "isin": "IE00072RHT03",
+     "name": "Invesco Cybersecurity UCITS ETF Acc",
+     "ter": 0.35,
+     "groesseEurMio": 16.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Kensho Global Cyber Security Screened",
+     "anbieter": "Invesco",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ICBR",
+       "s": "ICBR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 15,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00072RHT03"
+    }
+   ]
   },
   "raumfahrt": {
    "passung": "passend",
-   "hinweis": "Satelliten, Raketen und Raumfahrt-Infrastruktur; nur rund 25 Titel, daher konzentriert.",
-   "etf": "th-jedi"
+   "hinweis": "Raumfahrt-ETFs sind klein und konzentriert; nur ein Fonds erreicht 200 Mio. CHF.",
+   "etfs": [
+    {
+     "isin": "IE000YU9K6K2",
+     "name": "VanEck Space Innovators UCITS ETF",
+     "ter": 0.55,
+     "groesseEurMio": 1308.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector Global Space Industry Screened",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "JEDI",
+       "s": "JEDI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1206,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000YU9K6K2"
+    },
+    {
+     "isin": "IE000A9G9R73",
+     "name": "iShares Space Technologies UCITS ETF USD (Acc)",
+     "ter": 0.5,
+     "groesseEurMio": 28.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX® Global Space Satellites and Drones",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "STRR",
+       "s": "STRR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 26,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000A9G9R73"
+    },
+    {
+     "isin": "IE000VDH1PG3",
+     "name": "WisdomTree Space Economy UCITS ETF USD Unhedged Acc",
+     "ter": 0.5,
+     "groesseEurMio": 22.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Space Economy UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WSPC",
+       "s": "WSPC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 20,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000VDH1PG3"
+    },
+    {
+     "isin": "IE000RUMHLK6",
+     "name": "Amundi Global Space Technologies UCITS ETF Acc",
+     "ter": 0.5,
+     "groesseEurMio": 1.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Space Technologies",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "SP4C",
+       "s": "SP4C.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000RUMHLK6"
+    },
+    {
+     "isin": "IE000W4A2Q38",
+     "name": "Global X Space Tech UCITS ETF USD Acc",
+     "ter": 0.5,
+     "groesseEurMio": null,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Mirae Asset Space Tech",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "LUNA",
+       "s": "LUNA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": null,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000W4A2Q38"
+    },
+    {
+     "isin": "IE000AON7ET1",
+     "name": "ARK Space & Defence Innovation UCITS ETF USD (Acc)",
+     "ter": 0.75,
+     "groesseEurMio": 32.0,
+     "ertrag": "thesaurierend",
+     "replikation": null,
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": null,
+     "anbieter": "ARK Invest International",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ARKX",
+       "s": "ARKX.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 30,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "hinweis": "Raumfahrt und Verteidigung gemischt.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000AON7ET1"
+    }
+   ]
   },
   "gesundheit": {
-   "passung": "teilweise",
-   "hinweis": "Breiter Gesundheitssektor der Industrieländer, nicht nur die ausgewählten Gesundheitsthemen.",
-   "etf": "hc-xtrackers"
+   "passung": "passend",
+   "hinweis": "Breite Gesundheitssektor-ETFs (Pharma, Biotech, Medtech) sowie Biotech- und Innovations-Fonds.",
+   "etfs": [
+    {
+     "isin": "IE00BM67HK77",
+     "name": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+     "ter": 0.25,
+     "groesseEurMio": 4087.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI World Health Care",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "XDWH",
+       "s": "XDWH.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 3769,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BM67HK77"
+    },
+    {
+     "isin": "IE00BYZK4776",
+     "name": "iShares Healthcare Innovation UCITS ETF",
+     "ter": 0.4,
+     "groesseEurMio": 1454.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "iSTOXX® FactSet Breakthrough Healthcare",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "HEAL",
+       "s": "HEAL.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1341,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYZK4776"
+    },
+    {
+     "isin": "IE0006FM6MI8",
+     "name": "Amundi S&P Global Health Care ESG UCITS ETF DR EUR (A)",
+     "ter": 0.18,
+     "groesseEurMio": 1081.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "S&P Developed Ex-Korea LargeMidCap Sustainability Enhanced Health Care",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WEL9",
+       "s": "WEL9.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 997,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0006FM6MI8"
+    },
+    {
+     "isin": "IE00BJ5JNZ06",
+     "name": "iShares MSCI World Health Care Sector Advanced UCITS ETF USD (Dist)",
+     "ter": 0.18,
+     "groesseEurMio": 817.0,
+     "ertrag": "ausschüttend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI World Health Care Advanced Select 20 35 Capped",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WHCS",
+       "s": "WHCS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 754,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BJ5JNZ06"
+    },
+    {
+     "isin": "IE00BYTRRB94",
+     "name": "State Street SPDR MSCI World Health Care UCITS ETF USD",
+     "ter": 0.3,
+     "groesseEurMio": 751.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI World Health Care",
+     "anbieter": "State Street",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WHEA",
+       "s": "WHEA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 693,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYTRRB94"
+    },
+    {
+     "isin": "IE0009QS7W62",
+     "name": "iShares MSCI World Health Care Sector Advanced UCITS ETF USD (Acc)",
+     "ter": 0.18,
+     "groesseEurMio": 496.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI World Health Care Advanced Select 20 35 Capped",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WHCA",
+       "s": "WHCA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 457,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009QS7W62"
+    },
+    {
+     "isin": "IE00BQ70R696",
+     "name": "Invesco Nasdaq Biotech UCITS ETF",
+     "ter": 0.4,
+     "groesseEurMio": 639.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nasdaq Biotechnology",
+     "anbieter": "Invesco",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "SBIO",
+       "s": "SBIO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 589,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "hinweis": "Nur US-Biotech.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BQ70R696"
+    },
+    {
+     "isin": "LU0533033311",
+     "name": "Amundi MSCI World Health Care UCITS ETF USD Acc",
+     "ter": 0.3,
+     "groesseEurMio": 107.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Luxemburg",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI World Health Care",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "LYHLTW",
+       "s": "LYHLTW.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 99,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU0533033311"
+    },
+    {
+     "isin": "IE000L4EH2K5",
+     "name": "Invesco S&P World Health Care ESG UCITS ETF Acc",
+     "ter": 0.18,
+     "groesseEurMio": 19.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Developed Ex-Korea LargeMidCap ESG Enhanced Health Care",
+     "anbieter": "Invesco",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WHCE",
+       "s": "WHCE.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 18,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000L4EH2K5"
+    },
+    {
+     "isin": "IE000R6TN604",
+     "name": "Bellevue Healthcare UCITS ETF USD Acc",
+     "ter": 0.55,
+     "groesseEurMio": 10.0,
+     "ertrag": "thesaurierend",
+     "replikation": null,
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": null,
+     "anbieter": "Bellevue Asset Management",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "CARE",
+       "s": "CARE.SW"
+      },
+      {
+       "ccy": "USD",
+       "ticker": "CARE",
+       "s": "CARE.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 9,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000R6TN604"
+    },
+    {
+     "isin": "IE00BM8R0N95",
+     "name": "Global X Genomics & Biotechnology UCITS ETF",
+     "ter": 0.5,
+     "groesseEurMio": 132.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Genomics",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "GNOM",
+       "s": "GNOM.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 122,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BM8R0N95"
+    },
+    {
+     "isin": "IE000O8KMPM1",
+     "name": "WisdomTree BioRevolution UCITS ETF USD Acc",
+     "ter": 0.45,
+     "groesseEurMio": 38.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree BioRevolution ESG Screened",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WDNA",
+       "s": "WDNA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 35,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000O8KMPM1"
+    },
+    {
+     "isin": "IE00036F4K40",
+     "name": "Xtrackers MSCI Global SDG 3 Good Health UCITS ETF 1C",
+     "ter": 0.35,
+     "groesseEurMio": 28.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI ACWI IMI SDG 3 Good Health and Well-being Select",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "XDG3",
+       "s": "XDG3.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 26,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00036F4K40"
+    },
+    {
+     "isin": "IE00BLR6QB00",
+     "name": "Global X Telemedicine & Digital Health UCITS ETF Acc USD",
+     "ter": 0.68,
+     "groesseEurMio": 5.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Telemedicine & Digital Health",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "EDOC",
+       "s": "EDOC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 5,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLR6QB00"
+    },
+    {
+     "isin": "IE0003WEWAX4",
+     "name": "Franklin Future Of Health And Wellness UCITS ETF",
+     "ter": 0.3,
+     "groesseEurMio": 3.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Sustainable Health and Wellness",
+     "anbieter": "Franklin Templeton",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "FOHW",
+       "s": "FOHW.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 3,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003WEWAX4"
+    }
+   ],
+   "nichtSix": [
+    {
+     "isin": "IE00BYXG2H39",
+     "name": "iShares Nasdaq US Biotechnology UCITS ETF"
+    }
+   ]
   },
   "alterung": {
    "passung": "passend",
-   "hinweis": "Pflege, Hörgeräte, Implantate und Vorsorge für eine alternde Gesellschaft; an der SIX in USD.",
-   "etf": "th-aged"
+   "hinweis": "Nur wenige Fonds bilden die alternde Gesellschaft direkt ab.",
+   "etfs": [
+    {
+     "isin": "IE00BYZK4669",
+     "name": "iShares Ageing Population UCITS ETF",
+     "ter": 0.4,
+     "groesseEurMio": 823.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "iSTOXX® FactSet Ageing Population",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "AGED",
+       "s": "AGED.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 759,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYZK4669"
+    },
+    {
+     "isin": "IE0005TF96I9",
+     "name": "VanEck Medical Robotics and Bionic Engineering UCITS ETF A",
+     "ter": 0.55,
+     "groesseEurMio": 15.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MVIS Global Bionic Healthcare ESG",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "CYBO",
+       "s": "CYBO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 14,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "hinweis": "Medizinrobotik und Bionik, ein Teilbereich des Themas.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0005TF96I9"
+    }
+   ]
   },
   "amr": {
    "passung": "keiner",
-   "hinweis": "Für Antibiotikaresistenz gibt es keinen eigenen UCITS-ETF. Breite Biotech- oder Healthcare-Innovation-ETFs enthalten das Thema nur am Rand und werden hier nicht als Ersatz verwendet.",
-   "etf": null
+   "hinweis": "Für Antibiotikaresistenz gibt es keinen eigenen UCITS-ETF. Breite Biotech- oder Healthcare-ETFs (siehe Gesundheit & Medizin) enthalten das Thema nur am Rand und werden hier nicht als Ersatz geführt.",
+   "etfs": []
   },
   "nahrung": {
    "passung": "keiner",
-   "hinweis": "Kein geeigneter Fonds: Rize Sustainable Future of Food (ESSN) ist an der SIX kotiert, aber zu klein; der grössere iShares Agribusiness (ISAG) ist an der SIX nicht kotiert.",
-   "etf": null,
-   "kandidaten": [
+   "hinweis": "Nur kleine Fonds an der SIX; der grössere iShares Agribusiness (IE00B6R52143) ist an der SIX nicht kotiert.",
+   "etfs": [
     {
      "isin": "IE00BLRPQH31",
      "name": "Rize Sustainable Future of Food UCITS ETF",
-     "ticker": "ESSN",
      "ter": 0.45,
-     "groesseChfMio": 48,
-     "grund": "zu klein"
-    },
-    {
-     "isin": "IE00B6R52143",
-     "name": "iShares Agribusiness UCITS ETF",
-     "ticker": null,
-     "ter": 0.55,
-     "groesseChfMio": 451,
-     "grund": "nicht an der SIX kotiert"
+     "groesseEurMio": 50.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive RIZE ETF Sustainable Future of Food",
+     "anbieter": "ARK Invest International",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ESSN",
+       "s": "ESSN.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 46,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLRPQH31"
     },
     {
      "isin": "IE000GLK5WA7",
      "name": "VanEck Agribusiness UCITS ETF A",
-     "ticker": "MOOO",
      "ter": 0.55,
+     "groesseEurMio": 7.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MVIS Global Agribusiness",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "MOOO",
+       "s": "MOOO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
      "groesseChfMio": 6,
-     "grund": "zu klein"
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000GLK5WA7"
+    }
+   ],
+   "nichtSix": [
+    {
+     "isin": "IE00B6R52143",
+     "name": "iShares Agribusiness UCITS ETF"
     }
    ]
   },
   "wasser": {
    "passung": "passend",
-   "hinweis": "Wasserversorger, Aufbereitung und Infrastruktur; ausschüttend, an der SIX in USD.",
-   "etf": "th-ih2o"
+   "hinweis": "Wasserversorger, Aufbereitung und Infrastruktur.",
+   "etfs": [
+    {
+     "isin": "IE00B1TXK627",
+     "name": "iShares Global Water UCITS ETF",
+     "ter": 0.65,
+     "groesseEurMio": 1976.0,
+     "ertrag": "ausschüttend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Global Water",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "IH2O",
+       "s": "IH2O.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1822,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B1TXK627"
+    },
+    {
+     "isin": "IE00BK5BC891",
+     "name": "L&G Clean Water UCITS ETF",
+     "ter": 0.49,
+     "groesseEurMio": 624.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Clean Water",
+     "anbieter": "Legal & General (LGIM)",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "GLUG",
+       "s": "GLUG.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 576,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BC891"
+    },
+    {
+     "isin": "FR0014002CH1",
+     "name": "Amundi MSCI Water UCITS ETF Acc",
+     "ter": 0.6,
+     "groesseEurMio": 85.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Frankreich",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "MSCI ACWI IMI Water Filtered",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "WATC",
+       "s": "WATC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 78,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0014002CH1"
+    },
+    {
+     "isin": "IE000BWKUES1",
+     "name": "Global X Clean Water UCITS ETF",
+     "ter": 0.5,
+     "groesseEurMio": 26.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Clean Water Industry",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "AQWA",
+       "s": "AQWA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 24,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000BWKUES1"
+    },
+    {
+     "isin": "IE000Q8F0M81",
+     "name": "First Trust Nasdaq Clean Edge Global Water UCITS ETF Acc",
+     "ter": 0.65,
+     "groesseEurMio": 13.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nasdaq Clean Edge Global Water",
+     "anbieter": "First Trust",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "H2OS",
+       "s": "H2OS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 12,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000Q8F0M81"
+    },
+    {
+     "isin": "IE0007WJ6B10",
+     "name": "Xtrackers MSCI Global Clean Water & Sanitation UCITS ETF 1C",
+     "ter": 0.35,
+     "groesseEurMio": 8.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI ACWI IMI SDG 6 Clean Water and Sanitation Select",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "XDG6",
+       "s": "XDG6.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 7,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0007WJ6B10"
+    }
+   ]
   },
   "stromnetze": {
    "passung": "passend",
-   "hinweis": "Intelligente Stromnetze und Elektro-Infrastruktur.",
-   "etf": "th-fgrd",
-   "kandidaten": [
+   "hinweis": "Stromnetz- und Elektrifizierungs-ETFs. Reine Solar-, Wind- und Clean-Energy-Fonds sind bewusst nicht aufgenommen (anderes Thema).",
+   "etfs": [
     {
-     "isin": "IE000YYVSM16",
-     "name": "VanEck Electrification and Power Infrastructure UCITS ETF Acc",
-     "ticker": "PIKA",
-     "ter": 0.55,
-     "groesseChfMio": 78,
-     "grund": "zu klein"
+     "isin": "IE000J80JTL1",
+     "name": "First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF Acc",
+     "ter": 0.63,
+     "groesseEurMio": 2212.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nasdaq OMX Clean Edge Smart Grid Infrastructure",
+     "anbieter": "First Trust",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "FGRD",
+       "s": "FGRD.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2040,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000J80JTL1"
     },
     {
      "isin": "IE000O7Q2E56",
      "name": "Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C",
-     "ticker": "WIRE",
      "ter": 0.35,
-     "groesseChfMio": 134,
-     "grund": "zu klein"
+     "groesseEurMio": 136.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nasdaq Global Electrification Technologies and Smart Grid",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "WIRE",
+       "s": "WIRE.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 125,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000O7Q2E56"
+    },
+    {
+     "isin": "IE000YYVSM16",
+     "name": "VanEck Electrification and Power Infrastructure UCITS ETF Acc",
+     "ter": 0.55,
+     "groesseEurMio": 83.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector Electrification",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "PIKA",
+       "s": "PIKA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 77,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000YYVSM16"
+    },
+    {
+     "isin": "IE0004LE6CM5",
+     "name": "Amundi Global Electrification Infrastructure UCITS ETF Acc",
+     "ter": 0.45,
+     "groesseEurMio": 3.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Electrification Infrastructure",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ACDC",
+       "s": "ACDC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 3,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0004LE6CM5"
+    },
+    {
+     "isin": "IE000WUTBLT5",
+     "name": "Defiance AI & Power Infrastructure UCITS ETF Acc",
+     "ter": 0.69,
+     "groesseEurMio": 49.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector Defiance US Listed AI and Power Infrastructure",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "AIPO",
+       "s": "AIPO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 45,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "hinweis": "KI und Strominfrastruktur gemischt.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000WUTBLT5"
     }
    ]
   },
   "energie": {
    "passung": "teilweise",
-   "hinweis": "Deckt nur den Uran-Teil des Themas (Uran-Minen). Gasinfrastruktur und Kernkraftwerk-Zulieferer sind nicht enthalten.",
-   "etf": "th-urnm"
+   "hinweis": "Uran- und Kernenergie-ETFs decken nur den Kernbrennstoff-Teil des Themas ab; Gasinfrastruktur ist nicht enthalten.",
+   "etfs": [
+    {
+     "isin": "IE000M7V94E1",
+     "name": "VanEck Uranium and Nuclear Technologies UCITS ETF A",
+     "ter": 0.55,
+     "groesseEurMio": 1450.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector Global Uranium and Nuclear Energy Infrastructure",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "NUCL",
+       "s": "NUCL.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1337,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000M7V94E1"
+    },
+    {
+     "isin": "IE000NDWFGA5",
+     "name": "Global X Uranium UCITS ETF USD Accumulating",
+     "ter": 0.65,
+     "groesseEurMio": 427.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Uranium & Nuclear Components",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "URNU",
+       "s": "URNU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 394,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000NDWFGA5"
+    },
+    {
+     "isin": "IE0005YK6564",
+     "name": "HANetf Sprott Uranium Miners UCITS ETF Acc",
+     "ter": 0.85,
+     "groesseEurMio": 279.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "North Shore Sprott Uranium Miners",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "URNM",
+       "s": "URNM.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 257,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0005YK6564"
+    },
+    {
+     "isin": "IE0003BJ2JS4",
+     "name": "WisdomTree Uranium and Nuclear Energy UCITS ETF USD Unhedged Acc",
+     "ter": 0.45,
+     "groesseEurMio": 201.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Uranium and Nuclear Energy UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "NCLR",
+       "s": "NCLR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 185,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003BJ2JS4"
+    },
+    {
+     "isin": "IE000BMZP0I6",
+     "name": "iShares Nuclear Energy and Uranium Mining UCITS ETF USD (Acc)",
+     "ter": 0.5,
+     "groesseEurMio": 27.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX® Global Nuclear Energy and Uranium Mining",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "NUUR",
+       "s": "NUUR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 25,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000BMZP0I6"
+    },
+    {
+     "isin": "IE0009TPHUV6",
+     "name": "UBS Nuclear Economies UCITS ETF USD acc",
+     "ter": 0.44,
+     "groesseEurMio": 2.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Uranium & Nuclear Economies",
+     "anbieter": "UBS ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "URAN",
+       "s": "URAN.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0009TPHUV6"
+    }
+   ]
   },
   "kupfer": {
    "passung": "passend",
-   "hinweis": "Kupferminen weltweit (Aktien, kein physisches Kupfer); lässt sich von Rohstoffpreisen stark bewegen.",
-   "etf": "th-copx"
+   "hinweis": "Kupferminen (Aktien, kein physisches Kupfer) sowie Lithium-, Batterie- und Metallproduzenten.",
+   "etfs": [
+    {
+     "isin": "IE0003Z9E2Y3",
+     "name": "Global X Copper Miners UCITS ETF USD Accumulating",
+     "ter": 0.55,
+     "groesseEurMio": 774.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Copper Miners",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "COPX",
+       "s": "COPX.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 714,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0003Z9E2Y3"
+    },
+    {
+     "isin": "IE00063FT9K6",
+     "name": "iShares Copper Miners UCITS ETF USD (Acc)",
+     "ter": 0.55,
+     "groesseEurMio": 391.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX Global Copper Miners",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "COPM",
+       "s": "COPM.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 361,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00063FT9K6"
+    },
+    {
+     "isin": "IE000ROSD5J6",
+     "name": "iShares Essential Metals Producers UCITS ETF USD (Acc)",
+     "ter": 0.55,
+     "groesseEurMio": 593.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Global Essential Metals Producers",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "METL",
+       "s": "METL.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 547,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "hinweis": "Breiter: verschiedene Industriemetalle.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000ROSD5J6"
+    },
+    {
+     "isin": "IE00BLCHJN13",
+     "name": "Global X Lithium & Battery Tech UCITS ETF USD Accumulating",
+     "ter": 0.6,
+     "groesseEurMio": 79.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Global Lithium",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "LITU",
+       "s": "LITU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 73,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "hinweis": "Lithium und Batterietechnik.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLCHJN13"
+    },
+    {
+     "isin": "IE000WDG5795",
+     "name": "iShares Lithium & Battery Producers UCITS ETF USD (Acc)",
+     "ter": 0.55,
+     "groesseEurMio": 34.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX Global Lithium and Battery Producers",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "LITM",
+       "s": "LITM.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 31,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "hinweis": "Lithium und Batterien.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000WDG5795"
+    },
+    {
+     "isin": "IE000J7QYHD8",
+     "name": "abrdn Future Raw Materials UCITS ETF USD Acc",
+     "ter": 0.45,
+     "groesseEurMio": 30.0,
+     "ertrag": "thesaurierend",
+     "replikation": null,
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": null,
+     "anbieter": "abrdn",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ARAW",
+       "s": "ARAW.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 28,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000J7QYHD8"
+    }
+   ]
   },
   "infrastruktur": {
    "passung": "teilweise",
-   "hinweis": "Nur USA: Baustoffe, Bau und Industrie rund um Infrastruktur. Europäische Titel des Themas fehlen.",
-   "etf": "th-pave"
+   "hinweis": "Infrastruktur-ETFs; globale Fonds enthalten vor allem Versorger und Verkehrsbetreiber, der Global-X-Fonds nur US-Bau und Baustoffe.",
+   "etfs": [
+    {
+     "isin": "IE00B1FZS467",
+     "name": "iShares Global Infrastructure UCITS ETF USD (Dist)",
+     "ter": 0.65,
+     "groesseEurMio": 2371.0,
+     "ertrag": "ausschüttend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "FTSE Global Core Infrastructure",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "INFR",
+       "s": "INFR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2187,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B1FZS467"
+    },
+    {
+     "isin": "LU0322253229",
+     "name": "Xtrackers S&P Global Infrastructure Swap UCITS ETF 1C",
+     "ter": 0.6,
+     "groesseEurMio": 674.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Luxemburg",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Global Infrastructure",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "XSGI",
+       "s": "XSGI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 622,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU0322253229"
+    },
+    {
+     "isin": "IE00BLCHJ534",
+     "name": "Global X U.S. Infrastructure Development UCITS ETF USD Accumulating",
+     "ter": 0.47,
+     "groesseEurMio": 661.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx U.S. Infrastructure Development",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "PAVE",
+       "s": "PAVE.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 610,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "hinweis": "Nur USA: Bau, Baustoffe und Industrie.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLCHJ534"
+    },
+    {
+     "isin": "IE00BQWJFQ70",
+     "name": "State Street SPDR Morningstar Multi-Asset Global Infrastructure UCITS ETF USD",
+     "ter": 0.4,
+     "groesseEurMio": 487.0,
+     "ertrag": "ausschüttend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Morningstar Global Multi-Asset Infrastructure",
+     "anbieter": "State Street",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "MAGI",
+       "s": "MAGI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 449,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BQWJFQ70"
+    },
+    {
+     "isin": "IE00BKTLJC87",
+     "name": "iShares Smart City Infrastructure UCITS ETF USD (Acc)",
+     "ter": 0.4,
+     "groesseEurMio": 346.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "STOXX® Global Smart City Infrastructure",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "CISB",
+       "s": "CISB.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 319,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BKTLJC87"
+    }
+   ],
+   "nichtSix": [
+    {
+     "isin": "IE000CK5G8J7",
+     "name": "iShares Global Infrastructure UCITS ETF USD (Acc)"
+    }
+   ]
   },
   "fintech": {
-   "passung": "keiner",
-   "hinweis": "Kein geeigneter Fonds: alle UCITS-Fintech-ETFs an der SIX sind mit unter 60 Mio. CHF zu klein.",
-   "etf": null,
-   "kandidaten": [
+   "passung": "teilweise",
+   "hinweis": "Fintech-ETFs sind sehr klein; Blockchain-Fonds decken den Teil tokenisierte Vermögenswerte ab.",
+   "etfs": [
+    {
+     "isin": "IE00BGBN6P67",
+     "name": "Invesco CoinShares Global Blockchain UCITS ETF Acc",
+     "ter": 0.65,
+     "groesseEurMio": 580.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "CoinShares Blockchain Global Equity",
+     "anbieter": "Invesco",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "BCHE",
+       "s": "BCHE.SW"
+      },
+      {
+       "ccy": "USD",
+       "ticker": "BCHE",
+       "s": "BCHE.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 535,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BGBN6P67"
+    },
+    {
+     "isin": "IE00BMDKNW35",
+     "name": "VanEck Crypto and Blockchain Innovators UCITS ETF",
+     "ter": 0.65,
+     "groesseEurMio": 292.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MVIS Global Digital Assets Equity",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "DAPP",
+       "s": "DAPP.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 269,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BMDKNW35"
+    },
     {
      "isin": "IE00BYMS5W68",
      "name": "Invesco KBW NASDAQ Fintech UCITS ETF Acc",
-     "ticker": "FTEK",
      "ter": 0.49,
+     "groesseEurMio": 57.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "KBW Nasdaq Financial Technology",
+     "anbieter": "Invesco",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "FTEK",
+       "s": "FTEK.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
      "groesseChfMio": 53,
-     "grund": "zu klein"
-    },
-    {
-     "isin": "IE00BLCHJZ35",
-     "name": "Global X FinTech UCITS ETF USD Accumulating",
-     "ticker": "FINX",
-     "ter": 0.6,
-     "groesseChfMio": 4,
-     "grund": "zu klein"
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BYMS5W68"
     },
     {
      "isin": "IE00BF92J153",
      "name": "L&G Digital Payments UCITS ETF",
-     "ticker": "DPAY",
      "ter": 0.49,
-     "groesseChfMio": 6,
-     "grund": "zu klein"
+     "groesseEurMio": 5.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Digital Payments",
+     "anbieter": "Legal & General (LGIM)",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "DPAY",
+       "s": "DPAY.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 5,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BF92J153"
+    },
+    {
+     "isin": "IE00BLCHJZ35",
+     "name": "Global X FinTech UCITS ETF USD Accumulating",
+     "ter": 0.6,
+     "groesseEurMio": 4.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Global Fintech Thematic",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "FINX",
+       "s": "FINX.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 4,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BLCHJZ35"
+    },
+    {
+     "isin": "IE000RDRMSD1",
+     "name": "iShares Blockchain Technology UCITS ETF USD (Acc)",
+     "ter": 0.5,
+     "groesseEurMio": 160.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "NYSE FactSet Global Blockchain Technologies Capped",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "BLKC",
+       "s": "BLKC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 148,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000RDRMSD1"
+    },
+    {
+     "isin": "IE000XAGSCY5",
+     "name": "Global X Blockchain UCITS ETF USD Accumulating",
+     "ter": 0.5,
+     "groesseEurMio": 47.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Solactive Blockchain",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "BKCH",
+       "s": "BKCH.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 43,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000XAGSCY5"
+    },
+    {
+     "isin": "IE00BF5DXP42",
+     "name": "First Trust Indxx Innovative Transaction & Process UCITS ETF Acc",
+     "ter": 0.65,
+     "groesseEurMio": 43.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Blockchain",
+     "anbieter": "First Trust",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "BLOK",
+       "s": "BLOK.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 40,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BF5DXP42"
+    },
+    {
+     "isin": "IE000940RNE6",
+     "name": "WisdomTree Blockchain UCITS ETF USD Acc",
+     "ter": 0.45,
+     "groesseEurMio": 28.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Blockchain UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WBLK",
+       "s": "WBLK.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 26,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000940RNE6"
+    },
+    {
+     "isin": "IE000YS5XL05",
+     "name": "Global X Stablecoin & Tokenisation UCITS ETF USD Accumulating",
+     "ter": 0.5,
+     "groesseEurMio": 1.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Mirae Asset Stablecoins and Tokenisation UCITS",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "TKNX",
+       "s": "TKNX.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000YS5XL05"
     }
    ]
   },
   "schwellenlaender": {
-   "passung": "teilweise",
-   "hinweis": "Breiter Schwellenländer-ETF (Näherung): enthält Indien und die übrigen Schwellenländer, aber nicht gezielt Konsum und Digitalisierung. Er ist zugleich der Regionen-Kern für Schwellenländer.",
-   "etf": "em-ishares-imi",
-   "kern": true,
-   "kandidaten": [
+   "passung": "passend",
+   "hinweis": "Indien-ETFs bilden den Kern des Themas ab; Schwellenländer-Asien- und breite Schwellenländer-ETFs sind eine Näherung (breite Schwellenländer-ETFs gehören in den Kern von Bereich A).",
+   "etfs": [
+    {
+     "isin": "IE00BHZRQZ17",
+     "name": "Franklin FTSE India UCITS ETF",
+     "ter": 0.19,
+     "groesseEurMio": 2193.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "FTSE India 30/18 Capped",
+     "anbieter": "Franklin Templeton",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "FLXI",
+       "s": "FLXI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2023,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BHZRQZ17"
+    },
+    {
+     "isin": "FR0010361683",
+     "name": "Amundi MSCI India Swap UCITS ETF EUR Acc",
+     "ter": 0.85,
+     "groesseEurMio": 826.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Frankreich",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "MSCI India",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "LYINC",
+       "s": "LYINC.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 762,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010361683"
+    },
     {
      "isin": "IE000N70F6V6",
      "name": "UBS MSCI India SF UCITS ETF USD (Acc)",
-     "ticker": "INDA",
      "ter": 0.15,
-     "groesseChfMio": 198,
-     "grund": "zu klein"
+     "groesseEurMio": 244.0,
+     "ertrag": "thesaurierend",
+     "replikation": "Synthetic ( Swap-based )",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI India",
+     "anbieter": "UBS ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "INDA",
+       "s": "INDA.SW"
+      },
+      {
+       "ccy": "USD",
+       "ticker": "INDA",
+       "s": "INDA.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 225,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000N70F6V6"
     },
     {
-     "isin": "IE00BZCQB185",
-     "name": "iShares MSCI India UCITS ETF USD (Acc)",
-     "ticker": null,
-     "ter": 0.65,
-     "groesseChfMio": 4923,
-     "grund": "nicht an der SIX kotiert"
+     "isin": "IE00BKM4GZ66",
+     "name": "iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc)",
+     "ter": 0.18,
+     "groesseEurMio": 35894.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI Emerging Markets Investable Market (IMI)",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "EIMI",
+       "s": "EIMI.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 33105,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "hinweis": "Breiter Schwellenländer-ETF, zugleich Kern-Baustein in A.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BKM4GZ66"
+    },
+    {
+     "isin": "IE00B5L8K969",
+     "name": "iShares MSCI EM Asia UCITS ETF (Acc)",
+     "ter": 0.2,
+     "groesseEurMio": 6812.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI Emerging Markets Asia",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "CSEMAS",
+       "s": "CSEMAS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 6283,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B5L8K969"
+    },
+    {
+     "isin": "IE00B466KX20",
+     "name": "State Street SPDR MSCI EM Asia UCITS ETF USD",
+     "ter": 0.55,
+     "groesseEurMio": 1246.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI Emerging Markets Asia",
+     "anbieter": "State Street",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "EMAS",
+       "s": "EMAS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1149,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B466KX20"
+    },
+    {
+     "isin": "IE00B7WK2W23",
+     "name": "UBS MSCI AC Asia ex Japan SF UCITS ETF USD acc",
+     "ter": 0.23,
+     "groesseEurMio": 928.0,
+     "ertrag": "thesaurierend",
+     "replikation": "Synthetic ( Swap-based )",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI AC Asia ex Japan",
+     "anbieter": "UBS ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "AJEUAS",
+       "s": "AJEUAS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 856,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B7WK2W23"
+    },
+    {
+     "isin": "LU1681044563",
+     "name": "Amundi MSCI Emerging Markets Asia UCITS ETF USD",
+     "ter": 0.2,
+     "groesseEurMio": 719.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Luxemburg",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI Emerging Markets Asia",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "AASU",
+       "s": "AASU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 663,
+     "kriterienOk": true,
+     "passung": "teilweise",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU1681044563"
+    },
+    {
+     "isin": "LU0292109690",
+     "name": "Xtrackers Nifty 50 Swap UCITS ETF 1C",
+     "ter": 0.85,
+     "groesseEurMio": 177.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Luxemburg",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Nifty 50",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "XNIF",
+       "s": "XNIF.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 163,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU0292109690"
+    },
+    {
+     "isin": "LU1681043169",
+     "name": "Amundi MSCI India Swap II UCITS ETF USD Acc",
+     "ter": 0.8,
+     "groesseEurMio": 82.0,
+     "ertrag": "thesaurierend",
+     "replikation": "synthetisch (Swap)",
+     "domizil": "Luxemburg",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI India",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "CI2USD",
+       "s": "CI2USD.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 76,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU1681043169"
+    },
+    {
+     "isin": "IE000VCYXLY9",
+     "name": "WisdomTree India Earnings UCITS ETF USD Unhedged Acc",
+     "ter": 0.55,
+     "groesseEurMio": 3.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree India Earnings UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "EPIN",
+       "s": "EPIN.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 3,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000VCYXLY9"
     }
    ]
   },
   "sicherheit": {
    "passung": "passend",
-   "hinweis": "Rüstung, Verteidigungselektronik und Cybersecurity für Verteidigung; stark in US- und Europa-Titeln.",
-   "etf": "th-dfns"
+   "hinweis": "Rüstungs- und Verteidigungs-ETFs (global, Europa, USA, Asien) – nur zur Einordnung und Beobachtung.",
+   "etfs": [
+    {
+     "isin": "IE000YYE6WK5",
+     "name": "VanEck Defense UCITS ETF A",
+     "ter": 0.55,
+     "groesseEurMio": 5991.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MarketVector Global Defense Industry",
+     "anbieter": "VanEck",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "DFNS",
+       "s": "DFNS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 5525,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000YYE6WK5"
+    },
+    {
+     "isin": "IE0002Y8CX98",
+     "name": "WisdomTree Europe Defence UCITS ETF EUR Unhedged Acc",
+     "ter": 0.4,
+     "groesseEurMio": 4509.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Europe Defence UCITS",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WDEF",
+       "s": "WDEF.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 4159,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0002Y8CX98"
+    },
+    {
+     "isin": "IE000OJ5TQP4",
+     "name": "HANetf Future of Defence UCITS ETF",
+     "ter": 0.49,
+     "groesseEurMio": 3021.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "EQM Future of Defence",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "NATO",
+       "s": "NATO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2786,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000OJ5TQP4"
+    },
+    {
+     "isin": "IE000U9ODG19",
+     "name": "iShares Global Aerospace & Defence UCITS ETF USD (Acc)",
+     "ter": 0.35,
+     "groesseEurMio": 1574.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Developed BMI Select Aerospace & Defense 35/20 Capped",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "DFND",
+       "s": "DFND.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 1452,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000U9ODG19"
+    },
+    {
+     "isin": "LU3038520774",
+     "name": "Amundi Stoxx Europe Defense UCITS ETF Acc",
+     "ter": 0.35,
+     "groesseEurMio": 577.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Luxemburg",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "STOXX Europe Total Market Defense Capped",
+     "anbieter": "Amundi ETF",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "DEFS",
+       "s": "DEFS.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 532,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU3038520774"
+    },
+    {
+     "isin": "LU3047998896",
+     "name": "BNP Paribas Easy Bloomberg Europe Defense UCITS ETF Acc",
+     "ter": 0.35,
+     "groesseEurMio": 525.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Luxemburg",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "Bloomberg Europe Defense Select",
+     "anbieter": "BNP Paribas Easy",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "GUARD",
+       "s": "GUARD.SW"
+      },
+      {
+       "ccy": "EUR",
+       "ticker": "GUARD",
+       "s": "GUARD.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 484,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU3047998896"
+    },
+    {
+     "isin": "IE000IR2DEM6",
+     "name": "iShares U.S. Aerospace & Defence UCITS ETF USD (Acc)",
+     "ter": 0.38,
+     "groesseEurMio": 450.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Dow Jones U.S. Select Aerospace & Defense Capped 35/20",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "DFCU",
+       "s": "DFCU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 415,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000IR2DEM6"
+    },
+    {
+     "isin": "IE000JCW3DZ3",
+     "name": "Global X Defence Tech UCITS ETF USD Accumulating",
+     "ter": 0.5,
+     "groesseEurMio": 443.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Mirae Asset Defence Tech",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ARMR",
+       "s": "ARMR.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 409,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000JCW3DZ3"
+    },
+    {
+     "isin": "IE000IAXNM41",
+     "name": "iShares Europe Defence UCITS ETF EUR (Acc)",
+     "ter": 0.35,
+     "groesseEurMio": 359.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "STOXX Europe Targeted Defence",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "EUR",
+       "ticker": "DFEU",
+       "s": "DFEU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 331,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000IAXNM41"
+    },
+    {
+     "isin": "IE000I7E6HL0",
+     "name": "HANetf Future of European Defence Screened UCITS ETF Acc",
+     "ter": 0.39,
+     "groesseEurMio": 161.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "VettaFi European Future of Defence Screened",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ARMY",
+       "s": "ARMY.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 148,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000I7E6HL0"
+    },
+    {
+     "isin": "IE000NVDQXE1",
+     "name": "First Trust Indxx Global Aerospace & Defence UCITS ETF Class A USD ACC",
+     "ter": 0.65,
+     "groesseEurMio": 134.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "Indxx Global Advanced Aerospace & Defence",
+     "anbieter": "First Trust",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "MISL",
+       "s": "MISL.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 124,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000NVDQXE1"
+    },
+    {
+     "isin": "IE000BRM9046",
+     "name": "Invesco Defence Innovation UCITS ETF Acc",
+     "ter": 0.35,
+     "groesseEurMio": 134.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "S&P Kensho Global Future Defense",
+     "anbieter": "Invesco",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "IDFN",
+       "s": "IDFN.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 124,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000BRM9046"
+    },
+    {
+     "isin": "LU3061478973",
+     "name": "Xtrackers Europe Defence Technologies UCITS ETF 1C",
+     "ter": 0.25,
+     "groesseEurMio": 43.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Luxemburg",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "STOXX Europe Total Market Defence Space and Cybersecurity Innovation",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "XDEF",
+       "s": "XDEF.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 40,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=LU3061478973"
+    },
+    {
+     "isin": "IE0008GRJRO8",
+     "name": "State Street SPDR S&P Europe Defense Vision UCITS ETF EUR Unhedged (Acc)",
+     "ter": 0.2,
+     "groesseEurMio": 29.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "S&P Europe Defense Vision",
+     "anbieter": "State Street",
+     "linien": [
+      {
+       "ccy": "EUR",
+       "ticker": "DEFV",
+       "s": "DEFV.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 27,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE0008GRJRO8"
+    },
+    {
+     "isin": "IE000WRQ9RR1",
+     "name": "Global X Europe Focused Defence Tech UCITS ETF EUR Accumulating",
+     "ter": 0.4,
+     "groesseEurMio": 22.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "EUR",
+     "waehrungsgesichert": false,
+     "index": "Mirae Asset Europe Defence Tech",
+     "anbieter": "Global X",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "EDEF",
+       "s": "EDEF.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 20,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000WRQ9RR1"
+    },
+    {
+     "isin": "IE000C7EUDG1",
+     "name": "HANetf Future of Defence Indo-Pac ex-China UCITS ETF Accumulating",
+     "ter": 0.59,
+     "groesseEurMio": 15.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "VettaFi Future of Defence Indo-Pac ex-China",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "QUAD",
+       "s": "QUAD.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 14,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000C7EUDG1"
+    },
+    {
+     "isin": "IE000KDY10O3",
+     "name": "HANetf Future of US Defence UCITS ETF Acc",
+     "ter": 0.65,
+     "groesseEurMio": 7.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "VettaFi American Future of Defence",
+     "anbieter": "HANetf",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "GIJO",
+       "s": "GIJO.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 6,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000KDY10O3"
+    },
+    {
+     "isin": "IE000017NMH7",
+     "name": "WisdomTree Asia Defence UCITS ETF USD Unhedged Acc",
+     "ter": 0.5,
+     "groesseEurMio": 2.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Asia Defence",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WDAF",
+       "s": "WDAF.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000017NMH7"
+    },
+    {
+     "isin": "IE000KLC2EN9",
+     "name": "WisdomTree Global Defence UCITS ETF USD Acc",
+     "ter": 0.4,
+     "groesseEurMio": 2.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "WisdomTree Global Defence",
+     "anbieter": "WisdomTree",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "WDGF",
+       "s": "WDGF.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2,
+     "kriterienOk": false,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000KLC2EN9"
+    },
+    {
+     "isin": "IE000AON7ET1",
+     "name": "ARK Space & Defence Innovation UCITS ETF USD (Acc)",
+     "ter": 0.75,
+     "groesseEurMio": 32.0,
+     "ertrag": "thesaurierend",
+     "replikation": null,
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": null,
+     "anbieter": "ARK Invest International",
+     "linien": [
+      {
+       "ccy": "CHF",
+       "ticker": "ARKX",
+       "s": "ARKX.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 30,
+     "kriterienOk": false,
+     "passung": "teilweise",
+     "hinweis": "Raumfahrt und Verteidigung gemischt.",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000AON7ET1"
+    }
+   ]
   },
   "qualitaet": {
    "passung": "passend",
-   "hinweis": "Qualitätsfaktor-ETF (hohe Kapitalrendite, stabile Gewinne, wenig Schulden) auf den MSCI World.",
-   "etf": "qual-ishares"
+   "hinweis": "Qualitätsfaktor-ETFs auf den MSCI World (hohe Kapitalrendite, stabile Gewinne, wenig Schulden).",
+   "etfs": [
+    {
+     "isin": "IE00BP3QZ601",
+     "name": "iShares Edge MSCI World Quality Factor UCITS ETF (Acc)",
+     "ter": 0.25,
+     "groesseEurMio": 5917.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (Stichprobe)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI World Sector Neutral Quality",
+     "anbieter": "iShares",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "IWQU",
+       "s": "IWQU.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 5457,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BP3QZ601"
+    },
+    {
+     "isin": "IE00BL25JL35",
+     "name": "Xtrackers MSCI World Quality UCITS ETF 1C",
+     "ter": 0.25,
+     "groesseEurMio": 3033.0,
+     "ertrag": "thesaurierend",
+     "replikation": "physisch (voll)",
+     "domizil": "Irland",
+     "fondswhg": "USD",
+     "waehrungsgesichert": false,
+     "index": "MSCI World Sector Neutral Quality",
+     "anbieter": "Xtrackers",
+     "linien": [
+      {
+       "ccy": "USD",
+       "ticker": "XDEQ",
+       "s": "XDEQ.SW"
+      }
+     ],
+     "linienQuelle": "SIX Swiss Exchange (Referenzdaten)",
+     "groesseChfMio": 2797,
+     "kriterienOk": true,
+     "passung": "passend",
+     "quelle": "justETF, abgerufen 15.12.2026",
+     "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BL25JL35"
+    }
+   ]
   }
  }
 }

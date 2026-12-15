@@ -5,6 +5,8 @@ Signal passt zum Score und ist in allen Themen gleich, nur bekannte Signale, Kat
 Käufe/Verkäufe, Stand nicht älter als 9 Tage.
 Ab 3.0 zusätzlich: Titeluniversum (Abdeckung inkl. Schwellenländer), Wetten (Pflichtfelder, Richtung, Ziel/Stopp passend zur
 Richtung, Trefferquote mit Basis, höchstens 5 je Periode, eindeutige IDs, Bilanz stimmt), Favoriten Bereich A, Kurse.
+Ab 3.1 zusätzlich Bereich D: alle Themen in themen-etfs.json (Schema 2) und themen-aktien.json, ETF-Pflichtfelder (ISIN, Quelle,
+mindestens eine SIX-Linie mit Yahoo-Symbol), Kriterium 200 Mio. CHF richtig gesetzt, Kurse für die ETF-Linien vorhanden.
 Exit-Code 1 bei Fehlern.
 
 Aufruf:  python3 updater/pruefen.py
@@ -106,7 +108,46 @@ def pruefe_v3(fehler, warn):
             warn.append(f"Kurse: Stand {k.get('stand')} ist {alter} Tage alt")
     except Exception:
         fehler.append("Kurse: kein gültiger Stand")
+    pruefe_d(fehler, warn, k)
     return len(ids)
+
+
+def pruefe_d(fehler, warn, kurse):
+    idx = load_json(APP_DATA / "themen.json", {}) or {}
+    te = load_json(APP_DATA / "themen-etfs.json", {}) or {}
+    ta = load_json(APP_DATA / "themen-aktien.json", {}) or {}
+    werte = kurse.get("werte") or {}
+    if te.get("schema") != 2:
+        fehler.append("themen-etfs.json: Schema 2 erwartet (Bereich D)")
+        return
+    ohne_kurs = []
+    for t in idx.get("themen") or []:
+        tid = t["id"]
+        x = (te.get("themen") or {}).get(tid)
+        if x is None:
+            fehler.append(f"D {tid}: fehlt in themen-etfs.json")
+            continue
+        if tid not in (ta.get("themen") or {}):
+            fehler.append(f"D {tid}: fehlt in themen-aktien.json")
+        elif not ((ta["themen"][tid].get("ch") or []) + (ta["themen"][tid].get("uebrige") or [])):
+            warn.append(f"D {tid}: keine Aktien")
+        for e in x.get("etfs") or []:
+            if not e.get("isin") or not e.get("quelle") or not e.get("name"):
+                fehler.append(f"D {tid}: ETF ohne ISIN/Name/Quelle")
+            if not e.get("linien"):
+                fehler.append(f"D {tid}: {e.get('isin')} ohne SIX-Handelslinie")
+            for l in e.get("linien") or []:
+                if not l.get("s", "").endswith(".SW") or not l.get("ccy"):
+                    fehler.append(f"D {tid}: {e.get('isin')} Linie ohne Yahoo-Symbol/Währung")
+                elif l["s"] not in werte:
+                    ohne_kurs.append(l["s"])
+            g = e.get("groesseChfMio")
+            if bool(e.get("kriterienOk")) != (g is not None and g >= 200):
+                fehler.append(f"D {tid}: {e.get('isin')} Kriterium 200 Mio. CHF falsch gesetzt ({g})")
+        if not x.get("etfs"):
+            warn.append(f"D {tid}: kein ETF")
+    if ohne_kurs:
+        warn.append(f"D: {len(set(ohne_kurs))} ETF-Linien ohne Kurs (z. B. {', '.join(sorted(set(ohne_kurs))[:5])})")
 
 
 def main() -> int:

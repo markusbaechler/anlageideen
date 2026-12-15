@@ -1,6 +1,7 @@
 """Wöchentliche Aktualisierung in einem Schritt (Routine Montag 08:00 Zürich).
 
 Ablauf: git pull --rebase → X-Posts zuordnen (falls Rohdateien da) → Megathemen-Analysen → Titeluniversum (ACWI, SPI, ETFs) →
+Aktien je Megathema für Bereich D →
 Marktdaten des Universums (Saison, Kennzahlen, Analysten, Termine, Insider) → Favoriten Bereich A → 5 neue kurze Wetten (Bereich C) →
 Kurse und Auswertung aller Wetten → Prüfung → Handelbarkeit (Swissquote) → Commit und Push (nur app/data, nie --force).
 
@@ -47,6 +48,8 @@ def main() -> int:
             probleme.append("Megathemen (einzelne Themen mit alten Daten)")
     if not schritt("Universum", "updater/universum.py"):
         probleme.append("Universum (bisherige Liste bleibt)")
+    if not schritt("Aktien je Megathema (D)", "updater/themen_aktien.py"):
+        probleme.append("Aktien je Megathema")
     if not schritt("Marktdaten", "updater/marktdaten.py", "--cache-tage", "0"):
         print("Marktdaten fehlgeschlagen: ohne frische Daten keine neuen Wetten.")
         return 2

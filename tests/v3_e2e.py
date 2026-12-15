@@ -1,6 +1,7 @@
-"""Playwright-Test 3.0 (mobil zuerst): alle Hauptseiten bei 390 px (Handy), 768 px (Tablet) und 1366 px (Desktop).
+"""Playwright-Test 3.1 (mobil zuerst): alle Hauptseiten bei 390 px (Handy), 768 px (Tablet) und 1366 px (Desktop).
 Prüft: keine JS-Fehler, axe ohne Verstösse, kein horizontales Überlaufen, Touch-Ziele ≥ 44 px, alte Links leiten weiter,
-Regler halten die Summe 100 %, Suche findet Titel, Spiel-Elemente lassen sich abschalten.
+vier Regler halten die Summe 100 %, alter 3.0-Stand wird mit D = 0 % übernommen, Bereich D (Themen aufklappen, fünf Gruppen,
+Auswahl speichern, Mindesttranche-Hinweis), A ohne Megathemen, Suche findet Titel, Spiel-Elemente lassen sich abschalten.
 Aufruf: python3 tests/v3_e2e.py http://localhost:18563/ [ausgabeordner]   (axe: AXE=/pfad/axe.min.js, sonst wird axe übersprungen)"""
 import sys, os, json
 from playwright.sync_api import sync_playwright
@@ -11,9 +12,9 @@ if out: os.makedirs(out, exist_ok=True)
 AXE_PFAD = next((p for p in [os.environ.get("AXE", ""), "/workspace/ux/axe.min.js", "node_modules/axe-core/axe.min.js"] if p and os.path.exists(p)), None)
 AXE = open(AXE_PFAD).read() if AXE_PFAD else None
 PROFIL = {"v": 1, "antworten": {"ziel": 3, "horizont": 2, "reaktion": 2, "erfahrung": 2, "einzeltitel": 1}, "erstellt": "2026-12-07T10:00:00Z", "geaendert": "2026-12-07T10:00:00Z"}
-SEITEN = ["#/", "#/aufteilung", "#/a", "#/a/sparplan", "#/a/favoriten", "#/a/themen", "#/b", "#/c", "#/bilanz", "#/mehr", "#/methodik",
+SEITEN = ["#/", "#/aufteilung", "#/a", "#/a/sparplan", "#/a/favoriten", "#/b", "#/c", "#/d", "#/d/ki-halbleiter", "#/d/sicherheit", "#/etf/SMHV.SW", "#/bilanz", "#/mehr", "#/methodik",
           "#/datenschutz", "#/impressum", "#/profil", "#/profil/quiz", "#/titel/NESN.SW", "#/titel/MELI", "#/titel/2330.TW", "#/etf/CHSPI.SW", "#/thema/ki-halbleiter"]
-ALT = {"#/genius": "#/a", "#/anlage": "#/a", "#/themen": "#/a/themen", "#/portfolio": "#/aufteilung", "#/start": "#/", "#/info": "#/methodik",
+ALT = {"#/genius": "#/a", "#/anlage": "#/a", "#/themen": "#/d", "#/a/themen": "#/d", "#/portfolio": "#/aufteilung", "#/start": "#/", "#/info": "#/methodik",
        "#/anlage/aktie/ki-halbleiter/NVDA": "#/titel/NVDA", "#/portfolio/etf/CHSPI": "#/etf/CHSPI.SW", "#/titel/ki-halbleiter/NVDA": "#/titel/NVDA"}
 KLEIN = """() => [...document.querySelectorAll('main button, main .chip, main .btn, main .prow, main input, main summary, nav a, #such-btn, .back')]
   .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden'; })
@@ -46,16 +47,49 @@ with sync_playwright() as p:
                 pg.add_script_tag(content=AXE)
                 v = pg.evaluate("axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations.map(v => v.id + ' (' + v.impact + '): ' + v.nodes.slice(0,2).map(n => n.target.join(' ')).join(', ')))")
                 check(not v, f"{breite}px {h}: axe {v}")
-            if out and breite == 390 and h in ("#/", "#/b", "#/c", "#/aufteilung"):
+            if out and breite == 390 and h in ("#/", "#/b", "#/c", "#/d/ki-halbleiter", "#/aufteilung"):
                 pg.screenshot(path=os.path.join(out, f"{breite}-{h.strip('#/').replace('/', '-') or 'start'}.png"))
         for alt, ziel in ALT.items():
             pg.goto(base + alt); pg.wait_for_timeout(700)
             check(pg.evaluate("location.hash") == ziel, f"{breite}px Weiterleitung {alt} -> {pg.evaluate('location.hash')} (erwartet {ziel})")
         if breite == 390:
             pg.goto(base + "#/aufteilung"); pg.wait_for_selector("#r-a")
+            check(pg.locator("main input[type=range]").count() == 4, "vier Regler A–D")
             pg.fill("#r-b", "40"); pg.dispatch_event("#r-b", "change"); pg.wait_for_timeout(200)
             a = json.loads(pg.evaluate("localStorage.getItem('anlageideen:aufteilung')") or "{}")
-            check(a.get("b") == 40 and a.get("a", 0) + a.get("b", 0) + a.get("c", 0) == 100, f"Regler: Summe 100 und gespeichert {a}")
+            summe = lambda a: sum(a.get(k, 0) for k in "abcd")
+            check(a.get("b") == 40 and summe(a) == 100, f"Regler: Summe 100 und gespeichert {a}")
+            pg.fill("#r-d", "25"); pg.dispatch_event("#r-d", "change"); pg.wait_for_timeout(200)
+            a = json.loads(pg.evaluate("localStorage.getItem('anlageideen:aufteilung')") or "{}")
+            check(a.get("d") == 25 and summe(a) == 100, f"Regler D: Summe 100 {a}")
+            check("CHF" in pg.inner_text("#o-d"), "Regler D zeigt CHF-Betrag")
+            # Migration: Stand aus 3.0 (drei Töpfe) -> D = 0 %, A/B/C unverändert
+            pg.evaluate("localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 100000, a: 80, b: 10, c: 10, tranche: 5000, sparplan: 500}))")
+            pg.reload(); pg.wait_for_selector("#r-d"); pg.wait_for_timeout(300)
+            check(pg.eval_on_selector("#r-d", "e => e.value") == "0" and pg.eval_on_selector("#r-a", "e => e.value") == "80", "Migration 3.0: D = 0 %, A = 80 %")
+            # A ohne Megathemen
+            pg.goto(base + "#/a"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
+            check(pg.locator("#tab-themen").count() == 0 and "Megathemen-Beimischung" not in pg.inner_text("main"), "A ohne Megathemen")
+            # Bereich D: Vermögen 100'000, D 10 % -> 10'000, Tranche 5'000 -> höchstens 2 Themen mit Betrag
+            pg.evaluate("localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 100000, a: 70, b: 10, c: 10, d: 10, tranche: 5000, sparplan: 500})); localStorage.removeItem('anlageideen:themenWahl')")
+            pg.goto(base + "#/d"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
+            check(pg.locator(".dth").count() == 18, f"D: 18 Themen ({pg.locator('.dth').count()})")
+            check("Noch keine Themen gewählt" in pg.inner_text("#dsum"), "D: Hinweis ohne Auswahl")
+            pg.click("#d-alle"); pg.wait_for_timeout(200)
+            wahl = json.loads(pg.evaluate("localStorage.getItem('anlageideen:themenWahl')") or "[]")
+            check(len(wahl) == 18, f"D: Auswahl gespeichert ({len(wahl)})")
+            check("reicht es für 2 von" in pg.inner_text("#dsum"), "D: Mindesttranche-Hinweis bei kleinem Betrag")
+            check(pg.locator("#dsum .plist li").count() == 2, "D: zwei Themen mit Betrag")
+            pg.click("#d-keine"); pg.wait_for_timeout(100)
+            pg.click('.switch[data-id="cybersecurity"]'); pg.wait_for_timeout(100)
+            check(json.loads(pg.evaluate("localStorage.getItem('anlageideen:themenWahl')")) == ["cybersecurity"], "D: Schalter speichert ein Thema")
+            check("10’000" in pg.inner_text("#dv-cybersecurity") or "10'000" in pg.inner_text("#dv-cybersecurity"), "D: ganzer Betrag auf ein Thema")
+            pg.click('#dt-wasser summary'); pg.wait_for_timeout(200)
+            txt = pg.inner_text("#dt-wasser")
+            check(all(g in txt for g in ["ETF CHF", "ETF USD", "ETF übrige", "Aktien CH", "Aktien übrige"]), "D: fünf Gruppen sichtbar")
+            check("keine passenden Titel gefunden" in txt, "D: leere Gruppe sichtbar markiert")
+            pg.goto(base + "#/d/amr"); pg.wait_for_selector("#dt-amr details[open]")
+            check(pg.locator("#dt-amr .dth-in .nodata").count() >= 3, "D: AMR ohne ETF, leere Gruppen markiert")
             pg.goto(base + "#/c"); pg.wait_for_selector("main h1")
             pg.click("#such-btn"); pg.fill("#such-i", "nestle"); pg.wait_for_timeout(1500)
             check(pg.locator("#such-r a").count() >= 1, "Suche findet Nestlé")
@@ -64,7 +98,7 @@ with sync_playwright() as p:
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
             check(pg.locator(".spiel").count() == 0, "Spiel-Elemente abschaltbar")
             ver = pg.evaluate("import('./js/config.js').then(m => m.CONFIG.version)")
-            check(ver == "3.0.1", f"Version {ver}")
+            check(ver == "3.1.0", f"Version {ver}")
         ctx.close()
     b.close()
 print(("OK – " if not fehler else f"{len(fehler)} Fehler – ") + "v3_e2e" + ("" if AXE else " (ohne axe)"))

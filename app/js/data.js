@@ -24,6 +24,7 @@ export const data = {
   titelIndex: () => getJSON("titel-index.json").catch(() => ({ titel: [], themen: {} })),
   etfs: () => getJSON("etf-universum.json"),
   themenEtfs: () => getJSON("themen-etfs.json").catch(() => ({ themen: {} })),
+  themenAktien: () => getJSON("themen-aktien.json").catch(() => ({ themen: {} })),
   etfDetails: () => getJSON("etf-details.json").catch(() => ({ etfs: {} })),
   haus: () => getJSON("hausmeinung.json"),
 };

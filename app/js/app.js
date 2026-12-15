@@ -1,17 +1,28 @@
-// Anlageideen 3.0 · mb – drei Bereiche: A Strategisch, B Saisonale Wetten (Monate), C Kurze Wetten (Wochen).
+// Anlageideen 3.1 · mb – vier Bereiche: A Strategisch, B Saisonale Wetten (Monate), C Kurze Wetten (Wochen), D Megathemen.
 import { CONFIG } from "./config.js";
 import { data, store, safeSym } from "./data.js";
 import { esc, num, datum, icon, reveal, toast, reduced, donut } from "./ui.js";
 import { FRAGEN, profil } from "./genius.js";
 import { profilLaden, profilSpeichern, profilLoeschen } from "./profilstore.js";
-import { anteilSetzen, betraege, wettenBetraege, modellA, sparplan, wetteStatus, satellitAnteil } from "./modell.js";
+import { anteilSetzen, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege, TOEPFE } from "./modell.js";
 import { clampTranche } from "./tranchen.js";
 import * as spiel from "./spiel.js";
-import { main, set, DISCLAIMER, RISIKO_WETTEN, RISIKO_A, kurs, pct, chf, curName, aufteilungLaden, aufteilungSpeichern, MONATE, MON_K, periodeText, SIGNAL, ring, richtungPill, kursChart, saisonBalken, animieren } from "./comp.js";
+import { main, set, DISCLAIMER, RISIKO_WETTEN, RISIKO_A, RISIKO_D, kurs, pct, chf, curName, aufteilungLaden, aufteilungSpeichern, MONATE, MON_K, periodeText, SIGNAL, ring, richtungPill, kursChart, saisonBalken, animieren } from "./comp.js";
 
 const REGION_NAME = { CH: "Schweiz", USA: "USA", Europa: "Europa", Japan: "Japan", Uebrige: "Übrige Industrieländer", EM: "Schwellenländer" };
 const GRUPPE = { ch: "Schweiz", welt: "Welt", em: "Schwellenländer" };
-const ABC = { a: { k: "A", n: "Strategisch", c: "#3554F4", href: "#/a" }, b: { k: "B", n: "Saisonal", c: "#00A08A", href: "#/b" }, c: { k: "C", n: "Kurzfristig", c: "#E8590C", href: "#/c" } };
+const ABC = { a: { k: "A", n: "Strategisch", c: "#3554F4", href: "#/a" }, b: { k: "B", n: "Saisonal", c: "#00A08A", href: "#/b" }, c: { k: "C", n: "Kurzfristig", c: "#E8590C", href: "#/c" }, d: { k: "D", n: "Megathemen", c: "#7C3AED", href: "#/d" } };
+
+// Bereich D: Themen in Reihenfolge der Attraktivität (Modellzahl der Themenanalyse), je mit ETFs, Aktien und vorgeschlagenem ETF.
+function dThemen(idx, te, ta) {
+  return [...idx.themen].sort((a, b) => (b.einschaetzung?.attraktivitaet ?? 0) - (a.einschaetzung?.attraktivitaet ?? 0) || (a.reihe ?? 99) - (b.reihe ?? 99)).map((t) => {
+    const x = te.themen?.[t.id] || {};
+    const etfs = x.etfs || [];
+    return { id: t.id, t, info: x, etfs, aktien: ta.themen?.[t.id] || { ch: [], uebrige: [] }, etf: etfVorschlag(etfs) };
+  });
+}
+const themenWahl = () => new Set((store.get("themenWahl", []) || []).filter((x) => typeof x === "string"));
+const dBetraege = (liste, wahl, budget, tranche) => themenBetraege(liste.filter((x) => wahl.has(x.id)), budget, tranche);
 
 function belohnen(id) { const a = spiel.verdienen(id); if (a) toast("Abzeichen: " + a.name + " (+" + a.xp + " XP)"); }
 const fehlerBox = (e) => '<div class="wrap"><p class="notice warn" role="alert">Daten konnten nicht geladen werden (' + esc(e.message || e) + '). Bitte später erneut versuchen.</p></div>';
@@ -35,23 +46,27 @@ function aktuellePeriode(wetten, bereich) {
 
 // ---------------------------------------------------------------- Übersicht
 async function viewStart() {
-  const [wd, pr] = await Promise.all([data.wetten(), Promise.resolve(profilLaden())]);
+  const [wd, pr, idx, te, ta] = await Promise.all([data.wetten(), Promise.resolve(profilLaden()), data.index(), data.themenEtfs(), data.themenAktien()]);
   const auf = aufteilungLaden();
   const bt = betraege(auf);
   const B = aktuellePeriode(wd.wetten, "B"), C = aktuellePeriode(wd.wetten, "C");
   const bil = wd.bilanz?.alle || {};
   const st = spiel.aktiv() ? spiel.stufe() : null;
-  const parts = ["a", "b", "c"].map((k) => ({ n: ABC[k].k + " " + ABC[k].n, w: auf[k], c: ABC[k].c }));
+  const parts = TOEPFE.map((k) => ({ n: ABC[k].k + " " + ABC[k].n, w: auf[k], c: ABC[k].c }));
   const topf = (k, sub, n) => '<a class="card topf reveal" href="' + ABC[k].href + '" style="--tc:' + ABC[k].c + '"><span class="tk" aria-hidden="true">' + ABC[k].k + '</span><span class="tt"><b>' + ABC[k].n + "</b><small>" + sub + '</small></span><span class="tv"><b>' + chf(bt[k]) + "</b><small>" + auf[k] + " % · " + n + "</small></span>" + icon("chevron", "go") + "</a>";
   const p = pr?.abgeleitet;
+  const dl = dThemen(idx, te, ta), wahl = themenWahl();
+  const db = dBetraege(dl, wahl, bt.d, auf.tranche);
+  const dsub = wahl.size ? (wahl.size === 1 ? "1 Thema" : wahl.size + " Themen") + " gewählt" + (db.n ? " · " + db.n + " mit Betrag" : " · kein Betrag") : "noch keine Themen gewählt";
   set(
-    '<section class="hero wrap"><div class="hero-in"><p class="eyebrow">Anlageideen · mb</p><h1>Dein Geld in drei Töpfen</h1><p>Langfristig anlegen, saisonale Muster nutzen und kurze Chancen prüfen – mit echten Daten und ehrlicher Bilanz.</p>' +
+    '<section class="hero wrap"><div class="hero-in"><p class="eyebrow">Anlageideen · mb</p><h1>Dein Geld in vier Töpfen</h1><p>Langfristig anlegen, saisonale Muster nutzen, kurze Chancen prüfen und Megathemen gezielt beimischen – mit echten Daten und ehrlicher Bilanz.</p>' +
     '<div class="hero-grid"><div class="hero-donut">' + donut(parts, "Vermögen:" + (auf.vermoegen >= 1e6 ? num(auf.vermoegen / 1e6, 1) + " Mio." : num(auf.vermoegen / 1000, 0) + "k")) + '</div><div><p class="hero-sum"><small>Vermögen (anpassbar)</small><b>' + chf(auf.vermoegen) + '</b></p><a class="btn light" href="#/aufteilung">' + icon("regler") + "Aufteilung anpassen</a></div></div></div></section>" +
     '<div class="wrap stack">' +
     (p ? "" : '<a class="card cta reveal" href="#/profil/quiz"><span class="ico">' + icon("ziel") + '</span><span><b>Starte mit deinem Profil</b><small>5 Karten, 1 Minute. Danach passt sich das Modellportfolio in A an.</small></span>' + icon("chevron", "go") + "</a>") +
     topf("a", p ? "Profil «" + esc(p.persona.name) + "» · Risiko " + p.risiko + "/100" : "Modellportfolio nach Profil", "Kern aus ETFs") +
     topf("b", B.periode ? MONATE[+B.periode.slice(5) - 1] + " " + B.periode.slice(0, 4) + " · " + B.liste.length + " Wetten" : "noch keine Wetten", "Monate") +
     topf("c", C.periode ? periodeText(C.liste[0]) + " · " + C.liste.length + " Wetten" : "noch keine Wetten", "Wochen") +
+    topf("d", dsub, idx.themen.length + " Themen") +
     '<a class="card bil reveal" href="#/bilanz"><span class="ico">' + icon("pokal") + '</span><span><b>Bilanz der Wetten</b><small>' + (bil.abgeschlossen ? bil.erfolge + " von " + bil.abgeschlossen + " abgeschlossenen Wetten erfolgreich" : "Startet ehrlich bei null: noch keine Wette abgeschlossen (" + (bil.offen || 0) + " laufen oder sind geplant).") + "</small></span>" + icon("chevron", "go") + "</a>" +
     (st ? '<div class="card spiel reveal" aria-label="Fortschritt"><div class="sp-top"><b>' + esc(st.name) + "</b><span>" + st.xp + " XP</span></div><div class=\"bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + st.pct + "\" aria-label=\"Fortschritt zur nächsten Stufe\"><i style=\"width:" + st.pct + '%"></i></div><p class="src">' + (st.next ? "Nächste Stufe: " + esc(st.next.name) + " ab " + st.next.min + " XP. " : "") + 'Abzeichen sammelst du beim Entdecken. <a href="#/mehr">Abschalten</a></p></div>' : "") +
     "</div>" + DISCLAIMER, "Übersicht");
@@ -60,30 +75,33 @@ async function viewStart() {
 
 // ---------------------------------------------------------------- Aufteilung (Regler)
 async function viewAufteilung() {
-  const wd = await data.wetten();
+  const [wd, idx, te, ta] = await Promise.all([data.wetten(), data.index(), data.themenEtfs(), data.themenAktien()]);
   let auf = aufteilungLaden();
+  const dl = dThemen(idx, te, ta), wahl = themenWahl();
   const B = aktuellePeriode(wd.wetten, "B"), C = aktuellePeriode(wd.wetten, "C");
   const regler = (k) => '<div class="regler" style="--tc:' + ABC[k].c + '"><div class="rg-top"><label for="r-' + k + '"><span class="tk" aria-hidden="true">' + ABC[k].k + "</span> " + ABC[k].n + '</label><output id="o-' + k + '" for="r-' + k + '"></output></div><input type="range" id="r-' + k + '" min="0" max="100" step="5" value="' + auf[k] + '" aria-describedby="h-' + k + '"><p class="src" id="h-' + k + '"></p></div>';
   set(zurueck("#/", "Übersicht") + kopf("Aufteilung", "Wie viel in welchen Topf?", "Verschiebe die Regler. Die Summe bleibt immer 100 %. Gespeichert wird nur auf diesem Gerät.") +
     '<div class="wrap stack"><div class="card"><label class="fld" for="verm">Vermögen in CHF</label><input id="verm" class="inp" inputmode="numeric" autocomplete="off" value="' + num(auf.vermoegen, 0) + '"><p class="src">Beispielwert, bitte anpassen. Die App überträgt nichts.</p></div>' +
-    '<div class="card">' + regler("a") + regler("b") + regler("c") + '<div class="aufbar" aria-hidden="true"><i id="ba"></i><i id="bb"></i><i id="bc"></i></div></div>' +
+    '<div class="card">' + TOEPFE.map(regler).join("") + '<div class="aufbar" aria-hidden="true">' + TOEPFE.map((k) => '<i id="b' + k + '"></i>').join("") + "</div></div>" +
     '<div class="card"><label class="fld" for="tr">Mindesttranche je Position (CHF)</label><input id="tr" class="inp" inputmode="numeric" autocomplete="off" value="' + num(auf.tranche, 0) + '"><p class="src">Kleinere Positionen lohnen sich wegen Courtagen kaum. Standard CHF 5’000.</p><button type="button" class="btn ghost small" id="std">Standard wiederherstellen</button></div>' +
     '<div class="card" id="folgen" aria-live="polite"></div></div>' + DISCLAIMER, "Aufteilung");
   const $ = (id) => document.getElementById(id);
   const zahl = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
   function zeichnen() {
     const bt = betraege(auf);
-    ["a", "b", "c"].forEach((k) => { $("r-" + k).value = auf[k]; $("r-" + k).style.setProperty("--fill", auf[k] + "%"); $("o-" + k).innerHTML = "<b>" + auf[k] + " %</b> · " + chf(bt[k]); $("b" + k).style.width = auf[k] + "%"; $("r-" + k).setAttribute("aria-valuetext", auf[k] + " Prozent, " + chf(bt[k])); });
+    TOEPFE.forEach((k) => { $("r-" + k).value = auf[k]; $("r-" + k).style.setProperty("--fill", auf[k] + "%"); $("o-" + k).innerHTML = "<b>" + auf[k] + " %</b> · " + chf(bt[k]); $("b" + k).style.width = auf[k] + "%"; $("r-" + k).setAttribute("aria-valuetext", auf[k] + " Prozent, " + chf(bt[k])); });
     const wb = (liste, budget) => wettenBetraege(liste.filter((w) => w.status !== "abgeschlossen"), budget, auf.tranche);
     const xb = wb(B.liste, bt.b), xc = wb(C.liste, bt.c);
-    $("h-a").textContent = "Modellportfolio mit ETF-Kern, Favoriten, Megathemen und Sparplan.";
+    const xd = dBetraege(dl, wahl, bt.d, auf.tranche);
+    $("h-a").textContent = "Modellportfolio mit ETF-Kern, Favoriten und Sparplan.";
+    $("h-d").textContent = !wahl.size ? "Noch keine Themen gewählt." : xd.n ? xd.n + " von " + xd.nGewaehlt + " gewählten Themen à " + chf(xd.jeThema) : xd.nMitEtf ? "Zu wenig für eine Tranche – keine Position." : "Kein gewähltes Thema mit passendem ETF.";
     $("h-b").textContent = xb.nKauf ? (xb.n ? xb.n + " von " + xb.nKauf + " Kaufen-Wetten à " + chf(xb.jeWette) : "Zu wenig für eine Tranche – keine Position.") : "Keine Kaufen-Wette offen.";
     $("h-c").textContent = xc.nKauf ? (xc.n ? xc.n + " von " + xc.nKauf + " Kaufen-Wetten à " + chf(xc.jeWette) : "Zu wenig für eine Tranche – keine Position.") : "Keine Kaufen-Wette offen.";
-    $("folgen").innerHTML = "<h2 class=\"h3\">Was daraus folgt</h2><ul class=\"plain\"><li><b>A:</b> " + chf(bt.a) + ' fürs <a href="#/a">Modellportfolio</a>.</li><li><b>B:</b> ' + chf(bt.b) + " → " + esc($("h-b").textContent) + '</li><li><b>C:</b> ' + chf(bt.c) + " → " + esc($("h-c").textContent) + '</li></ul><p class="src">Meiden-Wetten binden kein Geld. Reicht ein Topf nicht für alle Wetten, erhalten die Wetten mit der höchsten Trefferquote eine Tranche.</p>';
+    $("folgen").innerHTML = "<h2 class=\"h3\">Was daraus folgt</h2><ul class=\"plain\"><li><b>A:</b> " + chf(bt.a) + ' fürs <a href="#/a">Modellportfolio</a>.</li><li><b>B:</b> ' + chf(bt.b) + " → " + esc($("h-b").textContent) + '</li><li><b>C:</b> ' + chf(bt.c) + " → " + esc($("h-c").textContent) + '</li><li><b>D:</b> ' + chf(bt.d) + " → " + esc($("h-d").textContent) + ' <a href="#/d">Themen wählen</a></li></ul><p class="src">Meiden-Wetten binden kein Geld. Reicht ein Topf nicht für alle Wetten, erhalten die Wetten mit der höchsten Trefferquote eine Tranche. In D erhalten bei knappem Betrag die attraktivsten gewählten Themen eine Tranche.</p>';
   }
   const speichern = () => { aufteilungSpeichern(auf); belohnen("aufteilung"); };
-  ["a", "b", "c"].forEach((k) => $("r-" + k).addEventListener("input", (e) => { auf = anteilSetzen(auf, k, e.target.value); zeichnen(); }));
-  ["a", "b", "c"].forEach((k) => $("r-" + k).addEventListener("change", speichern));
+  TOEPFE.forEach((k) => $("r-" + k).addEventListener("input", (e) => { auf = anteilSetzen(auf, k, e.target.value); zeichnen(); }));
+  TOEPFE.forEach((k) => $("r-" + k).addEventListener("change", speichern));
   $("verm").addEventListener("change", (e) => { auf.vermoegen = zahl(e.target.value); e.target.value = num(auf.vermoegen, 0); zeichnen(); speichern(); });
   $("tr").addEventListener("change", (e) => { auf.tranche = clampTranche(e.target.value); e.target.value = num(auf.tranche, 0); zeichnen(); speichern(); });
   $("std").addEventListener("click", () => { auf.tranche = 5000; $("tr").value = num(5000, 0); zeichnen(); speichern(); toast("Mindesttranche auf CHF 5’000 gesetzt"); });
@@ -154,12 +172,12 @@ function posZeile(x) {
 
 async function viewA(sub = "portfolio") {
   const pr = profilLaden();
-  const [haus, uni, st, idx, te] = await Promise.all([data.haus(), data.etfs(), data.strategie(), data.index(), data.themenEtfs()]);
+  const [haus, uni, st] = await Promise.all([data.haus(), data.etfs(), data.strategie()]);
   const auf = aufteilungLaden();
   const bt = betraege(auf);
   belohnen("strategie");
   const p = pr?.abgeleitet;
-  const m = p ? modellA({ haus, etfs: uni.etfs, favoriten: st.favoriten, themen: idx.themen, themenEtfs: te.themen }, p, bt.a, auf.tranche) : null;
+  const m = p ? modellA({ haus, etfs: uni.etfs, favoriten: st.favoriten }, p, bt.a, auf.tranche) : null;
   let portfolio = "";
   if (!m) {
     portfolio = '<a class="card cta" href="#/profil/quiz"><span class="ico">' + icon("ziel") + '</span><span><b>Profil fehlt</b><small>Mit 5 Karten bestimmst du dein Risikoprofil. Daraus entsteht das Modellportfolio.</small></span>' + icon("chevron", "go") + "</a>";
@@ -168,26 +186,22 @@ async function viewA(sub = "portfolio") {
     const gruppe = (titel, liste, txt = "") => (liste.length ? '<h2 class="lh">' + titel + "</h2>" + (txt ? '<p class="src">' + txt + "</p>" : "") + '<ul class="plist">' + liste.map(posZeile).join("") + "</ul>" : "");
     const P = m.positionen;
     const entf = m.entfernt.length ? '<p class="notice">' + m.entfernt.length + " kleine Position(en) unter der Mindesttranche von " + chf(auf.tranche) + ' wurden auf die übrigen Positionen derselben Anlageklasse verteilt.</p>' : "";
-    portfolio = '<div class="card"><div class="alloc"><div>' + donut(kl, "Aktien:" + m.ak.aktien + " %") + '</div><ul class="legend">' + kl.map((x) => '<li><i style="background:' + x.c + '"></i>' + x.n + "<b>" + x.w + " %</b></li>").join("") + '</ul></div><p class="src">Profil «' + esc(p.persona.name) + "» (Risiko " + p.risiko + "/100). Davon Aktien: " + (100 - m.etPct - m.satPct) + " % ETF-Kern, " + m.etPct + " % Einzeltitel, " + m.satPct + ' % Megathemen. Regionen neutral nach MSCI-ACWI-Gewichten mit Konsens-Tilt grosser Häuser (Stand ' + esc(haus.stand) + ').</p></div>' +
+    portfolio = '<div class="card"><div class="alloc"><div>' + donut(kl, "Aktien:" + m.ak.aktien + " %") + '</div><ul class="legend">' + kl.map((x) => '<li><i style="background:' + x.c + '"></i>' + x.n + "<b>" + x.w + " %</b></li>").join("") + '</ul></div><p class="src">Profil «' + esc(p.persona.name) + "» (Risiko " + p.risiko + "/100). Davon Aktien: " + (100 - m.etPct) + " % ETF-Kern, " + m.etPct + ' % Einzeltitel. Megathemen stehen separat in <a href="#/d">Bereich D</a>. Regionen neutral nach MSCI-ACWI-Gewichten mit Konsens-Tilt grosser Häuser (Stand ' + esc(haus.stand) + ').</p></div>' +
       '<div class="card">' + entf +
       gruppe("ETF-Kern", P.filter((x) => x.baustein === "kern")) +
       gruppe("Einzeltitel-Favoriten", P.filter((x) => x.baustein === "favorit"), m.nTitel < m.nSoll ? "Mit " + chf(bt.a) + " und einer Mindesttranche von " + chf(auf.tranche) + " reicht es für " + m.nTitel + " statt " + m.nSoll + " Titel." : "") +
-      gruppe("Megathemen-Beimischung", P.filter((x) => x.baustein === "thema")) +
       gruppe("Obligationen und Gold", P.filter((x) => x.baustein === "obli" || x.baustein === "gold")) +
       gruppe("Liquidität", P.filter((x) => x.baustein === "liq")) + "</div>";
   }
   const sparMonat = auf.sparplan || 500;
-  const spar = m ? '<div class="card"><label class="fld" for="spar">Monatlicher Sparbetrag (CHF)</label><input id="spar" class="inp" inputmode="numeric" autocomplete="off" value="' + num(sparMonat, 0) + '"><div id="sparliste" aria-live="polite"></div><p class="src">Der Sparplan fliesst nur in die ETFs des Modells (Kern, Obligationen, Gold, Megathemen), im gleichen Verhältnis. Beträge unter CHF 50 gehen in die grösste Position. Ob ein ETF bei Saxo als Sparplan verfügbar ist und was er kostet, bitte vor dem Einrichten prüfen.</p></div>' : '<p class="notice">Zuerst das Profil bestimmen.</p>';
+  const spar = m ? '<div class="card"><label class="fld" for="spar">Monatlicher Sparbetrag (CHF)</label><input id="spar" class="inp" inputmode="numeric" autocomplete="off" value="' + num(sparMonat, 0) + '"><div id="sparliste" aria-live="polite"></div><p class="src">Der Sparplan fliesst nur in die ETFs des Modells (Kern, Obligationen, Gold), im gleichen Verhältnis. Beträge unter CHF 50 gehen in die grösste Position. Ob ein ETF bei Saxo als Sparplan verfügbar ist und was er kostet, bitte vor dem Einrichten prüfen.</p></div>' : '<p class="notice">Zuerst das Profil bestimmen.</p>';
   const fav = (g) => { const liste = st.favoriten[g]?.titel || []; return '<ol class="fav">' + liste.map((t, i) => '<li><a class="prow" href="#/titel/' + encodeURIComponent(t.s) + '"><span class="rank">' + (i + 1) + '</span><span class="pn"><b>' + esc(t.n) + "</b><small>" + esc(t.s) + " · " + esc(t.l) + " · " + esc(t.sek) + '</small><small class="kzz">ROE ' + num(t.kz.roe, 0) + " % · Umsatz " + pct(t.kz.umsW, 0) + " · KGV " + num(t.kz.kgvF, 1) + " · " + t.kz.anz + " Analysten" + (t.kz.pot != null ? ", Ziel " + pct(t.kz.pot, 0) : "") + '</small></span><span class="pv"><b>' + t.score + "</b><small>Score</small></span></a></li>").join("") + "</ol>"; };
   const favs = '<div class="chips" role="group" aria-label="Region">' + Object.entries(GRUPPE).map(([g, n], i) => '<button type="button" class="chip" aria-pressed="' + (i === 0) + '" data-g="' + g + '">' + n + "</button>").join("") + '</div><div class="card" id="favliste">' + fav("ch") + '</div><p class="src">Neutrale Auswahl aus ' + (st.favoriten.ch.pool + st.favoriten.welt.pool + st.favoriten.em.pool) + " geprüften Titeln (Filter: " + esc(st.regeln.filter) + "). Score 0–100 aus Qualität 30, Wachstum 20, Bewertung 20, Bilanz 10, Analysten 20 – Perzentile im jeweiligen Pool. Stand " + datum(st.stand) + ", Daten Yahoo Finance. Keine Kaufempfehlung.</p>";
-  const imPf = new Set((m?.positionen || []).filter((x) => x.thema).map((x) => x.thema.id));
-  const themen = '<ul class="tlist">' + [...idx.themen].sort((a, b) => (b.einschaetzung?.attraktivitaet ?? 0) - (a.einschaetzung?.attraktivitaet ?? 0)).map((t) => '<li><a class="prow" href="#/thema/' + t.id + '" style="--tc:' + esc(t.farbe || "#3554F4") + '"><span class="tdot" aria-hidden="true"></span><span class="pn"><b>' + esc(t.name) + (imPf.has(t.id) ? ' <span class="pill info">im Portfolio</span>' : "") + "</b><small>" + esc(t.kurz) + '</small></span><span class="pv"><b>' + (t.einschaetzung?.attraktivitaet != null ? num(t.einschaetzung.attraktivitaet, 1) : "–") + "</b><small>von 5</small></span></a></li>").join("") + '</ul><p class="src">Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum der ausgewählten Titel je Thema; Modellzahl, wöchentlich neu. Die drei attraktivsten Themen mit passendem SIX-ETF kommen als Beimischung ins Modell (Anteil je nach Profil 0–15 % der Aktien).</p>';
   set(kopf("A · Strategisch", "Langfristig anlegen", m ? "Modellportfolio für " + chf(bt.a) + " (Topf A, " + auf.a + " % deines Vermögens). ETFs bilden den Kern." : "Modellportfolio nach deinem Risikoprofil, mit ETFs als Kern.") +
-    '<div class="wrap">' + tabs("ta", [["portfolio", "Portfolio"], ["sparplan", "Sparplan"], ["favoriten", "Favoriten"], ["themen", "Megathemen"]], sub) +
+    '<div class="wrap">' + tabs("ta", [["portfolio", "Portfolio"], ["sparplan", "Sparplan"], ["favoriten", "Favoriten"]], sub) +
     '<section id="pan-portfolio" role="tabpanel" aria-labelledby="tab-portfolio" class="stack"' + (sub !== "portfolio" ? " hidden" : "") + ">" + portfolio + "</section>" +
     '<section id="pan-sparplan" role="tabpanel" aria-labelledby="tab-sparplan" class="stack"' + (sub !== "sparplan" ? " hidden" : "") + ">" + spar + "</section>" +
     '<section id="pan-favoriten" role="tabpanel" aria-labelledby="tab-favoriten" class="stack"' + (sub !== "favoriten" ? " hidden" : "") + ">" + favs + "</section>" +
-    '<section id="pan-themen" role="tabpanel" aria-labelledby="tab-themen" class="stack"' + (sub !== "themen" ? " hidden" : "") + ">" + themen + "</section>" +
     RISIKO_A + "</div>" + DISCLAIMER, "A · Strategisch");
   tabsBinden("ta", (k) => history.replaceState(null, "", "#/a" + (k === "portfolio" ? "" : "/" + k)));
   main().querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => {
@@ -394,10 +408,13 @@ async function viewTitel(sym) {
 }
 
 async function viewEtf(sym) {
-  const [uni, eu, ch, kurse, det] = await Promise.all([data.universum(), data.etfs(), data.chart(sym), data.kurse(), data.etfDetails()]);
-  const e = uni.etfs.find((x) => x.s === sym) || {};
+  const [uni, eu, ch, kurse, det, te] = await Promise.all([data.universum(), data.etfs(), data.chart(sym), data.kurse(), data.etfDetails(), data.themenEtfs()]);
   const tick = sym.replace(/\.SW$/, "");
-  const ee = eu.etfs.find((x) => x.ticker === tick && sym.endsWith(".SW")) || {};
+  // Themen-ETFs (Bereich D) stehen in themen-etfs.json, mit allen SIX-Handelslinien
+  let th = null, thLinie = null, thThemen = [];
+  Object.entries(te.themen || {}).forEach(([tid, x]) => (x.etfs || []).forEach((f) => { const l = (f.linien || []).find((y) => y.s === sym); if (l) { th = th || f; thLinie = thLinie || l; thThemen.push(tid); } }));
+  const e = uni.etfs.find((x) => x.s === sym) || (th ? { s: sym, n: th.name, isin: th.isin, q: "SIX" } : {});
+  const ee = eu.etfs.find((x) => x.ticker === tick && sym.endsWith(".SW")) || (th ? { name: th.name, isin: th.isin, ter: th.ter, index: th.index, ertrag: th.ertrag, groesseEurMio: th.groesseEurMio, ticker: tick, hinweis: th.hinweis, quelle: th.quelle } : {});
   const k = kurse.werte?.[sym] || {};
   const d = det.etfs?.[tick];
   const cur = k.cur || ch?.cur;
@@ -408,7 +425,7 @@ async function viewEtf(sym) {
     '<header class="phead wrap"><p class="eyebrow">ETF' + (e.q ? " · " + esc(e.q) : "") + "</p><h1>" + esc(ee.name || e.n || sym) + '</h1><p class="lead">' + esc(sym) + " · " + kurs(k.p, cur) + (k.r1t != null ? ' <span class="' + (k.r1t >= 0 ? "up" : "down") + '">' + pct(k.r1t, 2) + "</span>" : "") + (k.d ? "<small> · " + datum(k.d) + "</small>" : "") + "</p></header>" +
     '<div class="wrap stack"><div class="card" id="tchart"></div><div class="card"><h2 class="h3">Steckbrief</h2><dl class="kgrid">' +
     kz("ISIN", esc(ee.isin || e.isin || "") || '<span class="nodata">keine Daten</span>') + kz("TER", ee.ter != null ? num(ee.ter, 2) + " %" : '<span class="nodata">keine Daten</span>') + kz("Index", esc(ee.index || "") || '<span class="nodata">keine Daten</span>') + kz("Ertrag", esc(ee.ertrag || "") || '<span class="nodata">keine Daten</span>') + kz("Fondsgrösse", ee.groesseEurMio ? "EUR " + num(ee.groesseEurMio, 0) + " Mio." : '<span class="nodata">keine Daten</span>') + kz("Handel", e.q === "SIX" || sym.endsWith(".SW") ? "SIX (Saxo, Swissquote)" : esc(e.q || "") + " (über Saxo)") +
-    "</dl>" + (ee.hinweis ? '<p class="src">' + esc(ee.hinweis) + "</p>" : "") + '<p class="src">Quelle: ' + esc(ee.ticker ? "justETF, SIX" : "Yahoo Finance") + ". Vor dem Kauf Handelslinie und Kosten prüfen.</p></div>" +
+    "</dl>" + (th ? '<p class="src">Handelslinien an der SIX: ' + th.linien.map((l) => (l.s === sym ? "<b>" : "") + esc(l.ticker) + " (" + esc(l.ccy) + ")" + (l.s === sym ? "</b>" : "")).join(", ") + (th.groesseChfMio != null ? " · Fondsgrösse rund CHF " + num(th.groesseChfMio, 0) + " Mio." : "") + (th.kriterienOk ? "" : " · erfüllt das Kriterium von 200 Mio. CHF nicht") + '. Megathema: ' + thThemen.map((t) => '<a href="#/d/' + esc(t) + '">' + esc(t) + "</a>").join(", ") + ".</p>" : "") + (ee.hinweis ? '<p class="src">' + esc(ee.hinweis) + "</p>" : "") + '<p class="src">Quelle: ' + esc(ee.quelle || (ee.ticker ? "justETF, SIX" : "Yahoo Finance")) + ". Vor dem Kauf Handelslinie und Kosten prüfen.</p></div>" +
     (d?.top?.length ? '<div class="card"><h2 class="h3">Grösste Positionen</h2><ul class="plain small">' + d.top.slice(0, 10).map((x) => "<li>" + esc(x.name) + " · " + num(x.pct, 2) + " %</li>").join("") + '</ul><p class="src">' + esc(d.quelle || "justETF") + (d.stand ? ", Stand " + esc(d.stand) : "") + "</p></div>" : "") +
     '<div class="card"><h2 class="h3">Saisonmuster</h2>' + saisonBalken(sais) + proxyTxt + "</div></div>" + DISCLAIMER, ee.name || e.n || sym);
   chartUmschalter(document.getElementById("tchart"), ch, ch?.cur || cur);
@@ -419,14 +436,83 @@ async function viewThema(id) {
   const ein = th.einschaetzung || {};
   const imUni = new Set(uni.titel.map((x) => x.s));
   const KAT = [["leader", "Leader"], ["rising", "Rising Stars"], ["loosers", "Kursverlierer"], ["ch", "Schweizer Titel"]];
-  const etfId = te.themen?.[id]?.etf;
-  const etf = eu.etfs.find((x) => x.id === etfId);
+  const vs = etfVorschlag(te.themen?.[id]?.etfs || []);
+  void eu;
   const liste = (kat) => (th.titel || []).filter((t) => t.kategorie === kat).map((t) => '<li><a class="prow" href="#/titel/' + encodeURIComponent(t.symbol) + '"><span class="pn"><b>' + esc(t.anzeigename || t.name) + "</b><small>" + esc(t.symbol) + " · " + esc(t.land || "") + (kat === "loosers" && t.looserGruppe ? " · " + esc(t.looserGruppe === "erholung" ? "Erholungskandidat" : "Meiden") : "") + (imUni.has(t.symbol) ? "" : " · ausserhalb ACWI/SPI") + '</small></span><span class="pv"><b>' + (t.scores?.total ?? "–") + "</b><small>" + esc(t.fazit?.signal || "") + "</small></span></a></li>").join("");
-  set(zurueck("#/a/themen", "Megathemen") + kopf("Megathema", esc(th.name), esc((await data.index()).themen.find((x) => x.id === id)?.kurz || "")) +
+  set(zurueck("#/d/" + id, "D · Megathemen") + kopf("Megathema", esc(th.name), esc((await data.index()).themen.find((x) => x.id === id)?.kurz || "")) +
     '<div class="wrap stack"><div class="card"><dl class="kgrid">' + kz("Attraktivität", ein.attraktivitaet != null ? num(ein.attraktivitaet, 1) + " von 5" : "–") + kz("Bewertung", esc(ein.bewertungsniveau || "–")) + kz("Wachstum", esc(ein.wachstum || "–")) + kz("Analystenpotenzial", esc(ein.analystenpotenzial || "–")) + '</dl><p class="src">' + esc(ein.basis || "") + " Stand " + datum(th.stand) + ".</p>" +
-    (etf ? '<p>Passender ETF: <a href="#/etf/' + encodeURIComponent(etf.ticker + ".SW") + '">' + esc(etf.name) + "</a> (TER " + num(etf.ter, 2) + " %)</p>" : "") + "</div>" +
+    (vs ? '<p>Vorgeschlagener ETF in Bereich D: <a href="#/etf/' + encodeURIComponent(vs.linie.s) + '">' + esc(vs.etf.name) + "</a> (" + esc(vs.linie.ccy) + "-Linie, TER " + (vs.etf.ter != null ? num(vs.etf.ter, 2) + " %" : "keine Daten") + ')</p>' : '<p class="nodata">Kein ETF, der die Kriterien erfüllt.</p>') + '<p><a href="#/d/' + esc(id) + '">Alle ETFs und Aktien des Themas in Bereich D</a></p></div>' +
     KAT.map(([k, n]) => { const l = liste(k); return l ? '<div class="card"><h2 class="h3">' + n + '</h2><ul class="plist">' + l + "</ul></div>" : ""; }).join("") +
     "</div>" + DISCLAIMER, th.name);
+}
+
+// ---------------------------------------------------------------- D · Megathemen
+const GRUPPEN_D = [["chf", "ETF CHF"], ["usd", "ETF USD"], ["ueb", "ETF übrige"], ["ach", "Aktien CH"], ["aueb", "Aktien übrige"]];
+const REIN_TXT = { rein: "Kerngeschäft", stark: "starker Bezug", breit: "breiter Bezug" };
+function etfZeilen(x, gruppe) {
+  const passt = (l) => (gruppe === "chf" ? l.ccy === "CHF" : gruppe === "usd" ? l.ccy === "USD" : l.ccy !== "CHF" && l.ccy !== "USD");
+  const rows = [];
+  x.etfs.forEach((e) => (e.linien || []).filter(passt).forEach((l) => rows.push({ e, l })));
+  rows.sort((a, b) => (b.e.kriterienOk ? 1 : 0) - (a.e.kriterienOk ? 1 : 0) || (b.e.groesseChfMio || 0) - (a.e.groesseChfMio || 0));
+  return rows.map(({ e, l }) => {
+    const vor = x.etf && x.etf.etf === e && x.etf.linie === l;
+    const tags = (vor ? '<span class="pill info">Vorschlag</span>' : "") + (e.passung === "teilweise" ? '<span class="pill">deckt das Thema teilweise</span>' : "") + (!e.kriterienOk ? '<span class="pill warn">' + (e.groesseChfMio == null ? "Fondsgrösse unbekannt" : "unter 200 Mio. CHF") + "</span>" : "") + (e.waehrungsgesichert ? '<span class="pill">währungsgesichert</span>' : "");
+    return '<li><a class="prow" href="#/etf/' + encodeURIComponent(l.s) + '"><span class="pn"><b>' + esc(e.name) + "</b><small>" + esc(l.ticker) + " · " + esc(l.ccy) + " · TER " + (e.ter != null ? num(e.ter, 2) + " %" : '<span class="nodata">keine Daten</span>') + " · " + (e.groesseChfMio != null ? "CHF " + num(e.groesseChfMio, 0) + " Mio." : '<span class="nodata">Grösse keine Daten</span>') + (e.ertrag ? " · " + esc(e.ertrag) : "") + "</small>" + (tags ? '<span class="tags">' + tags + "</span>" : "") + "</span></a></li>";
+  });
+}
+function aktieZeilen(liste) {
+  return liste.map((a) => '<li><a class="prow" href="#/titel/' + encodeURIComponent(a.s) + '"><span class="pn"><b>' + esc(a.n) + "</b><small>" + esc(a.s) + " · " + esc(a.l || "Land unbekannt") + (a.sek ? " · " + esc(a.sek) : "") + (a.uni ? "" : " · ausserhalb ACWI/SPI") + '</small></span><span class="pv"><small>' + esc(REIN_TXT[a.rein] || "") + "</small></span></a></li>");
+}
+function dInhalt(x) {
+  const listen = { chf: etfZeilen(x, "chf"), usd: etfZeilen(x, "usd"), ueb: etfZeilen(x, "ueb"), ach: aktieZeilen(x.aktien.ch || []), aueb: aktieZeilen(x.aktien.uebrige || []) };
+  return GRUPPEN_D.map(([k, n]) => '<h3 class="lh">' + n + ' <small class="cnt">' + listen[k].length + "</small></h3>" + (listen[k].length ? '<ul class="plist">' + listen[k].join("") + "</ul>" : '<p class="nodata">keine passenden Titel gefunden</p>')).join("") +
+    (x.info.hinweis ? '<p class="src">' + esc(x.info.hinweis) + "</p>" : "") +
+    '<p class="src">ETF CHF/USD/übrige = Handelslinien an der SIX Swiss Exchange in dieser Währung (ein Fonds kann mehrere Linien haben). Aktien: Themen-Pool und Themenanalyse, abgeglichen mit dem Universum. <a href="#/thema/' + esc(x.id) + '">Themenanalyse mit Kennzahlen</a></p>';
+}
+async function viewD(offen = null) {
+  const [idx, te, ta] = await Promise.all([data.index(), data.themenEtfs(), data.themenAktien()]);
+  belohnen("themen");
+  const auf = aufteilungLaden();
+  const bt = betraege(auf);
+  const liste = dThemen(idx, te, ta);
+  let wahl = themenWahl();
+  const nEtf = (x) => x.etfs.reduce((s, e) => s + (e.linien || []).length, 0);
+  const nAkt = (x) => (x.aktien.ch || []).length + (x.aktien.uebrige || []).length;
+  const karte = (x) => '<li class="card dth" id="dt-' + x.id + '" style="--tc:' + esc(x.t.farbe || "#7C3AED") + '"><div class="dth-top"><span class="tdot" aria-hidden="true"></span><span class="pn"><h2 class="h3">' + esc(x.t.name) + "</h2><small>" + esc(x.t.kurz) + '</small></span><span class="pv" id="dv-' + x.id + '"></span></div>' +
+    '<div class="switch-row"><span><b id="dl-' + x.id + '">In den Vorschlag</b><small id="ds-' + x.id + '">' + (x.etf ? "ETF: " + esc(x.etf.etf.name) + " (" + esc(x.etf.linie.ccy) + "-Linie)" : "Kein ETF, der die Kriterien erfüllt – kein Betrag") + '</small></span><button type="button" role="switch" class="switch" data-id="' + x.id + '" aria-labelledby="dl-' + x.id + " dn-" + x.id + '" aria-checked="' + wahl.has(x.id) + '"><i></i><span class="sr-only" id="dn-' + x.id + '">' + esc(x.t.name) + "</span></button></div>" +
+    '<details data-id="' + x.id + '"' + (x.id === offen ? " open" : "") + "><summary>Titel anzeigen <small>" + nEtf(x) + " ETF-Linien · " + nAkt(x) + " Aktien</small></summary><div class=\"dth-in\">" + (x.id === offen ? dInhalt(x) : "") + "</div></details></li>";
+  set(kopf("D · Megathemen", "Megathemen gezielt beimischen", "Alle " + liste.length + " Themen mit passenden ETFs (nach Handelswährung an der SIX) und Aktien. Wähle Themen für den Vorschlag: Topf D wird gleichmässig auf sie verteilt.") +
+    '<div class="wrap stack"><div class="card" id="dsum" aria-live="polite"></div>' +
+    '<div class="row"><button type="button" class="btn ghost small" id="d-alle">Alle wählen</button><button type="button" class="btn ghost small" id="d-keine">Keine wählen</button></div>' +
+    '<ul class="dlist">' + liste.map(karte).join("") + "</ul>" +
+    '<p class="src">Reihenfolge nach Attraktivität 1–5 (Mittel aus Wachstum, Analystenpotenzial, Bewertung und Momentum der Titel je Thema; Modellzahl, wöchentlich neu). ETFs: ' + esc(te.quelle || "") + (te.stand ? ", Stand " + datum(te.stand) : "") + ". " + esc(te.kriterium || "") + " Aktien: " + esc(ta.quelle || "") + (ta.stand ? ", Stand " + datum(ta.stand) : "") + ".</p>" +
+    RISIKO_D + "</div>" + DISCLAIMER, "D · Megathemen");
+  const $ = (id) => document.getElementById(id);
+  function zeichnen() {
+    const db = dBetraege(liste, wahl, bt.d, auf.tranche);
+    liste.forEach((x) => {
+      const b = db.proThema[x.id];
+      $("dv-" + x.id).innerHTML = wahl.has(x.id) ? (b?.chf > 0 ? "<b>" + chf(b.chf) + "</b><small>Vorschlag</small>" : "<b>CHF 0</b><small>" + (b?.grund === "kein-etf" ? "kein ETF" : "zu wenig Betrag") + "</small>") : "<small>nicht gewählt</small>";
+      main().querySelector('.switch[data-id="' + x.id + '"]').setAttribute("aria-checked", wahl.has(x.id));
+    });
+    const gew = liste.filter((x) => wahl.has(x.id));
+    const ohne = gew.filter((x) => !x.etf);
+    const mitBetrag = gew.filter((x) => db.proThema[x.id]?.chf > 0);
+    $("dsum").innerHTML = '<h2 class="h3">Vorschlag für Topf D</h2><p>Topf D: <b>' + chf(bt.d) + "</b> (" + auf.d + ' % deines Vermögens) · Mindesttranche ' + chf(auf.tranche) + ' · <a href="#/aufteilung">ändern</a></p>' +
+      (!gew.length ? '<p class="notice">Noch keine Themen gewählt. Schalte unten bei den Themen «In den Vorschlag» ein.</p>' :
+        (mitBetrag.length ? '<ul class="plist">' + mitBetrag.map((x) => '<li><a class="prow" href="#/etf/' + encodeURIComponent(x.etf.linie.s) + '"><span class="pn"><b>' + esc(x.t.name) + "</b><small>" + esc(x.etf.etf.name) + " · " + esc(x.etf.linie.ticker) + " (" + esc(x.etf.linie.ccy) + ')</small></span><span class="pv"><b>' + chf(db.proThema[x.id].chf) + "</b><small>" + num((db.proThema[x.id].chf / Math.max(1, bt.d)) * 100, 0) + " % von D</small></span></a></li>").join("") + "</ul>" : "") +
+        (db.n < db.nMitEtf ? '<p class="notice warn">Mit ' + chf(bt.d) + " und einer Mindesttranche von " + chf(auf.tranche) + " reicht es für " + db.n + " von " + db.nMitEtf + " gewählten Themen mit ETF. Einen Betrag erhalten die attraktivsten gewählten Themen; die übrigen bleiben ohne Betrag. Mehr Themen: Anteil D erhöhen oder Mindesttranche senken.</p>" : "") +
+        (ohne.length ? '<p class="notice">Ohne ETF, der die Kriterien erfüllt (daher kein Betrag): ' + ohne.map((x) => esc(x.t.name)).join(", ") + ". Die Aktienlisten bleiben zur Information.</p>" : "")) +
+      '<p class="src">Gleichmässige Verteilung auf die gewählten Themen; je Thema ein ETF (bevorzugt die CHF-Linie an der SIX, Fondsgrösse mindestens 200 Mio. CHF). Modellrechnung, keine Empfehlung. Die Auswahl wird nur auf diesem Gerät gespeichert.</p>';
+  }
+  const speichern = () => { store.set("themenWahl", [...wahl]); belohnen("aufteilung"); };
+  main().querySelectorAll(".switch[data-id]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.id; if (wahl.has(id)) wahl.delete(id); else wahl.add(id); speichern(); zeichnen(); }));
+  $("d-alle").addEventListener("click", () => { wahl = new Set(liste.map((x) => x.id)); speichern(); zeichnen(); toast("Alle Themen gewählt"); });
+  $("d-keine").addEventListener("click", () => { wahl = new Set(); speichern(); zeichnen(); toast("Keine Themen gewählt"); });
+  main().querySelectorAll("details[data-id]").forEach((d) => d.addEventListener("toggle", () => { const inn = d.querySelector(".dth-in"); if (d.open && !inn.innerHTML) { inn.innerHTML = dInhalt(liste.find((x) => x.id === d.dataset.id)); } }));
+  zeichnen();
+  reveal(main());
+  if (offen && $("dt-" + offen)) setTimeout(() => $("dt-" + offen).scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }), 0);
 }
 
 // ---------------------------------------------------------------- Mehr, Methodik, Rechtliches
@@ -436,7 +522,7 @@ async function viewMehr() {
   const pr = profilLaden();
   set(kopf("Mehr", "Einstellungen und Infos", "") + '<div class="wrap stack"><ul class="card plist menu">' +
     zeile("#/profil", "Profil", pr ? "Typ «" + esc(pr.abgeleitet.persona.name) + "», Risiko " + pr.abgeleitet.risiko + "/100" : "Noch nicht bestimmt", "ziel") +
-    zeile("#/aufteilung", "Aufteilung A · B · C", "Vermögen, Regler, Mindesttranche", "regler") +
+    zeile("#/aufteilung", "Aufteilung A · B · C · D", "Vermögen, Regler, Mindesttranche", "regler") +
     zeile("#/bilanz", "Bilanz der Wetten", "Track Record seit " + datum(wd.start), "pokal") +
     zeile("#/methodik", "Methodik und Quellen", uni.abdeckung.titel + " Titel, " + uni.abdeckung.etfs + " ETFs", "info") +
     zeile("#/datenschutz", "Datenschutz", "Was wo gespeichert wird", "schloss") + zeile("#/impressum", "Impressum", "Verantwortlich, Haftung", "buch") +
@@ -452,18 +538,19 @@ async function viewMethodik() {
   const em = Object.entries(ab.schwellenlaender).map(([l, n]) => esc(l) + " " + n).join(" · ");
   set(zurueck("#/mehr", "Mehr") + kopf("Methodik", "Woher die Zahlen kommen", "Alle Daten stammen aus öffentlichen Quellen und tragen ein Datum. Fehlt ein Wert, steht «keine Daten» – geschätzt wird nicht.") +
     '<div class="wrap stack legal"><div class="card"><h2 class="h3">Titeluniversum</h2><p><b>' + num(ab.titel, 0) + " Aktien</b> und <b>" + ab.etfs + ' ETFs</b>.</p><ul class="plain">' + reg + '</ul><p class="src">Schwellenländer: ' + em + ".</p><p>" + esc(uni.quellen.ACWI) + ". " + esc(uni.quellen.SPI) + ". ETFs: " + esc(uni.quellen.ETF) + ". " + ab.fehlend + ' Titel ohne Kurs bei Yahoo (z. B. Börsen in Abu Dhabi und Manila) sind nicht enthalten.</p></div>' +
-    '<div class="card"><h2 class="h3">A · Strategisch</h2><p>Profil aus dem Karten-Quiz (Ziel, Horizont, Reaktion auf Verluste) → Aktienquote 15–95 %, Gold, Liquidität, Rest Obligationen CHF. Regionen neutral nach MSCI-ACWI-Marktgewichten mit einem begrenzten Tilt aus den 10-Jahres-Erwartungen von Research Affiliates, Vanguard, J.P. Morgan und BlackRock; Schweiz 20 % der Aktien. Kern über günstige, grosse SIX-ETFs. Einzeltitel-Favoriten: ' + esc(st.regeln.filter) + "; Score aus Qualität, Wachstum, Bewertung, Bilanz und Analysten (" + esc(st.regeln.streuung) + "). Megathemen: die drei attraktivsten der 18 Themen mit passendem ETF, je nach Profil 0–15 % der Aktien. Mindesttranche: kleinere Positionen werden auf die übrigen derselben Anlageklasse verteilt.</p></div>" +
+    '<div class="card"><h2 class="h3">A · Strategisch</h2><p>Profil aus dem Karten-Quiz (Ziel, Horizont, Reaktion auf Verluste) → Aktienquote 15–95 %, Gold, Liquidität, Rest Obligationen CHF. Regionen neutral nach MSCI-ACWI-Marktgewichten mit einem begrenzten Tilt aus den 10-Jahres-Erwartungen von Research Affiliates, Vanguard, J.P. Morgan und BlackRock; Schweiz 20 % der Aktien. Kern über günstige, grosse SIX-ETFs. Einzeltitel-Favoriten: ' + esc(st.regeln.filter) + "; Score aus Qualität, Wachstum, Bewertung, Bilanz und Analysten (" + esc(st.regeln.streuung) + "). Seit Version 3.1 ohne Megathemen-Beimischung (siehe D). Mindesttranche: kleinere Positionen werden auf die übrigen derselben Anlageklasse verteilt.</p></div>" +
     '<div class="card"><h2 class="h3">B · Saisonale Wetten</h2><p>Für jeden Titel und ETF mit mindestens 10 Jahren Historie: Anteil der Jahre mit Kursplus im Zielmonat, mittlere und mediane Monatsrendite (Monatsschlusskurse inklusive Dividenden, bis 20 Jahre). Kandidaten «Kaufen»: mindestens 70 % der Jahre im Plus, Mittel ≥ 1 %, Median ≥ 0.5 % und besser als der Durchschnittsmonat; «Meiden» spiegelbildlich. Rangfolge nach der unteren Grenze des Konfidenzintervalls der Trefferquote (berücksichtigt die Anzahl Jahre). Auswahl mit Streuung: ein Rotations-ETF, ein Schwellenland, ein Schweizer Titel, Länder- und Branchengrenzen. Liquiditätsfilter: ACWI-Gewicht ≥ 0.005 % oder Schweizer Börsenwert ≥ 1 Mrd. CHF. Kursziel = mittlere Rendite der positiven Jahre (2–15 %), Stopp = 1.5 × mittlerer Verlust der negativen Jahre (4–20 %). Kalendereffekte und Termine (Quartalszahlen, Ex-Dividende) ergänzen die Begründung.</p></div>' +
     '<div class="card"><h2 class="h3">C · Kurze Wetten</h2><p>Auslöser: Insider-Käufe (SEC Form 4 über Yahoo, mindestens USD 250’000 in 14 Tagen; SIX-Management-Käufe ab CHF 100’000 ohne Vergütungsfälle), Analysten-Hoch- und Herabstufungen der letzten 7 Tage (Schlagzeilen über Google News, eindeutig zugeordnet), stark überverkaufte Titel (RSI 14 unter 30, mindestens 15 % unter dem 52-Wochen-Hoch, Analysten positiv), Quartalszahlen im Haltezeitraum mit der Gewinnhistorie der letzten 4 Quartale, Notenbank-Termine und Medienberichte. Charttechnik und Momentum sind kein eigenes Signal. Haltedauer rund zwei Wochen; Kursziel = 1.5 × und Stopp = 1 × die übliche Schwankung über die Haltedauer (aus Wochenkursen). Die Trefferquote ist eine Rückrechnung des Signals über alle Titel der letzten 12 Monate.</p></div>' +
+    '<div class="card"><h2 class="h3">D · Megathemen</h2><p>18 Themen, je mit fünf Gruppen. <b>ETFs:</b> von Hand gepflegte Liste je Thema (gefunden über die Themenseiten von justETF), Kennzahlen und Handelslinien von der justETF-Profilseite; «ETF CHF», «ETF USD» und «ETF übrige» sind die Handelslinien an der SIX Swiss Exchange in CHF, USD bzw. einer anderen Währung (z. B. EUR, GBP). Ein Fonds mit mehreren Linien erscheint in mehreren Gruppen. Fonds unter 200 Mio. CHF Fondsgrösse sind markiert und werden nicht vorgeschlagen. <b>Aktien:</b> redaktionelle Themen-Pools und die wöchentliche Themenanalyse, abgeglichen mit dem Universum; «Aktien CH» = Schweizer Titel, «Aktien übrige» = alle anderen, sortiert nach Kerngeschäft, starkem und breitem Themenbezug. <b>Vorschlag:</b> Topf D gleichmässig auf die gewählten Themen, je ein ETF (passend vor teilweise, CHF-Linie bevorzugt, sonst USD). Reicht der Betrag nicht für alle in Mindesttranchen-Grösse, erhalten die attraktivsten gewählten Themen eine Tranche.</p></div>' +
     '<div class="card"><h2 class="h3">Bilanz und Erfolgsregeln</h2><ul class="plain"><li><b>Kaufen:</b> ' + esc(wd.regeln?.kaufen || "") + "</li><li><b>Meiden:</b> " + esc(wd.regeln?.meiden || "") + "</li><li>" + esc(wd.regeln?.kurse || "") + "</li></ul></div>" +
-    '<div class="card"><h2 class="h3">Aktualisierung</h2><ul class="plain"><li>Kurse und Auswertung der Wetten: täglich Montag bis Freitag nach US-Börsenschluss.</li><li>Universum, Kennzahlen, Analysten, Favoriten A und 5 neue kurze Wetten: wöchentlich am Montag.</li><li>5 neue saisonale Wetten: am Monatsanfang (oder Ende des Vormonats).</li></ul></div>' +
+    '<div class="card"><h2 class="h3">Aktualisierung</h2><ul class="plain"><li>Kurse und Auswertung der Wetten: täglich Montag bis Freitag nach US-Börsenschluss.</li><li>Universum, Kennzahlen, Analysten, Favoriten A, Aktien je Megathema und 5 neue kurze Wetten: wöchentlich am Montag.</li><li>Themen-ETFs (Kennzahlen, Handelslinien): quartalsweise; ihre Kurse täglich.</li><li>5 neue saisonale Wetten: am Monatsanfang (oder Ende des Vormonats).</li></ul></div>' +
     '<div class="card"><h2 class="h3">Grenzen</h2><ul class="plain"><li>Yahoo Finance ist eine inoffizielle Quelle; Kurse können verzögert oder fehlerhaft sein, Analysten-Änderungen führt Yahoo teils verspätet.</li><li>Die SPI-Liste ist eine Näherung (alle an der SIX primärkotierten Aktien); die offizielle Indexliste ist nicht frei verfügbar.</li><li>Die Stimmung auf X fliesst nur ein, wenn Posts für die Woche importiert wurden; es gibt keine automatische Stimmungszahl.</li><li>Saisonale Muster beruhen auf höchstens 20 Jahren und können zufällig sein.</li></ul></div></div>' + DISCLAIMER, "Methodik");
 }
 
 function viewDatenschutz() {
   set(zurueck("#/mehr", "Mehr") + '<div class="wrap legal stack"><h1>Datenschutz</h1>' +
     "<p><b>Kurz:</b> Die App hat kein Benutzerkonto, keinen eigenen Server mit Personendaten, keine Cookies, kein Tracking und keine Werbung. Deine Eingaben bleiben in deinem Browser.</p>" +
-    "<h2>Was auf deinem Gerät gespeichert wird</h2><p>Im lokalen Speicher deines Browsers (localStorage, Schlüssel mit Präfix «" + esc(CONFIG.speicherPrefix) + "»): deine Profil-Antworten, die Aufteilung auf A, B und C (Vermögen, Anteile, Mindesttranche, Sparbetrag) und der Stand der spielerischen Elemente. Diese Daten werden nicht übertragen. Das Löschen der Browserdaten entfernt sie; das Profil lässt sich auch unter «Profil» löschen.</p>" +
+    "<h2>Was auf deinem Gerät gespeichert wird</h2><p>Im lokalen Speicher deines Browsers (localStorage, Schlüssel mit Präfix «" + esc(CONFIG.speicherPrefix) + "»): deine Profil-Antworten, die Aufteilung auf A, B, C und D (Vermögen, Anteile, Mindesttranche, Sparbetrag), die in D gewählten Megathemen und der Stand der spielerischen Elemente. Diese Daten werden nicht übertragen. Das Löschen der Browserdaten entfernt sie; das Profil lässt sich auch unter «Profil» löschen.</p>" +
     "<h2>Hosting und Server-Protokolle</h2><p>Die App wird über GitHub Pages (GitHub Inc., USA) ausgeliefert. Beim Abruf verarbeitet GitHub technisch notwendige Verbindungsdaten wie die IP-Adresse und kann sie in Server-Protokollen speichern (siehe Datenschutzerklärung von GitHub). Der Betreiber nutzt keine Analyse- oder Statistikdienste.</p>" +
     "<h2>Fremdressourcen</h2><p>Schriften, Symbole und Daten werden von derselben Adresse wie die App geladen (keine Google Fonts, keine CDNs). Erst wenn du einen Link zu einer Quelle öffnest (z. B. Nachrichtenartikel), verlässt du die App; dann gelten die Bestimmungen jener Anbieter.</p>" +
     '<h2>Kontakt</h2><p>Verantwortlich: siehe <a href="#/impressum">Impressum</a>.</p><p class="src">Stand: Version ' + esc(CONFIG.version) + ". Diese Beschreibung gibt den technischen Aufbau wieder und ersetzt keine rechtliche Prüfung.</p></div>" + DISCLAIMER, "Datenschutz");
@@ -480,11 +567,13 @@ let suchIndex = null;
 const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9.]+/g, " ").trim();
 async function suchIndexLaden() {
   if (suchIndex) return suchIndex;
-  const [uni, idx, wd] = await Promise.all([data.universum(), data.index(), data.wetten()]);
+  const [uni, idx, wd, te] = await Promise.all([data.universum(), data.index(), data.wetten(), data.themenEtfs()]);
   const out = [];
+  const etfSyms = new Set(uni.etfs.map((e) => e.s));
   wd.wetten.filter((w) => w.status !== "abgeschlossen").forEach((w) => out.push({ typ: "Wette " + w.bereich, href: "#/wette/" + encodeURIComponent(w.id), n: w.name, sub: (w.richtung === "kaufen" ? "Kaufen" : "Meiden") + " · " + periodeText(w), h: norm(w.name + " " + w.symbol), r: 0 }));
-  idx.themen.forEach((t) => out.push({ typ: "Megathema", href: "#/thema/" + t.id, n: t.name, sub: t.kurz, h: norm(t.name + " " + t.kurz), r: 1 }));
+  idx.themen.forEach((t) => out.push({ typ: "Megathema", href: "#/d/" + t.id, n: t.name, sub: t.kurz, h: norm(t.name + " " + t.kurz), r: 1 }));
   uni.etfs.forEach((e) => out.push({ typ: "ETF", href: "#/etf/" + encodeURIComponent(e.s), n: e.n, sub: e.s + (e.isin ? " · " + e.isin : ""), h: norm(e.n + " " + e.s + " " + (e.isin || "") + " " + (e.kurz || "")), r: 2 }));
+  Object.values(te.themen || {}).forEach((x) => (x.etfs || []).forEach((e) => (e.linien || []).forEach((l) => { if (etfSyms.has(l.s)) return; etfSyms.add(l.s); out.push({ typ: "ETF", href: "#/etf/" + encodeURIComponent(l.s), n: e.name, sub: l.s + " · " + l.ccy + " · " + e.isin, h: norm(e.name + " " + l.s + " " + e.isin), r: 2 }); })));
   uni.titel.forEach((t) => out.push({ typ: "Aktie", href: "#/titel/" + encodeURIComponent(t.s), n: t.n, sub: t.s + " · " + t.l, h: norm(t.n + " " + t.s + " " + (t.isin || "") + " " + t.l), r: 3, w: t.w || 0 }));
   suchIndex = out;
   return out;
@@ -522,15 +611,17 @@ const umleiten = (h) => { location.replace(h); };
 const routes = [
   [/^#?\/?$/, viewStart, "start"],
   [/^#\/aufteilung$/, viewAufteilung, "start"],
-  [/^#\/a(?:\/(portfolio|sparplan|favoriten|themen))?$/, (s) => viewA(s || "portfolio"), "a"],
+  [/^#\/a\/themen$/, () => umleiten("#/d"), null],
+  [/^#\/a(?:\/(portfolio|sparplan|favoriten))?$/, (s) => viewA(s || "portfolio"), "a"],
   [/^#\/b(?:\/(\d{4}-\d{2}))?$/, (p) => viewB(p), "b"],
   [/^#\/c(?:\/(\d{4}-W\d{2}))?$/, (p) => viewC(p), "c"],
+  [/^#\/d(?:\/([\w-]+))?$/, (id) => viewD(id), "d"],
   [/^#\/wette\/(.+)$/, viewWette, null],
   [/^#\/bilanz$/, viewBilanz, "mehr"],
   [/^#\/titel\/([\w-]+)\/([^/]+)$/, (_t, s) => umleiten("#/titel/" + encodeURIComponent(s)), null],
   [/^#\/titel\/([^/]+)$/, viewTitel, null],
   [/^#\/etf\/([^/]+)$/, viewEtf, null],
-  [/^#\/thema\/([\w-]+)(?:\/\w+)?$/, viewThema, "a"],
+  [/^#\/thema\/([\w-]+)(?:\/\w+)?$/, viewThema, "d"],
   [/^#\/profil\/?$/, viewProfil, "mehr"],
   [/^#\/profil\/quiz$/, viewQuiz, "mehr"],
   [/^#\/mehr$/, viewMehr, "mehr"],
@@ -543,7 +634,7 @@ const routes = [
   [/^#\/(?:anlage|portfolio)\/etf\/([\w.-]+)$/, (t) => umleiten("#/etf/" + encodeURIComponent(t + ".SW")), null],
   [/^#\/portfolio\/extra\/(.+)$/, (s) => umleiten("#/titel/" + encodeURIComponent(s)), null],
   [/^#\/portfolio(\/vergleich)?\/?$/, () => umleiten("#/aufteilung"), null],
-  [/^#\/themen\/?$/, () => umleiten("#/a/themen"), null],
+  [/^#\/themen\/?$/, () => umleiten("#/d"), null],
   [/^#\/(start|home)\/?$/, () => umleiten("#/"), null],
   [/^#\/info\/?$/, () => umleiten("#/methodik"), null],
 ];

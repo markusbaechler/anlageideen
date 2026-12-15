@@ -1,0 +1,739 @@
+{
+ "hinweis": "Von Hand gepflegte Liste der Themen-ETFs für Bereich D (Megathemen). Je Thema die ISINs mit Passung: «passend» = bildet das Thema im Kern ab, «teilweise» = deckt nur einen Teil ab oder ist breiter. Gefunden über die justETF-Themenseiten («seiten», Aufruf: python3 updater/themen_etfs.py --entdecken) und gezielte Suche; Kennzahlen und SIX-Handelslinien holt updater/themen_etfs.py von den justETF-Profilseiten. «ausschluss» = geprüft und bewusst nicht aufgenommen (thematisch zu weit weg).",
+ "stand": "2026-12-15",
+ "minChfMio": 200,
+ "themen": {
+  "ki-halbleiter": {
+   "seiten": [
+    "invest-in-semiconductors",
+    "invest-in-artificial-intelligence"
+   ],
+   "hinweis": "Halbleiter-, Speicherchip- und KI-ETFs. KI-Fonds enthalten neben Chips auch Software und Plattformen; Robotik-lastige Fonds decken das Thema nur teilweise ab.",
+   "isins": [
+    {
+     "isin": "IE00BMC38736",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000I8KRLL9",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU2023678282",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000CEUZ052",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU2090063327",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000KXTLDE2",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000TS4B6Y3",
+     "passung": "passend",
+     "hinweis": "Nur chinesische Halbleiterfirmen."
+    },
+    {
+     "isin": "IE00BGV5VN51",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BK5BCD43",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BDVPNG13",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000X59ZHE2",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000Q9W2IR3",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000G0E83X3",
+     "passung": "passend",
+     "hinweis": "Aktiv verwaltet."
+    },
+    {
+     "isin": "IE0000XTDDA8",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0000ZL1RD2",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000LGWDNE5",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000XHZP7D3",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000YIQZ0H6",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU1861132840",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE0003A512E4",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00BLCHJB90",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000WUTBLT5",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000IM4K4K2",
+     "passung": "teilweise"
+    }
+   ],
+   "ausschluss": [
+    "IE000LCKJ888"
+   ]
+  },
+  "quantencomputing": {
+   "seiten": [
+    "invest-in-quantum-computing"
+   ],
+   "hinweis": "Junge, kleine Fonds mit Quantencomputing-Firmen und Zulieferern; sehr schwankungsreich.",
+   "isins": [
+    {
+     "isin": "IE0007Y8Y157",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000W8WMSL2",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000C6ITGC8",
+     "passung": "passend"
+    }
+   ]
+  },
+  "robotik": {
+   "seiten": [
+    "invest-in-robotics"
+   ],
+   "hinweis": "Robotik- und Automatisierungs-ETFs; Fonds mit Schwerpunkt KI decken das Thema teilweise ab.",
+   "isins": [
+    {
+     "isin": "IE00BYZK4552",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BMW3QX54",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU1861132840",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BLCHJB90",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0003A512E4",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000LCKJ888",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000TMA3NX9",
+     "passung": "passend",
+     "hinweis": "Nur chinesische Robotik-Firmen."
+    }
+   ],
+   "ausschluss": [
+    "IE0005E47AH7"
+   ]
+  },
+  "cybersecurity": {
+   "seiten": [
+    "invest-in-cyber-security"
+   ],
+   "hinweis": "Reine Cybersecurity-ETFs; eine Linie ist gegen CHF währungsgesichert.",
+   "isins": [
+    {
+     "isin": "IE00BYPLS672",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BG0J4C88",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BF16M727",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BLPK3577",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BJXRZJ40",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BMH5Y871",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000ST40PX8",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000SC8O430",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00072RHT03",
+     "passung": "passend"
+    }
+   ]
+  },
+  "raumfahrt": {
+   "seiten": [
+    "invest-in-space"
+   ],
+   "hinweis": "Raumfahrt-ETFs sind klein und konzentriert; nur ein Fonds erreicht 200 Mio. CHF.",
+   "isins": [
+    {
+     "isin": "IE000YU9K6K2",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000A9G9R73",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000VDH1PG3",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000RUMHLK6",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000W4A2Q38",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000AON7ET1",
+     "passung": "teilweise",
+     "hinweis": "Raumfahrt und Verteidigung gemischt."
+    }
+   ]
+  },
+  "gesundheit": {
+   "seiten": [
+    "invest-in-health-care",
+    "invest-in-biotech"
+   ],
+   "hinweis": "Breite Gesundheitssektor-ETFs (Pharma, Biotech, Medtech) sowie Biotech- und Innovations-Fonds.",
+   "isins": [
+    {
+     "isin": "IE00BM67HK77",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0006FM6MI8",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BJ5JNZ06",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BYTRRB94",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0009QS7W62",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU0533033311",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000L4EH2K5",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000R6TN604",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BYZK4776",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BYXG2H39",
+     "passung": "teilweise",
+     "hinweis": "Nur US-Biotech."
+    },
+    {
+     "isin": "IE00BQ70R696",
+     "passung": "teilweise",
+     "hinweis": "Nur US-Biotech."
+    },
+    {
+     "isin": "IE00BM8R0N95",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000O8KMPM1",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00036F4K40",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00BLR6QB00",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE0003WEWAX4",
+     "passung": "teilweise"
+    }
+   ]
+  },
+  "alterung": {
+   "seiten": [
+    "invest-in-ageing-population"
+   ],
+   "hinweis": "Nur wenige Fonds bilden die alternde Gesellschaft direkt ab.",
+   "isins": [
+    {
+     "isin": "IE00BYZK4669",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0005TF96I9",
+     "passung": "teilweise",
+     "hinweis": "Medizinrobotik und Bionik, ein Teilbereich des Themas."
+    }
+   ]
+  },
+  "amr": {
+   "seiten": [],
+   "hinweis": "Für Antibiotikaresistenz gibt es keinen eigenen UCITS-ETF. Breite Biotech- oder Healthcare-ETFs (siehe Gesundheit & Medizin) enthalten das Thema nur am Rand und werden hier nicht als Ersatz geführt.",
+   "isins": []
+  },
+  "nahrung": {
+   "seiten": [],
+   "hinweis": "Nur kleine Fonds an der SIX; der grössere iShares Agribusiness (IE00B6R52143) ist an der SIX nicht kotiert.",
+   "isins": [
+    {
+     "isin": "IE00BLRPQH31",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000GLK5WA7",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00B6R52143",
+     "passung": "passend"
+    }
+   ]
+  },
+  "wasser": {
+   "seiten": [
+    "invest-in-water"
+   ],
+   "hinweis": "Wasserversorger, Aufbereitung und Infrastruktur.",
+   "isins": [
+    {
+     "isin": "IE00B1TXK627",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BK5BC891",
+     "passung": "passend"
+    },
+    {
+     "isin": "FR0014002CH1",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000BWKUES1",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000Q8F0M81",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0007WJ6B10",
+     "passung": "passend"
+    }
+   ]
+  },
+  "stromnetze": {
+   "seiten": [],
+   "hinweis": "Stromnetz- und Elektrifizierungs-ETFs. Reine Solar-, Wind- und Clean-Energy-Fonds sind bewusst nicht aufgenommen (anderes Thema).",
+   "isins": [
+    {
+     "isin": "IE000J80JTL1",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000O7Q2E56",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000YYVSM16",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0004LE6CM5",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000WUTBLT5",
+     "passung": "teilweise",
+     "hinweis": "KI und Strominfrastruktur gemischt."
+    }
+   ],
+   "ausschluss": [
+    "IE00B1XNHC34",
+    "FR0010524777",
+    "IE00BK5BCH80",
+    "IE00BM8QRZ79",
+    "IE00BLRB0242",
+    "IE000JZYIUN0",
+    "IE0008RX29L5",
+    "IE00BLCHJH52",
+    "IE000XD7KCJ7",
+    "IE000JNHCBM6",
+    "IE00BMH5YL08",
+    "LU1681046188"
+   ]
+  },
+  "energie": {
+   "seiten": [
+    "invest-in-uranium"
+   ],
+   "hinweis": "Uran- und Kernenergie-ETFs decken nur den Kernbrennstoff-Teil des Themas ab; Gasinfrastruktur ist nicht enthalten.",
+   "isins": [
+    {
+     "isin": "IE000M7V94E1",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000NDWFGA5",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE0005YK6564",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE0003BJ2JS4",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000BMZP0I6",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE0009TPHUV6",
+     "passung": "teilweise"
+    }
+   ]
+  },
+  "kupfer": {
+   "seiten": [],
+   "hinweis": "Kupferminen (Aktien, kein physisches Kupfer) sowie Lithium-, Batterie- und Metallproduzenten.",
+   "isins": [
+    {
+     "isin": "IE0003Z9E2Y3",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00063FT9K6",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000ROSD5J6",
+     "passung": "teilweise",
+     "hinweis": "Breiter: verschiedene Industriemetalle."
+    },
+    {
+     "isin": "IE000WDG5795",
+     "passung": "teilweise",
+     "hinweis": "Lithium und Batterien."
+    },
+    {
+     "isin": "IE00BLCHJN13",
+     "passung": "teilweise",
+     "hinweis": "Lithium und Batterietechnik."
+    },
+    {
+     "isin": "IE000J7QYHD8",
+     "passung": "teilweise"
+    }
+   ]
+  },
+  "infrastruktur": {
+   "seiten": [],
+   "hinweis": "Infrastruktur-ETFs; globale Fonds enthalten vor allem Versorger und Verkehrsbetreiber, der Global-X-Fonds nur US-Bau und Baustoffe.",
+   "isins": [
+    {
+     "isin": "IE00BLCHJ534",
+     "passung": "teilweise",
+     "hinweis": "Nur USA: Bau, Baustoffe und Industrie."
+    },
+    {
+     "isin": "IE00B1FZS467",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000CK5G8J7",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00BQWJFQ70",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "LU0322253229",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00BKTLJC87",
+     "passung": "teilweise"
+    }
+   ]
+  },
+  "fintech": {
+   "seiten": [
+    "invest-in-fintech",
+    "invest-in-blockchain"
+   ],
+   "hinweis": "Fintech-ETFs sind sehr klein; Blockchain-Fonds decken den Teil tokenisierte Vermögenswerte ab.",
+   "isins": [
+    {
+     "isin": "IE00BYMS5W68",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BLCHJZ35",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BF92J153",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BGBN6P67",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00BMDKNW35",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000RDRMSD1",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000XAGSCY5",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00BF5DXP42",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000940RNE6",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE000YS5XL05",
+     "passung": "teilweise"
+    }
+   ]
+  },
+  "schwellenlaender": {
+   "seiten": [
+    "invest-in-india"
+   ],
+   "hinweis": "Indien-ETFs bilden den Kern des Themas ab; Schwellenländer-Asien- und breite Schwellenländer-ETFs sind eine Näherung (breite Schwellenländer-ETFs gehören in den Kern von Bereich A).",
+   "isins": [
+    {
+     "isin": "IE00BHZRQZ17",
+     "passung": "passend"
+    },
+    {
+     "isin": "FR0010361683",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000N70F6V6",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU0292109690",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU1681043169",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000VCYXLY9",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00B5L8K969",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00B466KX20",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "LU1681044563",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00B7WK2W23",
+     "passung": "teilweise"
+    },
+    {
+     "isin": "IE00BKM4GZ66",
+     "passung": "teilweise",
+     "hinweis": "Breiter Schwellenländer-ETF, zugleich Kern-Baustein in A."
+    }
+   ]
+  },
+  "sicherheit": {
+   "seiten": [
+    "invest-in-defense"
+   ],
+   "hinweis": "Rüstungs- und Verteidigungs-ETFs (global, Europa, USA, Asien) – nur zur Einordnung und Beobachtung.",
+   "isins": [
+    {
+     "isin": "IE000YYE6WK5",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0002Y8CX98",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000OJ5TQP4",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000U9ODG19",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU3038520774",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU3047998896",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000IR2DEM6",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000JCW3DZ3",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000IAXNM41",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000I7E6HL0",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000NVDQXE1",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000BRM9046",
+     "passung": "passend"
+    },
+    {
+     "isin": "LU3061478973",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE0008GRJRO8",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000WRQ9RR1",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000C7EUDG1",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000KDY10O3",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000017NMH7",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000KLC2EN9",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE000AON7ET1",
+     "passung": "teilweise",
+     "hinweis": "Raumfahrt und Verteidigung gemischt."
+    }
+   ]
+  },
+  "qualitaet": {
+   "seiten": [],
+   "hinweis": "Qualitätsfaktor-ETFs auf den MSCI World (hohe Kapitalrendite, stabile Gewinne, wenig Schulden).",
+   "isins": [
+    {
+     "isin": "IE00BP3QZ601",
+     "passung": "passend"
+    },
+    {
+     "isin": "IE00BL25JL35",
+     "passung": "passend"
+    }
+   ]
+  }
+ }
+}

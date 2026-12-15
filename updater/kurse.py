@@ -1,6 +1,7 @@
 """Kurse (täglich, GitHub Action Mo–Fr nach US-Börsenschluss) und Auswertung der Wetten.
 
-1. Schlusskurse für das ganze Universum (Titel und ETFs aus app/data/universum.json) über die Yahoo-Spark-Schnittstelle
+1. Schlusskurse für das ganze Universum (Titel und ETFs aus app/data/universum.json, dazu alle SIX-Handelslinien der
+   Themen-ETFs aus app/data/themen-etfs.json für Bereich D) über die Yahoo-Spark-Schnittstelle
    (20 Symbole je Abruf) -> app/data/kurse.json
 2. Tageskurse 1 Jahr für die Fokus-Titel (ETFs, offene und geplante Wetten, Favoriten in Bereich A, Titel der Megathemen,
    Wunschliste) -> app/data/charts/<SYM>.json (Feld d1; Wochen-/Monatskurse und Saison bleiben aus marktdaten.py erhalten)
@@ -57,8 +58,18 @@ def r4(v):
     return None if v is None else float(f"{v:.5g}")
 
 
+def themen_etf_symbole() -> list[str]:
+    """Alle SIX-Handelslinien der Themen-ETFs (Bereich D), z. B. SMHV.SW."""
+    te = load_json(APP_DATA / "themen-etfs.json", {}) or {}
+    out = []
+    for x in (te.get("themen") or {}).values():
+        for e in x.get("etfs") or []:
+            out += [l["s"] for l in e.get("linien") or [] if l.get("s")]
+    return list(dict.fromkeys(out))
+
+
 def fokus_symbole(uni) -> set[str]:
-    s = {e["s"] for e in uni.get("etfs") or []}
+    s = {e["s"] for e in uni.get("etfs") or []} | set(themen_etf_symbole())
     w = load_json(APP_DATA / "wetten.json", {}) or {}
     for x in w.get("wetten") or []:
         if x.get("status") in ("geplant", "offen") or (x.get("ergebnis") or {}).get("datum", "") >= today()[:8]:
@@ -95,7 +106,7 @@ def spark_alle(y: Yahoo, syms: list[str]) -> dict[str, dict]:
 
 def run(push=False, fokus=True):
     uni = load_json(APP_DATA / "universum.json")
-    syms = [t["s"] for t in uni["titel"]] + [e["s"] for e in uni["etfs"]]
+    syms = list(dict.fromkeys([t["s"] for t in uni["titel"]] + [e["s"] for e in uni["etfs"]] + themen_etf_symbole()))
     y = Yahoo(pause=0.12)
     alt = (load_json(APP_DATA / "kurse.json", {}) or {}).get("werte") or {}
     werte = spark_alle(y, syms)

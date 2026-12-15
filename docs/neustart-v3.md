@@ -1,7 +1,17 @@
-# Neustart Version 3.0 (15.12.2026)
+# Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D in Version 3.1.0
 
 Die App «Anlageideen» wurde von Grund auf neu gebaut und ersetzt Version 2.0 unter derselben Adresse.
 Sicherung des alten Stands: Git-Tag `v2.0.0-vor-neustart`.
+
+## Version 3.1.0 (15.12.2026): Bereich D · Megathemen
+
+- **Neuer Topf D** neben A, B und C mit eigenem (viertem) Regler und CHF-Betrag. Die vier Regler ergeben immer 100 %; ändert ein Regler, teilen die übrigen den Rest im bisherigen Verhältnis (ganzzahlig, grösster Rest).
+- **Migration:** Gespeicherte Stände aus 3.0 (Felder `a`, `b`, `c` ohne `d`) behalten ihre Aufteilung, D startet bei **0 %**. Neue Nutzer starten mit A 70 / B 10 / C 10 / D 10 %. (`aufteilungNormal` in `modell.js`)
+- **A ohne Megathemen:** Die Megathemen-Beimischung (früher 0–15 % der Aktien) und der Reiter «Megathemen» in A entfallen; dieser Anteil bleibt im ETF-Kern. `#/a/themen` und `#/themen` leiten auf `#/d` um.
+- **D zeigt alle 18 Themen** als Karten (Reihenfolge nach Attraktivität). Aufklappbar je Thema fünf Gruppen: «ETF CHF», «ETF USD», «ETF übrige» (Handelslinien an der SIX in CHF, USD bzw. EUR/GBP/…), «Aktien CH», «Aktien übrige». Alle passenden Titel, leere Gruppen mit «keine passenden Titel gefunden». Links auf die ETF- und Titel-Detailseiten.
+- **Vorschlag:** Themen per Schalter wählen (localStorage `anlageideen:themenWahl`). Topf D wird gleichmässig auf die gewählten Themen verteilt, je Thema ein ETF (Fondsgrösse ≥ 200 Mio. CHF; passend vor teilweise; CHF-Linie bevorzugt, sonst USD). Die Mindesttranche gilt: reicht der Betrag nicht, erhalten die attraktivsten gewählten Themen je eine Tranche, mit Hinweis. Themen ohne geeigneten ETF erhalten keinen Betrag (Hinweis). (`etfVorschlag`, `themenBetraege` in `modell.js`)
+- **Daten:** `config/themen-etfs.json` (von Hand gepflegte ISIN-Liste je Thema mit Passung) → `updater/themen_etfs.py` → `app/data/themen-etfs.json` (Schema 2: je ETF ISIN, Name, TER, Fondsgrösse EUR/CHF, Ertrag, Index, Anbieter, Passung, Kriterium, Quelle und alle SIX-Linien mit Ticker, Währung und Yahoo-Symbol). `updater/themen_aktien.py` → `app/data/themen-aktien.json` (Pools aus `config/themen.json` + Themenanalyse, abgeglichen mit dem Universum). Die Kurse der ETF-Linien holt `kurse.py` täglich; `pruefen.py` prüft D.
+- Die früheren Themen-ETFs `th-*` sind aus `etf-universum.json` entfernt (sie stehen jetzt in `themen-etfs.json`).
 
 ## Ziele
 
@@ -21,20 +31,21 @@ Karten-Quiz (`genius.js`, `profilstore.js`), Mindesttranche (`tranchen.js`), Tit
 
 ## Navigation
 
-Untere Leiste: Übersicht · A · B · C · Mehr, dazu die Suche (Lupe oder Taste «/») über Aktien, ETFs, ISIN, Themen und Wetten.
+Untere Leiste: Übersicht · A · B · C · D · Mehr, dazu die Suche (Lupe oder Taste «/») über Aktien, ETFs, ISIN, Themen und Wetten.
 
 | Route | Inhalt |
 | --- | --- |
-| `#/` | Übersicht mit den drei Töpfen, Bilanz, Fortschritt |
-| `#/aufteilung` | Vermögen, Regler A/B/C, Mindesttranche |
-| `#/a`, `#/a/sparplan`, `#/a/favoriten`, `#/a/themen` | Topf A |
+| `#/` | Übersicht mit den vier Töpfen, Bilanz, Fortschritt |
+| `#/aufteilung` | Vermögen, Regler A/B/C/D, Mindesttranche |
+| `#/a`, `#/a/sparplan`, `#/a/favoriten` | Topf A |
+| `#/d`, `#/d/<thema>` | Topf D: alle Megathemen, Vorschlag; mit Thema = Karte aufgeklappt |
 | `#/b[/JJJJ-MM]`, `#/c[/JJJJ-Www]` | Wetten B und C (frühere Perioden über die Periode) |
 | `#/wette/<id>` | Wette im Detail |
 | `#/bilanz` | Track Record und Erfolgsregeln |
 | `#/titel/<symbol>`, `#/etf/<symbol>`, `#/thema/<id>` | Details |
 | `#/mehr`, `#/profil`, `#/profil/quiz`, `#/methodik`, `#/datenschutz`, `#/impressum` | Mehr |
 
-Alte Links leiten weiter: `#/genius`, `#/anlage` → `#/a`; `#/themen` → `#/a/themen`; `#/portfolio…` → `#/aufteilung`; `#/anlage|portfolio/aktie/<thema>/<sym>` und `#/titel/<thema>/<sym>` → `#/titel/<sym>`; `#/anlage|portfolio/etf/<t>` → `#/etf/<t>.SW`; `#/info` → `#/methodik`; `#/start` → `#/`.
+Alte Links leiten weiter: `#/genius`, `#/anlage` → `#/a`; `#/themen`, `#/a/themen` → `#/d`; `#/portfolio…` → `#/aufteilung`; `#/anlage|portfolio/aktie/<thema>/<sym>` und `#/titel/<thema>/<sym>` → `#/titel/<sym>`; `#/anlage|portfolio/etf/<t>` → `#/etf/<t>.SW`; `#/info` → `#/methodik`; `#/start` → `#/`.
 
 ## Daten und Skripte
 
@@ -45,6 +56,8 @@ Alte Links leiten weiter: `#/genius`, `#/anlage` → `#/a`; `#/themen` → `#/a/
 | `app/data/strategie.json` | `updater/strategie.py` | Favoriten Schweiz, Welt, Schwellenländer (je 10) |
 | `app/data/wetten.json` | `updater/wetten.py` | Wetten B und C, Kalendereffekte, Notenbank-Termine, Rückrechnungen, Bilanz |
 | `app/data/kurse.json` | `updater/kurse.py` | Schlusskurse aller Titel (Yahoo spark), danach `wetten.auswerten()` |
+| `app/data/themen-etfs.json` | `updater/themen_etfs.py` aus `config/themen-etfs.json` | Themen-ETFs je Megathema mit SIX-Linien (justETF-Kennzahlen, SIX-Referenzdaten), quartalsweise |
+| `app/data/themen-aktien.json` | `updater/themen_aktien.py` (wöchentlich, ohne Netzwerk) | Aktien je Megathema, CH und übrige, mit Land, Region, Themenbezug |
 | `config/rotation.json`, `config/termine.json` | von Hand | Sektor-/Länder-ETFs mit US-Proxy; Notenbank- und Feiertagstermine mit Quellen |
 
 Grosse Zwischenstände (volle Saisonstatistik, Ereignislisten der Rückrechnung) liegen im Cache `updater/cache/v3/` und werden nicht veröffentlicht.
@@ -61,6 +74,8 @@ cd /workspace/anlageideen && python3 updater/woechentlich.py
 cd /workspace/anlageideen && python3 updater/monatlich.py
 ```
 
+Themen-ETFs (quartalsweise): `python3 updater/themen_etfs.py --entdecken` (neue Fonds auf den justETF-Themenseiten finden, dann in `config/themen-etfs.json` eintragen), danach `python3 updater/themen_etfs.py` und `python3 updater/kurse.py`.
+
 Einzelschritte: `python3 updater/wetten.py neu-c [--ersetzen]`, `python3 updater/wetten.py neu-b [--monat JJJJ-MM] [--ersetzen]`, `python3 updater/wetten.py auswerten`, `python3 updater/pruefen.py`.
 Täglich wertet die GitHub Action (`pages.yml`, Mo–Fr 22:15 UTC) die Wetten mit den neuen Schlusskursen aus.
 
@@ -75,7 +90,7 @@ Täglich wertet die GitHub Action (`pages.yml`, Mo–Fr 22:15 UTC) die Wetten mi
 ## Qualitätssicherung
 
 - `node tests/modell.test.mjs` (in der Action), `python3 updater/pruefen.py` (in der Action und den Routinen).
-- `python3 tests/v3_e2e.py` lokal: alle Seiten bei 390/768/1366 px, axe ohne Verstösse, kein horizontales Überlaufen, Touch-Ziele ≥ 44 px, Weiterleitungen, Regler, Suche, Abschalten der Spiel-Elemente.
+- `python3 tests/v3_e2e.py` lokal: alle Seiten (inkl. D) bei 390/768/1366 px, vier Regler, Migration 3.0 → 3.1, Bereich D (Auswahl, Mindesttranche, fünf Gruppen), axe ohne Verstösse, kein horizontales Überlaufen, Touch-Ziele ≥ 44 px, Weiterleitungen, Regler, Suche, Abschalten der Spiel-Elemente.
 
 ## Grenzen
 
@@ -87,3 +102,6 @@ Täglich wertet die GitHub Action (`pages.yml`, Mo–Fr 22:15 UTC) die Wetten mi
 - Viele kurzfristige Signale liegen nahe bei 50 % Trefferquote – das zeigt die App offen.
 - X-Posts fliessen nur ein, wenn sie für die Woche importiert wurden.
 - Impressum: Postadresse und E-Mail sind noch Platzhalter.
+- D: An der SIX haben die meisten Themen-ETFs nur eine Handelslinie (CHF oder USD); «ETF übrige» ist deshalb oft leer. Für Antibiotika-Resistenzen gibt es keinen ETF; für Nahrung gibt es nur kleine Fonds, für Raumfahrt, Alterung und Quantencomputing höchstens einen bis zwei Fonds über 200 Mio. CHF.
+- D: Die Aktienlisten beruhen auf redaktionellen Pools je Thema (`config/themen.json`), nicht auf einer automatischen Branchen-Zuordnung. Pool-Titel, die weder im Universum noch in der Themenanalyse sind, entfallen (in `themen-aktien.json` unter `ohneDaten`). Titel ausserhalb des Universums (z. B. ADR-Linien wie TSM statt 2330.TW) stehen gekennzeichnet dabei.
+- D: Die Handelbarkeit der Themen-ETFs bei Saxo und Swissquote ist nicht einzeln geprüft (SIX-Kotierung als Näherung).
