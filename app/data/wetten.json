@@ -206,7 +206,12 @@
      }
     ]
    },
-   "regelwerk": "bis 3.3"
+   "regelwerk": "bis 3.3",
+   "aktuell": {
+    "datum": "2026-12-15",
+    "kurs": 1429.0,
+    "pct": 0.34
+   }
   },
   {
    "id": "C-2026-W51-2",
@@ -421,7 +426,12 @@
      }
     ]
    },
-   "regelwerk": "bis 3.3"
+   "regelwerk": "bis 3.3",
+   "aktuell": {
+    "datum": "2026-12-15",
+    "kurs": 339.5,
+    "pct": -0.09
+   }
   },
   {
    "id": "C-2026-W51-3",
@@ -537,7 +547,12 @@
     "urlKonsens": "https://finance.yahoo.com/quote/RY.TO/analysis/",
     "aenderungen": []
    },
-   "regelwerk": "bis 3.3"
+   "regelwerk": "bis 3.3",
+   "aktuell": {
+    "datum": "2026-12-15",
+    "kurs": 255.2,
+    "pct": -0.85
+   }
   },
   {
    "id": "C-2026-W51-4",
@@ -734,8 +749,8 @@
    },
    "aktuell": {
     "datum": "2026-12-15",
-    "kurs": 2.86,
-    "pct": -7.93
+    "kurs": 2.83,
+    "pct": -8.94
    },
    "xStimmung": {
     "stand": "2026-12-15",
@@ -855,8 +870,8 @@
    },
    "aktuell": {
     "datum": "2026-12-15",
-    "kurs": 149.0,
-    "pct": -0.13
+    "kurs": 147.9,
+    "pct": -0.87
    },
    "regelwerk": "bis 3.3"
   },
@@ -2171,7 +2186,7 @@
   }
  },
  "stand": "2026-12-15",
- "erstellt": "2026-12-15T19:56:15+05:00",
+ "erstellt": "2026-12-15T15:24:57+00:00",
  "bilanz": {
   "B": {
    "total": 5,
