@@ -13,6 +13,7 @@ Aufruf:  python3 updater/kurse.py [--push] [--ohne-fokus]
 from __future__ import annotations
 
 import sys
+from datetime import date, timedelta
 import urllib.parse
 from pathlib import Path
 
@@ -109,8 +110,29 @@ def run(push=False, fokus=True):
     syms = list(dict.fromkeys([t["s"] for t in uni["titel"]] + [e["s"] for e in uni["etfs"]] + themen_etf_symbole()))
     y = Yahoo(pause=0.12)
     alt = (load_json(APP_DATA / "kurse.json", {}) or {}).get("werte") or {}
-    werte = spark_alle(y, syms)
-    fehlend = [s for s in syms if s not in werte]
+    try:
+        werte = spark_alle(y, syms)
+    except Exception as exc:  # Yahoo ganz ausgefallen: alles über die Ersatzquelle versuchen
+        print("Yahoo-Kurse nicht abrufbar:", exc, flush=True)
+        werte = {}
+    # Yahoo liefert manchmal einen alten Schluss (Symbol ohne Handel oder Datenlücke): auch diese über die Ersatzquelle prüfen
+    neuest = max((v.get("d") or "" for v in werte.values()), default="")
+    if neuest:
+        grenze = (date.fromisoformat(neuest) - timedelta(days=3)).isoformat()
+        alt_yahoo = [s for s, v in werte.items() if (v.get("d") or "") < grenze]
+    else:
+        alt_yahoo = []
+    fehlend = [s for s in syms if s not in werte] + alt_yahoo
+    if fehlend:
+        # 3.3: Ersatzquelle (CNBC, ohne Schlüssel) mit Zeitlimit, Wiederholungen und Plausibilitätsprüfung
+        import kurs_ersatz
+        print(f"Ersatzquelle für {len(fehlend)} Symbole ohne Yahoo-Kurs …", flush=True)
+        ers = kurs_ersatz.kurse(fehlend, {**alt, **werte})
+        for sy, v in ers.items():
+            if sy not in werte or (werte[sy].get("d") or "") < v["d"]:
+                werte[sy] = v
+        print(f"  Ersatzquelle lieferte {len(ers)} Kurse", flush=True)
+        fehlend = [s for s in syms if s not in werte]
     if len(fehlend) > 0.5 * len(syms):
         raise SystemExit(f"Abbruch: {len(fehlend)} von {len(syms)} Symbolen ohne Kurs – kurse.json bleibt unverändert.")
     for s in fehlend:
@@ -146,7 +168,7 @@ def run(push=False, fokus=True):
             if i % 100 == 0:
                 print(f"  Fokus {i + 1}/{len(fs)} {s}", flush=True)
     write_json(APP_DATA / "kurse.json", {"schema": "anlageideen-kurse-3", "asOf": now_iso(), "stand": today(),
-                                          "quelle": "Yahoo Finance (inoffizielle Schnittstelle), Schlusskurse in Handelswährung, teils verzögert",
+                                          "quelle": "Yahoo Finance (inoffizielle Schnittstelle), Schlusskurse in Handelswährung, teils verzögert; Ersatzquelle CNBC (Feld q = cnbc)",
                                           "werte": werte, "fehlend": fehlend}, compact=True)
     print(f"Kurse: {len(werte)} Symbole, fehlend {len(fehlend)}")
     try:

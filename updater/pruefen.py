@@ -14,7 +14,7 @@ Aufruf:  python3 updater/pruefen.py
 from __future__ import annotations
 
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -103,13 +103,82 @@ def pruefe_v3(fehler, warn):
             warn.append(f"Favoriten A: Gruppe {g} mit {n} Titeln")
     k = load_json(APP_DATA / "kurse.json", {}) or {}
     try:
-        alter = (date.today() - date.fromisoformat(k.get("stand"))).days
-        if alter > 5:
-            warn.append(f"Kurse: Stand {k.get('stand')} ist {alter} Tage alt")
+        date.fromisoformat(k.get("stand"))
     except Exception:
         fehler.append("Kurse: kein gültiger Stand")
+    pruefe_frische(fehler, warn)
+    pruefe_wetten33(fehler, warn, w)
     pruefe_d(fehler, warn, k)
     return len(ids)
+
+
+# ------------------------------------------------------------------ 3.3: Frische der Kurse
+def ostern(y: int) -> date:
+    """Ostersonntag (gregorianisch, Algorithmus nach Meeus/Jones/Butcher)."""
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    mon = (h + l_ - 7 * m + 114) // 31
+    tag = ((h + l_ - 7 * m + 114) % 31) + 1
+    return date(y, mon, tag)
+
+
+def feiertage_six(y: int) -> set[str]:
+    o = ostern(y)
+    beweglich = [o - timedelta(days=2), o + timedelta(days=1), o + timedelta(days=39), o + timedelta(days=50)]  # Karfreitag, Ostermontag, Auffahrt, Pfingstmontag
+    fest = [f"{y}-{md}" for md in ("01-01", "01-02", "05-01", "08-01", "12-24", "12-25", "12-26", "12-31")]
+    return set(fest) | {x.isoformat() for x in beweglich}
+
+
+def handelstage_nach(a: str, b: str) -> int:
+    """Anzahl Handelstage (SIX-Kalender, Mo–Fr ohne Feiertage) nach a bis und mit b."""
+    try:
+        d, ende = date.fromisoformat(a[:10]), date.fromisoformat(b[:10])
+    except (TypeError, ValueError):
+        return 999
+    n, fei = 0, {}
+    while d < ende:
+        d += timedelta(days=1)
+        if d.year not in fei:
+            fei[d.year] = feiertage_six(d.year)
+        if d.weekday() < 5 and d.isoformat() not in fei[d.year]:
+            n += 1
+    return n
+
+
+def pruefe_frische(fehler, warn, streng=False, heute=None):
+    """Kurse frisch? Fehler, wenn der Stand älter als 2 Handelstage ist oder mehr als 15 % der Kurse veraltet sind;
+    veraltete Kurse laufender Wetten sind im strengen Modus (tägliche Action) ein Fehler, sonst ein Hinweis."""
+    heute = heute if isinstance(heute, str) else (heute or date.today()).isoformat()
+    k = load_json(APP_DATA / "kurse.json", {}) or {}
+    werte = k.get("werte") or {}
+    ht = handelstage_nach(k.get("stand") or "", heute)
+    if ht > 2:
+        fehler.append(f"Frische: Kurse-Stand {k.get('stand')} ist {ht} Handelstage alt")
+    if not werte:
+        fehler.append("Frische: keine Kurse")
+        return []
+    neuest = max((v.get("d") or "") for v in werte.values())
+    alt = sorted(s for s, v in werte.items() if handelstage_nach(v.get("d") or "", neuest) > 2)
+    anteil = len(alt) / len(werte)
+    if anteil > 0.15:
+        fehler.append(f"Frische: {len(alt)} von {len(werte)} Kursen ({anteil:.0%}) älter als 2 Handelstage (neuester {neuest})")
+    elif alt:
+        warn.append(f"Frische: {len(alt)} Kurse älter als 2 Handelstage, z. B. {', '.join(alt[:8])}")
+    w = load_json(APP_DATA / "wetten.json", {}) or {}
+    alt_set = set(alt)
+    wet = sorted({x["symbol"] for x in w.get("wetten") or [] if x.get("status") in ("offen", "geplant") and (x["symbol"] in alt_set or x["symbol"] not in werte)})
+    if wet:
+        (fehler if streng else warn).append(f"Frische: laufende Wetten ohne aktuellen Kurs: {', '.join(wet)}")
+    ersatz = sum(1 for v in werte.values() if v.get("q") == "cnbc")
+    if ersatz:
+        warn.append(f"Frische: {ersatz} Kurse aus der Ersatzquelle (CNBC)")
+    return alt
 
 
 def pruefe_d(fehler, warn, kurse):
@@ -150,7 +219,45 @@ def pruefe_d(fehler, warn, kurse):
         warn.append(f"D: {len(set(ohne_kurs))} ETF-Linien ohne Kurs (z. B. {', '.join(sorted(set(ohne_kurs))[:5])})")
 
 
+def pruefe_wetten33(fehler, warn, w):
+    """3.3: Analystendaten, Insider-Prüfung, X-Stimmung und Links der laufenden Wetten."""
+    for x in w.get("wetten") or []:
+        wid = x.get("id")
+        for q in x.get("quellen") or []:
+            if not str(q.get("url") or "").startswith("https://"):
+                fehler.append(f"Wette {wid}: Quelle ohne https-Link ({(q.get('text') or '')[:40]})")
+        if x.get("status") not in ("offen", "geplant"):
+            continue
+        a = x.get("analysten")
+        if x.get("art") == "aktie" and not a:
+            warn.append(f"Wette {wid}: keine Analystendaten")
+        for u in (a or {}).get("aenderungen") or []:
+            if not u.get("d") or not u.get("haus"):
+                fehler.append(f"Wette {wid}: Analysten-Änderung ohne Datum oder Haus")
+        for f in x.get("fakten") or []:
+            if f.get("typ") == "analyst" and f.get("ersatz") is None:
+                warn.append(f"Wette {wid}: Analysten-Signal nicht geprüft (anreichern.py)")
+            if f.get("typ") == "insider" and f.get("bestaetigt") is False:
+                warn.append(f"Wette {wid}: Insider-Kauf bei der SEC nicht gefunden")
+        xs = x.get("xStimmung")
+        if xs:
+            if xs.get("n") != sum(xs.get(t, 0) for t in ("positiv", "negativ", "neutral")):
+                fehler.append(f"Wette {wid}: X-Stimmung zählt nicht auf")
+            for p_ in xs.get("posts") or []:
+                if not str(p_.get("url") or "").startswith("https://x.com/"):
+                    fehler.append(f"Wette {wid}: X-Post ohne Link")
+
+
 def main() -> int:
+    if "--frische" in sys.argv:  # tägliche Action: nur die Frische, streng
+        fehler, warn = [], []
+        pruefe_frische(fehler, warn, streng=True)
+        for x in warn:
+            print("Hinweis:", x)
+        for e in fehler:
+            print("FEHLER:", e)
+        print(f"Frische: {len(fehler)} Fehler, {len(warn)} Hinweise")
+        return 1 if fehler else 0
     fehler, warn = [], []
     idx = load_json(APP_DATA / "themen.json", {}) or {}
     signal = {}

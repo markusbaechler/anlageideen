@@ -17,6 +17,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: pages
@@ -62,9 +63,80 @@ jobs:
       - name: Datenprüfung
         run: python3 updater/pruefen.py
 
+  e2e:
+    # Browser-Test mit Playwright und axe (Barrierefreiheit) bei 390, 768 und 1366 px
+    needs: [daten]
+    if: always() && (needs.daten.result == 'success' || needs.daten.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright und axe installieren
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          npm i --no-save --no-package-lock axe-core@4.10.2
+      - name: App lokal ausliefern und testen
+        run: |
+          python3 -m http.server 18563 -d app > /tmp/server.log 2>&1 &
+          sleep 2
+          AXE=node_modules/axe-core/axe.min.js AXE_PFLICHT=1 python3 tests/v3_e2e.py http://localhost:18563/ shots
+      - name: Bildschirmfotos bei Fehler
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-shots
+          path: shots
+          if-no-files-found: ignore
+
+  frische:
+    # Laut melden, wenn Kurse veraltet sind: Job schlägt fehl und öffnet bzw. ergänzt ein Issue
+    needs: [daten]
+    if: always() && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Datenfrische prüfen
+        run: |
+          set -o pipefail
+          python3 updater/pruefen.py --frische 2>&1 | tee /tmp/frische.txt
+      - name: Issue «Daten veraltet» öffnen oder ergänzen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Der tägliche Lauf vom $(date -u +%F) meldet veraltete oder fehlende Daten (Job daten: ${{ needs.daten.result }})."
+            echo
+            echo '~~~'
+            tail -n 40 /tmp/frische.txt 2>/dev/null || echo "keine Ausgabe"
+            echo '~~~'
+            echo
+            echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > /tmp/body.md
+          nr=$(gh issue list --repo "${{ github.repository }}" --state open --search "Daten veraltet in:title" --json number --jq '.[0].number')
+          if [ -n "$nr" ]; then
+            gh issue comment "$nr" --repo "${{ github.repository }}" --body-file /tmp/body.md
+          else
+            gh issue create --repo "${{ github.repository }}" --title "Daten veraltet" --body-file /tmp/body.md
+          fi
+          exit 1
+
   deploy:
-    needs: [daten, tests]
-    if: always() && (needs.daten.result == 'success' || needs.daten.result == 'skipped') && needs.tests.result == 'success'
+    needs: [daten, tests, e2e]
+    if: always() && (needs.daten.result == 'success' || needs.daten.result == 'skipped') && needs.tests.result == 'success' && needs.e2e.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

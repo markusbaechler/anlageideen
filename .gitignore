@@ -4,3 +4,4 @@ __pycache__/
 shots/
 node_modules/
 updater/x-raw/
+updater/x-stimmung.json

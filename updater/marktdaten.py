@@ -260,6 +260,14 @@ def run():
     etfs = {e["s"]: e for e in uni["etfs"]}
     proxys = {e["proxy"] for e in uni["etfs"] if e.get("proxy")} | {"ACWI", "SPY", "EWL", "EEM", "^GSPC", "^SSMI", "IWM", "QQQ"}
     syms = list(titel) + list(etfs) + sorted(p for p in proxys if p not in titel and p not in etfs)
+    # 3.3: auch Themen-ETF-Linien (Bereich D), die nicht im Universum stehen, erhalten eine Kurshistorie
+    te = load_json(APP_DATA / "themen-etfs.json", {}) or {}
+    bekannt = set(syms)
+    for t in (te.get("themen") or {}).values():
+        for e in t.get("etfs") or []:
+            for l in e.get("linien") or []:
+                if l.get("s") and l["s"] not in bekannt:
+                    syms.append(l["s"]); bekannt.add(l["s"])
     nur = arg("--nur")
     if nur:
         syms = [s for s in syms if s in nur.split(",")]
@@ -278,6 +286,10 @@ def run():
             ds = series(d, adj=False)
             if not ms and not ds:
                 fehlt.append(sym)
+                # 3.3: leere, gekennzeichnete Datei statt 404 – die App zeigt «keine Kursdaten» mit Grund
+                f0 = APP_DATA / "charts" / f"{safe(sym)}.json"
+                if not f0.exists():
+                    write_json(f0, {"symbol": sym, "w1": [], "m10": [], "hinweis": "Yahoo Finance liefert für diese Handelslinie keine Kurshistorie (Stand " + today() + ")."}, compact=True)
                 continue
             s = saison(ms)
             if s:

@@ -86,3 +86,9 @@ Alle 34 Punkte geprüft (Code, `tests/ux_e2e.py` bei 390/768/1366 px, `smoke.py`
 | 34 | ✓ | #/genius, #/genius/ergebnis, #/anlage → Start (ohne Profil: #/genius → Quiz) |
 
 Ergänzung: Der frühere Tab «Mein Portfolio vergleichen» beim Modell ist jetzt die Karte «Nächster Schritt» auf Start.
+
+## Ergänzungen 3.3.0 (15.12.2026)
+
+- Mehr: Sicherungscode (kopieren, prüfen, übernehmen), Methodik, Version und Datenstand, «Private Nutzung» statt Impressum.
+- Wette: Karte «Analysten» (Konsens, Kursziel, letzte Änderungen mit Haus und Datum), X-Stimmung (gekennzeichnet, nicht eingerechnet), Insider mit Funktion und SEC-Link.
+- Überall: Abzeichen «Kurs vom …», wenn ein Kurs älter als 2 Handelstage ist.

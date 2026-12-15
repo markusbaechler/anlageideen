@@ -40,6 +40,11 @@ HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
 from lib import APP_DATA, CONFIG, UA, load_json, now_iso, today, write_json  # noqa: E402
 import begruendung as BG  # noqa: E402
+import anreichern as ANR  # noqa: E402
+
+
+def TERMINE():
+    return (load_json(CONFIG / "firmentermine.json", {}) or {}).get("termine") or {}
 
 DATEI = APP_DATA / "wetten.json"
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
@@ -173,10 +178,35 @@ def analysten_news(titel, tage=7):
     return out
 
 
+def analysten_struktur(titel, kenn, seit):
+    """3.3: Hoch-/Herabstufungen seit «seit» aus strukturierten Quellen (Finviz für US-Titel, sonst Yahoo upgradeDowngradeHistory).
+    Bricht Finviz fünfmal in Folge ab, wird für den Rest Yahoo verwendet."""
+    import analysten as AN
+    out, fehler_folge, n = {}, 0, 0
+    for sym, t in titel.items():
+        if not gross_genug(t, kenn.get(sym) or {}):
+            continue
+        liste = None
+        if AN.ist_us(sym) and fehler_folge < 5:
+            liste = AN.finviz(sym, versuche=2)
+            n += 1
+            fehler_folge = 0 if liste is not None else fehler_folge + 1
+            time.sleep(0.4)
+        if liste is None:
+            liste = AN.yahoo_ups(sym)
+        for u in liste:
+            if (u.get("d") or "") >= seit and u.get("akt") in ("up", "down") and u.get("zu"):
+                out.setdefault(sym, []).append({"d": u["d"], "haus": u["haus"], "akt": u["akt"], "zu": u["zu"], "von": u.get("von"), "kz": u.get("kz"),
+                                                "url": u["url"], "quelle": u["quelle"], "struktur": True,
+                                                "titel": f"{u['haus']}: {t['n']} {'hoch' if u['akt'] == 'up' else 'herab'}gestuft auf {u['zu']}"})
+    print(f"Analysten strukturiert: {n} Finviz-Abrufe, {sum(len(v) for v in out.values())} Änderungen bei {len(out)} Titeln", flush=True)
+    return out
+
+
 def x_posts(sym):
     xp = load_json(APP_DATA / "x-posts.json", {}) or {}
     out = []
-    for p in ((xp.get("titel") or {}).get(sym) or [])[:3]:
+    for p in ((xp.get("posts") or xp.get("titel") or {}).get(sym) or [])[:3]:
         out.append({"typ": "x", "text": p.get("text") or p.get("titel"), "quelle": "X @" + (p.get("autor") or p.get("handle") or ""),
                     "datum": p.get("datum"), "url": p.get("url")})
     return out
@@ -407,7 +437,7 @@ def neu_b(monat=None, ersetzen=False):
             w["zielIndikativ"] = True
         # 2–3 Sätze mit Fakten, Datum und Quelle (alte Signalzeilen dienen nur als Faktenträger)
         w["fakten"] = BG.fakten_rueckbau(w, kenn)
-        BG.anwenden(w)
+        ANR.anreichern_wette(w, titel, TERMINE())  # 3.3: Analysten strukturiert, SEC, SIX-Funktion, Firmentermine, Links
         neue.append(w)
     d["wetten"].extend(neue)
     d.setdefault("kalender", {})[mkey] = kal
@@ -558,8 +588,9 @@ def neu_c(ersetzen=False):
     g14i = (heute - timedelta(days=14)).isoformat()
     kand = {}
     extra_quellen = {}
-    news_ups = analysten_news(titel)
-    print(f"Analysten-Meldungen (7 Tage, zugeordnet): {sum(len(v) for v in news_ups.values())} bei {len(news_ups)} Titeln")
+    struktur = analysten_struktur(titel, kenn, g7)
+    news_ups = analysten_news(titel)  # nur noch Ersatz (Schlagzeilen), wenn die strukturierten Quellen nichts liefern
+    print(f"Analysten-Schlagzeilen (Ersatz, 7 Tage, zugeordnet): {sum(len(v) for v in news_ups.values())} bei {len(news_ups)} Titeln")
 
     def add(sym, typ, richt, staerke, text, q, quelle=None):
         kand.setdefault(sym, []).append({"typ": typ, "richtung": richt, "staerke": staerke, "text": text, "q": q, "quelle": quelle})
@@ -572,12 +603,15 @@ def neu_c(ersetzen=False):
         pot = (k["kz"] / k["p"] - 1) * 100 if k.get("kz") and k.get("p") and (k.get("anz") or 0) >= 3 else None
         # Analysten (Schlagzeilen der letzten 7 Tage; Rückrechnung mit der Yahoo-Historie)
         for richt, akt, q in (("kaufen", "up", q_up), ("meiden", "down", q_dn)):
-            us = [u for u in news_ups.get(sym, []) if u["akt"] == akt and u.get("d") and u["d"] >= g7]
+            us = [u for u in struktur.get(sym, []) if u["akt"] == akt and u["d"] >= g7] or \
+                [u for u in news_ups.get(sym, []) if u["akt"] == akt and u.get("d") and u["d"] >= g7]
             if us:
                 haeuser = sorted({u["haus"] for u in us})
                 txt = "; ".join(f"{u['haus']} {'hebt' if akt == 'up' else 'senkt'} auf «{u['zu']}»" + (f" (von «{u['von']}»)" if u.get("von") else "") +
                                 f" am {datetime.fromisoformat(u['d']).strftime('%d.%m.')}" for u in us[:3])
-                add(sym, "analysten", richt, min(2.0, 1.0 * len(haeuser)), txt, q, "Schlagzeilen über Google News: " + ", ".join(sorted({u['quelle'] for u in us[:3]})))
+                herkunft = (us[0]["quelle"] + " (strukturiert)") if us[0].get("struktur") else \
+                    "Schlagzeilen über Google News (Ersatzquelle): " + ", ".join(sorted({u['quelle'] for u in us[:3]}))
+                add(sym, "analysten", richt, min(2.0, 1.0 * len(haeuser)), txt, q, herkunft)
                 for u in us[:3]:
                     extra_quellen.setdefault(sym, []).append({"typ": "medien", "text": u["titel"], "quelle": u["quelle"], "datum": u["d"], "url": u["url"]})
         # Insider USA (SEC Form 4 via Yahoo)
@@ -696,7 +730,7 @@ def neu_c(ersetzen=False):
             "volWoche": round(vol, 2),
         }
         w["fakten"] = BG.fakten_rueckbau(w, kenn)
-        BG.anwenden(w)
+        ANR.anreichern_wette(w, titel, TERMINE())  # 3.3: Analysten strukturiert, SEC, SIX-Funktion, Firmentermine, Links
         neue.append(w)
     d["wetten"].extend(neue)
     d.setdefault("wochen", {})[wkey] = {

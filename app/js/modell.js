@@ -145,14 +145,17 @@ export function sparplan(positionen, monat) {
 // ---------------------------------------------------------------- Bereich D · Megathemen
 // Bevorzugter ETF eines Themas für den Vorschlag: zuerst Fonds, die das Kriterium erfüllen (SIX, ≥ 200 Mio. CHF),
 // dann Passung «passend» vor «teilweise», dann mit CHF-Linie, dann grösserer Fonds. Rückgabe { etf, linie } oder null.
-export function etfVorschlag(etfs) {
-  const kand = (etfs || []).filter((e) => (e.linien || []).length && e.passung !== "keiner");
+// 3.3: hatKurs(symbol) – optional; Linien ohne Kurs werden nicht vorgeschlagen (z. B. wenn keine Quelle einen Kurs liefert)
+export function etfVorschlag(etfs, hatKurs = null) {
+  const ok = (l) => !hatKurs || hatKurs(l.s);
+  const kand = (etfs || []).filter((e) => (e.linien || []).some(ok) && e.passung !== "keiner");
   if (!kand.length) return null;
-  const rang = (e) => [e.kriterienOk ? 0 : 1, e.passung === "passend" ? 0 : 1, e.linien.some((l) => l.ccy === "CHF") ? 0 : 1, -(e.groesseChfMio || 0)];
+  const rang = (e) => [e.kriterienOk ? 0 : 1, e.passung === "passend" ? 0 : 1, e.linien.some((l) => l.ccy === "CHF" && ok(l)) ? 0 : 1, -(e.groesseChfMio || 0)];
   const s = [...kand].sort((x, y) => { const a = rang(x), b = rang(y); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });
   const etf = s[0];
   if (!etf.kriterienOk) return null; // kleine Fonds werden gezeigt, aber nicht vorgeschlagen
-  const linie = etf.linien.find((l) => l.ccy === "CHF") || etf.linien.find((l) => l.ccy === "USD") || etf.linien[0];
+  const lin = etf.linien.filter(ok);
+  const linie = lin.find((l) => l.ccy === "CHF") || lin.find((l) => l.ccy === "USD") || lin[0];
   return { etf, linie };
 }
 

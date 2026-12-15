@@ -30,8 +30,21 @@ export const data = {
 };
 
 // Lokaler Speicher (Profil, Aufteilung, Einstellungen). Später pro Benutzer serverseitig ersetzbar.
+// 3.3: Werte werden beim Lesen geprüft (Prüfer aus sicherung.js); ungültige Werte werden verworfen und gelöscht.
+const pruefer = {};
+export function prueferSetzen(p) { Object.assign(pruefer, p); }
 export const store = {
-  get(k, d = null) { try { const v = localStorage.getItem(CONFIG.speicherPrefix + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  get(k, d = null) {
+    try {
+      const roh = localStorage.getItem(CONFIG.speicherPrefix + k);
+      if (!roh || roh.length > 200000) return d;
+      const v = JSON.parse(roh);
+      if (!pruefer[k]) return v;
+      const g = pruefer[k](v);
+      if (g == null) { localStorage.removeItem(CONFIG.speicherPrefix + k); return d; }
+      return g;
+    } catch { return d; }
+  },
   set(k, v) { try { localStorage.setItem(CONFIG.speicherPrefix + k, JSON.stringify(v)); } catch {} },
   del(k) { try { localStorage.removeItem(CONFIG.speicherPrefix + k); } catch {} },
 };

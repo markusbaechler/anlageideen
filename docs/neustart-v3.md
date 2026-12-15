@@ -1,7 +1,17 @@
-# Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D (3.1) und die Wochenliste (3.2)
+# Neustart Version 3.0 (15.12.2026), ergänzt um Bereich D (3.1), die Wochenliste (3.2) und Robustheit/Datentiefe (3.3)
 
 Die App «Anlageideen» wurde von Grund auf neu gebaut und ersetzt Version 2.0 unter derselben Adresse.
 Sicherung des alten Stands: Git-Tag `v2.0.0-vor-neustart`.
+
+## Version 3.3.0 (15.12.2026): robuster, tiefere Daten, Sicherungscode, Methodik
+
+Ziel: ehrliche Gesamtnote von 6.5 auf mindestens 8 von 10, nur mit kostenlosen Mitteln. Die App ist nur für die private Nutzung; Impressum entfällt.
+
+- **Robustheit:** Ersatzquelle für Kurse (CNBC, `updater/kurs_ersatz.py`, Zeitlimit 15 s, 3 Versuche, Plausibilitätsprüfung) für Symbole, die bei Yahoo fehlen oder älter sind; verbleibende Lücken behalten den alten Kurs mit `veraltet`. Abzeichen «Kurs vom …» in der App, wenn ein Kurs älter als 2 Handelstage ist (SIX-Kalender mit beweglichen Feiertagen). `pruefen.py --frische` prüft streng; der Job `frische` der Action schlägt dann fehl und öffnet bzw. ergänzt das Issue «Daten veraltet». Playwright + axe laufen als Job `e2e` in der Action, Deploy erst danach. DFEU.SW und DEFV.SW haben wieder Kurse (Kurshistorie liefert Yahoo nicht – gekennzeichnet).
+- **Datentiefe:** strukturierte Analystendaten (`updater/analysten.py`: Finviz für US-Titel mit Haus, Datum, von/zu, Kursziel; sonst Yahoo), Google News nur noch als gekennzeichnete Ersatzquelle. US-Insiderkäufe direkt bei der SEC geprüft (`updater/sec.py`, Formular 4 mit Funktion und Link; Umgebungsvariable `SEC_UA` = «Name E-Mail»). SIX-Managementtransaktionen mit Funktion (geschäftsführendes bzw. nicht geschäftsführendes Organ) oder «Funktion unbekannt». Firmentermine für B-Wetten in `config/firmentermine.json`. Alle Quellen verlinkt. Anreichern aller offenen Wetten: `python3 updater/anreichern.py` (wöchentlich nach «Wetten C»; geschützte Felder wie Einstieg, Ziel, Stopp bleiben unverändert).
+- **X-Stimmung (bescheiden, gekennzeichnet):** `python3 updater/x_stimmung.py --abfragen` liefert die Suchabfragen; die Routine sucht auf X, bewertet jeden Post (positiv/negativ/neutral) und schreibt `updater/x-stimmung.json` (Schema `anlageideen-x-stimmung-1`, nicht im Repo); `python3 updater/x_stimmung.py updater/x-stimmung.json --push` übernimmt. Die Stimmung fliesst nicht in Trefferquote, Ziel oder Stopp ein.
+- **Datensicherheit:** Sicherungscode unter Mehr (Einstellungen per Code auf ein anderes Gerät, mit Prüfsumme und Prüfung jedes Felds); strenge Content-Security-Policy ohne fremde Skripte; alle Werte im `localStorage` werden beim Lesen geprüft, ungültige verworfen.
+- **Professionalität:** Seite «Methodik» unter Mehr; App-Version und Datenstand unter Mehr.
 
 ## Version 3.2.0 (15.12.2026): «Diese Woche zu tun», konkrete Begründungen, aufgeräumt
 
@@ -99,6 +109,7 @@ Grosse Zwischenstände (volle Saisonstatistik, Ereignislisten der Rückrechnung)
 # Montag (Universum, Kennzahlen, Favoriten, 5 neue C-Wetten, Kurse, Prüfung, Push)
 cd /workspace/anlageideen && python3 updater/woechentlich.py
 # Optionen: --ohne-push, --ohne-x, --ohne-themen
+# danach X-Stimmung der neuen C-Wetten: x_stimmung.py --abfragen -> X-Suche -> updater/x-stimmung.json -> x_stimmung.py updater/x-stimmung.json --push
 
 # Monatlich, idealerweise in den letzten Tagen des Vormonats (5 neue B-Wetten für den Folgemonat;
 # bis zum 7. eines Monats für den laufenden Monat)
@@ -121,18 +132,20 @@ Täglich wertet die GitHub Action (`pages.yml`, Mo–Fr 22:15 UTC) die Wetten mi
 ## Qualitätssicherung
 
 - `node tests/modell.test.mjs` (in der Action), `python3 updater/pruefen.py` (in der Action und den Routinen).
-- `python3 tests/v3_e2e.py` lokal: alle Seiten (inkl. D) bei 390/768/1366 px, vier Regler, Migration 3.0 → 3.1, Bereich D (Auswahl, Mindesttranche, fünf Gruppen), axe ohne Verstösse, kein horizontales Überlaufen, Touch-Ziele ≥ 44 px, Weiterleitungen, Regler, Suche, Abschalten der Spiel-Elemente.
+- `python3 tests/v3_e2e.py` (in der Action, Job `e2e`, mit `AXE_PFLICHT=1`): alle Seiten (inkl. D) bei 390/768/1366 px, vier Regler, Migration 3.0 → 3.1, Bereich D (Auswahl, Mindesttranche, fünf Gruppen), axe ohne Verstösse, kein horizontales Überlaufen, Touch-Ziele ≥ 44 px, Weiterleitungen, Regler, Suche, Abschalten der Spiel-Elemente, Sicherungscode, Analysten-Karte, X-Stimmung, «Kurs vom …», Methodik, strenge CSP ohne Umgehung.
+- `python3 updater/pruefen.py --frische` (täglich, Job `frische`): Kurse höchstens 2 Handelstage alt, höchstens 15 % veraltet.
 
 ## Grenzen
 
-- Yahoo Finance ist inoffiziell. Die Analysten-Historie dort ist verzögert; aktuelle Hoch- und Herabstufungen kommen deshalb aus Schlagzeilen (Google News) mit eindeutiger Namenszuordnung.
-- openinsider war nicht erreichbar; US-Insider über Yahoo (SEC Form 4). Schweizer Management-Transaktionen über SIX Exchange Regulation (ohne Vergütungsfälle).
+- Yahoo Finance ist inoffiziell. Die Analysten-Historie dort ist verzögert; für US-Titel kommen Hoch- und Herabstufungen seit 3.3 strukturiert von Finviz (inoffiziell), für übrige Titel aus Yahoo oder – gekennzeichnet – aus Schlagzeilen (Google News).
+- openinsider war nicht erreichbar; US-Insider über Yahoo, seit 3.3 direkt bei der SEC (EDGAR, Formular 4) geprüft. Schweizer Management-Transaktionen über SIX Exchange Regulation (ohne Vergütungsfälle).
 - Abu Dhabi und die Philippinen fehlen bei Yahoo (22 ACWI-Titel ohne Kurs).
 - Die SPI-Liste ist eine Näherung (an der SIX primärkotierte Aktien).
 - SIX-Kurse sind bei Yahoo teils einen Tag verzögert.
 - Viele kurzfristige Signale liegen nahe bei 50 % Trefferquote – das zeigt die App offen.
 - X-Posts fliessen nur ein, wenn sie für die Woche importiert wurden.
-- Impressum: Postadresse und E-Mail sind noch Platzhalter.
+- Private Nutzung: kein Impressum.
+- Die Kurs-Ersatzquelle CNBC ist inoffiziell und liefert keine Kurshistorie.
 - D: An der SIX haben die meisten Themen-ETFs nur eine Handelslinie (CHF oder USD); «ETF übrige» ist deshalb oft leer. Für Antibiotika-Resistenzen gibt es keinen ETF; für Nahrung gibt es nur kleine Fonds, für Raumfahrt, Alterung und Quantencomputing höchstens einen bis zwei Fonds über 200 Mio. CHF.
 - D: Die Aktienlisten beruhen auf redaktionellen Pools je Thema (`config/themen.json`), nicht auf einer automatischen Branchen-Zuordnung. Pool-Titel, die weder im Universum noch in der Themenanalyse sind, entfallen (in `themen-aktien.json` unter `ohneDaten`). Titel ausserhalb des Universums (z. B. ADR-Linien wie TSM statt 2330.TW) stehen gekennzeichnet dabei.
 - D: Die Handelbarkeit der Themen-ETFs bei Saxo und Swissquote ist nicht einzeln geprüft (SIX-Kotierung als Näherung).

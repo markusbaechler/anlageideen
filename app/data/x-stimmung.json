@@ -1,0 +1,73 @@
+{
+ "schema": "anlageideen-x-stimmung-1",
+ "woche": "2026-W51",
+ "erstellt": "2026-12-15T16:33:05+05:00",
+ "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+ "titel": {
+  "MELI": {
+   "stand": "2026-12-15",
+   "n": 1,
+   "positiv": 1,
+   "negativ": 0,
+   "neutral": 0,
+   "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+   "posts": [
+    {
+     "url": "https://x.com/FluentInQuality/status/2132672058631049711",
+     "autor": "FluentInQuality",
+     "datum": "2026-12-15",
+     "ton": "positiv",
+     "text": "$MELI is an absolute monster. I think these analyst top-line estimates are accurate. $MELI is dominating LatAm and building lasting infrastructure for decades. Exceptional long-term compounder. https:"
+    }
+   ]
+  },
+  "UNH": {
+   "stand": "2026-12-15",
+   "n": 2,
+   "positiv": 2,
+   "negativ": 0,
+   "neutral": 0,
+   "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+   "posts": [
+    {
+     "url": "https://x.com/DivdoCreciente/status/2132744970922574162",
+     "autor": "DivdoCreciente",
+     "datum": "2026-12-15",
+     "ton": "positiv",
+     "text": "Hoy paga dividendo UnitedHealth Group Long $UNH https://t.co/1TxbSlLq8D"
+    },
+    {
+     "url": "https://x.com/lclvdb/status/2132742039263727819",
+     "autor": "lclvdb",
+     "datum": "2026-12-15",
+     "ton": "positiv",
+     "text": "🚨 3 YEARS FROM NOW, SOME OF TODAY'S BIGGEST OPPORTUNITIES MAY LOOK OBVIOUS IN HINDSIGHT. The key isn't chasing every short-term rally. It's identifying companies with strong competitive advantages, g"
+    }
+   ]
+  },
+  "STLAM.MI": {
+   "stand": "2026-12-15",
+   "n": 10,
+   "positiv": 0,
+   "negativ": 9,
+   "neutral": 1,
+   "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+   "posts": [
+    {
+     "url": "https://x.com/FinanceLancelot/status/2132643301295828993",
+     "autor": "FinanceLancelot",
+     "datum": "2026-12-15",
+     "ton": "negativ",
+     "text": "Stellantis just ordered vehicle factory shutdowns across North America, and its Windsor, Ontario plant takes the biggest hit. The Jeep and Ram maker will idle 9 assembly sites for 1 to 8 weeks in Q1 2"
+    },
+    {
+     "url": "https://x.com/sunlorrie/status/2132638038568153203",
+     "autor": "sunlorrie",
+     "datum": "2026-12-15",
+     "ton": "negativ",
+     "text": "EDITORIAL: Government subsidies won't save Stellantis Even a maximum of $1.23 billion from Ottawa and Queen’s Park is a drop in the bucket compared to Stellantis’ bottom line. It lost $26.3 billion US"
+    }
+   ]
+  }
+ }
+}

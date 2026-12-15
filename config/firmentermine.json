@@ -1,0 +1,30 @@
+{
+ "schema": "anlageideen-firmentermine-1",
+ "hinweis": "Von Hand gepflegte Firmentermine, die Yahoo nicht liefert (öffentliche Quellen mit Abrufdatum). Fliessen in die Begründung der B-Wetten ein, wenn sie in den Wettmonat fallen. art: frist = gesetzliche Meldefrist mit Vorjahresdatum; termin = angekündigter Termin; keiner = im Monat kein Termin angekündigt (mit nächstem Termin).",
+ "termine": {
+  "2383.TW": [
+   {
+    "monat": "2027-01",
+    "art": "frist",
+    "datum": "2027-01-10",
+    "was": "den Dezember-Umsatz",
+    "regel": "Meldefrist der Taiwaner Börse für Monatsumsätze",
+    "vorjahr": "2026-01-05",
+    "quelle": "Elite Material, Finanzkalender",
+    "url": "https://www.emctw.com/en-global/financial_calendar/index",
+    "abgerufen": "2026-12-15"
+   }
+  ],
+  "AEVS.SW": [
+   {
+    "monat": "2027-01",
+    "art": "keiner",
+    "naechster": "2027-04-08",
+    "naechsterText": "Jahresergebnis",
+    "quelle": "EQS News, Termine Aevis Victoria",
+    "url": "https://www.eqs-news.com/company/aevis-victoria-sa/events/5b996bf1-ea7c-11e8-902f-2c44fd856d8c",
+    "abgerufen": "2026-12-15"
+   }
+  ]
+ }
+}

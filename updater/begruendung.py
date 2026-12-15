@@ -34,6 +34,8 @@ NB_URL = {
     "BoE": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
     "SNB": "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/decisions",
 }
+SIX_FUNKTION = {"1": "ein exekutives Mitglied des Verwaltungsrats oder der Geschäftsleitung", "2": "ein nicht exekutives Mitglied des Verwaltungsrats",
+                "unbekannt": "eine meldepflichtige Person (Funktion unbekannt)"}
 NB_NAME = {"Fed": "die US-Notenbank Fed", "EZB": "die EZB", "BoJ": "die Bank of Japan", "BoE": "die Bank of England", "SNB": "die SNB"}
 ROLLE = {"director": "Verwaltungsrat", "officer": "Geschäftsleitungsmitglied", "chief executive officer": "CEO", "ceo": "CEO",
          "chief financial officer": "Finanzchef", "cfo": "Finanzchef", "president": "Präsident", "chairman": "Präsident des Verwaltungsrats",
@@ -161,6 +163,17 @@ def saetze(w):
             qz = quelle_index(w, yahoo(w["symbol"]), f"Termine {w['symbol']}", "Yahoo Finance", z.get("stand"))
             out.append((f"Am {tag(z['datum'])} ist Ex-Dividende-Tag: Viele Anleger kaufen vorher, um die Dividende zu erhalten; "
                         "am Ex-Tag sinkt der Kurs um den Dividendenbetrag (in der Statistik eingerechnet).", qz))
+        elif f.get("termin"):
+            z = f["termin"]
+            qz = quelle_index(w, z["url"], z.get("quelle") or "Firmentermine", z.get("quelle") or "", z.get("abgerufen"))
+            if z.get("art") == "frist":
+                out.append((f"Bis {tag(z['datum'])} muss {n_} {z['was']} melden ({z['regel']}; im Vorjahr am {tag(z['vorjahr'])}) – "
+                            "eine starke Zahl kann das Muster stützen, eine schwache es brechen.", qz))
+            elif z.get("art") == "keiner":
+                out.append((f"Für den {mon} hat {n_} keinen Firmentermin angekündigt (Stand {tag(z['abgerufen'])}); der nächste ist am "
+                            f"{tag(z['naechster'])} ({z['naechsterText']}) – das Muster hängt also an keinem bekannten Termin.", qz))
+            else:
+                out.append((f"Am {tag(z['datum'])} steht bei {n_} ein Termin an ({z.get('was') or 'Firmentermin'}); er kann das Muster verstärken oder brechen.", qz))
         elif f.get("rotation") and f["rotation"].get("vorsprung") is not None:
             v = f["rotation"]["vorsprung"]
             out.append((f"Im {mon} lag {'der Sektor' if s.get('proxy') or w['art'] == 'etf' else n_} im Mittel {zahl(abs(v))} Prozentpunkte "
@@ -189,12 +202,23 @@ def saetze(w):
         x = f["insider"]
         kk = x["kaeufe"]
         a = kk[0]
-        qi = quelle_index(w, yahoo(w["symbol"], "insider-transactions/"), f"Insider-Transaktionen {w['symbol']} (SEC Form 4)", "Yahoo Finance / SEC")
-        t = f"Am {tag(a['d'])} kaufte {rolle(a.get('rolle'))} {person(a.get('wer'))} "
+        if x.get("bestaetigt") and a.get("url"):
+            qi = quelle_index(w, a["url"], f"Formular 4: {person(a.get('wer'))} ({a.get('funktion') or 'Funktion unbekannt'})", "SEC EDGAR", a.get("d"))
+        else:
+            qi = quelle_index(w, yahoo(w["symbol"], "insider-transactions/"), f"Insider-Transaktionen {w['symbol']} (SEC Form 4)", "Yahoo Finance / SEC")
+        if a.get("funktion"):
+            t = f"Am {tag(a['d'])} kaufte {person(a.get('wer'))} ({a['funktion']}) "
+        else:
+            t = f"Am {tag(a['d'])} kaufte {rolle(a.get('rolle'))} {person(a.get('wer'))} "
         t += (f"{zahl(a['stk'], 0)} Aktien von {n_} für {zahl(a['wert'] / 1e6, 2)} Mio. {x['cur']}" if a.get("stk") else f"Aktien von {n_} für {zahl(a['wert'] / 1e6, 2)} Mio. {x['cur']}")
         if len(kk) > 1:
             t += f"; insgesamt {len(kk)} Insider-Käufe über {zahl(sum(i['wert'] for i in kk) / 1e6, 2)} Mio. {x['cur']}"
-        out.append((t + " (SEC Form 4).", qi))
+        if x.get("bestaetigt"):
+            out.append((t + " (SEC Form 4, direkt bei der SEC geprüft).", qi))
+        elif x.get("bestaetigt") is False:
+            out.append((t + " (SEC Form 4 laut Yahoo; bei der SEC nicht gefunden).", qi))
+        else:
+            out.append((t + " (SEC Form 4).", qi))
         s2 = "Insider kennen ihr Unternehmen am besten; wer mit eigenem Geld kauft, hält den Kurs meist für zu tief"
         kurs = f.get("kurs")
         if kurs and kurs.get("dd") is not None and kurs["dd"] <= -10:
@@ -207,10 +231,13 @@ def saetze(w):
     elif haupt == "six":
         x = f["six"]
         qi = quelle_index(w, SER_URL, "Management-Transaktionen (Meldungen nach Art. 56 KR)", "SIX Exchange Regulation")
+        wer = SIX_FUNKTION.get(x.get("funktion"), "ein Mitglied des Managements" if x.get("funktion") is None else "eine meldepflichtige Person (Funktion unbekannt)")
+        if x.get("nahestehend"):
+            wer = "eine nahestehende Person eines Organmitglieds"
         if x["anzahl"] > 1:
             t = f"Bis am {tag(x['letzte'])} meldete das Management von {n_} bei der SIX {x['anzahl']} Käufe über zusammen CHF {zahl(x['chf'] / 1e6, 2)} Mio."
         else:
-            t = f"Am {tag(x['letzte'])} meldete ein Mitglied des Managements von {n_} bei der SIX einen Kauf über CHF {zahl(x['chf'] / 1e6, 2)} Mio."
+            t = f"Am {tag(x['letzte'])} meldete {wer} von {n_} bei der SIX einen Kauf über CHF {zahl(x['chf'] / 1e6, 2)} Mio."
         out.append((t, qi))
         out.append(("Management-Käufe mit eigenem Geld gelten als Vertrauenssignal" + ("; " + rq if rq else "") + ".", None))
     elif haupt == "analyst":
@@ -220,9 +247,19 @@ def saetze(w):
             t = f"{x['haus']} stufte {n_} am {tag(x['d'])} auf «{x['zu']}» hoch" + (f" (von «{x['von']}»)" if x.get("von") else "")
         else:
             t = f"{x['haus']} stufte {n_} am {tag(x['d'])}" + (f" von «{x['von']}»" if x.get("von") else "") + f" auf «{x['zu']}» herab"
-        if x.get("kz") is not None:
-            t += f", Kursziel {zahl(x['kz'], 0)} {x.get('kzCur') or ''} laut Meldung".rstrip()
-        out.append((t + (f" ({x['quelle']})." if x.get("quelle") else "."), qi))
+        if x.get("ersatz") is False:
+            if x.get("kz") is not None:
+                t += f", Kursziel {zahl(x['kz'], 0)} {x.get('kzCur') or ''}".rstrip()
+            out.append((t + f" ({x['quelle']}).", qi))
+        else:
+            if x.get("kz") is not None:
+                t += f", Kursziel {zahl(x['kz'], 0)} {x.get('kzCur') or ''} laut Meldung".rstrip()
+            herk = f"{x['quelle']} über Google News" if x.get("quelle") else "Google News"
+            if x.get("ersatz"):
+                endung = f" (nur Schlagzeile, {herk}; Ersatzquelle, nicht strukturiert bestätigt)."
+            else:
+                endung = f" ({x['quelle']})." if x.get("quelle") else "."
+            out.append((t + endung, qi))
         if x["akt"] == "up":
             s2 = "Hochstufungen grosser Häuser lösen oft Käufe von Fonds und Privatanlegern aus"
         else:

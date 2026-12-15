@@ -19,13 +19,43 @@ export function isoWoche(iso) {
   return { jahr, kw, key: jahr + "-W" + pad(kw), mo, fr: plusTage(mo, 4) };
 }
 
-// Feste Börsenfeiertage SIX (bewegliche wie Ostern fehlen bewusst; siehe Doku)
+// Börsenfeiertage SIX: feste Tage und (ab 3.3) die beweglichen rund um Ostern, berechnet
 const FEIERTAGE = ["01-01", "01-02", "05-01", "08-01", "12-24", "12-25", "12-26", "12-31"];
+// Ostersonntag (gregorianisch, Algorithmus nach Meeus/Jones/Butcher) als "YYYY-MM-DD"
+export function ostern(jahr) {
+  const a = jahr % 19, b = Math.floor(jahr / 100), c = jahr % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const monat = Math.floor((h + l - 7 * m + 114) / 31), tag = ((h + l - 7 * m + 114) % 31) + 1;
+  return jahr + "-" + pad(monat) + "-" + pad(tag);
+}
+const fCache = new Map();
+// Alle SIX-Feiertage eines Jahres: Neujahr, Berchtoldstag, Karfreitag, Ostermontag, 1. Mai, Auffahrt, Pfingstmontag,
+// 1. August, Heiligabend, Weihnachten, Stephanstag, Silvester
+export function feiertage(jahr) {
+  if (!fCache.has(jahr)) {
+    const o = ostern(jahr);
+    const beweglich = [plusTage(o, -2), plusTage(o, 1), plusTage(o, 39), plusTage(o, 50)];
+    fCache.set(jahr, new Set([...FEIERTAGE.map((md) => jahr + "-" + md), ...beweglich]));
+  }
+  return fCache.get(jahr);
+}
+export const istHandelstag = (iso) => wochentag(iso) < 5 && !feiertage(+iso.slice(0, 4)).has(iso);
 export function naechsterHandelstag(iso) {
   let x = iso;
-  while (wochentag(x) >= 5 || FEIERTAGE.includes(x.slice(5))) x = plusTage(x, 1);
+  while (!istHandelstag(x)) x = plusTage(x, 1);
   return x;
 }
+// Anzahl Handelstage nach «von» bis und mit «bis» (0, wenn bis <= von)
+export function handelstageNach(von, bis) {
+  if (!von || !bis || !/^\d{4}-\d{2}-\d{2}/.test(von) || !/^\d{4}-\d{2}-\d{2}/.test(bis)) return Infinity;
+  let n = 0, x = von.slice(0, 10);
+  for (let i = 0; i < 4000 && x < bis.slice(0, 10); i++) { x = plusTage(x, 1); if (istHandelstag(x)) n++; }
+  return n;
+}
+// Kurs gilt als veraltet, wenn er älter als 2 Handelstage ist (Grundlage für das Abzeichen «Kurs vom …»)
+export const KURS_FRIST = 2;
+export const kursVeraltet = (d, heute) => handelstageNach(d, heute) > KURS_FRIST;
 
 // Ausführungsdatum des Sparplans in einem Monat (Tag 1–28, bei Wochenende/Feiertag am nächsten Handelstag)
 export function sparDatum(jahr, monat, tag) {

@@ -3,8 +3,10 @@ Prüft: keine JS-Fehler, axe ohne Verstösse, kein horizontales Überlaufen, Tou
 vier Regler halten die Summe 100 %, alter 3.0-Stand wird mit D = 0 % übernommen, Bereich D (Themen aufklappen, fünf Gruppen,
 Auswahl speichern, Mindesttranche-Hinweis), A ohne Megathemen, Suche findet Titel, Spiel-Elemente lassen sich abschalten.
 3.2: Startseite «Diese Woche zu tun» (Zeilen, Erledigt, Töpfe), Navigation unten, Detail mit Begründung und Quellen, Zurück.
+3.3: Sicherungscode (hin und zurück, ungültiger Code), Analysten-Karte, X-Stimmung, «Kurs vom …», Methodik, Version unter Mehr,
+     strenge Content-Security-Policy ohne Umgehung (keine Fehler), axe Pflicht mit AXE_PFLICHT=1 (CI).
 Aufruf: python3 tests/v3_e2e.py http://localhost:18563/ [ausgabeordner]   (axe: AXE=/pfad/axe.min.js, sonst wird axe übersprungen)"""
-import sys, os, json
+import sys, os, json, re
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:18563/"
@@ -12,10 +14,12 @@ out = sys.argv[2] if len(sys.argv) > 2 else None
 if out: os.makedirs(out, exist_ok=True)
 AXE_PFAD = next((p for p in [os.environ.get("AXE", ""), "/workspace/ux/axe.min.js", "node_modules/axe-core/axe.min.js"] if p and os.path.exists(p)), None)
 AXE = open(AXE_PFAD).read() if AXE_PFAD else None
+if os.environ.get("AXE_PFLICHT") and not AXE:
+    sys.exit("axe.min.js nicht gefunden (AXE_PFLICHT gesetzt)")
 PROFIL = {"v": 1, "antworten": {"ziel": 3, "horizont": 2, "reaktion": 2, "erfahrung": 2, "einzeltitel": 1}, "erstellt": "2026-12-07T10:00:00Z", "geaendert": "2026-12-07T10:00:00Z"}
 SEITEN = ["#/", "#/aufteilung", "#/a", "#/a/sparplan", "#/a/favoriten", "#/b", "#/c", "#/d", "#/d/ki-halbleiter", "#/d/sicherheit", "#/etf/SMHV.SW", "#/bilanz", "#/mehr", "#/methodik",
-          "#/datenschutz", "#/impressum", "#/profil", "#/profil/quiz", "#/titel/NESN.SW", "#/titel/MELI", "#/titel/2330.TW", "#/etf/CHSPI.SW", "#/thema/ki-halbleiter"]
-ALT = {"#/genius": "#/a", "#/anlage": "#/a", "#/themen": "#/d", "#/a/themen": "#/d", "#/portfolio": "#/aufteilung", "#/start": "#/", "#/info": "#/methodik",
+          "#/datenschutz", "#/sicherung", "#/etf/DEFV.SW", "#/profil", "#/profil/quiz", "#/titel/NESN.SW", "#/titel/MELI", "#/titel/2330.TW", "#/etf/CHSPI.SW", "#/thema/ki-halbleiter"]
+ALT = {"#/genius": "#/a", "#/anlage": "#/a", "#/themen": "#/d", "#/a/themen": "#/d", "#/portfolio": "#/aufteilung", "#/start": "#/", "#/info": "#/methodik", "#/impressum": "#/mehr",
        "#/anlage/aktie/ki-halbleiter/NVDA": "#/titel/NVDA", "#/portfolio/etf/CHSPI": "#/etf/CHSPI.SW", "#/titel/ki-halbleiter/NVDA": "#/titel/NVDA"}
 KLEIN = """() => [...document.querySelectorAll('main button, main .chip, main .btn, main .prow, main input, main summary, nav a, #such-btn, .back')]
   .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden'; })
@@ -48,7 +52,7 @@ with sync_playwright() as p:
                 pg.add_script_tag(content=AXE)
                 v = pg.evaluate("axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations.map(v => v.id + ' (' + v.impact + '): ' + v.nodes.slice(0,2).map(n => n.target.join(' ')).join(', ')))")
                 check(not v, f"{breite}px {h}: axe {v}")
-            if out and breite == 390 and h in ("#/", "#/b", "#/c", "#/d/ki-halbleiter", "#/aufteilung"):
+            if out and breite == 390 and h in ("#/", "#/b", "#/c", "#/d/ki-halbleiter", "#/aufteilung", "#/mehr", "#/etf/DEFV.SW"):
                 pg.screenshot(path=os.path.join(out, f"{breite}-{h.strip('#/').replace('/', '-') or 'start'}.png"))
         for alt, ziel in ALT.items():
             pg.goto(base + alt); pg.wait_for_timeout(700)
@@ -154,7 +158,58 @@ with sync_playwright() as p:
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
             check(pg.locator(".spiel").count() == 0, "Spiel-Elemente abschaltbar")
             ver = pg.evaluate("import('./js/config.js').then(m => m.CONFIG.version)")
-            check(ver == "3.2.0", f"Version {ver}")
+            check(ver == "3.3.0", f"Version {ver}")
+            # 3.3: Version und Datenstand unter Mehr
+            pg.goto(base + "#/mehr"); pg.wait_for_selector("#version")
+            vt = pg.inner_text("#version")
+            check("3.3.0" in vt and "Kurse" in vt and "Private Nutzung" in vt, "Mehr: Version und Datenstand sichtbar")
+            check(pg.locator('a[href="#/impressum"]').count() == 0, "kein Impressum-Link mehr")
+            # 3.3: Sicherungscode hin und zurück
+            pg.evaluate("localStorage.setItem('anlageideen:aufteilung', JSON.stringify({vermoegen: 321000, a: 55, b: 15, c: 15, d: 15, tranche: 5000, sparplan: 700})); localStorage.setItem('anlageideen:sparTag', '12'); localStorage.setItem('anlageideen:themenWahl', JSON.stringify(['wasser']))")
+            pg.goto(base + "#/sicherung"); pg.wait_for_selector("#sc-code")
+            code = pg.input_value("#sc-code")
+            check(code.startswith("MB1.") and len(code) < 3000, f"Sicherungscode erzeugt ({len(code)} Zeichen)")
+            if out: pg.screenshot(path=os.path.join(out, "390-sicherungscode.png"), full_page=True)
+            pg.fill("#sc-ein", "MB1.kaputt.00000000"); pg.click("#sc-pruef"); pg.wait_for_timeout(200)
+            check(pg.locator("#sc-msg [role=alert]").count() == 1, "ungültiger Code: Meldung")
+            pg.evaluate("localStorage.clear()")
+            pg.fill("#sc-ein", code); pg.click("#sc-pruef"); pg.wait_for_selector("#sc-ok")
+            check("Aufteilung" in pg.inner_text("#sc-msg"), "gültiger Code: Zusammenfassung")
+            if out: pg.screenshot(path=os.path.join(out, "390-sicherungscode-pruefen.png"), full_page=True)
+            pg.click("#sc-ok"); pg.wait_for_timeout(600)
+            a = json.loads(pg.evaluate("localStorage.getItem('anlageideen:aufteilung')") or "{}")
+            check(a.get("vermoegen") == 321000 and pg.evaluate("localStorage.getItem('anlageideen:sparTag')") == "12" and pg.evaluate("location.hash") == "#/", f"Code übernommen {a}")
+            # 3.3: ungültige Werte im Speicher werden verworfen
+            pg.evaluate("localStorage.setItem('anlageideen:sparTag', '99'); localStorage.setItem('anlageideen:themenWahl', '\"<img>\"')")
+            pg.goto(base + "#/a/sparplan"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(300)
+            check(pg.evaluate("localStorage.getItem('anlageideen:sparTag')") is None, "ungültiger Sparplan-Tag verworfen")
+            # 3.3: Wette mit Analysten-Karte und X-Stimmung
+            wd = pg.evaluate("fetch('data/wetten.json').then(r => r.json())")
+            mit_a = next((w for w in wd["wetten"] if w.get("analysten") and w["status"] in ("offen", "geplant") and w["bereich"] == "C" and any(f["typ"] == "analyst" for f in w.get("fakten", []))), None) \
+                or next((w for w in wd["wetten"] if w.get("analysten")), None)
+            if mit_a:
+                pg.goto(base + "#/wette/" + mit_a["id"]); pg.wait_for_selector("main h1"); pg.wait_for_timeout(500)
+                check(pg.locator("main h2:text-is('Analysten')").count() == 1, "Wette: Analysten-Karte")
+                if out: pg.screenshot(path=os.path.join(out, "390-wette-analysten.png"), full_page=True)
+            mit_x = next((w for w in wd["wetten"] if w.get("xStimmung")), None)
+            if mit_x:
+                pg.goto(base + "#/wette/" + mit_x["id"]); pg.wait_for_selector("main h1"); pg.wait_for_timeout(500)
+                check("Stimmung auf X" in pg.inner_text(".xs") and "nicht eingerechnet" in pg.inner_text(".xs"), "Wette: X-Stimmung gekennzeichnet")
+                if out: pg.screenshot(path=os.path.join(out, "390-wette-x-stimmung.png"), full_page=True)
+            # 3.3: «Kurs vom …»-Abzeichen im richtigen Format
+            for h in ["#/etf/DEFV.SW", "#/"]:
+                pg.goto(base + h); pg.wait_for_selector("main h1"); pg.wait_for_timeout(400)
+                for t in pg.locator(".kalt").all_inner_texts():
+                    check(re.match(r"^Kurs vom \d\d\.\d\d\.\d{4}$", t.strip()) is not None, f"Abzeichen {t!r}")
+            # 3.3: Methodik mit Abschnitten
+            pg.goto(base + "#/methodik"); pg.wait_for_selector("details.mth")
+            mt = pg.inner_text("main")
+            check(pg.locator("details.mth").count() >= 6 and all(x in mt for x in ["Trefferquoten", "Rückrechnung", "Ersatzquelle", "Bilanz"]), "Methodik: Abschnitte")
+            if out: pg.screenshot(path=os.path.join(out, "390-methodik.png"), full_page=True)
+            pg.locator("details.mth summary").nth(1).click(); pg.wait_for_timeout(200)
+            check("Überlebens-Verzerrung" in pg.inner_text("main"), "Methodik: Grenzen der Rückrechnung")
+            if out: pg.screenshot(path=os.path.join(out, "390-methodik-rueckrechnung.png"), full_page=True)
+            pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
             # 3.2: Startseite «Diese Woche zu tun»
             pg.evaluate("(p) => { localStorage.clear(); localStorage.setItem('anlageideen:nutzerprofil', JSON.stringify(p)); }", PROFIL)
             pg.goto(base + "#/"); pg.wait_for_selector("main h1"); pg.wait_for_timeout(400)
@@ -202,6 +257,18 @@ with sync_playwright() as p:
             pg.locator("#favliste details.fz summary").first.click()
             check(len(pg.locator("#favliste details.fz[open] .grund").inner_text()) > 40, "A-Favorit: Begründung aufklappbar")
         ctx.close()
+    # 3.3: strenge CSP ohne Umgehung – App läuft, keine Verstösse, keine fremden Anfragen
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    pg = ctx.new_page()
+    meld, fremd = [], []
+    pg.on("console", lambda m: meld.append(m.text[:160]) if m.type in ("error", "warning") and ("Content Security Policy" in m.text or "Refused" in m.text) else None)
+    pg.on("pageerror", lambda e: meld.append(str(e)[:160]))
+    pg.on("request", lambda r: fremd.append(r.url) if not r.url.startswith(base.split("#")[0].rsplit("/", 1)[0]) and not r.url.startswith("data:") else None)
+    for h in ["#/", "#/c", "#/methodik", "#/sicherung", "#/titel/MELI", "#/d/ki-halbleiter"]:
+        pg.goto(base + h); pg.wait_for_selector("main h1", timeout=15000); pg.wait_for_timeout(400)
+    check(not meld, f"CSP: keine Verstösse/Fehler {meld[:3]}")
+    check(not fremd, f"keine Anfragen an fremde Server {fremd[:3]}")
+    ctx.close()
     b.close()
 print(("OK – " if not fehler else f"{len(fehler)} Fehler – ") + "v3_e2e" + ("" if AXE else " (ohne axe)"))
 sys.exit(1 if fehler else 0)

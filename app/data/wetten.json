@@ -36,7 +36,7 @@
     "text": "Rückrechnung Insider-Käufe: in 277 von 548 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Am 08.12.2026 kaufte Verwaltungsrat Richard A. Sanders 3’500 Aktien von MercadoLibre für 5.03 Mio. USD (SEC Form 4).",
+    "Am 08.12.2026 kaufte Richard A. Sanders (Verwaltungsrat) 3’500 Aktien von MercadoLibre für 5.03 Mio. USD (SEC Form 4, direkt bei der SEC geprüft).",
     "Insider kennen ihr Unternehmen am besten; wer mit eigenem Geld kauft, hält den Kurs meist für zu tief – zumal die Aktie am 14.12.2026 38 % unter ihrem 52-Wochen-Hoch lag.",
     "In unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 277 von 548 Fällen innert 10 Handelstagen (51 %) – nur knapp besser als ein Münzwurf."
    ],
@@ -45,7 +45,8 @@
      "typ": "daten",
      "text": "SANDERS RICHARD A (Director) kauft für 5.03 Mio. USD am 08.12.",
      "quelle": "SEC Form 4 (über Yahoo Finance)",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://www.sec.gov/Archives/edgar/data/1099590/000162828026078478/0001628280-26-078478-index.htm"
     },
     {
      "typ": "medien",
@@ -81,6 +82,13 @@
      "quelle": "Yahoo Finance",
      "datum": "2026-12-14",
      "url": "https://finance.yahoo.com/quote/MELI/"
+    },
+    {
+     "typ": "x",
+     "text": "$MELI is an absolute monster. I think these analyst top-line estimates are accurate. $MELI is dominating LatAm and building lasting infrastructure for decades. Exceptional long-term compounder. https:",
+     "quelle": "X @FluentInQuality",
+     "datum": "2026-12-15",
+     "url": "https://x.com/FluentInQuality/status/2132672058631049711"
     }
    ],
    "status": "offen",
@@ -91,13 +99,17 @@
      "cur": "USD",
      "kaeufe": [
       {
-       "wer": "SANDERS RICHARD A",
-       "rolle": "Director",
-       "wert": 5027851,
-       "stk": 3500,
-       "d": "2026-12-08"
+       "wer": "Sanders Richard A",
+       "funktion": "Verwaltungsrat",
+       "wert": 5027852,
+       "stk": 3500.0,
+       "d": "2026-12-08",
+       "url": "https://www.sec.gov/Archives/edgar/data/1099590/000162828026078478/0001628280-26-078478-index.htm"
       }
-     ]
+     ],
+     "quelle": "SEC EDGAR, Formular 4",
+     "url": "https://www.sec.gov/Archives/edgar/data/1099590/000162828026078478/0001628280-26-078478-index.htm",
+     "bestaetigt": true
     },
     {
      "typ": "kurs",
@@ -106,11 +118,94 @@
     }
    ],
    "begruendungQ": [
-    4,
+    0,
     5,
     null
    ],
-   "anzeigeName": "MercadoLibre"
+   "anzeigeName": "MercadoLibre",
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Finviz",
+    "url": "https://finviz.com/quote.ashx?t=MELI&p=d",
+    "konsens": "buy",
+    "mittel": 1.52,
+    "anz": 26,
+    "kz": 2129.6824,
+    "kzH": 2700.0,
+    "kzT": 1600.0,
+    "cur": "USD",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/MELI/analysis/",
+    "aenderungen": [
+     {
+      "d": "2026-10-27",
+      "haus": "Citigroup",
+      "akt": "up",
+      "von": "Neutral",
+      "zu": "Buy",
+      "kz": 2050.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-05-13",
+      "haus": "Citigroup",
+      "akt": "down",
+      "von": "Buy",
+      "zu": "Neutral",
+      "kz": 1950.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-05-08",
+      "haus": "Daiwa Securities",
+      "akt": "down",
+      "von": "Buy",
+      "zu": "Hold",
+      "kz": 1800.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-04-29",
+      "haus": "UBS",
+      "akt": "down",
+      "von": "Buy",
+      "zu": "Neutral",
+      "kz": 2050.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-04-07",
+      "haus": "Jefferies",
+      "akt": "up",
+      "von": "Hold",
+      "zu": "Buy",
+      "kz": 2600.0,
+      "kzVor": null,
+      "cur": "USD"
+     }
+    ]
+   },
+   "xStimmung": {
+    "stand": "2026-12-15",
+    "n": 1,
+    "positiv": 1,
+    "negativ": 0,
+    "neutral": 0,
+    "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+    "posts": [
+     {
+      "url": "https://x.com/FluentInQuality/status/2132672058631049711",
+      "autor": "FluentInQuality",
+      "datum": "2026-12-15",
+      "ton": "positiv",
+      "text": "$MELI is an absolute monster. I think these analyst top-line estimates are accurate. $MELI is dominating LatAm and building lasting infrastructure for decades. Exceptional long-term compounder. https:"
+     }
+    ]
+   }
   },
   {
    "id": "C-2026-W51-2",
@@ -146,7 +241,7 @@
     "text": "Rückrechnung Analysten-Änderungen: in 122 von 233 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Raymond James stufte UnitedHealth Group am 14.12.2026 auf «Strong Buy» hoch, Kursziel 450 USD laut Meldung (scanx.trade).",
+    "Raymond James stufte UnitedHealth Group am 03.12.2026 auf «Strong Buy» hoch (von «Outperform»), Kursziel 450 USD (Finviz).",
     "Hochstufungen grosser Häuser lösen oft Käufe von Fonds und Privatanlegern aus; in unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 122 von 233 Fällen innert 10 Handelstagen (52 %) – nur knapp besser als ein Münzwurf."
    ],
    "quellen": [
@@ -154,7 +249,8 @@
      "typ": "daten",
      "text": "Raymond James hebt auf «Strong Buy» am 14.12.",
      "quelle": "Schlagzeilen über Google News: scanx.trade",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRnVYdUM3YXJhUkV5cjA5Qm9ZckpUWGQwS2VvMnZsOWZOUUlETEVQSXpidzZnNWxPTHRyNFlaTURKalpPZl9xaTFEUlN4NFMxQUM3Rm5QLVB3NUtBTTBzTUlNTUdEbTM3UENtZUQ0VVZfcmtmTUVzbkpDT1dyYUowcjVSMUVnNXFqR1NrSFlGLVgtYnFOdzQxak5CblA4ekFVVm1xcVprMUh5b1NZeXpMSk9aQ3Bmc0IxalBTOVRVd2NORlQz?oc=5"
     },
     {
      "typ": "medien",
@@ -183,6 +279,27 @@
      "quelle": "Seeking Alpha",
      "datum": "2026-12-01",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUG5tSFY3VzYxVVlpcFpBWDYyRWRZREZfN3Z1UkhtQ3ZRX25XQUFNYVF2SXhTNkhrODU2c3NmVHBNVkhtR2JDTzNCUXFfSWQ1SUVMUkV1NlNhMmhnbk0wTndNUGRMd3lkZzdzREpWU2VnTU5ZYXZ4bHZJeEh6V2RRekFvd0lfN1J1OW80VjZ3Zmh4VS1qMjN3SXJ0RjE0Mi12anc?oc=5"
+    },
+    {
+     "typ": "daten",
+     "text": "Analysten-Änderungen UNH",
+     "quelle": "Finviz",
+     "datum": "2026-12-03",
+     "url": "https://finviz.com/quote.ashx?t=UNH&p=d"
+    },
+    {
+     "typ": "x",
+     "text": "Hoy paga dividendo UnitedHealth Group Long $UNH https://t.co/1TxbSlLq8D",
+     "quelle": "X @DivdoCreciente",
+     "datum": "2026-12-15",
+     "url": "https://x.com/DivdoCreciente/status/2132744970922574162"
+    },
+    {
+     "typ": "x",
+     "text": "🚨 3 YEARS FROM NOW, SOME OF TODAY'S BIGGEST OPPORTUNITIES MAY LOOK OBVIOUS IN HINDSIGHT. The key isn't chasing every short-term rally. It's identifying companies with strong competitive advantages, g",
+     "quelle": "X @lclvdb",
+     "datum": "2026-12-15",
+     "url": "https://x.com/lclvdb/status/2132742039263727819"
     }
    ],
    "status": "offen",
@@ -193,13 +310,14 @@
      "haus": "Raymond James",
      "akt": "up",
      "zu": "Strong Buy",
-     "von": null,
-     "d": "2026-12-14",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRnVYdUM3YXJhUkV5cjA5Qm9ZckpUWGQwS2VvMnZsOWZOUUlETEVQSXpidzZnNWxPTHRyNFlaTURKalpPZl9xaTFEUlN4NFMxQUM3Rm5QLVB3NUtBTTBzTUlNTUdEbTM3UENtZUQ0VVZfcmtmTUVzbkpDT1dyYUowcjVSMUVnNXFqR1NrSFlGLVgtYnFOdzQxak5CblA4ekFVVm1xcVprMUh5b1NZeXpMSk9aQ3Bmc0IxalBTOVRVd2NORlQz?oc=5",
-     "titel": "Raymond James upgrades UnitedHealth Group to Strong Buy, holds $450 target",
-     "quelle": "scanx.trade",
+     "von": "Outperform",
+     "d": "2026-12-03",
+     "url": "https://finviz.com/quote.ashx?t=UNH&p=d",
+     "titel": "Analysten-Änderungen UNH",
+     "quelle": "Finviz",
      "kz": 450.0,
-     "kzCur": "USD"
+     "kzCur": "USD",
+     "ersatz": false
     },
     {
      "typ": "kurs",
@@ -208,10 +326,100 @@
     }
    ],
    "begruendungQ": [
-    1,
+    5,
     null
    ],
-   "anzeigeName": "UnitedHealth Group"
+   "anzeigeName": "UnitedHealth Group",
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Finviz",
+    "url": "https://finviz.com/quote.ashx?t=UNH&p=d",
+    "konsens": "buy",
+    "mittel": 1.51852,
+    "anz": 26,
+    "kz": 471.30884,
+    "kzH": 531.0,
+    "kzT": 354.03,
+    "cur": "USD",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/UNH/analysis/",
+    "aenderungen": [
+     {
+      "d": "2026-12-03",
+      "haus": "Raymond James",
+      "akt": "up",
+      "von": "Outperform",
+      "zu": "Strong Buy",
+      "kz": 450.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-11-20",
+      "haus": "TD Cowen",
+      "akt": "up",
+      "von": "Hold",
+      "zu": "Buy",
+      "kz": 455.0,
+      "kzVor": 402.0,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-08-27",
+      "haus": "Erste Group",
+      "akt": "down",
+      "von": "Buy",
+      "zu": "Hold",
+      "kz": null,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-07-16",
+      "haus": "Robert W. Baird",
+      "akt": "up",
+      "von": "Underperform",
+      "zu": "Neutral",
+      "kz": 453.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2026-06-04",
+      "haus": "BofA Securities",
+      "akt": "up",
+      "von": "Neutral",
+      "zu": "Buy",
+      "kz": 450.0,
+      "kzVor": null,
+      "cur": "USD"
+     }
+    ]
+   },
+   "xStimmung": {
+    "stand": "2026-12-15",
+    "n": 2,
+    "positiv": 2,
+    "negativ": 0,
+    "neutral": 0,
+    "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+    "posts": [
+     {
+      "url": "https://x.com/DivdoCreciente/status/2132744970922574162",
+      "autor": "DivdoCreciente",
+      "datum": "2026-12-15",
+      "ton": "positiv",
+      "text": "Hoy paga dividendo UnitedHealth Group Long $UNH https://t.co/1TxbSlLq8D"
+     },
+     {
+      "url": "https://x.com/lclvdb/status/2132742039263727819",
+      "autor": "lclvdb",
+      "datum": "2026-12-15",
+      "ton": "positiv",
+      "text": "🚨 3 YEARS FROM NOW, SOME OF TODAY'S BIGGEST OPPORTUNITIES MAY LOOK OBVIOUS IN HINDSIGHT. The key isn't chasing every short-term rally. It's identifying companies with strong competitive advantages, g"
+     }
+    ]
+   }
   },
   {
    "id": "C-2026-W51-3",
@@ -256,7 +464,8 @@
      "typ": "daten",
      "text": "Stark überverkauft: RSI 14 bei 30, 16 % unter dem 52-Wochen-Hoch; Analysten weiter positiv (Konsens 1.9, 14 Analysten, Kursziel +17 %).",
      "quelle": "Berechnet aus Yahoo-Tageskursen und -Analystendaten",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/RY.TO/analysis/"
     },
     {
      "typ": "medien",
@@ -306,11 +515,26 @@
     }
    ],
    "begruendungQ": [
-    4,
-    4,
+    0,
+    0,
     null
    ],
-   "anzeigeName": "Royal Bank of Canada"
+   "anzeigeName": "Royal Bank of Canada",
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/RY.TO/analysis/",
+    "konsens": "buy",
+    "mittel": 1.93333,
+    "anz": 14,
+    "kz": 301.67856,
+    "kzH": 335.0,
+    "kzT": 257.0,
+    "cur": "CAD",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/RY.TO/analysis/",
+    "aenderungen": []
+   }
   },
   {
    "id": "C-2026-W51-4",
@@ -346,7 +570,7 @@
     "text": "Rückrechnung Analysten-Änderungen: in 94 von 202 Fällen fiel der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Barclays stufte Stellantis am 14.12.2026 von «Equal-Weight» auf «Underweight» herab (TradingView).",
+    "Barclays stufte Stellantis am 14.12.2026 von «Equal-Weight» auf «Underweight» herab (nur Schlagzeile, TradingView über Google News; Ersatzquelle, nicht strukturiert bestätigt).",
     "Herabstufungen können Verkäufe auslösen, weil viele Fonds den Empfehlungen folgen; in unserer Rückrechnung (alle Titel, letzte 12 Monate) fiel der Kurs danach in 94 von 202 Fällen innert 10 Handelstagen (47 %) – für sich allein also kein verlässliches Signal.",
     "In der Haltedauer entscheidet die EZB am 17.12.2026 über die Zinsen – das kann den ganzen Markt bewegen."
    ],
@@ -355,7 +579,8 @@
      "typ": "daten",
      "text": "Barclays senkt auf «Underweight» (von «Equal-Weight») am 14.12.",
      "quelle": "Schlagzeilen über Google News: TradingView",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRGppN0F6UzJ6OGVkMWhQN3NlLTFTbXVfQk5xUU1FZmdnSi1BMkdhUDV0WlpJU3gwMUFPY2swM1NXMGFLeU1pdmh3a2R1eHlOZEEtbElCRHI5dEZ2Xzk4X3pWa2t5VzNqdkNTbkNremRIaWstdnBHeXk5YW1OSHBjTHFvZlA4SEJPUWdFN0MtMmx2RHNKd2ExSEFzYlFpTzdSTlhfbXh5NHdLa0RwSTJoZWNKZTgyejdxdzJjM0pZbFdwS2s?oc=5"
     },
     {
      "typ": "medien",
@@ -391,6 +616,20 @@
      "quelle": "EZB",
      "datum": "2026-12-15",
      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    },
+    {
+     "typ": "x",
+     "text": "Stellantis just ordered vehicle factory shutdowns across North America, and its Windsor, Ontario plant takes the biggest hit. The Jeep and Ram maker will idle 9 assembly sites for 1 to 8 weeks in Q1 2",
+     "quelle": "X @FinanceLancelot",
+     "datum": "2026-12-15",
+     "url": "https://x.com/FinanceLancelot/status/2132643301295828993"
+    },
+    {
+     "typ": "x",
+     "text": "EDITORIAL: Government subsidies won't save Stellantis Even a maximum of $1.23 billion from Ottawa and Queen’s Park is a drop in the bucket compared to Stellantis’ bottom line. It lost $26.3 billion US",
+     "quelle": "X @sunlorrie",
+     "datum": "2026-12-15",
+     "url": "https://x.com/sunlorrie/status/2132638038568153203"
     }
    ],
    "status": "offen",
@@ -405,7 +644,8 @@
      "d": "2026-12-14",
      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRGppN0F6UzJ6OGVkMWhQN3NlLTFTbXVfQk5xUU1FZmdnSi1BMkdhUDV0WlpJU3gwMUFPY2swM1NXMGFLeU1pdmh3a2R1eHlOZEEtbElCRHI5dEZ2Xzk4X3pWa2t5VzNqdkNTbkNremRIaWstdnBHeXk5YW1OSHBjTHFvZlA4SEJPUWdFN0MtMmx2RHNKd2ExSEFzYlFpTzdSTlhfbXh5NHdLa0RwSTJoZWNKZTgyejdxdzJjM0pZbFdwS2s?oc=5",
      "titel": "Barclays downgrades Stellantis to Underweight from Equal-Weight",
-     "quelle": "TradingView"
+     "quelle": "TradingView",
+     "ersatz": true
     },
     {
      "typ": "kurs",
@@ -419,10 +659,105 @@
     }
    ],
    "begruendungQ": [
-    1,
+    0,
     null,
     5
-   ]
+   ],
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/STLAM.MI/analysis/",
+    "konsens": "hold",
+    "mittel": 3.38095,
+    "anz": 20,
+    "kz": 4.24,
+    "kzH": 8.0,
+    "kzT": 2.0,
+    "cur": "EUR",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/STLAM.MI/analysis/",
+    "aenderungen": [
+     {
+      "d": "2026-10-13",
+      "haus": "Freedom Broker",
+      "akt": "main",
+      "von": "Buy",
+      "zu": "Buy",
+      "kz": 6.8,
+      "kzVor": 7.5,
+      "cur": "EUR"
+     },
+     {
+      "d": "2026-08-03",
+      "haus": "UBS",
+      "akt": "down",
+      "von": "Buy",
+      "zu": "Neutral",
+      "kz": null,
+      "kzVor": null,
+      "cur": "EUR"
+     },
+     {
+      "d": "2026-07-13",
+      "haus": "TD Cowen",
+      "akt": "main",
+      "von": "Hold",
+      "zu": "Hold",
+      "kz": 6.0,
+      "kzVor": 9.0,
+      "cur": "EUR"
+     },
+     {
+      "d": "2026-07-09",
+      "haus": "JP Morgan",
+      "akt": "down",
+      "von": "Overweight",
+      "zu": "Neutral",
+      "kz": null,
+      "kzVor": null,
+      "cur": "EUR"
+     },
+     {
+      "d": "2026-03-02",
+      "haus": "Freedom Broker",
+      "akt": "down",
+      "von": "Buy",
+      "zu": "Hold",
+      "kz": 8.0,
+      "kzVor": 9.0,
+      "cur": "EUR"
+     }
+    ]
+   },
+   "aktuell": {
+    "datum": "2026-12-15",
+    "kurs": 2.86,
+    "pct": -7.93
+   },
+   "xStimmung": {
+    "stand": "2026-12-15",
+    "n": 10,
+    "positiv": 0,
+    "negativ": 9,
+    "neutral": 1,
+    "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+    "posts": [
+     {
+      "url": "https://x.com/FinanceLancelot/status/2132643301295828993",
+      "autor": "FinanceLancelot",
+      "datum": "2026-12-15",
+      "ton": "negativ",
+      "text": "Stellantis just ordered vehicle factory shutdowns across North America, and its Windsor, Ontario plant takes the biggest hit. The Jeep and Ram maker will idle 9 assembly sites for 1 to 8 weeks in Q1 2"
+     },
+     {
+      "url": "https://x.com/sunlorrie/status/2132638038568153203",
+      "autor": "sunlorrie",
+      "datum": "2026-12-15",
+      "ton": "negativ",
+      "text": "EDITORIAL: Government subsidies won't save Stellantis Even a maximum of $1.23 billion from Ottawa and Queen’s Park is a drop in the bucket compared to Stellantis’ bottom line. It lost $26.3 billion US"
+     }
+    ]
+   }
   },
   {
    "id": "C-2026-W51-5",
@@ -458,7 +793,7 @@
     "text": "Rückrechnung Insider-Käufe: in 152 von 248 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Am 07.12.2026 meldete ein Mitglied des Managements von PSP Swiss Property bei der SIX einen Kauf über CHF 0.26 Mio.",
+    "Am 07.12.2026 meldete ein nicht exekutives Mitglied des Verwaltungsrats von PSP Swiss Property bei der SIX einen Kauf über CHF 0.26 Mio.",
     "Management-Käufe mit eigenem Geld gelten als Vertrauenssignal; in unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 152 von 248 Fällen innert 10 Handelstagen (61 %)."
    ],
    "quellen": [
@@ -466,7 +801,8 @@
      "typ": "daten",
      "text": "Management-Kauf gemeldet bei SIX: 1 Transaktion(en), zusammen CHF 0.26 Mio. (letzte am 07.12.)",
      "quelle": "SIX Exchange Regulation, Management-Transaktionen",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://www.ser-ag.com/en/resources/notifications-market-participants/management-transactions.html"
     },
     {
      "typ": "daten",
@@ -483,7 +819,9 @@
      "typ": "six",
      "anzahl": 1,
      "chf": 260000,
-     "letzte": "2026-12-07"
+     "letzte": "2026-12-07",
+     "funktion": "2",
+     "nahestehend": false
     },
     {
      "typ": "kurs",
@@ -492,10 +830,30 @@
     }
    ],
    "begruendungQ": [
-    1,
+    0,
     null
    ],
-   "anzeigeName": "PSP Swiss Property"
+   "anzeigeName": "PSP Swiss Property",
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/PSPN.SW/analysis/",
+    "konsens": "hold",
+    "mittel": 2.55556,
+    "anz": 8,
+    "kz": 159.0,
+    "kzH": 185.0,
+    "kzT": 130.0,
+    "cur": "CHF",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/PSPN.SW/analysis/",
+    "aenderungen": []
+   },
+   "aktuell": {
+    "datum": "2026-12-15",
+    "kurs": 149.0,
+    "pct": -0.13
+   }
   },
   {
    "id": "B-2027-01-1",
@@ -590,7 +948,8 @@
      "typ": "daten",
      "text": "Monatskurse SXLY.L, 2015-08 bis 2026-11",
      "quelle": "Yahoo Finance",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/SXLY.L/history/"
     },
     {
      "typ": "daten",
@@ -614,8 +973,8 @@
     }
    ],
    "begruendungQ": [
-    1,
-    1,
+    0,
+    0,
     null
    ]
   },
@@ -739,7 +1098,7 @@
    },
    "begruendung": [
     "Elite Material stieg im Januar in 19 der letzten 20 Jahre (2007–2026), im Median um +5.3 % (Mittel +9.5 %); das schwächste Jahr war 2007 mit −1.9 %.",
-    "Zu Jahresbeginn fliesst oft neues Geld in die Märkte (Pensionskassen, Boni, neue Jahresbudgets der Fonds), und Titel, die im Dezember aus Steuergründen verkauft wurden, werden zurückgekauft.",
+    "Bis 10.01.2027 muss Elite Material den Dezember-Umsatz melden (Meldefrist der Taiwaner Börse für Monatsumsätze; im Vorjahr am 05.01.2026) – eine starke Zahl kann das Muster stützen, eine schwache es brechen.",
     "Eine Garantie ist das nicht: In 1 der 20 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
@@ -747,7 +1106,8 @@
      "typ": "daten",
      "text": "Monatskurse 2383.TW, 2007-01 bis 2026-11",
      "quelle": "Yahoo Finance",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/2383.TW/history/"
     },
     {
      "typ": "daten",
@@ -755,6 +1115,13 @@
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15",
      "url": "https://finance.yahoo.com/quote/2383.TW/history/"
+    },
+    {
+     "typ": "daten",
+     "text": "Elite Material, Finanzkalender",
+     "quelle": "Elite Material, Finanzkalender",
+     "datum": "2026-12-15",
+     "url": "https://www.emctw.com/en-global/financial_calendar/index"
     }
    ],
    "status": "geplant",
@@ -764,13 +1131,40 @@
      "typ": "saison",
      "basis": "2383.TW",
      "proxy": null
+    },
+    {
+     "typ": "termin",
+     "monat": "2027-01",
+     "art": "frist",
+     "datum": "2027-01-10",
+     "was": "den Dezember-Umsatz",
+     "regel": "Meldefrist der Taiwaner Börse für Monatsumsätze",
+     "vorjahr": "2026-01-05",
+     "quelle": "Elite Material, Finanzkalender",
+     "url": "https://www.emctw.com/en-global/financial_calendar/index",
+     "abgerufen": "2026-12-15"
     }
    ],
    "begruendungQ": [
-    1,
-    null,
+    0,
+    2,
     null
-   ]
+   ],
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/2383.TW/analysis/",
+    "konsens": "strong_buy",
+    "mittel": 1.31579,
+    "anz": 19,
+    "kz": 8214.474,
+    "kzH": 11700.0,
+    "kzT": 5000.0,
+    "cur": "TWD",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/2383.TW/analysis/",
+    "aenderungen": []
+   }
   },
   {
    "id": "B-2027-01-3",
@@ -892,7 +1286,7 @@
    },
    "begruendung": [
     "Aevis Victoria fiel im Januar in 17 der letzten 20 Jahre (2007–2026), im Median um −2.0 % (Mittel −1.6 %); im besten Jahr waren es +7.5 % (2013).",
-    "Ein Titel, der im gleichen Monat immer wieder fällt, leidet oft unter wiederkehrenden Terminen (Zahlen, Ausblick, Dividendenabschlag) oder Gewinnmitnahmen.",
+    "Für den Januar hat Aevis Victoria keinen Firmentermin angekündigt (Stand 15.12.2026); der nächste ist am 08.04.2027 (Jahresergebnis) – das Muster hängt also an keinem bekannten Termin.",
     "Eine Garantie ist das nicht: In 3 der 20 Jahre ging die Rechnung nicht auf."
    ],
    "quellen": [
@@ -900,7 +1294,8 @@
      "typ": "daten",
      "text": "Monatskurse AEVS.SW, 2007-01 bis 2026-11",
      "quelle": "Yahoo Finance",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/AEVS.SW/history/"
     },
     {
      "typ": "daten",
@@ -908,6 +1303,13 @@
      "quelle": "Yahoo Finance",
      "datum": "2026-12-15",
      "url": "https://finance.yahoo.com/quote/AEVS.SW/history/"
+    },
+    {
+     "typ": "daten",
+     "text": "EQS News, Termine Aevis Victoria",
+     "quelle": "EQS News, Termine Aevis Victoria",
+     "datum": "2026-12-15",
+     "url": "https://www.eqs-news.com/company/aevis-victoria-sa/events/5b996bf1-ea7c-11e8-902f-2c44fd856d8c"
     }
    ],
    "status": "geplant",
@@ -917,14 +1319,39 @@
      "typ": "saison",
      "basis": "AEVS.SW",
      "proxy": null
+    },
+    {
+     "typ": "termin",
+     "monat": "2027-01",
+     "art": "keiner",
+     "naechster": "2027-04-08",
+     "naechsterText": "Jahresergebnis",
+     "quelle": "EQS News, Termine Aevis Victoria",
+     "url": "https://www.eqs-news.com/company/aevis-victoria-sa/events/5b996bf1-ea7c-11e8-902f-2c44fd856d8c",
+     "abgerufen": "2026-12-15"
     }
    ],
    "begruendungQ": [
-    1,
-    null,
+    0,
+    2,
     null
    ],
-   "anzeigeName": "Aevis Victoria"
+   "anzeigeName": "Aevis Victoria",
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/AEVS.SW/analysis/",
+    "konsens": "none",
+    "mittel": null,
+    "anz": 1,
+    "kz": 17.0,
+    "kzH": 17.0,
+    "kzT": 17.0,
+    "cur": "CHF",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/AEVS.SW/analysis/",
+    "aenderungen": []
+   }
   },
   {
    "id": "B-2027-01-4",
@@ -1055,7 +1482,8 @@
      "typ": "daten",
      "text": "Monatskurse CIPLA.NS, 2007-01 bis 2026-11",
      "quelle": "Yahoo Finance",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/CIPLA.NS/history/"
     },
     {
      "typ": "daten",
@@ -1087,11 +1515,26 @@
     }
    ],
    "begruendungQ": [
-    1,
+    0,
     2,
     null
    ],
-   "anzeigeName": "Cipla"
+   "anzeigeName": "Cipla",
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/CIPLA.NS/analysis/",
+    "konsens": "buy",
+    "mittel": 2.08333,
+    "anz": 36,
+    "kz": 1504.5278,
+    "kzH": 1800.0,
+    "kzT": 1214.0,
+    "cur": "INR",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/CIPLA.NS/analysis/",
+    "aenderungen": []
+   }
   },
   {
    "id": "B-2027-01-5",
@@ -1218,7 +1661,8 @@
      "typ": "daten",
      "text": "Monatskurse CAH, 2007-02 bis 2026-11",
      "quelle": "Yahoo Finance",
-     "datum": "2026-12-15"
+     "datum": "2026-12-15",
+     "url": "https://finance.yahoo.com/quote/CAH/history/"
     },
     {
      "typ": "daten",
@@ -1250,10 +1694,76 @@
     }
    ],
    "begruendungQ": [
-    1,
+    0,
     2,
     null
-   ]
+   ],
+   "analysten": {
+    "stand": "2026-12-15",
+    "quelle": "Finviz",
+    "url": "https://finviz.com/quote.ashx?t=CAH&p=d",
+    "konsens": "buy",
+    "mittel": 1.52941,
+    "anz": 15,
+    "kz": 301.13333,
+    "kzH": 330.0,
+    "kzT": 260.0,
+    "cur": "USD",
+    "quelleKonsens": "Yahoo Finance (financialData)",
+    "urlKonsens": "https://finance.yahoo.com/quote/CAH/analysis/",
+    "aenderungen": [
+     {
+      "d": "2026-01-09",
+      "haus": "Citigroup",
+      "akt": "up",
+      "von": "Neutral",
+      "zu": "Buy",
+      "kz": null,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2025-06-03",
+      "haus": "Wells Fargo",
+      "akt": "up",
+      "von": "Equal Weight",
+      "zu": "Overweight",
+      "kz": 179.0,
+      "kzVor": null,
+      "cur": "USD"
+     },
+     {
+      "d": "2025-02-05",
+      "haus": "Jefferies",
+      "akt": "up",
+      "von": "Hold",
+      "zu": "Buy",
+      "kz": 150.0,
+      "kzVor": 140.0,
+      "cur": "USD"
+     },
+     {
+      "d": "2025-01-08",
+      "haus": "TD Cowen",
+      "akt": "up",
+      "von": "Hold",
+      "zu": "Buy",
+      "kz": 144.0,
+      "kzVor": 130.0,
+      "cur": "USD"
+     },
+     {
+      "d": "2025-01-07",
+      "haus": "Evercore ISI",
+      "akt": "up",
+      "von": "In-line",
+      "zu": "Outperform",
+      "kz": 140.0,
+      "kzVor": null,
+      "cur": "USD"
+     }
+    ]
+   }
   }
  ],
  "regeln": {
@@ -1346,7 +1856,7 @@
   }
  },
  "stand": "2026-12-15",
- "erstellt": "2026-12-15T10:31:02+05:00",
+ "erstellt": "2026-12-15T16:29:59+05:00",
  "bilanz": {
   "B": {
    "total": 5,

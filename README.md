@@ -1,4 +1,4 @@
-# Anlageideen · mb (Version 3.0)
+# Anlageideen · mb (Version 3.3)
 
 Statische Web-App ohne Build-Schritt, mobil zuerst, Marke **mb**. Information und Modellrechnungen – **keine Anlageberatung**.
 Eigenständig, unabhängig von Advisor Bae (`markusbaechler/anlage-app`).
@@ -30,12 +30,15 @@ Alle Titel des MSCI ACWI (iShares-ACWI-Positionen, inkl. Schwellenländer) und d
 | Universum, Kennzahlen, Favoriten A, 5 neue C-Wetten | `python3 updater/woechentlich.py` | Montag |
 | 5 neue B-Wetten | `python3 updater/monatlich.py` | Monatsende/-anfang |
 | Datenprüfung | `python3 updater/pruefen.py` | in jeder Routine und in der Action |
+| Frische der Kurse (Issue «Daten veraltet» bei Fehler) | `python3 updater/pruefen.py --frische` | täglich in der Action |
+| Wetten anreichern (Analysten, SEC, SIX, Termine) | `python3 updater/anreichern.py` | wöchentlich (in `woechentlich.py`) |
+| X-Stimmung der C-Wetten | `python3 updater/x_stimmung.py --abfragen`, dann `… updater/x-stimmung.json --push` | wöchentlich (Routine mit X-Zugang) |
 
 ## Tests
 
 - `node tests/modell.test.mjs` – Aufteilung, Modellportfolio, Sparplan, Mindesttranche, Wetten-Schema (läuft in der Action).
-- `python3 tests/v3_e2e.py http://localhost:PORT/` – Playwright bei 390, 768 und 1366 px mit axe, Überlauf, Touch-Zielen und Weiterleitungen alter Links (lokal; `cd app && python3 -m http.server PORT`).
+- `python3 tests/v3_e2e.py http://localhost:PORT/` – Playwright bei 390, 768 und 1366 px mit axe, Überlauf, Touch-Zielen, Weiterleitungen alter Links, Sicherungscode und strenger CSP (in der Action, Job `e2e`; lokal `python3 -m http.server PORT -d app`).
 
 ## Daten und Datenschutz
 
-Keine Konten, keine Cookies, kein Tracking. Eingaben (Profil, Aufteilung, Spiel-Stand) bleiben im `localStorage` des Browsers. Daten aus öffentlichen Quellen mit Datum; fehlende Werte werden als «keine Daten» angezeigt, nie geschätzt.
+Keine Konten, keine Cookies, kein Tracking. Eingaben (Profil, Aufteilung, Spiel-Stand) bleiben im `localStorage` des Browsers und werden beim Lesen geprüft; mitnehmen per Sicherungscode (Mehr → Sicherungscode). Strenge Content-Security-Policy, keine fremden Skripte. Private Nutzung, kein Impressum. Daten aus öffentlichen Quellen mit Datum; fehlende Werte werden als «keine Daten» angezeigt, nie geschätzt.

@@ -3,6 +3,7 @@
 Ablauf: git pull --rebase → X-Posts zuordnen (falls Rohdateien da) → Megathemen-Analysen → Titeluniversum (ACWI, SPI, ETFs) →
 Aktien je Megathema für Bereich D →
 Marktdaten des Universums (Saison, Kennzahlen, Analysten, Termine, Insider) → Favoriten Bereich A → 5 neue kurze Wetten (Bereich C) →
+Anreichern der offenen Wetten (Analysten strukturiert, SEC-Formular 4, SIX-Funktion, Firmentermine) →
 Kurse und Auswertung aller Wetten → Prüfung → Handelbarkeit (Swissquote) → Commit und Push (nur app/data, nie --force).
 
 Aufruf:  python3 updater/woechentlich.py [--ohne-push] [--ohne-x] [--ohne-themen]
@@ -57,6 +58,8 @@ def main() -> int:
         probleme.append("Favoriten A")
     if not schritt("Wetten C", "updater/wetten.py", "neu-c"):
         probleme.append("Wetten C")
+    if not schritt("Anreichern (Analysten, SEC, SIX, Termine)", "updater/anreichern.py"):
+        probleme.append("Anreichern")
     if not schritt("Kurse und Auswertung", "updater/kurse.py"):
         probleme.append("Kurse")
     if not schritt("Prüfung", "updater/pruefen.py"):

@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { profil, anlageklassen } from "../app/js/genius.js";
 import { AUFTEILUNG_STD, TOEPFE, SCHRITT, anteilSetzen, anteilSchritt, aufteilungNormal, betraege, wettenBetraege, modellA, sparplan, wetteStatus, etfVorschlag, themenBetraege } from "../app/js/modell.js";
 import { clampTranche } from "../app/js/tranchen.js";
-import { isoWoche, wochenAktionen, naechsterTermin, sparDatum, naechsteSparung, naechsterHandelstag } from "../app/js/woche.js";
+import { isoWoche, wochenAktionen, naechsterTermin, sparDatum, naechsteSparung, naechsterHandelstag, ostern, feiertage, handelstageNach, kursVeraltet, istHandelstag } from "../app/js/woche.js";
+import { codeErstellen, codeLesen, PRUEFER, pruefsumme } from "../app/js/sicherung.js";
 import { grundFavorit, grundThema, unbelegt, werteIn, zahlenIn } from "../app/js/grund.js";
 
 const j = (f) => JSON.parse(readFileSync(new URL("../app/data/" + f, import.meta.url)));
@@ -15,7 +16,7 @@ const uni = j("universum.json"), wd = j("wetten.json"), cfg = readFileSync(new U
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
 // Version
-ok(/version:\s*"3\.2\.0"/.test(cfg), "config.js Version 3.2.0");
+ok(/version:\s*"3\.3\.0"/.test(cfg), "config.js Version 3.3.0");
 
 // Aufteilung: vier Töpfe, Summe immer 100, Regler verschiebt die anderen proportional
 const summe = (x) => TOEPFE.reduce((s, k) => s + x[k], 0);
@@ -225,5 +226,56 @@ ok(wd.regeln?.kaufen && wd.regeln?.meiden, "Erfolgsregeln dokumentiert");
     ok(gt.every((x) => !/undefined|NaN|null/.test(x) && unbelegt(x, werteIn({ e: t.einschaetzung })).length === 0), "D " + t.id + ": Zahlen aus der Themenanalyse");
   }
   ok(grundThema({ name: "Leer" }).length === 0, "D-Thema ohne Daten: kein Satz");
+}
+
+// 3.3: bewegliche Feiertage, veraltete Kurse, Sicherungscode, Prüfung gespeicherter Werte, ETF ohne Kurs, Analysten/X in den Wetten
+{
+  ok(ostern(2026) === "2026-04-05" && ostern(2027) === "2027-03-28" && ostern(2028) === "2028-04-16" && ostern(2019) === "2019-04-21", "Ostern berechnet (2019, 2026–2028)");
+  const f27 = feiertage(2027);
+  for (const t of ["2027-03-26", "2027-03-29", "2027-05-06", "2027-05-17", "2027-01-01", "2027-08-01", "2027-12-24"]) ok(f27.has(t), "SIX-Feiertag " + t);
+  ok(!istHandelstag("2027-03-26") && istHandelstag("2027-03-30"), "Karfreitag kein Handelstag");
+  ok(sparDatum(2027, 3, 26) === "2027-03-30", "Sparplan am Karfreitag → Dienstag nach Ostern");
+  ok(sparDatum(2027, 5, 6) === "2027-05-07", "Sparplan an Auffahrt → Freitag");
+  ok(naechsterHandelstag("2027-05-15") === "2027-05-18", "Pfingstmontag übersprungen");
+  ok(sparDatum(2026, 4, 3) === "2026-04-07", "Karfreitag 2026 + Ostermontag übersprungen");
+  ok(handelstageNach("2026-12-11", "2026-12-15") === 2 && handelstageNach("2026-12-23", "2026-12-28") === 1, "Handelstage zählen (Wochenende, Weihnachten)");
+  ok(!kursVeraltet("2026-12-11", "2026-12-15") && kursVeraltet("2026-12-11", "2026-12-16") && kursVeraltet(null, "2026-12-16"), "Kurs veraltet ab mehr als 2 Handelstagen");
+  // Sicherungscode
+  const st = { aufteilung: { vermoegen: 250000, a: 60, b: 15, c: 15, d: 10, tranche: 5000, sparplan: 800 }, nutzerprofil: { v: 1, antworten: { ziel: 3, horizont: 2, reaktion: 2, erfahrung: 2, einzeltitel: 1 } },
+    themenWahl: ["ki-halbleiter", "<img onerror=x>"], sparTag: 12, erledigt: { "erst-A": "2026-12-15", "x y": "boese" }, spiel3: { an: true, abz: { wette: true }, tage: ["2026-12-15"] } };
+  const code = codeErstellen((k) => st[k] ?? null, "2026-12-15");
+  ok(/^MB1\.[A-Za-z0-9_-]+\.[0-9a-f]{8}$/.test(code) && code.length < 2000, "Sicherungscode kompakt");
+  const l = codeLesen(code);
+  ok(l.ok && l.daten.aufteilung.vermoegen === 250000 && l.daten.sparTag === 12 && l.t === "2026-12-15", "Sicherungscode hin und zurück");
+  ok(JSON.stringify(l.daten.themenWahl) === '["ki-halbleiter"]' && !("x y" in l.daten.erledigt), "ungültige Einträge verworfen");
+  ok(!codeLesen(code.slice(0, -2) + (code.endsWith("00") ? "11" : "00")).ok, "veränderte Prüfsumme erkannt");
+  ok(!codeLesen("MB1." + code.split(".")[1].slice(0, -3) + "." + code.split(".")[2]).ok, "abgeschnittener Code erkannt");
+  ok(!codeLesen("").ok && !codeLesen("x".repeat(30000)).ok && !codeLesen("MB2.abc.12345678").ok, "leer, zu lang, falsche Version");
+  const fremd = Buffer.from(JSON.stringify({ v: 1, d: { sparTag: 99, aufteilung: "x" } })).toString("base64url");
+  ok(!codeLesen("MB1." + fremd + "." + pruefsumme(fremd)).ok, "Code nur mit ungültigen Werten abgelehnt");
+  ok(PRUEFER.sparTag(0) === null && PRUEFER.sparTag(28) === 28 && PRUEFER.aufteilung({ a: "70" }) === null && PRUEFER.nutzerprofil({ antworten: { ziel: 99 } }) === null, "Prüfer für gespeicherte Werte");
+  // ETF-Linie ohne Kurs wird nicht vorgeschlagen
+  const e1 = { name: "A", passung: "passend", kriterienOk: true, groesseChfMio: 900, linien: [{ s: "AAA.SW", ccy: "CHF" }, { s: "AAU.SW", ccy: "USD" }] };
+  const e2 = { name: "B", passung: "passend", kriterienOk: true, groesseChfMio: 500, linien: [{ s: "BBB.SW", ccy: "CHF" }] };
+  ok(etfVorschlag([e1, e2]).linie.s === "AAA.SW", "ohne Kursfilter wie bisher");
+  ok(etfVorschlag([e1, e2], (s) => s !== "AAA.SW").linie.s === "BBB.SW", "CHF-Linie ohne Kurs: anderer Fonds mit CHF-Linie");
+  ok(etfVorschlag([e1], (s) => s !== "AAA.SW").linie.s === "AAU.SW", "sonst USD-Linie mit Kurs");
+  ok(etfVorschlag([e1], () => false) === null, "keine Linie mit Kurs → kein Vorschlag");
+  // Wetten: Analysten strukturiert, Insider/SIX geprüft, X-Stimmung zählt auf, alle Quellen verlinkt
+  for (const w of wd.wetten) {
+    ok((w.quellen || []).every((q) => /^https:\/\//.test(q.url || "")), w.id + ": jede Quellenzeile verlinkt");
+    if (!["offen", "geplant"].includes(w.status)) continue;
+    if (w.art === "aktie") ok(w.analysten && Array.isArray(w.analysten.aenderungen) && w.analysten.aenderungen.every((u) => u.d && u.haus) && /^https:\/\//.test(w.analysten.url), w.id + ": Analystendaten mit Haus und Datum");
+    const fa = (w.fakten || []).find((f) => f.typ === "analyst");
+    if (fa) ok(fa.ersatz === false ? /^https:\/\//.test(fa.url) && !/Schlagzeile/.test(w.begruendung[0]) : /Ersatzquelle/.test(w.begruendung[0]), w.id + ": Analysten-Signal strukturiert oder als Ersatz gekennzeichnet");
+    const fi = (w.fakten || []).find((f) => f.typ === "insider");
+    if (fi && fi.bestaetigt) ok(fi.kaeufe.every((k) => /sec\.gov/.test(k.url) && k.funktion), w.id + ": Insider bei der SEC geprüft, mit Funktion");
+    const fs = (w.fakten || []).find((f) => f.typ === "six");
+    if (fs) ok(["1", "2", "unbekannt"].includes(fs.funktion), w.id + ": Funktion der SIX-Meldung bekannt oder «unbekannt»");
+    const x = w.xStimmung;
+    if (x) ok(x.n === x.positiv + x.negativ + x.neutral && x.posts.every((p) => /^https:\/\/x\.com\//.test(p.url)) && /nicht/.test(x.hinweis), w.id + ": X-Stimmung zählt auf, verlinkt, gekennzeichnet");
+  }
+  const kj = j("kurse.json");
+  ok(Object.values(kj.werte).every((v) => !v.q || v.q === "cnbc"), "Kurse: Herkunft gekennzeichnet");
 }
 console.log("modell.test.mjs: " + n + " Prüfungen ok");

@@ -342,3 +342,19 @@ details.fz .grund{font-size:14.5px}
 @media (prefers-reduced-motion:reduce){details>summary::after{transition:none}}
 
 .pn small small{display:inline;font-size:inherit}
+
+/* 3.3: veraltete Kurse, Sicherungscode, Methodik-Abschnitte, Analysten, X-Stimmung */
+.pill.kalt{margin-left:4px;padding:1px 8px;font-size:12px;vertical-align:baseline}
+.foot-links span{display:inline-flex;align-items:center;min-height:44px}
+textarea.code{width:100%;min-height:104px;padding:10px 12px;border:1.5px solid #B9C3E3;border-radius:12px;background:#fff;font:500 13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);word-break:break-all;resize:vertical}
+textarea.code:focus{border-color:var(--p2);outline:2px solid var(--p2);outline-offset:1px}
+.blk{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.xs{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--text)}
+details.mth{padding:0 16px}
+details.mth>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;list-style:none}
+details.mth>summary::-webkit-details-marker{display:none}
+details.mth>summary h2{margin:0}
+details.mth>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--p2);border-bottom:2px solid var(--p2);transform:rotate(45deg);flex:none}
+details.mth[open]>summary::after{transform:rotate(225deg)}
+details.mth[open]{padding-bottom:12px}
+
