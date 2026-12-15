@@ -293,7 +293,7 @@ async function viewWette(id) {
   const tq = w.trefferquote || {};
   const zurHref = w.bereich === "B" ? "#/b" : "#/c";
   const ind = w.zielIndikativ ? ' <small class="nodata">indikativ</small>' : "";
-  const einstieg = e.kurs != null ? kurs(e.kurs, cur) + "<small> am " + datum(e.festDatum || e.datum) + "</small>" : '<span class="nodata">wird gesetzt</span><small>' + esc(e.regel || "") + (e.indikativ ? "; aktuell " + num(e.indikativ, 2) + " " + esc(curName(cur)) + " (" + datum(e.indikativDatum) + ")" : "") + "</small>";
+  const einstieg = e.kurs != null ? kurs(e.kurs, cur) + "<small> am " + datum(e.festDatum || e.datum) + "</small>" : '<span class="nodata">wird gesetzt</span><br><small>' + esc(e.regel || "") + (e.indikativ ? "; aktuell " + num(e.indikativ, 2) + " " + esc(curName(cur)) + " (" + datum(e.indikativDatum) + ")" : "") + "</small>";
   const jahre = (tq.jahre || []);
   const jb = jahre.length ? '<ul class="jahre" aria-label="Monatsrendite je Jahr">' + jahre.map(([j, r]) => { const h = Math.min(46, Math.abs(r) * 3 + 2); return '<li title="' + j + ": " + num(r, 1) + ' %"><span class="jb"><i class="' + (r > 0 ? "pos" : "neg") + '" style="height:' + h.toFixed(0) + "px;" + (r > 0 ? "bottom:50%" : "top:50%") + '"></i></span><small>' + j.slice(2) + "</small></li>"; }).join("") + '</ul><details class="tbl"><summary>Jahre als Liste</summary><p class="src">' + jahre.map(([j, r]) => j + ": " + num(r, 1) + " %").join(" · ") + "</p></details>" : "";
   const quellen = (w.quellen || []).map((q) => "<li>" + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' + esc(q.text) + "</a>" : esc(q.text)) + "<small>" + esc(q.quelle || "") + (q.datum ? " · " + datum(q.datum) : "") + "</small></li>").join("");
