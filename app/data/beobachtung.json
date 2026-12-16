@@ -28,7 +28,7 @@
   }
  ],
  "stand": "2026-12-15",
- "erstellt": "2026-12-15T20:39:39+00:00",
+ "erstellt": "2026-12-16T09:54:11+00:00",
  "regel": "Liegt die US-Teuerung (Konsumentenpreise gegenüber Vorjahr, zuletzt veröffentlichter Monat) über 3 % und höher als 6 Monate zuvor, hält der Posten 50 % Welt-Aktien, 25 % Energie und 25 % Gold statt 100 % Welt-Aktien. Geprüft wird nur am Monatsende.",
  "instrumente": {
   "welt": "ACWI (umsetzbar z. B. mit SSAC.SW)",
