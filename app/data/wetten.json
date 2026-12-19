@@ -208,9 +208,9 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-16",
-    "kurs": 1418.0,
-    "pct": -0.39
+    "datum": "2026-12-17",
+    "kurs": 1445.0,
+    "pct": 1.5
    }
   },
   {
@@ -428,9 +428,9 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-16",
-    "kurs": 338.9,
-    "pct": -0.27
+    "datum": "2026-12-17",
+    "kurs": 349.2,
+    "pct": 2.75
    }
   },
   {
@@ -549,9 +549,9 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-17",
-    "kurs": 257.7,
-    "pct": 0.1
+    "datum": "2026-12-18",
+    "kurs": 258.0,
+    "pct": 0.24
    }
   },
   {
@@ -877,9 +877,9 @@
     "aenderungen": []
    },
    "aktuell": {
-    "datum": "2026-12-16",
-    "kurs": 147.2,
-    "pct": -1.34
+    "datum": "2026-12-17",
+    "kurs": 146.5,
+    "pct": -1.81
    },
    "regelwerk": "bis 3.3"
   }
@@ -892,8 +892,8 @@
   "rendite": "Rendite einer Kaufen-Wette = Kursänderung vom Einstieg bis zum Ausstieg (bzw. bis Ziel oder Stopp). Bei Meiden wird die vermiedene Kursänderung gezeigt (Kursrückgang = Erfolg)."
  },
  "kalender": {},
- "stand": "2026-12-18",
- "erstellt": "2026-12-18T01:32:29+00:00",
+ "stand": "2026-12-19",
+ "erstellt": "2026-12-19T01:21:24+00:00",
  "bilanz": {
   "B": {
    "total": 0,

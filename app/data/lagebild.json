@@ -1,8 +1,15 @@
 {
  "schema": "anlageideen-lagebild-1",
- "erstellt": "2026-12-18T01:32:55+00:00",
- "lauf": "2026-12-18",
- "fehlend": [],
+ "erstellt": "2026-12-19T01:23:04+00:00",
+ "lauf": "2026-12-19",
+ "fehlend": [
+  "T10Y3M",
+  "T10Y2Y",
+  "BAA10Y",
+  "CPIAUCSL",
+  "ECBDFR",
+  "IRSTCI01CHM156N"
+ ],
  "quellen": "FRED (Federal Reserve Bank of St. Louis): T10Y3M, T10Y2Y, BAA10Y, CPIAUCSL, UNRATE, DFF, ECBDFR, IRSTCI01CHM156N (OECD); Yahoo Finance: ETF-Tageskurse inkl. Dividenden und USD/CHF",
  "b": {
   "indikatoren": {
@@ -69,7 +76,7 @@
     "name": "US-Leitzins (Fed, Tagesgeld)",
     "wert": 4.14,
     "einheit": "%",
-    "stand": "2026-12-16",
+    "stand": "2026-12-17",
     "takt": "tag",
     "vor6": 3.63,
     "richtung": "steigt"
@@ -96,14 +103,14 @@
  },
  "c": {
   "acwi": {
-   "stand": "2026-12-16",
-   "kurs": 124.7,
-   "linie200": 123.44,
-   "abstand": 1.02,
+   "stand": "2026-12-17",
+   "kurs": 128.75,
+   "linie200": 123.53,
+   "abstand": 4.23,
    "ueber": true,
-   "mittel8": 126.61,
-   "abstand8": -1.51,
-   "ueber8": false,
+   "mittel8": 127.12,
+   "abstand8": 1.28,
+   "ueber8": true,
    "monatVorlaeufig": "2026-12"
   },
   "sektoren": [
@@ -111,101 +118,101 @@
     "s": "XLE",
     "name": "Energie",
     "ucits": "SXLE.L",
-    "r12": 46.4,
-    "stand": "2026-12-16"
-   },
-   {
-    "s": "XLV",
-    "name": "Gesundheit",
-    "ucits": "SXLV.L",
-    "r12": 26.9,
-    "stand": "2026-12-16"
-   },
-   {
-    "s": "XLP",
-    "name": "Basiskonsum",
-    "ucits": "SXLP.L",
-    "r12": 24.0,
-    "stand": "2026-12-16"
+    "r12": 47.9,
+    "stand": "2026-12-17"
    },
    {
     "s": "XLK",
     "name": "Technologie",
     "ucits": "SXLK.L",
-    "r12": 20.4,
-    "stand": "2026-12-16"
+    "r12": 30.9,
+    "stand": "2026-12-17"
+   },
+   {
+    "s": "XLV",
+    "name": "Gesundheit",
+    "ucits": "SXLV.L",
+    "r12": 29.0,
+    "stand": "2026-12-17"
+   },
+   {
+    "s": "XLP",
+    "name": "Basiskonsum",
+    "ucits": "SXLP.L",
+    "r12": 24.6,
+    "stand": "2026-12-17"
    },
    {
     "s": "XLB",
     "name": "Rohstoffe",
     "ucits": "SXLB.L",
-    "r12": 18.3,
-    "stand": "2026-12-16"
+    "r12": 19.8,
+    "stand": "2026-12-17"
    },
    {
     "s": "XLI",
     "name": "Industrie",
     "ucits": "SXLI.L",
-    "r12": 13.2,
-    "stand": "2026-12-16"
+    "r12": 18.3,
+    "stand": "2026-12-17"
    },
    {
     "s": "XLU",
     "name": "Versorger",
     "ucits": "SXLU.L",
-    "r12": 9.3,
-    "stand": "2026-12-16"
+    "r12": 12.8,
+    "stand": "2026-12-17"
    },
    {
     "s": "XLF",
     "name": "Finanzen",
     "ucits": "SXLF.L",
-    "r12": 7.8,
-    "stand": "2026-12-16"
+    "r12": 10.7,
+    "stand": "2026-12-17"
    },
    {
     "s": "XLY",
     "name": "Zyklischer Konsum",
     "ucits": "SXLY.L",
-    "r12": 2.2,
-    "stand": "2026-12-16"
+    "r12": 5.9,
+    "stand": "2026-12-17"
    }
   ],
   "regionen": [
    {
-    "s": "EEM",
-    "name": "Schwellenländer",
-    "ucits": "EIMI.SW",
-    "r12": 17.2,
-    "stand": "2026-12-16"
-   },
-   {
     "s": "EWJ",
     "name": "Japan",
     "ucits": "SJPA.SW",
-    "r12": 16.3,
-    "stand": "2026-12-16"
+    "r12": 22.8,
+    "stand": "2026-12-17"
    },
    {
-    "s": "EWL",
-    "name": "Schweiz",
-    "ucits": "CHSPI.SW",
-    "r12": 13.5,
-    "stand": "2026-12-16"
+    "s": "EEM",
+    "name": "Schwellenländer",
+    "ucits": "EIMI.SW",
+    "r12": 22.3,
+    "stand": "2026-12-17"
    },
    {
     "s": "SPY",
     "name": "USA",
     "ucits": "CSSPX.SW",
-    "r12": 13.0,
-    "stand": "2026-12-16"
+    "r12": 18.8,
+    "stand": "2026-12-17"
+   },
+   {
+    "s": "EWL",
+    "name": "Schweiz",
+    "ucits": "CHSPI.SW",
+    "r12": 15.5,
+    "stand": "2026-12-17"
    },
    {
     "s": "EZU",
     "name": "Eurozone",
     "ucits": "CSEMU.SW",
-    "r12": 7.4,
-    "stand": "2026-12-16"
+    "r12": 10.8,
+    "stand": "2026-12-17"
    }
   ]
  }
