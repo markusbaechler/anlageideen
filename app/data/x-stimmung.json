@@ -1,11 +1,59 @@
 {
  "schema": "anlageideen-x-stimmung-1",
  "woche": "2026-W51",
- "erstellt": "2026-12-15T16:33:05+05:00",
+ "erstellt": "2026-12-21T12:02:04+05:00",
  "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
  "titel": {
   "MELI": {
-   "stand": "2026-12-15",
+   "stand": "2026-12-21",
+   "n": 18,
+   "positiv": 10,
+   "negativ": 3,
+   "neutral": 5,
+   "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+   "posts": [
+    {
+     "url": "https://x.com/SeekingAlpha/status/2133535187044819005",
+     "autor": "SeekingAlpha",
+     "datum": "2026-12-17",
+     "ton": "neutral",
+     "text": "MercadoLibre: Margin Pressure Today, Widening Moat Tomorrow $MELI #markets #trading #finance https://t.co/1Zn0hn36fr"
+    },
+    {
+     "url": "https://x.com/DividendTalks/status/2134286215570485297",
+     "autor": "DividendTalks",
+     "datum": "2026-12-19",
+     "ton": "neutral",
+     "text": "Stocks Near 52-Week Lows: MercadoLibre $MELI - $1,450 Caterpillar $CAT - $570 JPMorgan $JPM - $305 American Express $AXP - $300 Google $GOOGL - $280 Intuit $INTU - $275 Honeywell $HON - $225 Adobe $AD"
+    }
+   ]
+  },
+  "UNH": {
+   "stand": "2026-12-21",
+   "n": 14,
+   "positiv": 10,
+   "negativ": 2,
+   "neutral": 2,
+   "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
+   "posts": [
+    {
+     "url": "https://x.com/AIStockSavvy/status/2133519621030289903",
+     "autor": "AIStockSavvy",
+     "datum": "2026-12-17",
+     "ton": "positiv",
+     "text": "$UNH | Raymond James 𝗿𝗲𝗶𝘁𝗲𝗿𝗮𝘁𝗲𝘀 𝗦𝘁𝗿𝗼𝗻𝗴 𝗕𝘂𝘆 on 𝗨𝗻𝗶𝘁𝗲𝗱𝗛𝗲𝗮𝗹𝘁𝗵 𝗚𝗿𝗼𝘂𝗽, PT $𝟰𝟱𝟬 Analyst sees long-term EPS growth supported by Optum expansion and AI cost savings despite lower commercial and PBM margin tar"
+    },
+    {
+     "url": "https://x.com/allday_stocks/status/2133521350098559302",
+     "autor": "allday_stocks",
+     "datum": "2026-12-17",
+     "ton": "positiv",
+     "text": "$UNH 𝗨𝗻𝗶𝘁𝗲𝗱𝗛𝗲𝗮𝗹𝘁𝗵 𝗚𝗿𝗼𝘂𝗽: 𝗥𝗮𝘆𝗺𝗼𝗻𝗱 𝗝𝗮𝗺𝗲𝘀 𝗥𝗲𝗶𝘁𝗲𝗿𝗮𝘁𝗲𝘀 𝗦𝘁𝗿𝗼𝗻𝗴 𝗕𝘂𝘆 📈 PT $450 | Current $339.06 | Upside: +32.7% ⠀ Raymond James sees Optum expansion and AI-driven cost savings supporting long-term EPS growt"
+    }
+   ]
+  },
+  "RY.TO": {
+   "stand": "2026-12-21",
    "n": 1,
    "positiv": 1,
    "negativ": 0,
@@ -13,59 +61,35 @@
    "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
    "posts": [
     {
-     "url": "https://x.com/FluentInQuality/status/2132672058631049711",
-     "autor": "FluentInQuality",
-     "datum": "2026-12-15",
+     "url": "https://x.com/ticker_report/status/2133133545157623883",
+     "autor": "ticker_report",
+     "datum": "2026-12-16",
      "ton": "positiv",
-     "text": "$MELI is an absolute monster. I think these analyst top-line estimates are accurate. $MELI is dominating LatAm and building lasting infrastructure for decades. Exceptional long-term compounder. https:"
-    }
-   ]
-  },
-  "UNH": {
-   "stand": "2026-12-15",
-   "n": 2,
-   "positiv": 2,
-   "negativ": 0,
-   "neutral": 0,
-   "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
-   "posts": [
-    {
-     "url": "https://x.com/DivdoCreciente/status/2132744970922574162",
-     "autor": "DivdoCreciente",
-     "datum": "2026-12-15",
-     "ton": "positiv",
-     "text": "Hoy paga dividendo UnitedHealth Group Long $UNH https://t.co/1TxbSlLq8D"
-    },
-    {
-     "url": "https://x.com/lclvdb/status/2132742039263727819",
-     "autor": "lclvdb",
-     "datum": "2026-12-15",
-     "ton": "positiv",
-     "text": "🚨 3 YEARS FROM NOW, SOME OF TODAY'S BIGGEST OPPORTUNITIES MAY LOOK OBVIOUS IN HINDSIGHT. The key isn't chasing every short-term rally. It's identifying companies with strong competitive advantages, g"
+     "text": "Royal Bank of Canada is trading at $187.81, up 5.80% in pre-market, with no confirmed catalyst for the sharp rise. - RBC completed its acquisition of Yarra Capital Management, adding approximately A$1"
     }
    ]
   },
   "STLAM.MI": {
-   "stand": "2026-12-15",
-   "n": 10,
-   "positiv": 0,
-   "negativ": 9,
+   "stand": "2026-12-21",
+   "n": 28,
+   "positiv": 2,
+   "negativ": 25,
    "neutral": 1,
    "hinweis": "Auszug aus öffentlichen X-Posts der letzten 7 Tage, von der Routine eingestuft; nicht repräsentativ und nicht in Signal, Kursziel oder Trefferquote eingerechnet.",
    "posts": [
     {
-     "url": "https://x.com/FinanceLancelot/status/2132643301295828993",
-     "autor": "FinanceLancelot",
-     "datum": "2026-12-15",
+     "url": "https://x.com/TheCatchFence/status/2133963622493688259",
+     "autor": "TheCatchFence",
+     "datum": "2026-12-18",
      "ton": "negativ",
-     "text": "Stellantis just ordered vehicle factory shutdowns across North America, and its Windsor, Ontario plant takes the biggest hit. The Jeep and Ram maker will idle 9 assembly sites for 1 to 8 weeks in Q1 2"
+     "text": "What I’m trying to figure out is, how is Dodge coming back to nascar just as Stellantis stock is trading at $2.83 a share down 74% year to date, they’re preparing to idle plants, and they’re behind on"
     },
     {
-     "url": "https://x.com/sunlorrie/status/2132638038568153203",
-     "autor": "sunlorrie",
-     "datum": "2026-12-15",
+     "url": "https://x.com/barronsonline/status/2134358309452832870",
+     "autor": "barronsonline",
+     "datum": "2026-12-19",
      "ton": "negativ",
-     "text": "EDITORIAL: Government subsidies won't save Stellantis Even a maximum of $1.23 billion from Ottawa and Queen’s Park is a drop in the bucket compared to Stellantis’ bottom line. It lost $26.3 billion US"
+     "text": "JPMorgan says sell Stellantis stock. 2027 isn’t looking much better https://t.co/pEWLuHB5aF"
     }
    ]
   }
