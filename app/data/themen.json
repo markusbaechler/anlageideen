@@ -1,6 +1,6 @@
 {
  "schema": "anlageideen-index",
- "stand": "2026-12-14",
+ "stand": "2026-12-21",
  "themen": [
   {
    "id": "ki-halbleiter",
@@ -25,25 +25,25 @@
    "etf": "tech-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.1,
-     "umsatzWachstumMedian": 28.9,
-     "opMargeMedian": 21.3,
-     "r1jMedian": 18.8,
-     "r1mMedian": -10.1,
-     "potenzialMedian": 55.0,
-     "anteilKaufen": 85,
+     "kgvMedian": 22.4,
+     "umsatzWachstumMedian": 32.3,
+     "opMargeMedian": 22.2,
+     "r1jMedian": 24.4,
+     "r1mMedian": 5.3,
+     "potenzialMedian": 35.9,
+     "anteilKaufen": 88,
      "anzahlTitel": 40
     },
-    "bewertungsniveau": "fair",
+    "bewertungsniveau": "erhöht",
     "momentum": "positiv",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.5,
+    "attraktivitaet": 4.4,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 40,
    "top": [
     {
@@ -52,8 +52,8 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "TSM",
-     "name": "Taiwan Semiconductor Manufacturing Company Limited",
+     "symbol": "AVGO",
+     "name": "Broadcom Inc.",
      "kategorie": "leader"
     },
     {
@@ -62,8 +62,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "AIXA.DE",
-     "name": "AIXTRON SE",
+     "symbol": "ALAB",
+     "name": "Astera Labs, Inc.",
      "kategorie": "rising"
     },
     {
@@ -109,26 +109,26 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.4,
-     "umsatzWachstumMedian": 15.6,
-     "opMargeMedian": 17.4,
-     "r1jMedian": 6.5,
-     "r1mMedian": -7.4,
-     "potenzialMedian": 44.1,
-     "anteilKaufen": 82,
-     "anzahlTitel": 35
+     "kgvMedian": 20.9,
+     "umsatzWachstumMedian": 14.8,
+     "opMargeMedian": 17.6,
+     "r1jMedian": 8.9,
+     "r1mMedian": 6.7,
+     "potenzialMedian": 34.1,
+     "anteilKaufen": 81,
+     "anzahlTitel": 34
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.3,
+    "attraktivitaet": 4.2,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
-   "anzahl": 35,
+   "stand": "2026-12-21",
+   "anzahl": 34,
    "top": [
     {
      "symbol": "IONQ",
@@ -141,13 +141,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "COHR",
-     "name": "Coherent Corp.",
+     "symbol": "KEYS",
+     "name": "Keysight Technologies Inc.",
      "kategorie": "rising"
     },
     {
-     "symbol": "KEYS",
-     "name": "Keysight Technologies Inc.",
+     "symbol": "FORM",
+     "name": "FormFactor, Inc.",
      "kategorie": "rising"
     },
     {
@@ -193,14 +193,14 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.4,
-     "umsatzWachstumMedian": 13.8,
-     "opMargeMedian": 10.2,
-     "r1jMedian": -9.0,
-     "r1mMedian": -5.9,
-     "potenzialMedian": 38.5,
-     "anteilKaufen": 78,
-     "anzahlTitel": 37
+     "kgvMedian": 21.4,
+     "umsatzWachstumMedian": 13.2,
+     "opMargeMedian": 10.1,
+     "r1jMedian": -0.1,
+     "r1mMedian": 2.9,
+     "potenzialMedian": 25.3,
+     "anteilKaufen": 71,
+     "anzahlTitel": 38
     },
     "bewertungsniveau": "fair",
     "momentum": "verhalten",
@@ -208,11 +208,11 @@
     "wachstum": "hoch",
     "attraktivitaet": 4.0,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
-   "anzahl": 37,
+   "stand": "2026-12-21",
+   "anzahl": 38,
    "top": [
     {
      "symbol": "ISRG",
@@ -225,13 +225,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "TER",
-     "name": "Teradyne, Inc.",
+     "symbol": "6324.T",
+     "name": "Harmonic Drive Systems Inc.",
      "kategorie": "rising"
     },
     {
-     "symbol": "ALNT",
-     "name": "Allient Inc.",
+     "symbol": "OUST",
+     "name": "Ouster, Inc.",
      "kategorie": "rising"
     },
     {
@@ -279,13 +279,13 @@
    "etf": "tech-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 22.1,
+     "kgvMedian": 23.2,
      "umsatzWachstumMedian": 13.1,
      "opMargeMedian": 10.4,
-     "r1jMedian": 27.3,
-     "r1mMedian": 14.2,
-     "potenzialMedian": 3.2,
-     "anteilKaufen": 64,
+     "r1jMedian": 40.2,
+     "r1mMedian": 19.1,
+     "potenzialMedian": -4.2,
+     "anteilKaufen": 55,
      "anzahlTitel": 34
     },
     "bewertungsniveau": "erhöht",
@@ -294,10 +294,10 @@
     "wachstum": "hoch",
     "attraktivitaet": 3.4,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 34,
    "top": [
     {
@@ -311,23 +311,23 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "BB",
-     "name": "BlackBerry Limited",
-     "kategorie": "rising"
-    },
-    {
      "symbol": "ATEN",
      "name": "A10 Networks, Inc.",
      "kategorie": "rising"
     },
     {
-     "symbol": "LDOS",
-     "name": "Leidos Holdings, Inc.",
-     "kategorie": "loosers"
+     "symbol": "BB",
+     "name": "BlackBerry Limited",
+     "kategorie": "rising"
     },
     {
      "symbol": "CHKP",
      "name": "Check Point Software Technologies Ltd.",
+     "kategorie": "loosers"
+    },
+    {
+     "symbol": "GEN",
+     "name": "Gen Digital Inc.",
      "kategorie": "loosers"
     },
     {
@@ -364,26 +364,26 @@
    "warumNeu": "Neuer Markt mit wenigen kotierten Reinformen; hohe Schwankung, aber eigenständiger Treiber.",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 23.8,
+     "kgvMedian": 21.4,
      "umsatzWachstumMedian": 7.6,
-     "opMargeMedian": 6.1,
-     "r1jMedian": -7.4,
-     "r1mMedian": -6.3,
-     "potenzialMedian": 45.8,
-     "anteilKaufen": 61,
-     "anzahlTitel": 33
+     "opMargeMedian": 5.1,
+     "r1jMedian": 0.0,
+     "r1mMedian": 4.6,
+     "potenzialMedian": 43.8,
+     "anteilKaufen": 71,
+     "anzahlTitel": 31
     },
-    "bewertungsniveau": "erhöht",
+    "bewertungsniveau": "fair",
     "momentum": "verhalten",
     "analystenpotenzial": "hoch",
     "wachstum": "solide",
-    "attraktivitaet": 3.4,
+    "attraktivitaet": 3.6,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
-   "anzahl": 33,
+   "stand": "2026-12-21",
+   "anzahl": 31,
    "top": [
     {
      "symbol": "RKLB",
@@ -401,8 +401,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "BKSY",
-     "name": "BlackSky Technology Inc.",
+     "symbol": "SPIR",
+     "name": "Spire Global, Inc.",
      "kategorie": "rising"
     },
     {
@@ -449,25 +449,25 @@
    "etf": "hc-xtrackers",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 18.6,
-     "umsatzWachstumMedian": 9.9,
-     "opMargeMedian": 22.9,
-     "r1jMedian": 17.6,
-     "r1mMedian": -1.4,
-     "potenzialMedian": 13.5,
-     "anteilKaufen": 80,
+     "kgvMedian": 18.4,
+     "umsatzWachstumMedian": 9.1,
+     "opMargeMedian": 22.0,
+     "r1jMedian": 18.1,
+     "r1mMedian": -0.0,
+     "potenzialMedian": 13.4,
+     "anteilKaufen": 78,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "solide",
     "wachstum": "solide",
-    "attraktivitaet": 3.7,
+    "attraktivitaet": 3.6,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 40,
    "top": [
     {
@@ -533,12 +533,12 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 17.6,
+     "kgvMedian": 17.7,
      "umsatzWachstumMedian": 7.0,
      "opMargeMedian": 18.4,
-     "r1jMedian": -0.1,
-     "r1mMedian": -1.9,
-     "potenzialMedian": 12.9,
+     "r1jMedian": -0.4,
+     "r1mMedian": 0.4,
+     "potenzialMedian": 12.2,
      "anteilKaufen": 72,
      "anzahlTitel": 39
     },
@@ -548,10 +548,10 @@
     "wachstum": "solide",
     "attraktivitaet": 3.3,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 39,
    "top": [
     {
@@ -617,26 +617,26 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 18.7,
-     "umsatzWachstumMedian": 4.5,
-     "opMargeMedian": 18.5,
-     "r1jMedian": 18.3,
-     "r1mMedian": -1.9,
-     "potenzialMedian": 8.9,
-     "anteilKaufen": 68,
-     "anzahlTitel": 37
+     "kgvMedian": 18.2,
+     "umsatzWachstumMedian": 4.7,
+     "opMargeMedian": 18.8,
+     "r1jMedian": 18.0,
+     "r1mMedian": 0.6,
+     "potenzialMedian": 9.7,
+     "anteilKaufen": 71,
+     "anzahlTitel": 38
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
     "analystenpotenzial": "moderat",
     "wachstum": "moderat",
-    "attraktivitaet": 3.1,
+    "attraktivitaet": 3.2,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
-   "anzahl": 37,
+   "stand": "2026-12-21",
+   "anzahl": 38,
    "top": [
     {
      "symbol": "STE",
@@ -654,8 +654,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "LH",
-     "name": "Labcorp Holdings Inc.",
+     "symbol": "A",
+     "name": "Agilent Technologies, Inc.",
      "kategorie": "rising"
     },
     {
@@ -701,26 +701,26 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 13.7,
-     "umsatzWachstumMedian": 0.5,
-     "opMargeMedian": 7.4,
-     "r1jMedian": -4.6,
-     "r1mMedian": -7.1,
-     "potenzialMedian": 21.6,
-     "anteilKaufen": 56,
-     "anzahlTitel": 36
+     "kgvMedian": 13.2,
+     "umsatzWachstumMedian": 0.4,
+     "opMargeMedian": 7.7,
+     "r1jMedian": -2.0,
+     "r1mMedian": -2.8,
+     "potenzialMedian": 19.9,
+     "anteilKaufen": 57,
+     "anzahlTitel": 37
     },
     "bewertungsniveau": "günstig",
     "momentum": "verhalten",
-    "analystenpotenzial": "hoch",
+    "analystenpotenzial": "solide",
     "wachstum": "moderat",
-    "attraktivitaet": 3.4,
+    "attraktivitaet": 3.3,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
-   "anzahl": 36,
+   "stand": "2026-12-21",
+   "anzahl": 37,
    "top": [
     {
      "symbol": "DE",
@@ -785,25 +785,25 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.2,
+     "kgvMedian": 18.9,
      "umsatzWachstumMedian": 6.7,
      "opMargeMedian": 18.8,
-     "r1jMedian": 5.0,
-     "r1mMedian": -0.5,
-     "potenzialMedian": 10.6,
-     "anteilKaufen": 54,
+     "r1jMedian": 5.8,
+     "r1mMedian": 0.8,
+     "potenzialMedian": 12.7,
+     "anteilKaufen": 60,
      "anzahlTitel": 35
     },
     "bewertungsniveau": "fair",
     "momentum": "positiv",
-    "analystenpotenzial": "moderat",
+    "analystenpotenzial": "solide",
     "wachstum": "solide",
-    "attraktivitaet": 3.2,
+    "attraktivitaet": 3.3,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 35,
    "top": [
     {
@@ -822,8 +822,8 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "MSEX",
-     "name": "Middlesex Water Company",
+     "symbol": "6361.T",
+     "name": "Ebara Corporation",
      "kategorie": "rising"
     },
     {
@@ -870,13 +870,13 @@
    "etf": "infra-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 17.3,
-     "umsatzWachstumMedian": 17.6,
+     "kgvMedian": 18.5,
+     "umsatzWachstumMedian": 17.5,
      "opMargeMedian": 10.3,
-     "r1jMedian": 5.2,
-     "r1mMedian": -4.3,
-     "potenzialMedian": 37.0,
-     "anteilKaufen": 68,
+     "r1jMedian": 9.0,
+     "r1mMedian": 5.0,
+     "potenzialMedian": 24.7,
+     "anteilKaufen": 65,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
@@ -885,10 +885,10 @@
     "wachstum": "hoch",
     "attraktivitaet": 4.4,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 40,
    "top": [
     {
@@ -902,13 +902,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "BE",
-     "name": "Bloom Energy Corporation",
+     "symbol": "5801.T",
+     "name": "Furukawa Electric Co., Ltd.",
      "kategorie": "rising"
     },
     {
-     "symbol": "5801.T",
-     "name": "Furukawa Electric Co., Ltd.",
+     "symbol": "6622.T",
+     "name": "DAIHEN Corporation",
      "kategorie": "rising"
     },
     {
@@ -954,26 +954,26 @@
    ],
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 16.0,
-     "umsatzWachstumMedian": 12.3,
-     "opMargeMedian": 13.7,
-     "r1jMedian": -15.5,
-     "r1mMedian": -3.6,
-     "potenzialMedian": 33.5,
-     "anteilKaufen": 84,
-     "anzahlTitel": 32
+     "kgvMedian": 16.1,
+     "umsatzWachstumMedian": 11.2,
+     "opMargeMedian": 13.3,
+     "r1jMedian": -12.9,
+     "r1mMedian": 3.4,
+     "potenzialMedian": 34.0,
+     "anteilKaufen": 81,
+     "anzahlTitel": 31
     },
     "bewertungsniveau": "fair",
     "momentum": "schwach",
     "analystenpotenzial": "hoch",
-    "wachstum": "hoch",
-    "attraktivitaet": 4.0,
+    "wachstum": "solide",
+    "attraktivitaet": 3.9,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
-   "anzahl": 32,
+   "stand": "2026-12-21",
+   "anzahl": 31,
    "top": [
     {
      "symbol": "WMB",
@@ -986,13 +986,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "TLN",
-     "name": "Talen Energy Corporation",
+     "symbol": "BOE.AX",
+     "name": "Boss Energy Limited",
      "kategorie": "rising"
     },
     {
-     "symbol": "BOE.AX",
-     "name": "Boss Energy Limited",
+     "symbol": "TLN",
+     "name": "Talen Energy Corporation",
      "kategorie": "rising"
     },
     {
@@ -1039,25 +1039,25 @@
    "etf": "rohstoffe-wisdomtree",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 11.4,
+     "kgvMedian": 12.1,
      "umsatzWachstumMedian": 39.1,
      "opMargeMedian": 20.5,
-     "r1jMedian": -6.7,
-     "r1mMedian": -14.9,
-     "potenzialMedian": 50.0,
-     "anteilKaufen": 72,
+     "r1jMedian": -11.9,
+     "r1mMedian": 1.4,
+     "potenzialMedian": 41.5,
+     "anteilKaufen": 75,
      "anzahlTitel": 32
     },
     "bewertungsniveau": "günstig",
-    "momentum": "verhalten",
+    "momentum": "schwach",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
     "attraktivitaet": 4.4,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 32,
    "top": [
     {
@@ -1071,13 +1071,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "TECK",
-     "name": "Teck Resources Ltd",
+     "symbol": "5711.T",
+     "name": "Mitsubishi Materials Corporation",
      "kategorie": "rising"
     },
     {
-     "symbol": "5711.T",
-     "name": "Mitsubishi Materials Corporation",
+     "symbol": "TECK",
+     "name": "Teck Resources Ltd",
      "kategorie": "rising"
     },
     {
@@ -1125,25 +1125,25 @@
    "etf": "infra-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 16.8,
-     "umsatzWachstumMedian": 10.1,
-     "opMargeMedian": 11.1,
-     "r1jMedian": -1.8,
-     "r1mMedian": -1.4,
+     "kgvMedian": 17.0,
+     "umsatzWachstumMedian": 9.6,
+     "opMargeMedian": 10.3,
+     "r1jMedian": -3.3,
+     "r1mMedian": 1.4,
      "potenzialMedian": 19.0,
-     "anteilKaufen": 70,
+     "anteilKaufen": 72,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
     "momentum": "verhalten",
     "analystenpotenzial": "solide",
     "wachstum": "solide",
-    "attraktivitaet": 3.8,
+    "attraktivitaet": 3.7,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 40,
    "top": [
     {
@@ -1157,13 +1157,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "NUE",
-     "name": "Nucor Corporation",
+     "symbol": "STLD",
+     "name": "Steel Dynamics, Inc.",
      "kategorie": "rising"
     },
     {
-     "symbol": "STLD",
-     "name": "Steel Dynamics, Inc.",
+     "symbol": "J",
+     "name": "Jacobs Solutions Inc.",
      "kategorie": "rising"
     },
     {
@@ -1210,25 +1210,25 @@
    "warumNeu": "Zahlungsnetzwerke und digitale Finanzinfrastruktur sind Qualitätstitel mit Wachstum und fehlten in der bisherigen Themenliste.",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 18.2,
+     "kgvMedian": 18.7,
      "umsatzWachstumMedian": 13.0,
      "opMargeMedian": 36.5,
-     "r1jMedian": -1.6,
-     "r1mMedian": -5.8,
-     "potenzialMedian": 23.2,
-     "anteilKaufen": 74,
+     "r1jMedian": -4.9,
+     "r1mMedian": -0.7,
+     "potenzialMedian": 22.2,
+     "anteilKaufen": 77,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "fair",
     "momentum": "verhalten",
     "analystenpotenzial": "hoch",
     "wachstum": "hoch",
-    "attraktivitaet": 4.0,
+    "attraktivitaet": 3.9,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 40,
    "top": [
     {
@@ -1242,13 +1242,13 @@
      "kategorie": "leader"
     },
     {
-     "symbol": "CBOE",
-     "name": "Cboe Global Markets, Inc.",
+     "symbol": "8697.T",
+     "name": "Japan Exchange Group, Inc.",
      "kategorie": "rising"
     },
     {
-     "symbol": "8697.T",
-     "name": "Japan Exchange Group, Inc.",
+     "symbol": "CBOE",
+     "name": "Cboe Global Markets, Inc.",
      "kategorie": "rising"
     },
     {
@@ -1296,35 +1296,35 @@
    "etf": "em-ishares-imi",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 22.3,
-     "umsatzWachstumMedian": 15.7,
-     "opMargeMedian": 15.5,
-     "r1jMedian": 5.3,
-     "r1mMedian": 2.4,
-     "potenzialMedian": 8.1,
-     "anteilKaufen": 82,
-     "anzahlTitel": 39
+     "kgvMedian": 21.6,
+     "umsatzWachstumMedian": 15.8,
+     "opMargeMedian": 15.3,
+     "r1jMedian": 1.9,
+     "r1mMedian": 0.3,
+     "potenzialMedian": 9.4,
+     "anteilKaufen": 78,
+     "anzahlTitel": 40
     },
-    "bewertungsniveau": "erhöht",
-    "momentum": "positiv",
+    "bewertungsniveau": "fair",
+    "momentum": "verhalten",
     "analystenpotenzial": "moderat",
     "wachstum": "hoch",
     "attraktivitaet": 3.5,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
-   "anzahl": 39,
+   "stand": "2026-12-21",
+   "anzahl": 40,
    "top": [
     {
-     "symbol": "HDFCBANK.NS",
-     "name": "HDFC Bank Limited",
+     "symbol": "RELIANCE.NS",
+     "name": "Reliance Industries Limited",
      "kategorie": "leader"
     },
     {
-     "symbol": "D05.SI",
-     "name": "DBS Group Holdings Ltd",
+     "symbol": "HDFCBANK.NS",
+     "name": "HDFC Bank Limited",
      "kategorie": "leader"
     },
     {
@@ -1381,13 +1381,13 @@
    "warumNeu": "Blinder Fleck mit grossem Kursbeitrag 2025/26. Advisor Bae schliesst direkte Rüstung bewusst aus; das Thema wird deshalb nur als Beobachtung geführt, nicht als Kaufliste.",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 19.5,
-     "umsatzWachstumMedian": 11.7,
+     "kgvMedian": 19.4,
+     "umsatzWachstumMedian": 11.3,
      "opMargeMedian": 10.6,
-     "r1jMedian": -2.9,
-     "r1mMedian": 4.2,
-     "potenzialMedian": 16.1,
-     "anteilKaufen": 90,
+     "r1jMedian": -4.8,
+     "r1mMedian": 10.7,
+     "potenzialMedian": 16.4,
+     "anteilKaufen": 83,
      "anzahlTitel": 31
     },
     "bewertungsniveau": "fair",
@@ -1396,10 +1396,10 @@
     "wachstum": "solide",
     "attraktivitaet": 3.6,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 31,
    "top": [
     {
@@ -1418,18 +1418,18 @@
      "kategorie": "rising"
     },
     {
-     "symbol": "HEI",
-     "name": "Heico Corporation",
+     "symbol": "MRCY",
+     "name": "Mercury Systems Inc",
      "kategorie": "rising"
     },
     {
-     "symbol": "7011.T",
-     "name": "Mitsubishi Heavy Industries, Ltd.",
+     "symbol": "064350.KS",
+     "name": "Hyundai Rotem Company",
      "kategorie": "loosers"
     },
     {
-     "symbol": "FCT.MI",
-     "name": "Fincantieri S.p.A.",
+     "symbol": "BA",
+     "name": "Boeing Company (The)",
      "kategorie": "loosers"
     },
     {
@@ -1466,25 +1466,25 @@
    "etf": "qual-ishares",
    "einschaetzung": {
     "kennzahlen": {
-     "kgvMedian": 23.5,
+     "kgvMedian": 23.6,
      "umsatzWachstumMedian": 8.7,
-     "opMargeMedian": 25.2,
-     "r1jMedian": 3.1,
-     "r1mMedian": -2.2,
-     "potenzialMedian": 10.1,
-     "anteilKaufen": 82,
+     "opMargeMedian": 25.9,
+     "r1jMedian": 3.3,
+     "r1mMedian": -1.1,
+     "potenzialMedian": 12.1,
+     "anteilKaufen": 80,
      "anzahlTitel": 40
     },
     "bewertungsniveau": "erhöht",
     "momentum": "verhalten",
-    "analystenpotenzial": "moderat",
+    "analystenpotenzial": "solide",
     "wachstum": "solide",
-    "attraktivitaet": 3.0,
+    "attraktivitaet": 3.1,
     "src": "CALC",
-    "datum": "2026-12-14",
+    "datum": "2026-12-21",
     "basis": "Mediane der 40 ausgewählten Titel (Yahoo Finance). Attraktivität 1–5 = Mittel aus Wachstum, Analystenpotenzial, Bewertung (invers) und Momentum; Modellzahl, keine Prognose."
    },
-   "stand": "2026-12-14",
+   "stand": "2026-12-21",
    "anzahl": 40,
    "top": [
     {

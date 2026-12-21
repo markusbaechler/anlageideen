@@ -138,7 +138,7 @@
    ],
    "anzeigeName": "MercadoLibre",
    "analysten": {
-    "stand": "2026-12-15",
+    "stand": "2026-12-21",
     "quelle": "Finviz",
     "url": "https://finviz.com/quote.ashx?t=MELI&p=d",
     "konsens": "buy",
@@ -229,9 +229,9 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-17",
-    "kurs": 1445.0,
-    "pct": 1.5
+    "datum": "2026-12-18",
+    "kurs": 1457.0,
+    "pct": 2.29
    }
   },
   {
@@ -372,13 +372,13 @@
    ],
    "anzeigeName": "UnitedHealth Group",
    "analysten": {
-    "stand": "2026-12-15",
+    "stand": "2026-12-21",
     "quelle": "Finviz",
     "url": "https://finviz.com/quote.ashx?t=UNH&p=d",
     "konsens": "buy",
     "mittel": 1.51852,
     "anz": 26,
-    "kz": 471.30884,
+    "kz": 465.46268,
     "kzH": 531.0,
     "kzT": 354.03,
     "cur": "USD",
@@ -463,9 +463,9 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-17",
-    "kurs": 349.2,
-    "pct": 2.75
+    "datum": "2026-12-18",
+    "kurs": 347.3,
+    "pct": 2.2
    }
   },
   {
@@ -575,15 +575,15 @@
    ],
    "anzeigeName": "Royal Bank of Canada",
    "analysten": {
-    "stand": "2026-12-15",
+    "stand": "2026-12-21",
     "quelle": "Yahoo Finance",
     "url": "https://finance.yahoo.com/quote/RY.TO/analysis/",
     "konsens": "buy",
-    "mittel": 1.93333,
+    "mittel": 2.0,
     "anz": 14,
-    "kz": 301.67856,
+    "kz": 300.39285,
     "kzH": 335.0,
-    "kzT": 257.0,
+    "kzT": 261.0,
     "cur": "CAD",
     "quelleKonsens": "Yahoo Finance (financialData)",
     "urlKonsens": "https://finance.yahoo.com/quote/RY.TO/analysis/",
@@ -893,7 +893,7 @@
     "text": "Rückrechnung Insider-Käufe: in 152 von 248 Fällen stieg der Kurs in den 10 Handelstagen danach (alle Titel des Universums, letzte 12 Monate)"
    },
    "begruendung": [
-    "Am 07.12.2026 meldete eine meldepflichtige Person (Funktion unbekannt) von PSP Swiss Property bei der SIX einen Kauf über CHF 0.26 Mio.",
+    "Am 07.12.2026 meldete ein nicht exekutives Mitglied des Verwaltungsrats von PSP Swiss Property bei der SIX einen Kauf über CHF 0.26 Mio.",
     "Management-Käufe mit eigenem Geld gelten als Vertrauenssignal; in unserer Rückrechnung (alle Titel, letzte 12 Monate) stieg der Kurs danach in 152 von 248 Fällen innert 10 Handelstagen (61 %)."
    ],
    "quellen": [
@@ -920,7 +920,7 @@
      "anzahl": 1,
      "chf": 260000,
      "letzte": "2026-12-07",
-     "funktion": "unbekannt",
+     "funktion": "2",
      "nahestehend": false
     },
     {
@@ -935,13 +935,13 @@
    ],
    "anzeigeName": "PSP Swiss Property",
    "analysten": {
-    "stand": "2026-12-15",
+    "stand": "2026-12-21",
     "quelle": "Yahoo Finance",
     "url": "https://finance.yahoo.com/quote/PSPN.SW/analysis/",
-    "konsens": "hold",
-    "mittel": 2.55556,
-    "anz": 8,
-    "kz": 159.0,
+    "konsens": "buy",
+    "mittel": 2.5,
+    "anz": 7,
+    "kz": 160.2857,
     "kzH": 185.0,
     "kzT": 130.0,
     "cur": "CHF",
@@ -950,9 +950,9 @@
     "aenderungen": []
    },
    "aktuell": {
-    "datum": "2026-12-17",
-    "kurs": 146.5,
-    "pct": -1.81
+    "datum": "2026-12-18",
+    "kurs": 147.9,
+    "pct": -0.87
    },
    "regelwerk": "bis 3.3"
   }
@@ -965,8 +965,8 @@
   "rendite": "Rendite einer Kaufen-Wette = Kursänderung vom Einstieg bis zum Ausstieg (bzw. bis Ziel oder Stopp). Bei Meiden wird die vermiedene Kursänderung gezeigt (Kursrückgang = Erfolg)."
  },
  "kalender": {},
- "stand": "2026-12-19",
- "erstellt": "2026-12-19T01:21:24+00:00",
+ "stand": "2026-12-21",
+ "erstellt": "2026-12-21T12:33:19+05:00",
  "bilanz": {
   "B": {
    "total": 0,
