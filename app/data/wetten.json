@@ -105,7 +105,7 @@
      "url": "https://x.com/DividendTalks/status/2134286215570485297"
     }
    ],
-   "status": "offen",
+   "status": "abgeschlossen",
    "volWoche": 5.4,
    "fakten": [
     {
@@ -229,9 +229,17 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-21",
-    "kurs": 1489.0,
-    "pct": 4.55
+    "datum": "2026-12-23",
+    "kurs": 1517.0,
+    "pct": 6.56
+   },
+   "ergebnis": {
+    "art": "ablauf",
+    "datum": "2026-12-23",
+    "kurs": 1517.0,
+    "kursPct": 6.56,
+    "erfolg": true,
+    "rendite": 6.56
    }
   },
   {
@@ -343,7 +351,7 @@
      "url": "https://x.com/allday_stocks/status/2133521350098559302"
     }
    ],
-   "status": "offen",
+   "status": "abgeschlossen",
    "volWoche": 5.42,
    "fakten": [
     {
@@ -463,9 +471,17 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-21",
-    "kurs": 348.7,
-    "pct": 2.63
+    "datum": "2026-12-23",
+    "kurs": 346.3,
+    "pct": 1.92
+   },
+   "ergebnis": {
+    "art": "ablauf",
+    "datum": "2026-12-23",
+    "kurs": 346.3,
+    "kursPct": 1.92,
+    "erfolg": true,
+    "rendite": 1.92
    }
   },
   {
@@ -550,7 +566,7 @@
      "url": "https://x.com/ticker_report/status/2133133545157623883"
     }
    ],
-   "status": "offen",
+   "status": "abgeschlossen",
    "volWoche": 2.45,
    "fakten": [
     {
@@ -591,9 +607,9 @@
    },
    "regelwerk": "bis 3.3",
    "aktuell": {
-    "datum": "2026-12-22",
-    "kurs": 259.7,
-    "pct": 0.89
+    "datum": "2026-12-23",
+    "kurs": 262.0,
+    "pct": 1.79
    },
    "xStimmung": {
     "stand": "2026-12-21",
@@ -611,6 +627,14 @@
       "text": "Royal Bank of Canada is trading at $187.81, up 5.80% in pre-market, with no confirmed catalyst for the sharp rise. - RBC completed its acquisition of Yarra Capital Management, adding approximately A$1"
      }
     ]
+   },
+   "ergebnis": {
+    "art": "ablauf",
+    "datum": "2026-12-23",
+    "kurs": 262.0,
+    "kursPct": 1.79,
+    "erfolg": true,
+    "rendite": 1.79
    }
   },
   {
@@ -912,7 +936,7 @@
      "url": "https://www.ser-ag.com/en/resources/notifications-market-participants/management-transactions.html"
     }
    ],
-   "status": "offen",
+   "status": "abgeschlossen",
    "volWoche": 2.15,
    "fakten": [
     {
@@ -950,11 +974,19 @@
     "aenderungen": []
    },
    "aktuell": {
-    "datum": "2026-12-21",
-    "kurs": 146.6,
-    "pct": -1.74
+    "datum": "2026-12-23",
+    "kurs": 147.4,
+    "pct": -1.21
    },
-   "regelwerk": "bis 3.3"
+   "regelwerk": "bis 3.3",
+   "ergebnis": {
+    "art": "ablauf",
+    "datum": "2026-12-23",
+    "kurs": 147.4,
+    "kursPct": -1.21,
+    "erfolg": false,
+    "rendite": -1.21
+   }
   }
  ],
  "regeln": {
@@ -965,8 +997,8 @@
   "rendite": "Rendite einer Kaufen-Wette = Kursänderung vom Einstieg bis zum Ausstieg (bzw. bis Ziel oder Stopp). Bei Meiden wird die vermiedene Kursänderung gezeigt (Kursrückgang = Erfolg)."
  },
  "kalender": {},
- "stand": "2026-12-23",
- "erstellt": "2026-12-23T02:23:27+00:00",
+ "stand": "2026-12-24",
+ "erstellt": "2026-12-24T02:41:18+00:00",
  "bilanz": {
   "B": {
    "total": 0,
@@ -978,19 +1010,19 @@
   },
   "C": {
    "total": 5,
-   "abgeschlossen": 1,
-   "erfolge": 1,
-   "quote": 100,
-   "mittelRendite": 16.99,
-   "offen": 4
+   "abgeschlossen": 5,
+   "erfolge": 4,
+   "quote": 80,
+   "mittelRendite": 5.21,
+   "offen": 0
   },
   "alle": {
    "total": 5,
-   "abgeschlossen": 1,
-   "erfolge": 1,
-   "quote": 100,
-   "mittelRendite": 16.99,
-   "offen": 4
+   "abgeschlossen": 5,
+   "erfolge": 4,
+   "quote": 80,
+   "mittelRendite": 5.21,
+   "offen": 0
   }
  },
  "wochen": {

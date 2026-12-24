@@ -3,16 +3,16 @@
  "start": "2026-12-15",
  "position": "welt",
  "letzte": {
-  "datum": "2026-12-21",
+  "datum": "2026-12-23",
   "preise": {
-   "ACWI": 130.3636,
-   "XLE": 52.5744,
-   "GLD": 287.6525
+   "ACWI": 130.3833,
+   "XLE": 53.2223,
+   "GLD": 286.5301
   }
  },
  "index": {
-  "regel": 104.9016,
-  "acwi": 104.9016
+  "regel": 104.9174,
+  "acwi": 104.9174
  },
  "log": [
   {
@@ -27,8 +27,8 @@
    "acwi": 100.0
   }
  ],
- "stand": "2026-12-21",
- "erstellt": "2026-12-23T02:23:34+00:00",
+ "stand": "2026-12-23",
+ "erstellt": "2026-12-24T02:41:29+00:00",
  "regel": "Liegt die US-Teuerung (Konsumentenpreise gegenüber Vorjahr, zuletzt veröffentlichter Monat) über 3 % und höher als 6 Monate zuvor, hält der Posten 50 % Welt-Aktien, 25 % Energie und 25 % Gold statt 100 % Welt-Aktien. Geprüft wird nur am Monatsende.",
  "instrumente": {
   "welt": "ACWI (umsetzbar z. B. mit SSAC.SW)",

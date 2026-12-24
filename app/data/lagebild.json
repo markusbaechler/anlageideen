@@ -1,7 +1,7 @@
 {
  "schema": "anlageideen-lagebild-1",
- "erstellt": "2026-12-23T02:23:34+00:00",
- "lauf": "2026-12-23",
+ "erstellt": "2026-12-24T02:41:29+00:00",
+ "lauf": "2026-12-24",
  "fehlend": [],
  "quellen": "FRED (Federal Reserve Bank of St. Louis): T10Y3M, T10Y2Y, BAA10Y, CPIAUCSL, UNRATE, DFF, ECBDFR, IRSTCI01CHM156N (OECD); Yahoo Finance: ETF-Tageskurse inkl. Dividenden und USD/CHF",
  "b": {
@@ -11,7 +11,7 @@
     "erkl": "Liegen kurze Zinsen über langen (invers), folgte oft eine Rezession – meist mit Verzögerung.",
     "wert": 0.57,
     "einheit": "Prozentpunkte",
-    "stand": "2026-12-22",
+    "stand": "2026-12-23",
     "takt": "tag",
     "ampel": "gruen",
     "text": "positiv (normal)"
@@ -21,7 +21,7 @@
     "erkl": "Gleiche Idee mit 2-jährigen Zinsen; invers gilt als Warnsignal.",
     "wert": 0.17,
     "einheit": "Prozentpunkte",
-    "stand": "2026-12-22",
+    "stand": "2026-12-23",
     "takt": "tag",
     "ampel": "gruen",
     "text": "positiv (normal)"
@@ -29,12 +29,12 @@
    "BAA10Y": {
     "name": "Kreditaufschlag Unternehmensanleihen (Moody's Baa minus 10-jährige US-Staatsanleihe)",
     "erkl": "Steigt der Aufschlag, verlangen Anleger mehr Schutz vor Ausfällen – ein Zeichen von Stress.",
-    "wert": 1.56,
+    "wert": 1.58,
     "einheit": "Prozentpunkte",
-    "stand": "2026-12-21",
+    "stand": "2026-12-22",
     "takt": "tag",
     "mittel6": 1.56,
-    "mittel12": 1.61,
+    "mittel12": 1.62,
     "ampel": "gelb",
     "text": "über einem der beiden Mittel"
    },
@@ -69,16 +69,16 @@
     "name": "US-Leitzins (Fed, Tagesgeld)",
     "wert": 4.14,
     "einheit": "%",
-    "stand": "2026-12-21",
+    "stand": "2026-12-22",
     "takt": "tag",
     "vor6": 3.63,
     "richtung": "steigt"
    },
    "ECBDFR": {
     "name": "EZB-Einlagesatz",
-    "wert": 2.5,
+    "wert": 2.75,
     "einheit": "%",
-    "stand": "2026-12-22",
+    "stand": "2026-12-23",
     "takt": "tag",
     "vor6": 2.25,
     "richtung": "steigt"
@@ -96,13 +96,13 @@
  },
  "c": {
   "acwi": {
-   "stand": "2026-12-21",
-   "kurs": 130.36,
-   "linie200": 123.73,
-   "abstand": 5.36,
+   "stand": "2026-12-23",
+   "kurs": 130.38,
+   "linie200": 123.93,
+   "abstand": 5.21,
    "ueber": true,
    "mittel8": 127.32,
-   "abstand8": 2.39,
+   "abstand8": 2.41,
    "ueber8": true,
    "monatVorlaeufig": "2026-12"
   },
@@ -111,64 +111,64 @@
     "s": "XLE",
     "name": "Energie",
     "ucits": "SXLE.L",
-    "r12": 55.4,
-    "stand": "2026-12-21"
-   },
-   {
-    "s": "XLK",
-    "name": "Technologie",
-    "ucits": "SXLK.L",
-    "r12": 28.3,
-    "stand": "2026-12-21"
+    "r12": 55.1,
+    "stand": "2026-12-23"
    },
    {
     "s": "XLV",
     "name": "Gesundheit",
     "ucits": "SXLV.L",
-    "r12": 28.3,
-    "stand": "2026-12-21"
+    "r12": 28.8,
+    "stand": "2026-12-23"
    },
    {
     "s": "XLP",
     "name": "Basiskonsum",
     "ucits": "SXLP.L",
-    "r12": 25.7,
-    "stand": "2026-12-21"
+    "r12": 28.3,
+    "stand": "2026-12-23"
+   },
+   {
+    "s": "XLK",
+    "name": "Technologie",
+    "ucits": "SXLK.L",
+    "r12": 25.5,
+    "stand": "2026-12-23"
    },
    {
     "s": "XLB",
     "name": "Rohstoffe",
     "ucits": "SXLB.L",
-    "r12": 20.9,
-    "stand": "2026-12-21"
+    "r12": 20.3,
+    "stand": "2026-12-23"
    },
    {
     "s": "XLI",
     "name": "Industrie",
     "ucits": "SXLI.L",
     "r12": 18.7,
-    "stand": "2026-12-21"
+    "stand": "2026-12-23"
    },
    {
     "s": "XLU",
     "name": "Versorger",
     "ucits": "SXLU.L",
-    "r12": 14.0,
-    "stand": "2026-12-21"
+    "r12": 14.4,
+    "stand": "2026-12-23"
    },
    {
     "s": "XLF",
     "name": "Finanzen",
     "ucits": "SXLF.L",
-    "r12": 11.7,
-    "stand": "2026-12-21"
+    "r12": 11.2,
+    "stand": "2026-12-23"
    },
    {
     "s": "XLY",
     "name": "Zyklischer Konsum",
     "ucits": "SXLY.L",
-    "r12": 6.6,
-    "stand": "2026-12-21"
+    "r12": 6.8,
+    "stand": "2026-12-23"
    }
   ],
   "regionen": [
@@ -176,36 +176,36 @@
     "s": "EWJ",
     "name": "Japan",
     "ucits": "SJPA.SW",
-    "r12": 22.5,
-    "stand": "2026-12-21"
-   },
-   {
-    "s": "EEM",
-    "name": "Schwellenländer",
-    "ucits": "EIMI.SW",
-    "r12": 19.4,
-    "stand": "2026-12-21"
+    "r12": 22.1,
+    "stand": "2026-12-23"
    },
    {
     "s": "SPY",
     "name": "USA",
     "ucits": "CSSPX.SW",
-    "r12": 18.8,
-    "stand": "2026-12-21"
+    "r12": 18.0,
+    "stand": "2026-12-23"
+   },
+   {
+    "s": "EEM",
+    "name": "Schwellenländer",
+    "ucits": "EIMI.SW",
+    "r12": 16.8,
+    "stand": "2026-12-23"
    },
    {
     "s": "EWL",
     "name": "Schweiz",
     "ucits": "CHSPI.SW",
-    "r12": 15.0,
-    "stand": "2026-12-21"
+    "r12": 15.2,
+    "stand": "2026-12-23"
    },
    {
     "s": "EZU",
     "name": "Eurozone",
     "ucits": "CSEMU.SW",
-    "r12": 10.7,
-    "stand": "2026-12-21"
+    "r12": 11.3,
+    "stand": "2026-12-23"
    }
   ]
  }
