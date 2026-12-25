@@ -997,8 +997,8 @@
   "rendite": "Rendite einer Kaufen-Wette = Kursänderung vom Einstieg bis zum Ausstieg (bzw. bis Ziel oder Stopp). Bei Meiden wird die vermiedene Kursänderung gezeigt (Kursrückgang = Erfolg)."
  },
  "kalender": {},
- "stand": "2026-12-24",
- "erstellt": "2026-12-24T02:41:18+00:00",
+ "stand": "2026-12-25",
+ "erstellt": "2026-12-25T02:38:21+00:00",
  "bilanz": {
   "B": {
    "total": 0,
