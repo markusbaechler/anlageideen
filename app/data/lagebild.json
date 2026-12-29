@@ -1,7 +1,7 @@
 {
  "schema": "anlageideen-lagebild-1",
- "erstellt": "2026-12-28T12:27:45+05:00",
- "lauf": "2026-12-28",
+ "erstellt": "2026-12-29T04:16:55+00:00",
+ "lauf": "2026-12-29",
  "fehlend": [],
  "quellen": "FRED (Federal Reserve Bank of St. Louis): T10Y3M, T10Y2Y, BAA10Y, CPIAUCSL, UNRATE, DFF, ECBDFR, IRSTCI01CHM156N (OECD); Yahoo Finance: ETF-Tageskurse inkl. Dividenden und USD/CHF",
  "b": {
@@ -9,9 +9,9 @@
    "T10Y3M": {
     "name": "Zinskurve 10 Jahre minus 3 Monate (USA)",
     "erkl": "Liegen kurze Zinsen über langen (invers), folgte oft eine Rezession – meist mit Verzögerung.",
-    "wert": 0.58,
+    "wert": 0.54,
     "einheit": "Prozentpunkte",
-    "stand": "2026-12-24",
+    "stand": "2026-12-28",
     "takt": "tag",
     "ampel": "gruen",
     "text": "positiv (normal)"
@@ -21,7 +21,7 @@
     "erkl": "Gleiche Idee mit 2-jährigen Zinsen; invers gilt als Warnsignal.",
     "wert": 0.19,
     "einheit": "Prozentpunkte",
-    "stand": "2026-12-24",
+    "stand": "2026-12-28",
     "takt": "tag",
     "ampel": "gruen",
     "text": "positiv (normal)"
@@ -69,7 +69,7 @@
     "name": "US-Leitzins (Fed, Tagesgeld)",
     "wert": 4.14,
     "einheit": "%",
-    "stand": "2026-12-22",
+    "stand": "2026-12-25",
     "takt": "tag",
     "vor6": 3.63,
     "richtung": "steigt"
@@ -78,7 +78,7 @@
     "name": "EZB-Einlagesatz",
     "wert": 2.75,
     "einheit": "%",
-    "stand": "2026-12-23",
+    "stand": "2026-12-28",
     "takt": "tag",
     "vor6": 2.25,
     "richtung": "steigt"
@@ -96,13 +96,13 @@
  },
  "c": {
   "acwi": {
-   "stand": "2026-12-24",
-   "kurs": 131.5,
-   "linie200": 124.04,
-   "abstand": 6.02,
+   "stand": "2026-12-28",
+   "kurs": 130.48,
+   "linie200": 124.15,
+   "abstand": 5.1,
    "ueber": true,
-   "mittel8": 127.46,
-   "abstand8": 3.17,
+   "mittel8": 127.33,
+   "abstand8": 2.47,
    "ueber8": true,
    "monatVorlaeufig": "2026-12"
   },
@@ -111,64 +111,64 @@
     "s": "XLE",
     "name": "Energie",
     "ucits": "SXLE.L",
-    "r12": 57.9,
-    "stand": "2026-12-24"
+    "r12": 58.4,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLV",
     "name": "Gesundheit",
     "ucits": "SXLV.L",
-    "r12": 30.1,
-    "stand": "2026-12-24"
+    "r12": 29.3,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLP",
     "name": "Basiskonsum",
     "ucits": "SXLP.L",
-    "r12": 28.9,
-    "stand": "2026-12-24"
+    "r12": 28.6,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLK",
     "name": "Technologie",
     "ucits": "SXLK.L",
-    "r12": 26.5,
-    "stand": "2026-12-24"
+    "r12": 25.6,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLB",
     "name": "Rohstoffe",
     "ucits": "SXLB.L",
-    "r12": 21.8,
-    "stand": "2026-12-24"
+    "r12": 20.9,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLI",
     "name": "Industrie",
     "ucits": "SXLI.L",
-    "r12": 19.7,
-    "stand": "2026-12-24"
+    "r12": 19.4,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLU",
     "name": "Versorger",
     "ucits": "SXLU.L",
-    "r12": 15.4,
-    "stand": "2026-12-24"
+    "r12": 14.9,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLF",
     "name": "Finanzen",
     "ucits": "SXLF.L",
-    "r12": 12.4,
-    "stand": "2026-12-24"
+    "r12": 11.9,
+    "stand": "2026-12-28"
    },
    {
     "s": "XLY",
     "name": "Zyklischer Konsum",
     "ucits": "SXLY.L",
-    "r12": 7.6,
-    "stand": "2026-12-24"
+    "r12": 7.2,
+    "stand": "2026-12-28"
    }
   ],
   "regionen": [
@@ -176,36 +176,36 @@
     "s": "EWJ",
     "name": "Japan",
     "ucits": "SJPA.SW",
-    "r12": 23.1,
-    "stand": "2026-12-24"
+    "r12": 22.1,
+    "stand": "2026-12-28"
    },
    {
     "s": "SPY",
     "name": "USA",
     "ucits": "CSSPX.SW",
-    "r12": 19.1,
-    "stand": "2026-12-24"
-   },
-   {
-    "s": "EEM",
-    "name": "Schwellenländer",
-    "ucits": "EIMI.SW",
-    "r12": 17.6,
-    "stand": "2026-12-24"
+    "r12": 18.4,
+    "stand": "2026-12-28"
    },
    {
     "s": "EWL",
     "name": "Schweiz",
     "ucits": "CHSPI.SW",
-    "r12": 17.0,
-    "stand": "2026-12-24"
+    "r12": 15.8,
+    "stand": "2026-12-28"
+   },
+   {
+    "s": "EEM",
+    "name": "Schwellenländer",
+    "ucits": "EIMI.SW",
+    "r12": 15.6,
+    "stand": "2026-12-28"
    },
    {
     "s": "EZU",
     "name": "Eurozone",
     "ucits": "CSEMU.SW",
-    "r12": 13.0,
-    "stand": "2026-12-24"
+    "r12": 11.7,
+    "stand": "2026-12-28"
    }
   ]
  }
